@@ -29,6 +29,9 @@ from tests.support.live_server import bind_free_port
 from tests.support.openrouter import answer, completion
 
 LUNA = "openai/gpt-6-luna"
+# OpenRouter's own error when no provider of a model honours `response_format`
+NO_ENDPOINTS = "No endpoints found that support the provided 'response_format' parameter"
+REFUSAL = "I can't help with that."
 MODEL_A = "acme/alpha"
 MODEL_B = "acme/beta"
 
@@ -84,7 +87,9 @@ def input_for(operation: Operation, target: str) -> dict[str, Any]:
 class OpenRouterStub:
     """An httpx transport answering like OpenRouter, by the request's `response_format` name.
 
-    A model in `invalid_models` answers non-JSON content to all but `eval_verdict`. Otherwise
+    A model in `invalid_models` answers non-JSON content to all but `eval_verdict`, one in
+    `unservable_models` a 404 with OpenRouter's `NO_ENDPOINTS` error body, and one in
+    `refusing_models` a refusal (null content, `REFUSAL`). Otherwise
     `eval_inputs` gets the asked number of inputs with fresh Targets (plus `duplicate_inputs`
     extra copies of the first, after `extra_inputs` and the first `repeat_previous` inputs it
     gave before), an app schema gets its `REPLIES` answer, and `eval_verdict`
@@ -93,6 +98,8 @@ class OpenRouterStub:
 
     score: int = 4
     invalid_models: set[str] = field(default_factory=set)
+    unservable_models: set[str] = field(default_factory=set)
+    refusing_models: set[str] = field(default_factory=set)
     judge_fails: bool = False
     duplicate_inputs: int = 0
     repeat_previous: int = 0  # how many earlier inputs each batch repeats, ignoring the prompt
@@ -117,6 +124,10 @@ class OpenRouterStub:
         model = body["models"][0]
         if model in self.invalid_models and name != "eval_verdict":
             return httpx.Response(200, json=completion("not json"))
+        if model in self.unservable_models:
+            return httpx.Response(404, json={"error": {"code": 404, "message": NO_ENDPOINTS}})
+        if model in self.refusing_models:
+            return httpx.Response(200, json=completion(None))
         if name == "eval_inputs":
             user = body["messages"][1]["content"]
             count = int(_COUNT.search(user).group(1))
@@ -222,13 +233,15 @@ def seed_datasets(
 
 class FakeGenerator:
     """Stands in for `generate_datasets` on one slot: writes a dataset of the tier's size
-    labelled "generated", or reports `failed …` and writes nothing when `fails`. It sets
-    `started`, then waits for `release` (set unless `hold`). Records its calls.
+    labelled "generated", or reports `failed …` and writes nothing when `fails`, or raises
+    when `raises` (a bug). It sets `started`, then waits for `release` (set unless `hold`).
+    Records its calls.
     """
 
     def __init__(self, root: Path, *, fails: bool = False, hold: bool = False) -> None:
         self.root = root
         self.fails = fails
+        self.raises = False
         self.started = threading.Event()
         self.release = threading.Event()
         if not hold:
@@ -246,6 +259,8 @@ class FakeGenerator:
         self.calls.append((language, operation, tier, force))
         self.started.set()
         await asyncio.to_thread(self.release.wait, 10)
+        if self.raises:
+            raise RuntimeError("generator bug")
         if self.fails:
             report(f"failed {language.value}/{operation.value}/{tier.value}: only 3 of 10 cases")
             return False

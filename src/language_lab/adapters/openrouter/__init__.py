@@ -13,11 +13,15 @@ and provider rule.
 An answer that fails validation (not JSON, outside the schema, a refusal, no choices) is asked
 for once more with the same body, then `llm_invalid_output`. A failed request (no connection, a
 timeout, an error status, a body that isn't JSON) is `llm_failed` at once: only invalid output
-retries (architecture, Deferred). Nothing here is logged: the prompt, the Target, the Generation
-context, the examples context and the answer are content (AD-15).
+retries (architecture, Deferred). Nothing here is logged by default: the prompt, the Target, the
+Generation context, the examples context and the answer are content (AD-15). Only the model
+evaluator passes a `diagnostics` logger, which then gets each failure's exact reason (status and
+OpenRouter's error message, timeout, refusal, validation errors with an excerpt of the answer)
+and, at DEBUG, each request's prompts and each answer. The key and headers are never logged.
 """
 
 import json
+import logging
 from collections.abc import Sequence
 from typing import Any
 
@@ -41,6 +45,8 @@ from language_lab.domain.items import GeneratedFields, generated_model, strict_j
 CHAT_COMPLETIONS = "https://openrouter.ai/api/v1/chat/completions"
 # Generation is the slowest call the app makes; fallbacks across models add to it
 TIMEOUT_S = 60.0
+# How much of an upstream body or an answer a diagnostics line quotes
+EXCERPT_CHARS = 2000
 
 _LANGUAGES = {Language.EN: "English", Language.FR: "French"}
 _CATEGORIES = {Category.VOCABULARY: "Vocabulary", Category.SENTENCE: "Sentence"}
@@ -137,8 +143,39 @@ def _translate_prompt(language: Language, text: str) -> str:
     return "\n".join([f"Language: {_LANGUAGES[language]}", f"Target: {text}"])
 
 
+def _excerpt(text: object) -> str:
+    value = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False)
+    if len(value) <= EXCERPT_CHARS:
+        return value
+    return f"{value[:EXCERPT_CHARS]}… [{len(value) - EXCERPT_CHARS} more chars]"
+
+
+def _error_message(body: object) -> str | None:
+    """OpenRouter's `error.message` (with its `metadata`, when given) from a JSON body."""
+    if not isinstance(body, dict) or not isinstance(body.get("error"), dict):
+        return None
+    error = body["error"]
+    message = _excerpt(str(error.get("message") or "").strip()) or None
+    if error.get("metadata"):
+        meta = _excerpt(error["metadata"])
+        return f"{message} (metadata: {meta})" if message else f"metadata: {meta}"
+    return message
+
+
+def _validation_errors(exc: ValidationError) -> str:
+    return "; ".join(
+        f"{'.'.join(str(part) for part in error['loc']) or '(root)'}: {error['msg']}"
+        for error in exc.errors()
+    )
+
+
 class _InvalidOutput(Exception):
-    """The model answered, but not with the generated fields."""
+    """The model answered, but not with the generated fields. `reason` says how."""
+
+    def __init__(self, reason: str = "", content: str | None = None) -> None:
+        super().__init__(reason)
+        self.reason = reason
+        self.content = content
 
 
 class OpenRouterLlm:
@@ -148,8 +185,13 @@ class OpenRouterLlm:
         models: Sequence[str],
         *,
         transport: httpx.AsyncBaseTransport | None = None,
+        diagnostics: logging.Logger | None = None,
     ) -> None:
+        """`diagnostics`, when given, gets why each call failed and, at DEBUG, its content;
+        the app passes none, so nothing is logged (AD-15).
+        """
         self._models = list(models)
+        self._log = diagnostics
         self._http = httpx.AsyncClient(
             transport=transport,
             timeout=TIMEOUT_S,
@@ -215,6 +257,7 @@ class OpenRouterLlm:
         send its own prompts and schemas down the same request path.
         """
         if not self._models:
+            self._warn("no model to ask")
             raise AppError(ErrorCode.LLM_FAILED)  # nothing to ask
         body = {
             "models": self._models,
@@ -228,38 +271,113 @@ class OpenRouterLlm:
             },
             "provider": {"require_parameters": True},
         }
-        for _ in range(2):  # one retry, on invalid output only (AD-11)
+        attempts = 2  # one retry, on invalid output only (AD-11)
+        for attempt in range(1, attempts + 1):
+            self._debug_request(name, system, user)
             reply = await self._post(body)
+            self._debug_reply(reply)
             try:
                 return self._validate(model, reply)
-            except _InvalidOutput:
+            except _InvalidOutput as exc:
+                if exc.content is None:
+                    self._warn(f"invalid output (attempt {attempt} of {attempts}): {exc.reason}")
+                else:
+                    self._warn(
+                        f"invalid output (attempt {attempt} of {attempts}): {exc.reason}; "
+                        f"content: {_excerpt(exc.content)}"
+                    )
                 continue
         raise AppError(ErrorCode.LLM_INVALID_OUTPUT)
 
+    @property
+    def _named(self) -> str:
+        return ",".join(self._models) or "(no model)"
+
+    def _warn(self, reason: str) -> None:
+        if self._log is not None:
+            self._log.warning("%s: %s", self._named, reason)
+
+    def _debug_request(self, name: str, system: str, user: str) -> None:
+        # The body without headers: the key is only ever in the Authorization header
+        if self._log is not None and self._log.isEnabledFor(logging.DEBUG):
+            self._log.debug(
+                "%s: request schema=%s\n--- system ---\n%s\n--- user ---\n%s",
+                self._named,
+                name,
+                system.rstrip(),
+                user,
+            )
+
+    def _debug_reply(self, reply: dict[str, Any]) -> None:
+        if self._log is None or not self._log.isEnabledFor(logging.DEBUG):
+            return
+        try:
+            content = reply["choices"][0]["message"]["content"]
+        except KeyError, IndexError, TypeError:
+            content = None
+        self._log.debug(
+            "%s: response from provider=%s model=%s usage=%s\n--- content ---\n%s",
+            self._named,
+            reply.get("provider"),
+            reply.get("model"),
+            json.dumps(reply.get("usage")),
+            content if isinstance(content, str) else json.dumps(reply, ensure_ascii=False),
+        )
+
     async def _post(self, body: dict[str, Any]) -> dict[str, Any]:
-        """The reply body. Raises `AppError(LLM_FAILED)`, carrying no upstream text (AD-15)."""
+        """The reply body. Raises `AppError(LLM_FAILED)`, carrying no upstream text (AD-15);
+        the reason goes only to the diagnostics logger, when there is one.
+        """
         try:
             response = await self._http.post(CHAT_COMPLETIONS, json=body)
-            response.raise_for_status()
-            reply = response.json()
-        except httpx.HTTPError, ValueError:
+        except httpx.TimeoutException as exc:
+            self._warn(f"failed: {type(exc).__name__}: timed out (limit {TIMEOUT_S:g}s per phase)")
             raise AppError(ErrorCode.LLM_FAILED) from None
-        if not isinstance(reply, dict):
+        except httpx.HTTPError as exc:
+            self._warn(f"failed: {type(exc).__name__}: {exc}")
+            raise AppError(ErrorCode.LLM_FAILED) from None
+        try:
+            parsed: object = response.json()
+        except ValueError:
+            parsed = None
+        if not response.is_success:
+            if self._log is not None:
+                detail = _error_message(parsed) or _excerpt(response.text) or "(empty body)"
+                self._warn(f"failed: HTTP {response.status_code}: {detail}")
             raise AppError(ErrorCode.LLM_FAILED)
-        return reply
+        if parsed is None and self._log is not None:
+            self._warn(
+                f"failed: HTTP {response.status_code} body is not JSON: "
+                f"{_excerpt(response.text) or '(empty body)'}"
+            )
+        if not isinstance(parsed, dict):
+            if parsed is not None:
+                self._warn(f"failed: reply is not a JSON object: {_excerpt(parsed)}")
+            raise AppError(ErrorCode.LLM_FAILED)
+        return parsed
 
     @staticmethod
     def _validate[M: BaseModel](model: type[M], reply: dict[str, Any]) -> M:
         try:
-            content = reply["choices"][0]["message"]["content"]
+            message = reply["choices"][0]["message"]
+            content = message["content"]
         except KeyError, IndexError, TypeError:
-            raise _InvalidOutput from None
+            upstream = _error_message(reply)
+            reason = f"error in the reply: {upstream}" if upstream else "no choices in the reply"
+            raise _InvalidOutput(reason, _excerpt(reply)) from None
         if not isinstance(content, str):  # null: the model refused
-            raise _InvalidOutput
+            refusal = message.get("refusal") if isinstance(message, dict) else None
+            raise _InvalidOutput(f"refused: {refusal}" if refusal else "refused (no content)")
         try:
-            return model.model_validate(json.loads(content))
-        except ValueError, ValidationError:
-            raise _InvalidOutput from None
+            data = json.loads(content)
+        except ValueError as exc:
+            raise _InvalidOutput(f"not JSON: {exc}", content) from None
+        try:
+            return model.model_validate(data)
+        except ValidationError as exc:
+            raise _InvalidOutput(f"schema mismatch: {_validation_errors(exc)}", content) from None
+        except ValueError as exc:
+            raise _InvalidOutput(f"schema mismatch: {exc}", content) from None
 
     async def aclose(self) -> None:
         await self._http.aclose()

@@ -9,7 +9,8 @@ flight, each one call at a time. Latency is the candidate call's wall time.
 A model's mean, per Language × Operation cell and overall, is over its scored cases, failures
 included as 0. Models are ranked by mean in each cell and overall, ties sharing a rank.
 
-Runs are saved to `<dir>/runs/{run_id}.json`. Nothing here is logged (AD-15).
+Runs are saved to `<dir>/runs/{run_id}.json`. Progress and every failure's reason go to the
+evaluator's console log (`language_lab.evals.log`), never into the run file.
 """
 
 import asyncio
@@ -28,6 +29,7 @@ from language_lab.domain.catalog import Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.evals.datasets import Dataset, Operation, Tier, now
 from language_lab.evals.judge import Judge
+from language_lab.evals.log import context, logger
 from language_lab.evals.operations import spec
 from language_lab.ports.llm import Llm
 
@@ -235,11 +237,48 @@ async def execute(
     and save `run` under `root` when it starts and when it ends. Closes the candidates and the
     judge. Updates `run` in place as cases finish and returns it.
     """
+    with context(f"run {run.id}"):
+        logger.info(
+            "starting: tier %s, models %s, judge %s, languages %s, operations %s, %d cases",
+            run.tier.value,
+            ",".join(run.models),
+            run.judge,
+            ",".join(language.value for language in run.languages),
+            ",".join(operation.value for operation in run.operations),
+            run.total,
+        )
+        return await _execute(
+            root,
+            run,
+            datasets,
+            candidate=candidate,
+            judge=judge,
+            concurrency=concurrency,
+            on_progress=on_progress,
+        )
+
+
+async def _execute(
+    root: Path,
+    run: Run,
+    datasets: list[Dataset],
+    *,
+    candidate: CandidateFactory,
+    judge: Judge,
+    concurrency: int,
+    on_progress: Progress | None,
+) -> Run:
     save_run(root, run)
     candidates = {model: candidate(model) for model in run.models}
     limit = asyncio.Semaphore(concurrency)
 
     async def one(model: str, dataset: Dataset, index: int) -> None:
+        case = dataset.cases[index]
+        cell = f"{dataset.language.value}/{dataset.operation.value} {case.id}"
+        with context(f"run {run.id} {model} {cell}"):
+            await graded(model, dataset, index, cell)
+
+    async def graded(model: str, dataset: Dataset, index: int, cell: str) -> None:
         case = dataset.cases[index]
         op = spec(dataset.operation)
         result: dict[str, Any] = {
@@ -262,21 +301,45 @@ async def execute(
             except AppError as exc:
                 result.update(score=FAILED_SCORE, error=exc.code.value)
             except Exception:  # noqa: BLE001 -- any candidate failure is a 0, never a crash
+                logger.exception("%s: unexpected error in the candidate call", model)
                 result.update(score=FAILED_SCORE, error=ErrorCode.INTERNAL_ERROR.value)
             else:
                 result["answer"] = answer
             result["latency_ms"] = round((time.monotonic() - started) * 1000, 1)
             if result["answer"] is not None:
-                try:
-                    verdict = await judge.grade(
-                        dataset.language, dataset.operation, case.input, case.golden, answer
-                    )
-                except Exception:  # noqa: BLE001 -- not scored, counted apart
-                    result["error"] = JUDGE_FAILED
-                else:
-                    result.update(score=verdict.score, rationale=verdict.rationale)
+                with context(f"run {run.id} judge {run.judge} {cell} (of {model})"):
+                    try:
+                        verdict = await judge.grade(
+                            dataset.language, dataset.operation, case.input, case.golden, answer
+                        )
+                    except AppError as exc:
+                        logger.warning("judge %s failed: %s", run.judge, exc.code.value)
+                        result["error"] = JUDGE_FAILED
+                    except Exception as exc:  # noqa: BLE001 -- not scored, counted apart
+                        logger.warning(
+                            "judge %s failed: %s: %s", run.judge, type(exc).__name__, exc
+                        )
+                        result["error"] = JUDGE_FAILED
+                    else:
+                        result.update(score=verdict.score, rationale=verdict.rationale)
         run.results.append(CaseResult.model_validate(result))
         run.completed += 1
+        progress = f"[{run.completed}/{run.total}]"
+        if result["answer"] is None:
+            logger.warning(
+                "%s %s: failed: %s, score %s (%s ms)",
+                progress,
+                model,
+                result["error"],
+                result["score"],
+                result["latency_ms"],
+            )
+        elif result["error"] == JUDGE_FAILED:
+            logger.warning("%s %s: answered, not scored: %s", progress, model, JUDGE_FAILED)
+        else:
+            logger.info(
+                "%s %s: score %s (%s ms)", progress, model, result["score"], result["latency_ms"]
+            )
         if on_progress is not None:
             on_progress(run)
 
@@ -292,7 +355,18 @@ async def execute(
         run.results.sort(key=lambda r: _order(r, run))
         run.summary = summarize(run.results, run.models, run.languages, run.operations)
         run.status = RunStatus.DONE
-    except Exception:  # noqa: BLE001 -- a bug fails the run, recorded, never a traceback
+        for m in run.summary.models:
+            logger.info(
+                "done: #%s %s mean %s, %d scored, %d failed, %d judge failures",
+                "-" if m.rank is None else m.rank,
+                m.model,
+                "-" if m.mean is None else f"{m.mean:.2f}",
+                m.scored,
+                m.failures,
+                m.judge_failures,
+            )
+    except Exception:  # noqa: BLE001 -- a bug fails the run, recorded in the file as a code
+        logger.exception("run failed: unexpected error")
         run.status = RunStatus.FAILED
         run.error = ErrorCode.INTERNAL_ERROR.value
     finally:

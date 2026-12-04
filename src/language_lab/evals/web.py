@@ -12,9 +12,13 @@
 - `GET /api/runs/{id}`: one run with its results and summary; 404 when unknown.
 
 A request whose Host isn't loopback is refused, and so is a POST whose Origin isn't its own
-Host, so no other site can start a (paid) run. Nothing is logged (AD-15).
+Host, so no other site can start a (paid) run. Each API request (method, path, status, ms), the
+start and end of background runs and generations, and every failure's reason go to the
+evaluator's console log (`language_lab.evals.log`), never to the browser.
 """
 
+import logging
+import time
 from collections.abc import Awaitable, Callable
 from enum import StrEnum
 from importlib.resources import files
@@ -49,6 +53,7 @@ from language_lab.evals.datasets import (
     validate_input,
 )
 from language_lab.evals.judge import Judge
+from language_lab.evals.log import context, logger
 from language_lab.evals.models import ModelInfo
 from language_lab.evals.runner import (
     DEFAULT_CONCURRENCY,
@@ -172,6 +177,22 @@ def create_eval_app(
             return JSONResponse({"detail": "forbidden"}, status_code=403)
         return await call_next(request)
 
+    # Added after loopback_only, so it wraps it and logs refused requests too
+    @app.middleware("http")
+    async def request_log(request: Request, call_next: Callable) -> Response:
+        path = request.url.path
+        started = time.monotonic()
+        with context("api"):
+            try:
+                response = await call_next(request)
+            except Exception:
+                logger.exception("%s %s failed: unexpected error", request.method, path)
+                raise
+            ms = round((time.monotonic() - started) * 1000, 1)
+            level = logging.INFO if path.startswith("/api/") else logging.DEBUG
+            logger.log(level, "%s %s %d %s ms", request.method, path, response.status_code, ms)
+        return response
+
     def shown(run: Run) -> Run:
         if run.status == RunStatus.RUNNING and run.id not in active:
             return run.model_copy(update={"status": RunStatus.FAILED, "error": INTERRUPTED})
@@ -256,12 +277,15 @@ def create_eval_app(
             raw = validate_input(op, body.input)
         except CaseInvalid as exc:
             raise HTTPException(422, str(exc)) from None
-        try:
-            golden = await answer(lang, op, raw)
-        except AppError as exc:
-            raise HTTPException(502, exc.code.value) from None
-        except Exception:  # noqa: BLE001 -- shown as a code, never as upstream text
-            raise HTTPException(502, "reference_failed") from None
+        with context(f"ask {lang.value}/{op.value}"):
+            try:
+                golden = await answer(lang, op, raw)
+            except AppError as exc:
+                logger.warning("reference answer failed: %s", exc.code.value)
+                raise HTTPException(502, exc.code.value) from None
+            except Exception:  # noqa: BLE001 -- shown as a code, never as upstream text
+                logger.exception("reference answer failed: unexpected error")
+                raise HTTPException(502, "reference_failed") from None
         return {"golden": golden}
 
     @app.post("/api/datasets/{language}/{operation}/{tier}/generate", status_code=202)
@@ -275,6 +299,8 @@ def create_eval_app(
         generating.add(slot)
         failed.pop(slot, None)
 
+        name = f"{slot[0].value}/{slot[1].value}/{slot[2].value}"
+
         async def go() -> None:
             failures: list[str] = []
 
@@ -282,14 +308,20 @@ def create_eval_app(
                 if line.startswith("failed "):
                     failures.append(line.removeprefix("failed "))
 
-            try:
-                ok = await generate(*slot, body.force, report)
-            except Exception:  # noqa: BLE001 -- kept as a state, never logged (AD-15)
-                ok = False
-            finally:
-                generating.discard(slot)
-            if not ok:
-                failed[slot] = "; ".join(failures) or GENERATION_FAILED
+            with context(f"gen {name}"):
+                logger.info("background generation started%s", " (force)" if body.force else "")
+                try:
+                    ok = await generate(*slot, body.force, report)
+                except Exception:  # noqa: BLE001 -- kept as a state; the traceback is logged
+                    logger.exception("background generation failed: unexpected error")
+                    ok = False
+                finally:
+                    generating.discard(slot)
+                if ok:
+                    logger.info("background generation finished")
+                else:
+                    failed[slot] = "; ".join(failures) or GENERATION_FAILED
+                    logger.error("background generation failed: %s", failed[slot])
 
         background.add_task(go)
         return next(
@@ -303,7 +335,10 @@ def create_eval_app(
         if not models_cache:
             try:
                 models_cache.extend(await list_models())
-            except Exception:  # noqa: BLE001 -- the picker still takes typed model ids
+            except Exception as exc:  # noqa: BLE001 -- the picker still takes typed model ids
+                logger.warning(
+                    "OpenRouter's model list can't be read: %s: %s", type(exc).__name__, exc
+                )
                 raise HTTPException(502, "OpenRouter's model list can't be read") from None
         return models_cache
 
@@ -317,17 +352,24 @@ def create_eval_app(
         active[run.id] = run
 
         async def go() -> None:
-            try:
-                await execute(
-                    root,
-                    run,
-                    loaded,
-                    candidate=candidate,
-                    judge=judge(body.judge),
-                    concurrency=concurrency,
-                )
-            finally:
-                active.pop(run.id, None)
+            with context(f"run {run.id}"):
+                logger.info("background run started")
+                try:
+                    await execute(
+                        root,
+                        run,
+                        loaded,
+                        candidate=candidate,
+                        judge=judge(body.judge),
+                        concurrency=concurrency,
+                    )
+                except Exception:  # noqa: BLE001 -- a background task has no caller to tell
+                    logger.exception("background run failed: unexpected error")
+                else:
+                    level = logging.INFO if run.status == RunStatus.DONE else logging.ERROR
+                    logger.log(level, "background run finished: %s", run.status.value)
+                finally:
+                    active.pop(run.id, None)
 
         background.add_task(go)
         return run.info()

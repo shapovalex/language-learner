@@ -5,6 +5,8 @@ fake generator and a fake reference model. A generation, like a run, finishes be
 TestClient returns; one held open is started from another thread.
 """
 
+import logging
+import re
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,6 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from language_lab.domain.catalog import Language
+from language_lab.evals import log
 from language_lab.evals.datasets import Operation, Tier, dataset_path, load_dataset
 from language_lab.evals.models import ModelInfo, parse_models
 from language_lab.evals.runner import RunStatus, load_run, new_run, save_run
@@ -476,3 +479,118 @@ def test_a_failed_regeneration_keeps_the_file_and_an_edit_clears_the_failure(
 
     slot = _slot(client, "en", "translate", "quick")
     assert (slot["state"], slot["error"]) == ("ready", None)
+
+
+# Plan evaluator-console-logs: the request log, background starts and ends, and exceptions
+
+
+@pytest.fixture
+def eval_log(caplog: pytest.LogCaptureFixture) -> pytest.LogCaptureFixture:
+    caplog.set_level(logging.DEBUG, logger=log.LOGGER_NAME)
+    return caplog
+
+
+def _logged(caplog: pytest.LogCaptureFixture, level: int | None = None) -> list[logging.LogRecord]:
+    return [
+        r
+        for r in caplog.records
+        if r.name == log.LOGGER_NAME and (level is None or r.levelno == level)
+    ]
+
+
+def test_each_api_request_is_logged_with_method_path_status_and_time(
+    client: TestClient, eval_log: pytest.LogCaptureFixture
+) -> None:
+    client.get("/api/runs")
+    client.get("/api/runs/20000101-000000-abcdef")
+    client.get("/api/runs", headers={"Host": "evil.example:8788"})
+
+    lines = [r for r in _logged(eval_log, logging.INFO) if r.context == "api"]
+    texts = [r.getMessage() for r in lines]
+    assert re.fullmatch(r"GET /api/runs 200 \d+(\.\d+)? ms", texts[0])
+    assert texts[1].startswith("GET /api/runs/20000101-000000-abcdef 404 ")
+    assert texts[2].startswith("GET /api/runs 403 ")  # refused requests too
+
+
+def test_the_page_and_assets_are_logged_at_debug_only(
+    client: TestClient, eval_log: pytest.LogCaptureFixture
+) -> None:
+    client.get("/")
+
+    [line] = [r for r in _logged(eval_log) if r.getMessage().startswith("GET / ")]
+    assert line.levelno == logging.DEBUG
+
+
+def test_a_background_run_logs_its_start_and_end(
+    client: TestClient, eval_log: pytest.LogCaptureFixture
+) -> None:
+    run_id = client.post(
+        "/api/runs", json={"tier": "quick", "models": [MODEL_A], "operations": ["translate"]},
+        headers=ORIGIN,
+    ).json()["id"]  # fmt: skip
+
+    tagged = [r.getMessage() for r in _logged(eval_log) if r.context == f"run {run_id}"]
+    assert "background run started" in tagged
+    assert any(m.startswith("starting: tier quick") for m in tagged)
+    assert "background run finished: done" in tagged
+
+
+def test_a_background_generation_logs_its_start_end_and_failure(
+    client: TestClient, generator: FakeGenerator, eval_log: pytest.LogCaptureFixture
+) -> None:
+    client.post("/api/datasets/fr/examples/medium/generate", json={}, headers=ORIGIN)
+    generator.fails = True
+    client.post("/api/datasets/fr/translate/medium/generate", json={}, headers=ORIGIN)
+
+    ok = [r.getMessage() for r in _logged(eval_log) if r.context == "gen fr/examples/medium"]
+    assert ok == ["background generation started", "background generation finished"]
+    [error] = [
+        r for r in _logged(eval_log, logging.ERROR) if r.context == "gen fr/translate/medium"
+    ]
+    assert "only 3 of 10 cases" in error.getMessage()
+
+
+def test_an_exception_in_a_background_generation_is_logged_with_its_traceback(
+    client: TestClient, generator: FakeGenerator, eval_log: pytest.LogCaptureFixture
+) -> None:
+    """Matrix: unexpected exception. The slot is failed as today."""
+    generator.raises = True
+
+    client.post("/api/datasets/fr/translate/medium/generate", json={}, headers=ORIGIN)
+
+    assert _slot(client, "fr", "translate", "medium")["state"] == "failed"
+    [error] = [r for r in _logged(eval_log, logging.ERROR) if r.exc_info]
+    assert "unexpected error" in error.getMessage() and "generator bug" in eval_log.text
+
+
+def test_an_exception_in_a_route_is_logged_with_its_traceback(
+    root: Path, eval_log: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from language_lab.evals import web
+
+    def broken(_: Path) -> Any:
+        raise RuntimeError("route bug")
+
+    monkeypatch.setattr(web, "list_slots", broken)
+    app = create_eval_app(
+        root, candidate=lambda model: FakeLlm(), judge=lambda model: FakeJudge(4),
+        list_models=_models,
+    )  # fmt: skip
+    with TestClient(app, base_url=BASE, raise_server_exceptions=False) as client:
+        assert client.get("/api/datasets").status_code == 500
+
+    [error] = _logged(eval_log, logging.ERROR)
+    assert error.getMessage() == "GET /api/datasets failed: unexpected error"
+    assert error.exc_info and error.context == "api"
+
+
+def test_a_reference_failure_is_logged_with_its_code(
+    client: TestClient, answerer: FakeAnswerer, eval_log: pytest.LogCaptureFixture
+) -> None:
+    answerer.fails = True
+
+    client.post(f"{EN_TRANSLATE}/answer", json={"input": {"target": "hi"}}, headers=ORIGIN)
+
+    [warning] = _logged(eval_log, logging.WARNING)
+    assert warning.getMessage() == "reference answer failed: llm_failed"
+    assert warning.context == "ask en/translate"

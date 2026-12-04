@@ -106,6 +106,41 @@ case's input and golden answer, so editing a dataset never changes a past report
 of that tier uses the edited cases. Generate, Regenerate and Ask reference are paid OpenRouter
 calls.
 
+## Logs
+
+Every command logs to the console (stderr) what it is doing and exactly why something failed.
+Stdout keeps the results (the summary table, `wrote …` lines), so you can redirect it on its own.
+Nothing is written to a log file, and failure reasons never go into run files or the page.
+
+Each line has a time, a level and a tag in brackets saying what it is about:
+
+```text
+2026-12-04 10:12:03,481 INFO [run 20261204-101200-3fa9c1] starting: tier quick, models acme/alpha, judge openai/gpt-6-luna, languages fr, operations translate, 10 cases
+2026-12-04 10:12:04,902 WARNING [run 20261204-101200-3fa9c1 acme/alpha fr/translate c003] acme/alpha: failed: HTTP 404: No endpoints found that support the provided 'response_format' parameter
+2026-12-04 10:12:04,903 WARNING [run 20261204-101200-3fa9c1 acme/alpha fr/translate c003] [3/10] acme/alpha: failed: llm_failed, score 0 (1421.3 ms)
+```
+
+- **Tags.** `[run <id> <model> <language>/<operation> <case>]` for a candidate's case,
+  `[run <id> judge <judge model> …]` for its grading, `[gen <language>/<operation>/<tier>]` for
+  dataset generation, `[ask …]` for Ask reference and `[api]` for the web page's requests. Cases
+  run concurrently; the tag tells their lines apart.
+- **INFO** (the default) shows a run's scope, one line per finished case with its score and
+  latency, and each model's mean at the end; each generation round's counts (inputs asked and
+  received, duplicates dropped, goldens failed); and under `serve`, each API request with its
+  status and time and the start and end of background runs and generations.
+- **WARNING** is one case's failure, and a line with the same tag says why (cases run
+  concurrently, so match lines by their tag, not by order): the model, then the HTTP
+  status and OpenRouter's own error message, the timeout or connection error, the refusal, or
+  for invalid output the JSON or schema error (with the field's path) and the start of the
+  answer, once per attempt. A judge failure is tagged `judge`. Quoted text is cut at 2,000
+  characters.
+- **ERROR** is a run or a dataset that failed, with the reason; an unexpected exception comes
+  with its traceback.
+
+`-v` / `--verbose`, on any command, adds DEBUG lines: each request's system and user prompt,
+schema name and model, and each answer with the provider and model that served it and the token
+usage. The API key and the `Authorization` header are never logged.
+
 ## Read a report
 
 - **Score.** 5: as good as or better than the golden answer. 4: correct, with a minor weakness.
@@ -129,5 +164,6 @@ answers plus their input batches; `examples` answers are the longest (30 sentenc
 makes one candidate call per case and model (two when the first answer is invalid) and one judge
 call per answered case: 120 cases per model for the whole `quick` tier, 1,200 for
 `comprehensive`. Start with `quick` and a narrow scope, and check OpenRouter's prices for the
-reference and judge models. Prompts and answers are never logged; they are only in the files
-under the data directory.
+reference and judge models. Full prompts and answers are logged only with `--verbose`; otherwise
+they are only in the files under the data directory, except that failure lines quote an excerpt
+of an invalid answer, and of the input whose golden answer failed.

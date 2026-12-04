@@ -7,8 +7,10 @@ serve the evaluator's UI.
     language-lab-eval models [--search TEXT]
     language-lab-eval serve [--port 8788]
 
-The OpenRouter key is `OPENROUTER_API_KEY`, read through the app's own config (`load_settings`).
-Output is counts, model ids and scores only: never a prompt or an answer (AD-15).
+Every command takes `-v/--verbose`. The OpenRouter key is `OPENROUTER_API_KEY`, read through the
+app's own config (`load_settings`). Stdout is counts, model ids and scores only: never a prompt or
+an answer (AD-15). Stderr is the console log (`language_lab.evals.log`): what the command is
+doing and exactly why something failed; with `--verbose`, each request's prompts and each answer.
 """
 
 import argparse
@@ -34,6 +36,7 @@ from language_lab.evals.datasets import (
 )
 from language_lab.evals.generate import generate_datasets
 from language_lab.evals.judge import OpenRouterJudge
+from language_lab.evals.log import configure, logger
 from language_lab.evals.models import ModelInfo, fetch_models
 from language_lab.evals.operations import spec
 from language_lab.evals.runner import (
@@ -113,6 +116,13 @@ def _parser() -> argparse.ArgumentParser:
         prog="language-lab-eval", description="Evaluate OpenRouter models on LanguageLab's tasks."
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="log each request's prompts and each answer (DEBUG)",
+    )
 
     def with_dir(sub: argparse.ArgumentParser) -> None:
         sub.add_argument(
@@ -134,7 +144,7 @@ def _parser() -> argparse.ArgumentParser:
             "--concurrency", type=_positive, default=DEFAULT_CONCURRENCY, help="calls in flight"
         )
 
-    datasets = commands.add_parser("datasets", help="generate golden datasets")
+    datasets = commands.add_parser("datasets", help="generate golden datasets", parents=[common])
     with_dir(datasets)
     with_scope(datasets)
     datasets.add_argument(
@@ -144,7 +154,9 @@ def _parser() -> argparse.ArgumentParser:
     datasets.add_argument("--force", action="store_true", help="replace existing datasets")
     with_concurrency(datasets)
 
-    run = commands.add_parser("run", help="run candidate models on a tier's datasets")
+    run = commands.add_parser(
+        "run", help="run candidate models on a tier's datasets", parents=[common]
+    )
     with_dir(run)
     with_scope(run)
     run.add_argument("--tier", required=True, choices=[v.value for v in Tier])
@@ -152,13 +164,15 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--judge", default=REFERENCE_MODEL, help="judge model")
     with_concurrency(run)
 
-    runs = commands.add_parser("runs", help="list saved runs")
+    runs = commands.add_parser("runs", help="list saved runs", parents=[common])
     with_dir(runs)
 
-    models = commands.add_parser("models", help="list OpenRouter models with structured outputs")
+    models = commands.add_parser(
+        "models", help="list OpenRouter models with structured outputs", parents=[common]
+    )
     models.add_argument("--search", default="", help="only ids or names containing this")
 
-    serve = commands.add_parser("serve", help="serve the evaluator UI")
+    serve = commands.add_parser("serve", help="serve the evaluator UI", parents=[common])
     with_dir(serve)
     serve.add_argument("--host", default=DEFAULT_HOST)
     serve.add_argument("--port", type=int, default=DEFAULT_PORT)
@@ -193,8 +207,9 @@ def print_summary(run: Run) -> None:
                     )
 
 
-def _progress(run: Run) -> None:
-    print(f"\r{run.completed}/{run.total}", end="", file=sys.stderr, flush=True)
+def _llm(key: str, model: str, transport: httpx.AsyncBaseTransport | None) -> OpenRouterLlm:
+    """`model` alone, its failures' reasons logged to the console."""
+    return OpenRouterLlm(key, [model], transport=transport, diagnostics=logger)
 
 
 def _datasets(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
@@ -231,19 +246,16 @@ def _run(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -
         _fail(f"{exc}; generate it with `language-lab-eval datasets`")
     key = api_key()
     run = new_run(Tier(args.tier), models, loaded, args.judge)
-    print(f"run {run.id}: {run.total} cases", file=sys.stderr)
     asyncio.run(
         execute(
             args.dir,
             run,
             loaded,
-            candidate=lambda model: OpenRouterLlm(key, [model], transport=transport),
-            judge=OpenRouterJudge(OpenRouterLlm(key, [args.judge], transport=transport)),
+            candidate=lambda model: _llm(key, model, transport),
+            judge=OpenRouterJudge(_llm(key, args.judge, transport)),
             concurrency=args.concurrency,
-            on_progress=_progress,
         )
     )
-    print(file=sys.stderr)
     if run.status != RunStatus.DONE:
         _fail(f"run {run.id} failed: {run.error}")
     print_summary(run)
@@ -263,7 +275,8 @@ def _runs(args: argparse.Namespace) -> int:
 def _list_models(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
     try:
         found: list[ModelInfo] = asyncio.run(fetch_models(transport))
-    except httpx.HTTPError, ValueError:
+    except (httpx.HTTPError, ValueError) as exc:
+        logger.error("OpenRouter's model list can't be read: %s: %s", type(exc).__name__, exc)
         _fail("OpenRouter's model list can't be read")
     needle = args.search.casefold()
     for model in found:
@@ -300,7 +313,7 @@ def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None)
     async def answer(
         language: Language, operation: Operation, raw: dict[str, Any]
     ) -> dict[str, Any]:
-        llm = OpenRouterLlm(key, [REFERENCE_MODEL], transport=transport)
+        llm = _llm(key, REFERENCE_MODEL, transport)
         try:
             return await spec(operation).answer(llm, language, raw)
         finally:
@@ -308,14 +321,15 @@ def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None)
 
     app = create_eval_app(
         args.dir,
-        candidate=lambda model: OpenRouterLlm(key, [model], transport=transport),
-        judge=lambda model: OpenRouterJudge(OpenRouterLlm(key, [model], transport=transport)),
+        candidate=lambda model: _llm(key, model, transport),
+        judge=lambda model: OpenRouterJudge(_llm(key, model, transport)),
         list_models=lambda: fetch_models(transport),
         generate=generate,
         answer=answer,
         concurrency=args.concurrency,
     )
     print(f"LanguageLab evaluator at http://{args.host}:{args.port}/", flush=True)
+    logger.info("serving %s on http://%s:%d/", args.dir, args.host, args.port)
     uvicorn.run(app, host=args.host, port=args.port, access_log=False, log_level="warning")
     return 0
 
@@ -325,6 +339,7 @@ def main(
 ) -> int:
     """The command's exit code. `transport` replaces the network, for tests."""
     args = _parser().parse_args(argv)
+    configure(args.verbose)
     match args.command:
         case "datasets":
             return _datasets(args, transport)
