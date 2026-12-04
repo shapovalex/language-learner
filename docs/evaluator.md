@@ -22,7 +22,9 @@ Operations: `generate_vocabulary`, `generate_sentence` (Generate Draft), `check_
 ## Before you start
 
 The evaluator reads `OPENROUTER_API_KEY` from the app's configuration, the same `.env` the app
-uses (see [Configuration](configuration.md)). With no key it exits with a message. Run it from a
+uses (see [Configuration](configuration.md)). When that file doesn't exist, as in a clone without
+`LANGUAGE_LAB_DEV`, it reads the dev `./.env` in the working directory instead. With no key it
+exits with a message. Run it from a
 clone with `uv run language-lab-eval`, or from the release wheel with `uvx --from <wheel URL>`
 as in [Install](install.md), naming `language-lab-eval` instead of `language-lab`.
 

@@ -44,7 +44,13 @@ from language_lab.evals.runner import (
     new_run,
 )
 from language_lab.evals.web import create_eval_app
-from language_lab.settings import ConfigError, active_config_path, describe_errors, load_settings
+from language_lab.settings import (
+    ConfigError,
+    active_config_path,
+    config_path,
+    describe_errors,
+    load_settings,
+)
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8788
@@ -55,17 +61,30 @@ def _fail(message: str) -> NoReturn:
     sys.exit(1)
 
 
+def eval_config_path() -> Path:
+    """The `.env` the evaluator reads: the current mode's, or else the dev `./.env`.
+
+    The evaluator is a development tool, usually run from the repository without
+    `LANGUAGE_LAB_DEV`, where the only config is the dev one.
+    """
+    path = active_config_path()
+    if not path.is_file() and config_path(dev=True).is_file():
+        return config_path(dev=True)
+    return path
+
+
 def api_key() -> str:
     """`OPENROUTER_API_KEY` from the app's config; exits 1 with a message when it can't."""
+    path = eval_config_path()
     try:
-        settings = load_settings()
+        settings = load_settings(path)
     except ConfigError as exc:
         _fail(str(exc))
     except ValidationError as exc:
         _fail("\n".join(describe_errors(exc)))
     key = settings.openrouter_api_key.get_secret_value()
     if not key.strip():
-        _fail(f"OPENROUTER_API_KEY is empty in {active_config_path()}; set it to evaluate models")
+        _fail(f"OPENROUTER_API_KEY is empty in {path}; set it to evaluate models")
     return key
 
 

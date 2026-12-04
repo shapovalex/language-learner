@@ -45,6 +45,22 @@ def test_no_key_exits_1_with_a_message(
     assert not (tmp_path / "evals").exists()
 
 
+def test_without_dev_mode_or_a_home_config_the_repo_env_is_read(
+    config_files: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Run from the repository without LANGUAGE_LAB_DEV: the dev `./.env` holds the key."""
+    config_files.write_repo(config_values(OPENROUTER_API_KEY=""))
+
+    with pytest.raises(SystemExit) as caught:
+        main(["datasets", "--dir", str(tmp_path / "evals")])
+
+    # It got as far as the key in ./.env, not "no config at ~/.config/..."
+    assert caught.value.code == 1
+    err = capsys.readouterr().err
+    assert "OPENROUTER_API_KEY is empty" in err
+    assert str(config_files.repo) in err
+
+
 def test_run_with_a_missing_dataset_exits_1_naming_it(
     keyed: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
