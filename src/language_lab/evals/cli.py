@@ -9,8 +9,11 @@ serve the evaluator's UI.
 
 Every command takes `-v/--verbose`; `datasets`, `run` and `serve` take `--concurrency N` and
 `--busy-retries N` (how often a call refused by OpenRouter's rate limit or in-flight budget is
-waited out and retried; 0 never). The OpenRouter key is `OPENROUTER_API_KEY`, read through the
-app's own config (`load_settings`). Stdout is counts, model ids and scores only: never a prompt or
+waited out and retried; 0 never). A model id `ollama/<name>` is a local Ollama model
+(`language_lab.evals.ollama`), at `--ollama-url`, else `OLLAMA_HOST`, else localhost:11434.
+The OpenRouter key is `OPENROUTER_API_KEY`, read through the app's own config (`load_settings`),
+and needed only when an OpenRouter model is used: `serve` starts without it, and an OpenRouter
+call then fails, saying why. Stdout is counts, model ids and scores only: never a prompt or
 an answer (AD-15). Stderr is the console log (`language_lab.evals.log`): what the command is
 doing and exactly why something failed; with `--verbose`, each request's prompts and each answer.
 """
@@ -26,7 +29,7 @@ import httpx
 import uvicorn
 from pydantic import ValidationError
 
-from language_lab.adapters.openrouter import OpenRouterLlm
+from language_lab.adapters.openrouter import LlmUnavailable, OpenRouterLlm
 from language_lab.domain.catalog import Language
 from language_lab.evals.datasets import (
     DEFAULT_DIR,
@@ -40,6 +43,7 @@ from language_lab.evals.generate import generate_datasets
 from language_lab.evals.judge import OpenRouterJudge
 from language_lab.evals.log import configure, logger
 from language_lab.evals.models import ModelInfo, fetch_models
+from language_lab.evals.ollama import OllamaLlm, fetch_ollama_models, is_ollama, ollama_url
 from language_lab.evals.operations import spec
 from language_lab.evals.runner import (
     DEFAULT_CONCURRENCY,
@@ -63,6 +67,10 @@ DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8788
 # How often a call waits out OpenRouter's rate limit or in-flight budget refusal and retries
 DEFAULT_BUSY_RETRIES = 5
+# Why an OpenRouter call fails under a `serve` started without a key: read once, at the start
+KEYLESS_REASON = (
+    "OPENROUTER_API_KEY was not set when the evaluator started; set it and restart serve"
+)
 
 
 def _fail(message: str) -> NoReturn:
@@ -82,19 +90,34 @@ def eval_config_path() -> Path:
     return path
 
 
-def api_key() -> str:
-    """`OPENROUTER_API_KEY` from the app's config; exits 1 with a message when it can't."""
+def _read_key() -> tuple[str, str]:
+    """`(key, why)`: `OPENROUTER_API_KEY` from the app's config, or `""` and why there is none."""
     path = eval_config_path()
     try:
         settings = load_settings(path)
     except ConfigError as exc:
-        _fail(str(exc))
+        return "", str(exc)
     except ValidationError as exc:
-        _fail("\n".join(describe_errors(exc)))
+        return "", "\n".join(describe_errors(exc))
     key = settings.openrouter_api_key.get_secret_value()
     if not key.strip():
-        _fail(f"OPENROUTER_API_KEY is empty in {path}; set it to evaluate models")
+        return "", f"OPENROUTER_API_KEY is empty in {path}; set it to evaluate OpenRouter models"
+    return key, ""
+
+
+def api_key() -> str:
+    """`OPENROUTER_API_KEY` from the app's config; exits 1 with a message when it can't."""
+    key, why = _read_key()
+    if not key:
+        _fail(why)
     return key
+
+
+def key_for(models: Sequence[str]) -> str:
+    """The key when any of `models` is an OpenRouter model (exits 1 without one), else `""`:
+    a run or a generation with only `ollama/` models needs no key.
+    """
+    return api_key() if any(not is_ollama(model) for model in models) else ""
 
 
 def _choices[E: (Language, Operation, Tier)](values: list[str] | None, kind: type[E]) -> list[E]:
@@ -155,7 +178,16 @@ def _parser() -> argparse.ArgumentParser:
             help="repeatable; default all",
         )  # fmt: skip
 
+    def with_ollama(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--ollama-url",
+            default=None,
+            help="Ollama server for ollama/<name> models (default $OLLAMA_HOST, else "
+            "http://localhost:11434)",
+        )
+
     def with_concurrency(sub: argparse.ArgumentParser) -> None:
+        with_ollama(sub)
         sub.add_argument(
             "--concurrency", type=_positive, default=DEFAULT_CONCURRENCY, help="calls in flight"
         )
@@ -183,7 +215,9 @@ def _parser() -> argparse.ArgumentParser:
     with_dir(run)
     with_scope(run)
     run.add_argument("--tier", required=True, choices=[v.value for v in Tier])
-    run.add_argument("--models", required=True, help="comma-separated OpenRouter model ids")
+    run.add_argument(
+        "--models", required=True, help="comma-separated model ids (OpenRouter, or ollama/<name>)"
+    )
     run.add_argument("--judge", default=REFERENCE_MODEL, help="judge model")
     with_concurrency(run)
 
@@ -191,9 +225,12 @@ def _parser() -> argparse.ArgumentParser:
     with_dir(runs)
 
     models = commands.add_parser(
-        "models", help="list OpenRouter models with structured outputs", parents=[common]
+        "models",
+        help="list OpenRouter models with structured outputs and Ollama's installed models",
+        parents=[common],
     )
     models.add_argument("--search", default="", help="only ids or names containing this")
+    with_ollama(models)
 
     serve = commands.add_parser("serve", help="serve the evaluator UI", parents=[common])
     with_dir(serve)
@@ -233,18 +270,44 @@ def print_summary(run: Run) -> None:
                     )
 
 
+class _KeylessLlm(OpenRouterLlm):
+    """An OpenRouter model asked for while there is no key (only under `serve`): every call
+    fails at once, logging why. The model never sees it, so a run counts it as infra.
+    """
+
+    def __init__(self, model: str, why: str) -> None:
+        super().__init__("", [model], diagnostics=logger)
+        self._why = why
+
+    async def complete(self, *args: Any, **kwargs: Any) -> Any:
+        logger.error("%s: not called: %s", self._named, self._why)
+        raise LlmUnavailable
+
+
 def _llm(
     key: str,
     model: str,
     transport: httpx.AsyncBaseTransport | None,
     busy_retries: int,
     *,
+    ollama: str = "",
     candidate: bool = False,
 ) -> OpenRouterLlm:
-    """`model` alone, its failures' reasons logged to the console, waiting out OpenRouter's
-    "try later" refusals `busy_retries` times. A `candidate`'s waits are counted, so the runner
-    leaves them out of its latency.
+    """`model` alone, its failures' reasons logged to the console: an `ollama/` model on the
+    Ollama server at `ollama`, else an OpenRouter one, waiting out its "try later" refusals
+    `busy_retries` times. A `candidate`'s waits are counted, so the runner leaves them out of
+    its latency. An OpenRouter model without a `key` fails each call, saying why.
     """
+    if is_ollama(model):
+        return OllamaLlm(
+            model,
+            ollama or ollama_url(),
+            transport=transport,
+            diagnostics=logger,
+            sleep=counted_sleep() if candidate else None,
+        )
+    if not key:
+        return _KeylessLlm(model, KEYLESS_REASON)
     return OpenRouterLlm(
         key,
         [model],
@@ -256,20 +319,19 @@ def _llm(
 
 
 def _datasets(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
-    key = api_key()
+    key = key_for([args.reference])
+    ollama = ollama_url(args.ollama_url)
     ok = asyncio.run(
         generate_datasets(
             args.dir,
             _choices(args.language, Language),
             _choices(args.operation, Operation),
             _choices(args.tier, Tier),
-            api_key=key,
             reference=args.reference,
+            llm=_llm(key, args.reference, transport, args.busy_retries, ollama=ollama),
             force=args.force,
             concurrency=args.concurrency,
             report=print,
-            transport=transport,
-            busy_retries=args.busy_retries,
         )
     )
     return 0 if ok else 1
@@ -278,7 +340,7 @@ def _datasets(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | No
 def _run(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
     models = _models(args.models)
     if not models:
-        _fail("--models: give at least one OpenRouter model id")
+        _fail("--models: give at least one model id")
     try:
         loaded = load_datasets(
             args.dir,
@@ -288,15 +350,20 @@ def _run(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -
         )
     except DatasetMissing as exc:
         _fail(f"{exc}; generate it with `language-lab-eval datasets`")
-    key = api_key()
+    key = key_for([*models, args.judge])
+    ollama = ollama_url(args.ollama_url)
     run = new_run(Tier(args.tier), models, loaded, args.judge)
     asyncio.run(
         execute(
             args.dir,
             run,
             loaded,
-            candidate=lambda model: _llm(key, model, transport, args.busy_retries, candidate=True),
-            judge=OpenRouterJudge(_llm(key, args.judge, transport, args.busy_retries)),
+            candidate=lambda model: _llm(
+                key, model, transport, args.busy_retries, ollama=ollama, candidate=True
+            ),
+            judge=OpenRouterJudge(
+                _llm(key, args.judge, transport, args.busy_retries, ollama=ollama)
+            ),
             concurrency=args.concurrency,
         )
     )
@@ -316,12 +383,39 @@ def _runs(args: argparse.Namespace) -> int:
     return 0
 
 
+async def all_models(
+    ollama: str, transport: httpx.AsyncBaseTransport | None = None
+) -> list[ModelInfo]:
+    """OpenRouter's structured-output models, then Ollama's installed ones. Either list alone
+    when the other can't be read (logged); raises `RuntimeError` when neither can.
+    """
+    hosted, local = await asyncio.gather(
+        fetch_models(transport), fetch_ollama_models(ollama, transport), return_exceptions=True
+    )
+    if isinstance(hosted, BaseException):
+        logger.warning(
+            "OpenRouter's model list can't be read: %s: %s", type(hosted).__name__, hosted
+        )
+    if isinstance(local, BaseException):
+        logger.info(
+            "Ollama's model list can't be read at %s (is Ollama running?): %s: %s",
+            ollama,
+            type(local).__name__,
+            local,
+        )
+    if isinstance(hosted, BaseException) and isinstance(local, BaseException):
+        raise RuntimeError("neither OpenRouter's nor Ollama's model list can be read")
+    return [
+        *([] if isinstance(hosted, BaseException) else hosted),
+        *([] if isinstance(local, BaseException) else local),
+    ]
+
+
 def _list_models(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
     try:
-        found: list[ModelInfo] = asyncio.run(fetch_models(transport))
-    except (httpx.HTTPError, ValueError) as exc:
-        logger.error("OpenRouter's model list can't be read: %s: %s", type(exc).__name__, exc)
-        _fail("OpenRouter's model list can't be read")
+        found = asyncio.run(all_models(ollama_url(args.ollama_url), transport))
+    except RuntimeError as exc:
+        _fail(str(exc))
     needle = args.search.casefold()
     for model in found:
         if needle in model.id.casefold() or needle in model.name.casefold():
@@ -332,13 +426,20 @@ def _list_models(args: argparse.Namespace, transport: httpx.AsyncBaseTransport |
 
 
 def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
-    key = api_key()
+    key, why = _read_key()
+    if not key:
+        logger.warning("%s; only ollama/ models can be called: set it and restart serve", why)
+    ollama = ollama_url(args.ollama_url)
+
+    def llm(model: str, *, candidate: bool = False) -> OpenRouterLlm:
+        return _llm(key, model, transport, args.busy_retries, ollama=ollama, candidate=candidate)
 
     async def generate(
         language: Language,
         operation: Operation,
         tier: Tier,
         force: bool,
+        reference: str,
         report: Callable[[str], None],
     ) -> bool:
         return await generate_datasets(
@@ -346,29 +447,28 @@ def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None)
             [language],
             [operation],
             [tier],
-            api_key=key,
-            reference=REFERENCE_MODEL,
+            reference=reference,
+            llm=llm(reference),
             force=force,
             concurrency=args.concurrency,
             report=report,
-            transport=transport,
-            busy_retries=args.busy_retries,
         )
 
     async def answer(
-        language: Language, operation: Operation, raw: dict[str, Any]
+        language: Language, operation: Operation, reference: str, raw: dict[str, Any]
     ) -> dict[str, Any]:
-        llm = _llm(key, REFERENCE_MODEL, transport, args.busy_retries)
+        client = llm(reference)
         try:
-            return await spec(operation).answer(llm, language, raw)
+            return await spec(operation).answer(client, language, raw)
         finally:
-            await llm.aclose()
+            await client.aclose()
 
     app = create_eval_app(
         args.dir,
-        candidate=lambda model: _llm(key, model, transport, args.busy_retries, candidate=True),
-        judge=lambda model: OpenRouterJudge(_llm(key, model, transport, args.busy_retries)),
+        candidate=lambda model: llm(model, candidate=True),
+        judge=lambda model: OpenRouterJudge(llm(model)),
         list_models=lambda: fetch_models(transport),
+        list_local_models=lambda: fetch_ollama_models(ollama, transport),
         generate=generate,
         answer=answer,
         concurrency=args.concurrency,

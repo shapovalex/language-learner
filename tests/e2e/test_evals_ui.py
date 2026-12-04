@@ -9,8 +9,13 @@ Plan evaluator-dataset-management: generate a missing dataset with a fake genera
 ask the fake reference model to re-answer an input, fix a golden answer, and reload to see it
 saved. Regenerate a ready dataset: a dismissed confirm sends nothing, an accepted one replaces
 the file.
+
+Plan evaluator-ollama-totals-delete-reference: the report's cells and the runs list show
+totals and latency; delete a dataset (a dismissed confirm sends nothing); generate one with a
+non-default reference model, which the slot then names.
 """
 
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -37,6 +42,12 @@ from tests.support.network import record_requests
 pytestmark = pytest.mark.p1
 
 GOOD = "хороший перевод"
+LOCAL = "ollama/qwen3:8b"
+
+
+def cell_text(figures: str) -> re.Pattern[str]:
+    """A report cell: `figures` (rank, mean, total), any mean latency, then the counts."""
+    return re.compile(rf"^{re.escape(figures)} · \d+ ms · 0 fail · 0 judge · 0 infra$")
 
 
 async def _models() -> list[ModelInfo]:
@@ -95,11 +106,14 @@ def test_start_a_run_read_the_report_and_drill_into_a_cell(page: Page, eval_url:
     expect(summary.locator("tbody th")).to_have_text([MODEL_A, MODEL_B])
     expect(summary.locator("thead th")).to_have_text(["Model", "Overall", "en / translate"])
     translate_a = page.get_by_role("button", name=f"{MODEL_A} en translate")
-    expect(translate_a).to_have_text("#1 5.00 · 0 fail · 0 judge · 0 infra")
+    expect(translate_a).to_have_text(cell_text("#1 5.00 · 10/10"))
     expect(page.get_by_role("button", name=f"{MODEL_B} en translate")).to_have_text(
-        "#2 3.00 · 0 fail · 0 judge · 0 infra"
+        cell_text("#2 3.00 · 6/10")
     )
     expect(page.locator("#runs tbody tr")).to_have_count(1)
+    expect(page.locator("#runs tbody td.scores div")).to_have_text(
+        [f"#1 {MODEL_A} 5.00 (10/10)", f"#2 {MODEL_B} 3.00 (6/10)"]
+    )
 
     translate_a.click()
 
@@ -114,7 +128,7 @@ def test_start_a_run_read_the_report_and_drill_into_a_cell(page: Page, eval_url:
 
     expect(page.locator("#report-meta")).to_contain_text("done")
     expect(page.get_by_role("button", name=f"{MODEL_A} en translate")).to_have_text(
-        "#1 5.00 · 0 fail · 0 judge · 0 infra"
+        cell_text("#1 5.00 · 10/10")
     )
 
 
@@ -209,3 +223,46 @@ def test_regenerate_asks_first_and_replaces_the_dataset(
     assert generator.calls == [(Language.EN, Operation.TRANSLATE, Tier.QUICK, True)]
     assert [url for url in requests if url.endswith("/api/datasets/en/translate/quick/generate")]
     assert path.read_bytes() != before
+
+
+def test_delete_a_dataset_after_confirming(
+    page: Page, eval_url: str, tmp_path: Path, generator: FakeGenerator
+) -> None:
+    """Matrix: Delete dataset. Cancel sends nothing; confirm removes the file, slot missing."""
+    path = dataset_path(tmp_path, Language.FR, Operation.CHECK_GRAMMAR, Tier.QUICK)
+    page.goto(eval_url)
+    slot = page.locator('[data-slot="fr check_grammar quick"]')
+    expect(slot.locator(".state")).to_have_text("ready 2 / 10")
+    requests = record_requests(page)
+    delete = page.get_by_role("button", name="Delete fr check_grammar quick")
+
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    delete.click()
+    page.evaluate("0")  # a round trip: the click handler has run past the confirm
+
+    assert not [url for url in requests if url.endswith("/api/datasets/fr/check_grammar/quick")]
+    assert path.exists()
+
+    page.once("dialog", lambda dialog: dialog.accept())
+    delete.click()
+
+    expect(slot.locator(".state")).to_have_text("missing (10)")
+    expect(page.get_by_role("button", name="Delete fr check_grammar quick")).to_have_count(0)
+    expect(page.get_by_role("button", name="Generate fr check_grammar quick")).to_be_visible()
+    assert not path.exists()
+    assert generator.calls == []
+
+
+def test_generate_a_dataset_with_another_reference_model(
+    page: Page, eval_url: str, generator: FakeGenerator
+) -> None:
+    """Matrix: Other reference. The slot then names it."""
+    page.goto(eval_url)
+    page.get_by_label("Reference model").fill(LOCAL)
+    slot = page.locator('[data-slot="en examples medium"]')
+
+    page.get_by_role("button", name="Generate en examples medium").click()
+
+    expect(slot.locator(".state")).to_have_text("ready 30 / 30")
+    expect(slot.locator(".meta")).to_contain_text(LOCAL)
+    assert generator.references == [LOCAL]

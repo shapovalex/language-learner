@@ -5,6 +5,7 @@ fake generator and a fake reference model. A generation, like a run, finishes be
 TestClient returns; one held open is started from another thread.
 """
 
+import json
 import logging
 import re
 from collections.abc import Iterator
@@ -543,7 +544,7 @@ def test_a_background_generation_logs_its_start_end_and_failure(
     client.post("/api/datasets/fr/translate/medium/generate", json={}, headers=ORIGIN)
 
     ok = [r.getMessage() for r in _logged(eval_log) if r.context == "gen fr/examples/medium"]
-    assert ok == ["background generation started", "background generation finished"]
+    assert ok == [f"background generation started with {LUNA}", "background generation finished"]
     [error] = [
         r for r in _logged(eval_log, logging.ERROR) if r.context == "gen fr/translate/medium"
     ]
@@ -592,5 +593,217 @@ def test_a_reference_failure_is_logged_with_its_code(
     client.post(f"{EN_TRANSLATE}/answer", json={"input": {"target": "hi"}}, headers=ORIGIN)
 
     [warning] = _logged(eval_log, logging.WARNING)
-    assert warning.getMessage() == "reference answer failed: llm_failed"
+    assert warning.getMessage() == f"reference answer of {LUNA} failed: llm_failed"
     assert warning.context == "ask en/translate"
+
+
+# Plan evaluator-ollama-totals-delete-reference
+
+
+def test_deleting_a_ready_dataset_removes_its_file(client: TestClient, root: Path) -> None:
+    """Matrix: Delete dataset. File removed, slot missing; a second delete is 404."""
+    path = dataset_path(root, Language.EN, Operation.TRANSLATE, Tier.QUICK)
+
+    response = client.delete(EN_TRANSLATE, headers=ORIGIN)
+
+    assert response.status_code == 200
+    assert (response.json()["state"], response.json()["cases"]) == ("missing", None)
+    assert not path.exists()
+    assert _slot(client, "en", "translate", "quick")["state"] == "missing"
+    assert client.delete(EN_TRANSLATE, headers=ORIGIN).status_code == 404
+    assert client.delete("/api/datasets/xx/translate/quick", headers=ORIGIN).status_code == 404
+
+
+def test_a_past_run_keeps_its_copy_of_a_deleted_dataset(client: TestClient) -> None:
+    body = {"tier": "quick", "models": [MODEL_A], "operations": ["translate"]}
+    run_id = client.post("/api/runs", json=body, headers=ORIGIN).json()["id"]
+
+    assert client.delete(EN_TRANSLATE, headers=ORIGIN).status_code == 200
+
+    run = client.get(f"/api/runs/{run_id}").json()
+    assert len([r for r in run["results"] if r["language"] == "en"]) == 2
+
+
+def test_a_dataset_cannot_be_deleted_while_a_sibling_generates(
+    client: TestClient, root: Path, generator: FakeGenerator
+) -> None:
+    """Matrix: Delete dataset while generating → 409."""
+    generator.release.clear()
+    url = "/api/datasets/en/translate/medium/generate"
+
+    with ThreadPoolExecutor(1) as pool:
+        first = pool.submit(client.post, url, json={}, headers=ORIGIN)
+        assert generator.started.wait(10)
+        try:
+            assert client.delete(EN_TRANSLATE, headers=ORIGIN).status_code == 409
+        finally:
+            generator.release.set()
+        assert first.result(10).status_code == 202
+
+    assert dataset_path(root, Language.EN, Operation.TRANSLATE, Tier.QUICK).exists()
+
+
+def test_deleting_clears_a_stale_failure(client: TestClient, generator: FakeGenerator) -> None:
+    generator.fails = True
+    client.post(f"{EN_TRANSLATE}/generate", json={"force": True}, headers=ORIGIN)
+    assert _slot(client, "en", "translate", "quick")["state"] == "failed"
+
+    client.delete(EN_TRANSLATE, headers=ORIGIN)
+
+    slot = _slot(client, "en", "translate", "quick")
+    assert (slot["state"], slot["error"]) == ("missing", None)
+
+
+def test_delete_is_behind_the_origin_guard(client: TestClient, root: Path) -> None:
+    assert client.delete(EN_TRANSLATE).status_code == 403
+    assert client.delete(EN_TRANSLATE, headers={"Origin": "http://evil.example"}).status_code == 403
+    assert dataset_path(root, Language.EN, Operation.TRANSLATE, Tier.QUICK).exists()
+
+
+def test_generate_and_ask_use_the_reference_given(
+    client: TestClient, generator: FakeGenerator, answerer: FakeAnswerer
+) -> None:
+    """Matrix: Other reference. The dataset records it; without one it is the default."""
+    local = "ollama/qwen3:8b"
+
+    client.post(
+        "/api/datasets/fr/examples/medium/generate", json={"reference": local}, headers=ORIGIN
+    )
+    client.post("/api/datasets/fr/translate/medium/generate", json={}, headers=ORIGIN)
+    client.post(
+        f"{EN_TRANSLATE}/answer",
+        json={"input": {"target": "hi"}, "reference": f"  {local} "},
+        headers=ORIGIN,
+    )
+
+    assert generator.references == [local, LUNA]
+    assert _slot(client, "fr", "examples", "medium")["reference"] == local
+    assert answerer.references == [local]
+
+
+def test_a_failed_generation_with_another_reference_writes_nothing(
+    client: TestClient, root: Path, generator: FakeGenerator
+) -> None:
+    generator.fails = True
+
+    client.post(
+        "/api/datasets/fr/translate/medium/generate",
+        json={"reference": "ollama/qwen3:8b"},
+        headers=ORIGIN,
+    )
+
+    assert _slot(client, "fr", "translate", "medium")["state"] == "failed"
+    assert not dataset_path(root, Language.FR, Operation.TRANSLATE, Tier.MEDIUM).exists()
+
+
+@pytest.mark.parametrize("reference", ["", "   "])
+def test_a_blank_reference_is_422(
+    client: TestClient, generator: FakeGenerator, answerer: FakeAnswerer, reference: str
+) -> None:
+    generate = client.post(
+        "/api/datasets/fr/translate/medium/generate",
+        json={"reference": reference},
+        headers=ORIGIN,
+    )
+    answer = client.post(
+        f"{EN_TRANSLATE}/answer",
+        json={"input": {"target": "hi"}, "reference": reference},
+        headers=ORIGIN,
+    )
+
+    assert generate.status_code == answer.status_code == 422
+    assert generator.calls == [] and answerer.inputs == []
+
+
+def _models_app(root: Path, hosted: Any, local: Any) -> TestClient:
+    return TestClient(
+        create_eval_app(
+            root,
+            candidate=lambda model: FakeLlm(),
+            judge=lambda model: FakeJudge(4),
+            list_models=hosted,
+            list_local_models=local,
+        ),
+        base_url=BASE,
+    )
+
+
+async def _local() -> list[ModelInfo]:
+    return [ModelInfo(id="ollama/qwen3:8b", name="qwen3:8b (Ollama, local)")]
+
+
+async def _down() -> list[ModelInfo]:
+    raise ConnectionError("down")
+
+
+def test_the_model_list_is_openrouters_then_ollamas(root: Path) -> None:
+    with _models_app(root, _models, _local) as client:
+        assert [m["id"] for m in client.get("/api/models").json()] == [
+            MODEL_A,
+            MODEL_B,
+            "ollama/qwen3:8b",
+        ]
+
+
+def test_either_model_list_alone_when_the_other_cannot_be_read(root: Path) -> None:
+    with _models_app(root, _models, _down) as client:
+        assert [m["id"] for m in client.get("/api/models").json()] == [MODEL_A, MODEL_B]
+    with _models_app(root, _down, _local) as client:
+        assert [m["id"] for m in client.get("/api/models").json()] == ["ollama/qwen3:8b"]
+    with _models_app(root, _down, _down) as client:
+        assert client.get("/api/models").status_code == 502
+
+
+def test_openrouters_list_is_cached_only_once_read(root: Path) -> None:
+    calls = []
+
+    async def flaky() -> list[ModelInfo]:
+        calls.append(1)
+        if len(calls) == 1:
+            raise ConnectionError("blip")
+        return await _models()
+
+    with _models_app(root, flaky, _local) as client:
+        assert [m["id"] for m in client.get("/api/models").json()] == ["ollama/qwen3:8b"]
+        assert len(client.get("/api/models").json()) == 3
+        assert len(client.get("/api/models").json()) == 3
+
+    assert len(calls) == 2
+
+
+def test_the_runs_list_carries_each_models_rank_mean_and_total(client: TestClient) -> None:
+    """Matrix: Totals, in the runs list."""
+    body = {"tier": "quick", "models": [MODEL_A, MODEL_B], "operations": ["translate"]}
+    run_id = client.post("/api/runs", json=body, headers=ORIGIN).json()["id"]
+
+    [listed] = client.get("/api/runs").json()
+    run = client.get(f"/api/runs/{run_id}").json()
+
+    standings = [
+        (s["model"], s["rank"], s["mean"], s["total"], s["max_total"])
+        for s in listed["leaderboard"]
+    ]
+    assert standings == [(MODEL_A, 1, 4.0, 16, 20), (MODEL_B, 1, 4.0, 16, 20)]
+    [overall_a, _] = run["summary"]["models"]
+    assert (overall_a["total"], overall_a["max_total"]) == (16, 20)
+    assert overall_a["latency_ms_mean"] is not None
+
+
+def test_an_old_run_file_reads_back_with_totals(client: TestClient, root: Path) -> None:
+    """AC: an old run file without the new fields shows totals and latency."""
+    body = {"tier": "quick", "models": [MODEL_A], "operations": ["translate"]}
+    run_id = client.post("/api/runs", json=body, headers=ORIGIN).json()["id"]
+    path = root / "runs" / f"{run_id}.json"
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    del saved["leaderboard"]
+    for stats in [*saved["summary"]["models"], *saved["summary"]["cells"]]:
+        for name in ("total", "max_total", "latency_ms_mean"):
+            del stats[name]
+    path.write_text(json.dumps(saved), encoding="utf-8")
+
+    run = client.get(f"/api/runs/{run_id}").json()
+    [listed] = client.get("/api/runs").json()
+
+    assert run["summary"]["models"][0]["max_total"] == 20
+    assert run["summary"]["cells"][0]["latency_ms_mean"] is not None
+    assert listed["leaderboard"][0]["total"] == 16

@@ -247,19 +247,22 @@ class OpenRouterLlm:
         diagnostics: logging.Logger | None = None,
         busy_retries: int = 0,
         sleep: Callable[[float], Awaitable[None]] | None = None,
+        timeout: float = TIMEOUT_S,
     ) -> None:
         """`diagnostics`, when given, gets why each call failed and, at DEBUG, its content;
         the app passes none, so nothing is logged (AD-15). `busy_retries` > 0 (the evaluator
         only) waits out and re-sends a "try later" refusal that many times, sleeping with
-        `sleep` (asyncio's by default; tests pass their own).
+        `sleep` (asyncio's by default; tests pass their own). `timeout` is per phase of a
+        request; only the evaluator's local models need a longer one.
         """
         self._models = list(models)
         self._log = diagnostics
         self._busy_retries = max(0, busy_retries)
         self._sleep = sleep
+        self._timeout = timeout
         self._http = httpx.AsyncClient(
             transport=transport,
-            timeout=TIMEOUT_S,
+            timeout=timeout,
             headers={"Authorization": f"Bearer {api_key}"},
         )
 
@@ -324,18 +327,11 @@ class OpenRouterLlm:
         if not self._models:
             self._warn("no model to ask")
             raise AppError(ErrorCode.LLM_FAILED)  # nothing to ask
-        body = {
-            "models": self._models,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {"name": name, "strict": True, "schema": schema},
-            },
-            "provider": {"require_parameters": True},
-        }
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        body = self._body(messages, name, schema)
         attempts = 2  # one retry, on invalid output only (AD-11)
         for attempt in range(1, attempts + 1):
             self._debug_request(name, system, user)
@@ -353,6 +349,25 @@ class OpenRouterLlm:
                     )
                 continue
         raise AppError(ErrorCode.LLM_INVALID_OUTPUT)
+
+    @property
+    def _url(self) -> str:
+        """Where each request is POSTed. A subclass (the evaluator's Ollama) points elsewhere."""
+        return CHAT_COMPLETIONS
+
+    def _body(
+        self, messages: list[dict[str, str]], name: str, schema: dict[str, Any]
+    ) -> dict[str, Any]:
+        """One request's body: the models in order, the strict schema, `require_parameters`."""
+        return {
+            "models": self._models,
+            "messages": messages,
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": name, "strict": True, "schema": schema},
+            },
+            "provider": {"require_parameters": True},
+        }
 
     @property
     def _named(self) -> str:
@@ -454,9 +469,11 @@ class OpenRouterLlm:
     async def _send(self, body: dict[str, Any]) -> tuple[httpx.Response, object]:
         """One POST: the response and its parsed JSON body (None when it isn't JSON)."""
         try:
-            response = await self._http.post(CHAT_COMPLETIONS, json=body)
+            response = await self._http.post(self._url, json=body)
         except httpx.TimeoutException as exc:
-            self._warn(f"failed: {type(exc).__name__}: timed out (limit {TIMEOUT_S:g}s per phase)")
+            self._warn(
+                f"failed: {type(exc).__name__}: timed out (limit {self._timeout:g}s per phase)"
+            )
             raise AppError(ErrorCode.LLM_FAILED) from None
         except httpx.HTTPError as exc:
             self._warn(f"failed: {type(exc).__name__}: {exc}")

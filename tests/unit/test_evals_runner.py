@@ -26,6 +26,7 @@ from language_lab.evals.runner import (
     list_runs,
     load_run,
     new_run,
+    save_run,
     summarize,
 )
 from tests.fakes.llm import FakeLlm
@@ -397,3 +398,79 @@ def test_latency_leaves_out_the_time_spent_waiting_out_refusals(
     [case] = run.results
     assert now[0] >= 1120.0  # the wait happened, on the fake clock
     assert (case.score, case.latency_ms) == (4, 0.0)
+
+
+# --- Plan evaluator-ollama-totals-delete-reference: totals, latency, leaderboard
+
+
+def timed(model: str, score: int | None, latency: float, *, error: str | None = None) -> CaseResult:
+    return result(model, score, error=error).model_copy(update={"latency_ms": latency})
+
+
+def test_totals_count_scored_cases_out_of_5_each_and_latency_skips_infra() -> None:
+    """Matrix: Totals. `total`, `max_total` (5 × scored), mean latency without infra failures."""
+    results = [
+        timed(MODEL_A, 5, 100.0),
+        timed(MODEL_A, 0, 300.0, error=ErrorCode.LLM_FAILED.value),
+        timed(MODEL_A, None, 200.0, error=JUDGE_FAILED),
+        timed(MODEL_A, None, 9000.0, error=INFRA_FAILED),
+        timed(MODEL_A, 4, 400.0),
+        timed(MODEL_B, None, 50.0, error=INFRA_FAILED),
+    ]
+
+    summary = summarize(results, [MODEL_A, MODEL_B], [EN], [TR])
+
+    a, b = summary.models
+    assert (a.model, a.total, a.max_total, a.latency_ms_mean) == (MODEL_A, 9, 15, 250.0)
+    assert (b.model, b.total, b.max_total, b.latency_ms_mean) == (MODEL_B, 0, 0, None)
+    [cell_a] = [c for c in summary.cells if c.model == MODEL_A]
+    assert (cell_a.total, cell_a.max_total, cell_a.latency_ms_mean) == (9, 15, 250.0)
+
+
+def test_a_done_run_has_a_leaderboard_in_rank_order_listed_too(tmp_path: Path) -> None:
+    judge = FakeJudge(lambda answer: 5 if answer.get("russian") == "перевод" else 2)
+    candidates = {
+        MODEL_B: FakeLlm(translate_reply={"russian": "другое"}),
+        MODEL_A: FakeLlm(translate_reply={"russian": "перевод"}),
+    }
+
+    run = run_fakes(tmp_path, candidates, judge)
+
+    # MODEL_A: TR 4 × 5 and GR 4 × the judge's 2 (its grammar answer isn't "перевод")
+    assert [(s.model, s.rank, s.total, s.max_total) for s in run.leaderboard] == [
+        (MODEL_A, 1, 28, 40),
+        (MODEL_B, 2, 16, 40),
+    ]
+    [info] = list_runs(tmp_path)
+    assert info.leaderboard == run.leaderboard
+
+
+def test_an_old_run_file_without_totals_shows_them_when_loaded(tmp_path: Path) -> None:
+    """AC: an old run file without the new fields shows totals and latency when opened."""
+    run = run_fakes(tmp_path, {MODEL_A: FakeLlm()}, FakeJudge(3))
+    path = tmp_path / "runs" / f"{run.id}.json"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    del body["leaderboard"]
+    for stats in [*body["summary"]["models"], *body["summary"]["cells"]]:
+        for name in ("total", "max_total", "latency_ms_mean", "infra_failures"):
+            del stats[name]
+    path.write_text(json.dumps(body), encoding="utf-8")
+
+    loaded = load_run(tmp_path, run.id)
+    [info] = list_runs(tmp_path)
+
+    assert loaded is not None and loaded.summary is not None
+    [model] = loaded.summary.models
+    assert (model.total, model.max_total) == (24, 40)
+    assert model.latency_ms_mean is not None
+    assert all(c.max_total == 10 and c.latency_ms_mean is not None for c in loaded.summary.cells)
+    assert [(s.model, s.total, s.max_total) for s in info.leaderboard] == [(MODEL_A, 24, 40)]
+
+
+def test_a_running_run_file_is_not_resummarized(tmp_path: Path) -> None:
+    datasets = seed_datasets(tmp_path, Tier.QUICK, operations=[TR])
+    run = new_run(Tier.QUICK, [MODEL_A], datasets, LUNA)
+    save_run(tmp_path, run)
+
+    loaded = load_run(tmp_path, run.id)
+    assert loaded is not None and loaded.summary is None and loaded.leaderboard == []

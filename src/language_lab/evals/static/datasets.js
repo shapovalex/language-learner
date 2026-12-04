@@ -14,6 +14,8 @@ const slotUrl = (s) =>
   encodeURIComponent(s.tier);
 const slotName = (s) => `${s.language} ${s.operation} ${s.tier}`;
 const pretty = (value) => JSON.stringify(value, null, 2);
+// The model Generate, Regenerate and Ask reference call; the server rejects a blank one
+const reference = () => $("#reference").value.trim();
 
 function parseField(name, text) {
   try {
@@ -67,6 +69,9 @@ function slotCell(slot) {
         button("Regenerate", `Regenerate ${slotName(slot)}`, () => generate(slot, true)),
       );
     }
+    if (exists || slot.state === "invalid") {
+      actions.append(button("Delete", `Delete ${slotName(slot)}`, () => removeDataset(slot)));
+    }
   }
   td.append(actions);
   return td;
@@ -110,7 +115,21 @@ async function generate(slot, force) {
   if (open && slotName(open) === slotName(slot)) closeEditor();
   let failure = "";
   try {
-    await sendJson(`${slotUrl(slot)}/generate`, "POST", { force });
+    await sendJson(`${slotUrl(slot)}/generate`, "POST", { force, reference: reference() });
+  } catch (error) {
+    failure = error.message;
+  }
+  await loadDatasets();
+  if (failure) $("#datasets-error").textContent = failure;
+}
+
+async function removeDataset(slot) {
+  $("#datasets-error").textContent = "";
+  if (!confirm(`Delete the dataset ${slotName(slot)}? Past runs keep their own copies.`)) return;
+  if (open && slotName(open) === slotName(slot)) closeEditor();
+  let failure = "";
+  try {
+    await sendJson(slotUrl(slot), "DELETE");
   } catch (error) {
     failure = error.message;
   }
@@ -137,7 +156,7 @@ async function askReference(inputArea, goldenArea, error) {
   error.textContent = "";
   try {
     const input = parseField("input", inputArea.value);
-    const reply = await sendJson(`${slotUrl(open)}/answer`, "POST", { input });
+    const reply = await sendJson(`${slotUrl(open)}/answer`, "POST", { input, reference: reference() });
     goldenArea.value = pretty(reply.golden);
   } catch (e) {
     error.textContent = e.message;

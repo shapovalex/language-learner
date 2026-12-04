@@ -7,6 +7,7 @@ slice of a larger one. A Case's `input` is the Operation's input model on the wi
 
 Cases edited by hand (the UI's dataset editor) go through `replace_case`, `add_case` and
 `delete_case`: the one place that validates them against the Operation and saves atomically.
+`delete_dataset` removes a whole slot's file.
 """
 
 import re
@@ -310,3 +311,14 @@ def delete_case(
     if len(dataset.cases) == 1:
         raise CaseInvalid("cases: a dataset keeps at least one case")
     return _edited(root, dataset, [c for i, c in enumerate(dataset.cases) if i != index])
+
+
+def delete_dataset(root: Path, language: Language, operation: Operation, tier: Tier) -> Path:
+    """Remove the dataset's file, readable or not; the path removed. `DatasetMissing` when there
+    is none. Past runs keep their own copies of its cases.
+    """
+    path = dataset_path(root, language, operation, tier)
+    if not path.is_file():
+        raise DatasetMissing([path])
+    path.unlink()
+    return path
