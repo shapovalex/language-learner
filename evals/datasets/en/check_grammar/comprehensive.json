@@ -1,0 +1,1210 @@
+{
+  "language": "en",
+  "operation": "check_grammar",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:19:52+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "If I will see her tomorrow, I will give her your message.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "If I see her tomorrow, I will give her your message.",
+        "explanation": "В придаточном условия после «if» будущее время не используется: вместо «will see» нужно Present Simple — «see». Будущее время остаётся только в главной части предложения."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "She has been working as an accountant for over a decade.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: Present Perfect Continuous правильно использовано для действия, которое началось в прошлом и продолжается до сих пор."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "I am agree with you that the prices have risen too much.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I agree with you that the prices have risen too much.",
+        "explanation": "Глагол «agree» — это самостоятельный глагол, а не прилагательное, поэтому «am» перед ним не нужен. Правильно: «I agree», а не «I am agree»."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Let's call it a day and grab a bite to eat.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «call it a day» — закончить работу на сегодня, «grab a bite to eat» — перекусить."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "to look forward to hear from you",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to look forward to hearing from you",
+        "explanation": "В выражении «look forward to» слово «to» — предлог, а не частица инфинитива, поэтому после него нужен герундий: «hearing», а не «hear»."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "to run out of steam",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение корректно: это устойчивая идиома, означающая «выдохнуться, потерять силы или энтузиазм»."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Scientists have discovered a new species of frog in the Amazon last year.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Scientists discovered a new species of frog in the Amazon last year.",
+        "explanation": "Present Perfect не употребляется с указанием точного времени в прошлом (last year). Здесь нужно Past Simple: discovered."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "Had I known about the strike, I would have taken an earlier train.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: это условное предложение третьего типа с инверсией (Had I known = If I had known), в главной части верно использовано would have taken."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "My sister is married with a doctor from Canada.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "My sister is married to a doctor from Canada.",
+        "explanation": "После «married» в английском используется предлог «to», а не «with»: «to be married to someone». Ошибка типична из-за кальки с других языков."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "The bank by the river was covered in wildflowers.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «bank» здесь означает берег реки, а конструкция «was covered in» употреблена верно."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "I didn't went to the gym yesterday because I felt myself bad.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I didn't go to the gym yesterday because I felt bad.",
+        "explanation": "После вспомогательного глагола «didn't» нужен инфинитив без to: «go», а не «went». Глагол «feel» в значении «чувствовать себя» употребляется без «myself»: «felt bad»."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "The committee has yet to reach a decision on the proposed merger.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: конструкция «has yet to + инфинитив» означает «ещё не сделал», а «reach a decision on» — правильное устойчивое сочетание."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "He suggested me to apply for the position of sales manager.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "He suggested that I apply for the position of sales manager.",
+        "explanation": "Глагол suggest не употребляется с конструкцией «дополнение + инфинитив» (suggest me to do). Нужно придаточное: suggest (that) I apply, либо другой глагол, например advised me to apply."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "She's such a couch potato that she barely leaves the house on weekends.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верное и звучит естественно: конструкция «such a ... that» употреблена правильно, идиома «couch potato» (лежебока) уместна."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Everybody in my family like spicy food except of my dad.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Everybody in my family likes spicy food except my dad.",
+        "explanation": "После «everybody» глагол ставится в единственном числе: «likes», а не «like». Кроме того, «except» употребляется без предлога «of»: «except my dad» (или «except for my dad»)."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "The more you practise, the better you will get.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: конструкция «the + сравнительная степень, the + сравнительная степень» употреблена правильно. Написание «practise» — британский вариант глагола."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "I wish I have more time to spend with my kids.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I wish I had more time to spend with my kids.",
+        "explanation": "После «I wish» для выражения сожаления о настоящем используется Past Simple, а не Present Simple: нужно «had» вместо «have»."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "We're gonna be late unless you get a move on.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно. «Gonna» — разговорная форма «going to», а «get a move on» — идиома со значением «поторопиться»."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "This soup tastes wonderfully with fresh bread.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "This soup tastes wonderful with fresh bread.",
+        "explanation": "После глагола-связки «taste» (как и после look, smell, feel, sound) нужно прилагательное, а не наречие: «tastes wonderful», а не «tastes wonderfully»."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Not only did she win the race, but she also broke the national record.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «Not only» в начале предложения используется инверсия (did she win), а вторая часть с «but she also» построена верно."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "to do a mistake",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to make a mistake",
+        "explanation": "В английском языке со словом «mistake» используется глагол «make», а не «do»: это устойчивое сочетание «to make a mistake»."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "The data suggest that the vaccine is effective against the new variant.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: слово «data» может употребляться как множественное число, поэтому форма «suggest» корректна (в научном стиле это норма)."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "How long does it take to get to the airport by a taxi?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "How long does it take to get to the airport by taxi?",
+        "explanation": "После предлога «by» при обозначении способа передвижения артикль не употребляется: правильно «by taxi», а не «by a taxi»."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "I can't put up with his constant complaining any longer.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: фразовый глагол «put up with» (терпеть) употреблён верно, как и оборот «any longer» в отрицании."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "The magazine published an accurate account of the match.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: артикли, время глагола и сочетание «an accurate account of» употреблены верно."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "If I would have more time, I would learn to play the piano.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "If I had more time, I would learn to play the piano.",
+        "explanation": "В придаточном условия после «if» не используется «would»: во втором типе условных предложений нужен Past Simple — «If I had». «Would» остаётся только в главной части."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "She has been working as a paramedic for over a decade.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: Present Perfect Continuous верно используется с «for over a decade» для действия, которое началось в прошлом и продолжается до сих пор."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "I am agree with you that the meeting was too long.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I agree with you that the meeting was too long.",
+        "explanation": "«Agree» — это глагол, а не прилагательное, поэтому вспомогательный «am» перед ним не нужен: правильно «I agree», а не «I am agree»."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "The committee has yet to reach a verdict on the proposed merger.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: конструкция «has yet to + инфинитив» означает «ещё не сделал что-либо»."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "We discussed about the budget during the lunch.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "We discussed the budget during lunch.",
+        "explanation": "Глагол «discuss» переходный и употребляется без предлога: «discuss something», а не «discuss about something». Кроме того, названия приёмов пищи обычно используются без артикля: «during lunch»."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "I wish I had brought an umbrella; it's pouring out there.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «I wish» для сожаления о прошлом используется Past Perfect («had brought»), а «it's pouring» естественно описывает сильный дождь."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "He said me that the train was delayed because of the strike.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "He told me that the train was delayed because of the strike.",
+        "explanation": "Глагол «say» не употребляется с прямым дополнением-лицом: нужно «told me» (или «said to me»)."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "Scientists have discovered that octopuses can edit their own RNA.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное: время Present Perfect употреблено верно, а форма множественного числа «octopuses» является стандартной."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "Yesterday I have bought a new pair of trainers for the marathon.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Yesterday I bought a new pair of trainers for the marathon.",
+        "explanation": "Со словом «yesterday», указывающим на конкретный момент в прошлом, используется Past Simple, а не Present Perfect: «I bought», а не «I have bought»."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "How long does it take to get to the airport by taxi?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «How long does it take to…» используется для вопроса о времени, а «by taxi» — верный способ указать вид транспорта."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "This soup tastes wonderfully; could I have the recipe?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "This soup tastes wonderful; could I have the recipe?",
+        "explanation": "После глагола-связки «taste» (как и после look, smell, feel, sound) употребляется прилагательное, а не наречие: «tastes wonderful», а не «tastes wonderfully»."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "Not only did he miss the deadline, but he also blamed his colleagues.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «Not only» в начале предложения используется инверсия (did he miss), а конструкция «but he also» оформлена верно."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "She felt herself much better after a cup of strong tea.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She felt much better after a cup of strong tea.",
+        "explanation": "В английском глагол «feel» в значении «чувствовать себя» употребляется без возвратного местоимения: «felt better», а не «felt herself better». Это калька с русского «чувствовала себя»."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "Honestly, that film was a total letdown, and I want my money back.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «letdown» — разговорное слово для «разочарования», запятые расставлены верно."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "I didn't went to the gym because I was feeling under the weather.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I didn't go to the gym because I was feeling under the weather.",
+        "explanation": "После вспомогательного глагола «didn't» используется начальная форма глагола без «to» — «go», а не форма прошедшего времени «went»."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "to make a research",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to do research",
+        "explanation": "Слово «research» неисчисляемое, поэтому артикль «a» не нужен. Кроме того, оно сочетается с глаголом «do» (или «conduct»), а не «make»."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "Had I known about the traffic, I would have left an hour earlier.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: это условное предложение третьего типа с инверсией (Had I known = If I had known), в главной части правильно использовано would have left."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "The bank of the river was covered in wild flowers.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «covered in» — корректное сочетание, а «wild flowers» допустимо писать как раздельно, так и слитно (wildflowers)."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "My boss made me to rewrite the whole report on Friday evening.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "My boss made me rewrite the whole report on Friday evening.",
+        "explanation": "После глагола «make» в значении «заставлять» в активном залоге используется инфинитив без частицы «to»: made me rewrite, а не made me to rewrite."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "Neither of the twins likes spinach, no matter how it is cooked.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «neither of» + существительное во множественном числе глагол стоит в единственном числе (likes), а конструкция «no matter how it is cooked» употреблена верно."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "to take something for granted",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: «to take something for granted» — устойчивая идиома, означающая «принимать что-либо как должное»."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "I'm gonna crash at my mate's place tonight.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно. Это разговорный стиль: «gonna» = «going to», «crash» = «переночевать», «mate» = «приятель» (британский вариант)."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "If I would have more time, I would learn to play the cello.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "If I had more time, I would learn to play the cello.",
+        "explanation": "В условном придаточном после «if» не используется «would»: во втором типе условных предложений нужен Past Simple — «If I had». «Would» остаётся только в главной части."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "She has been working at the bank since she graduated.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: Present Perfect Continuous употреблён для действия, начавшегося в прошлом и продолжающегося сейчас, а после since стоит Past Simple."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "I am agree with you about the new schedule.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I agree with you about the new schedule.",
+        "explanation": "В английском «agree» — это глагол, а не прилагательное, поэтому вспомогательный глагол «am» перед ним не нужен. Правильно: «I agree», а не «I am agree»."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "The magazine published an accurate report on climate change last week.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: Past Simple «published» правильно употреблено с указанием времени «last week», артикли и предлог «on» использованы корректно."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "Neither of the hotels was worth the money.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после «neither of» + существительное во множественном числе глагол в формальной речи стоит в единственном числе (was), а оборот «worth the money» употреблён правильно."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "We discussed about the budget during the whole meeting.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "We discussed the budget during the whole meeting.",
+        "explanation": "Глагол «discuss» переходный и употребляется без предлога: «discuss something», а не «discuss about something»."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "I didn't knew that the flight was cancelled until I arrived to the airport.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I didn't know that the flight was cancelled until I arrived at the airport.",
+        "explanation": "После «didn't» глагол ставится в начальной форме: «know», а не «knew». Кроме того, с глаголом «arrive» используется предлог «at» (arrive at the airport), а не «to»."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "Had I known about the strike, I would have taken the train a day earlier.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: это условное предложение третьего типа с инверсией (Had I known = If I had known), в главной части правильно использовано would have taken."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "I can't stand people who jump the queue.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: «can't stand» — устойчивое выражение со значением «не выносить», а «jump the queue» — британская идиома «лезть без очереди»."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "The scientists have discovered a new species of frog in the Amazon last year.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "The scientists discovered a new species of frog in the Amazon last year.",
+        "explanation": "С указанием конкретного времени в прошлом (last year) нельзя использовать Present Perfect — нужен Past Simple: discovered вместо have discovered."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "He's been feeling under the weather lately, so he called in sick.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: Present Perfect Continuous с «lately» употреблён правильно, идиомы «under the weather» и «call in sick» использованы естественно."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "She made me to wait for almost an hour in the rain.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She made me wait for almost an hour in the rain.",
+        "explanation": "После глагола «make» в значении «заставлять» в активном залоге используется инфинитив без частицы «to»: «made me wait», а не «made me to wait»."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "The bank of the river was so muddy that we had to turn back.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: конструкция «so + прилагательное + that» и оборот «had to turn back» употреблены правильно."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "This soup tastes weirdly because you put too many salt in it.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "This soup tastes weird because you put too much salt in it.",
+        "explanation": "После глагола-связки taste нужно прилагательное (weird), а не наречие (weirdly). Salt — неисчисляемое существительное, поэтому нужно too much, а не too many."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "Honestly, that movie was kind of meh, but the soundtrack slaps.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верное и звучит естественно. «Meh» и «slaps» — разговорный сленг, уместный в неформальной речи."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "How long are you knowing each other?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "How long have you known each other?",
+        "explanation": "Глагол know обозначает состояние и не употребляется в Continuous. Для действия, которое началось в прошлом и длится до сих пор (с How long), нужен Present Perfect: have you known."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "The committee has yet to reach a decision regarding the proposed merger.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: конструкция «has yet to + инфинитив» означает «ещё не сделал», а «committee» в единственном числе согласуется с «has»."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "Everybody in my family, including my grandparents, love spicy food.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Everybody in my family, including my grandparents, loves spicy food.",
+        "explanation": "Местоимение «everybody» требует глагола в единственном числе, поэтому нужно «loves», а не «love». Вставная конструкция «including my grandparents» не влияет на согласование."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "On no account should passengers leave their luggage unattended.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: после отрицательного оборота «On no account» в начале предложения требуется инверсия (should passengers leave), и она здесь соблюдена."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "I wish I can speak French as fluent as you do.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I wish I could speak French as fluently as you do.",
+        "explanation": "После «I wish» для нереального желания в настоящем нужно прошедшее время: «could», а не «can». Кроме того, глагол «speak» требует наречия «fluently», а не прилагательного «fluent»."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "The goalkeeper barely touched the ball, yet it was enough to keep it out.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «barely touched» и союз «yet» в значении «однако» употреблены верно."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "to listen music",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to listen to music",
+        "explanation": "После глагола «listen» перед дополнением обязателен предлог «to»: в английском говорят «listen to music», а не «listen music»."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "We discussed about the budget during yesterday's meeting.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "We discussed the budget during yesterday's meeting.",
+        "explanation": "Глагол «discuss» переходный и употребляется без предлога: «discuss something», а не «discuss about something»."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "The committee has postponed its decision until further notice.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: Present Perfect «has postponed» согласуется с подлежащим «the committee», а «until further notice» — устойчивое выражение («до дальнейшего уведомления»)."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "Let's grab a bite before the match kicks off.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «grab a bite» — разговорное «перекусить», а после «before» правильно использовано настоящее время «kicks off» для будущего действия."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Scientists have discovered a new species of frog in the Amazon rainforest.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное: Present Perfect (have discovered) уместно для сообщения о недавнем открытии, артикли и предлоги употреблены верно."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "She is married with a doctor from Canada.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She is married to a doctor from Canada.",
+        "explanation": "После «married» в английском используется предлог «to», а не «with»: «be married to someone» — быть замужем за кем-то / женатым на ком-то."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "to make a decision",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: в английском языке «решение» сочетается с глаголом make — «to make a decision» (принять решение)."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "How long does it take to get to the airport by train?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение составлено правильно: конструкция «How long does it take to…» и выражение «by train» употреблены верно."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "Yesterday I have bought a new magazine in the shop near my house.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Yesterday I bought a new magazine in the shop near my house.",
+        "explanation": "С указанием конкретного времени в прошлом (yesterday) используется Past Simple, а не Present Perfect: «I bought», а не «I have bought»."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "My brother, who lives in Toronto, is coming to visit us next month.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: неограничительное придаточное с «who» правильно выделено запятыми, а Present Continuous уместно используется для запланированного будущего действия."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "There is a lot of furnitures in the living room.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "There is a lot of furniture in the living room.",
+        "explanation": "Слово «furniture» неисчисляемое и не имеет формы множественного числа, поэтому окончание -s не нужно."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "I wish I knew how to cheer her up.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «I wish» используется Past Simple (knew) для выражения сожаления о настоящем, а фразовый глагол «cheer up» с местоимением посередине употреблён верно."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "She said me that she will be late.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She told me that she will be late.",
+        "explanation": "После «say» нельзя ставить прямое дополнение-лицо без предлога: нужно «told me» (или «said to me»). «Will» допустимо, если событие ещё впереди, но по правилу согласования времён чаще используют «would»."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "Had I known about the strike, I would have booked a different flight.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: это условное предложение третьего типа с инверсией (Had I known = If I had known), в главной части правильно использовано would have booked."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "an unique opportunity",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "a unique opportunity",
+        "explanation": "Слово «unique» начинается с согласного звука [j], поэтому нужен артикль «a», а не «an». Выбор артикля зависит от звука, а не от буквы."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "This soup tastes wonderfully, and I would love the recipe.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "This soup tastes wonderful, and I would love the recipe.",
+        "explanation": "После глагола-связки «taste» (как и после look, smell, feel, sound) нужно прилагательное, а не наречие: «tastes wonderful», а не «tastes wonderfully»."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "He ran into an old friend at the conference in Geneva.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. Фразовый глагол «run into» (случайно встретить) употреблён верно, артикли и предлоги на месте."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "Everybody in our family like spicy food, except of my father.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Everybody in our family likes spicy food, except for my father.",
+        "explanation": "После «everybody» глагол ставится в единственном числе: «likes». Выражения «except of» в английском нет — нужно «except» или «except for»."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "I'm not used to getting up so early, but I'm getting there.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после «be used to» правильно стоит герундий (getting up), а «I'm getting there» — естественное выражение со значением «постепенно привыкаю»."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "to be good in maths",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to be good at maths",
+        "explanation": "После «good» в значении «хорошо уметь что-то, разбираться в чём-то» используется предлог «at», а не «in»: to be good at maths."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "That concert was a total rip-off; I want my money back.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: «rip-off» — разговорное выражение, означающее «обдираловка», а точка с запятой правильно соединяет две самостоятельные части."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "I'm used to drink coffee without sugar every morning.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I'm used to drinking coffee without sugar every morning.",
+        "explanation": "После конструкции «be used to» (быть привыкшим к чему-то) нужен герундий, а не инфинитив: «to» здесь предлог. Поэтому правильно «used to drinking», а не «used to drink»."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "Rarely have I seen such a stubborn child.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после отрицательного наречия «rarely» в начале предложения требуется инверсия («have I seen»), и она использована правильно."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "to insist on doing something",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: после глагола insist употребляется предлог on и герундий (doing)."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "to be interested for history",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to be interested in history",
+        "explanation": "После «interested» в английском употребляется предлог «in», а не «for»: to be interested in something."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "The police is investigating the robbery that happened in Friday night.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "The police are investigating the robbery that happened on Friday night.",
+        "explanation": "Слово «police» в английском всегда множественного числа, поэтому нужно «are», а не «is». С днями недели (в том числе «Friday night») используется предлог «on», а не «in»."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "My flatmate bailed on me at the last minute, so I went to the gig alone.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. Разговорное выражение «bail on someone» (подвести, не прийти) употреблено верно, времена согласованы."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "When I was a child, we would spend every summer at my grandparents' cottage.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: «would» здесь правильно выражает повторяющееся действие в прошлом, а притяжательная форма «grandparents'» оформлена корректно."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "She explained me the rules of cricket, but I still don't get it.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She explained the rules of cricket to me, but I still don't get it.",
+        "explanation": "Глагол «explain» не употребляется с косвенным дополнением без предлога: нельзя сказать «explained me». Правильно: «explain something to somebody»."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "The patient's condition has deteriorated significantly over the past forty-eight hours.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное: Present Perfect уместно с выражением «over the past forty-eight hours», обозначающим период до настоящего момента."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "He is working here since 2019 and still doesn't know nobody's name.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "He has been working here since 2019 and still doesn't know anybody's name.",
+        "explanation": "С «since 2019» нужно время Present Perfect Continuous (has been working), а не Present Continuous. Кроме того, в английском недопустимо двойное отрицание: после «doesn't» следует использовать «anybody's», а не «nobody's»."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "This cheese smells awful, but it tastes surprisingly mild.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: после глаголов восприятия smell и taste правильно использованы прилагательные (awful, mild), а не наречия."
+      }
+    }
+  ]
+}

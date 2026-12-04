@@ -1,0 +1,370 @@
+{
+  "language": "fr",
+  "operation": "check_grammar",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:23:48+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "Je suis allé chez le médecin parce que j'avais mal à la tête depuis trois jours.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: passé composé «je suis allé» для завершённого действия и imparfait «j'avais mal» с «depuis» для состояния, длившегося к тому моменту, употреблены верно."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Elle est beaucoup intelligente et travaille dans une grande entreprise.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle est très intelligente et travaille dans une grande entreprise.",
+        "explanation": "Перед прилагательным во французском используется «très», а не «beaucoup»: «beaucoup» употребляется с глаголами и существительными (beaucoup de)."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Le gouvernement a annoncé une réforme des retraites qui suscite de vives critiques.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: согласование времён, артикли и форма «de vives critiques» (de перед прилагательным во множественном числе) употреблены верно."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "J'ai acheté un magazine au kiosque de la gare avant de monter dans le train.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: верно употреблены passé composé, слитный артикль «au» и конструкция «avant de + инфинитив»."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Nous sommes arrivés à Paris dans la matin et nous avons tout de suite visité le Louvre.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Nous sommes arrivés à Paris dans la matinée et nous avons tout de suite visité le Louvre.",
+        "explanation": "Слово «matin» мужского рода, и выражение «dans la matin» невозможно. Правильно говорить «dans la matinée» или просто «le matin»."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Bien qu'il est fatigué, il continue à s'entraîner pour le marathon.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Bien qu'il soit fatigué, il continue à s'entraîner pour le marathon.",
+        "explanation": "После союза «bien que» во французском языке требуется сослагательное наклонение (subjonctif), поэтому вместо «est» нужно «soit»."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "avoir le cafard",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: «avoir le cafard» — устойчивый разговорный оборот, означающий «хандрить, быть в тоске»."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "faire attention sur les détails",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "faire attention aux détails",
+        "explanation": "Выражение «faire attention» требует предлога «à», а не «sur»: à + les = aux, поэтому правильно «faire attention aux détails»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Les enfants se sont lavé les mains avant de passer à table.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: причастие «lavé» не согласуется, так как прямое дополнение «les mains» стоит после глагола, а «se» здесь косвенное дополнение."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Je vais au France cet été pour rendre visite à ma grand-mère.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je vais en France cet été pour rendre visite à ma grand-mère.",
+        "explanation": "Перед названиями стран женского рода (la France) используется предлог «en», а не «au»: «en France». «Au» употребляется только со странами мужского рода, например «au Canada»."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Ce plat manque du sel, tu ne trouves pas ?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Ce plat manque de sel, tu ne trouves pas ?",
+        "explanation": "После глагола «manquer de» в значении «не хватать чего-либо» существительное употребляется без артикля: «manquer de sel», а не «du sel»."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "Je ne sais pas qu'est-ce qu'il veut dire par là.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je ne sais pas ce qu'il veut dire par là.",
+        "explanation": "В косвенном вопросе нельзя использовать «qu'est-ce que» — оно заменяется на «ce que». Правильно: «Je ne sais pas ce qu'il veut dire»."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "T'inquiète, je gère, on va pas se prendre la tête pour si peu.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильно и звучит естественно для разговорного французского. «T'inquiète» (вместо «ne t'inquiète pas») и пропуск «ne» в «on va pas» — норма устной речи, но в официальном тексте так не пишут."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "L'équipe a remporté le match grâce à un but marqué à la dernière minute.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: согласование времён, артикли и причастие «marqué» употреблены верно."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Quand j'étais petit, je suis allé à l'école à pied tous les jours.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Quand j'étais petit, j'allais à l'école à pied tous les jours.",
+        "explanation": "Для повторяющегося, привычного действия в прошлом (tous les jours) нужен imparfait, а не passé composé: «j'allais» вместо «je suis allé»."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "L'avocat que j'ai mis dans la salade n'était pas assez mûr.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: причастие «mis» согласовано с предшествующим прямым дополнением мужского рода «l'avocat», а прилагательное «mûr» стоит в правильной форме."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "Elle a rencontré avec ses amis au café après le travail.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle a rencontré ses amis au café après le travail.",
+        "explanation": "Глагол «rencontrer» переходный и требует прямого дополнения без предлога: «rencontrer quelqu'un». Предлог «avec» здесь лишний — это калька с русского «встретиться с»."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Les données que nous avons analysé montrent une hausse nette des températures.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Les données que nous avons analysées montrent une hausse nette des températures.",
+        "explanation": "Причастие прошедшего времени с avoir согласуется с прямым дополнением, стоящим перед глаголом: «que» заменяет «les données» (ж. р., мн. ч.), поэтому нужно «analysées»."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "une problème grave",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "un problème grave",
+        "explanation": "Слово «problème» во французском языке мужского рода, поэтому нужен артикль «un», а не «une»."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Je lui ai demandé si elle pouvait me prêter sa voiture ce week-end.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: в косвенном вопросе после «si» правильно использован imparfait («pouvait») при главном глаголе в passé composé, местоимения стоят на своих местах."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "Mon père est un ingénieur et il travaille sur une usine.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Mon père est ingénieur et il travaille dans une usine.",
+        "explanation": "Во французском перед названием профессии после «être» артикль не ставится: «est ingénieur». Кроме того, «на заводе» передаётся предлогом «dans» (dans une usine), а не «sur»."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "Le chercheur a mis au point un vaccin dont l'efficacité reste à prouver.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: «dont» правильно заменяет дополнение с предлогом «de» (l'efficacité du vaccin), а оборот «reste à prouver» употреблён корректно."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Elle s'est rendu compte de son erreur trop tard.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: в выражении «se rendre compte» причастие «rendu» не согласуется с подлежащим, так как прямым дополнением является «compte», а «se» — косвенное дополнение."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "se mettre le doigt dans l'œil",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: это устойчивый французский фразеологизм, означающий «грубо ошибаться, заблуждаться»."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Après avoir fini ses études, elle s'est installée au Canada.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «après» стоит инфинитив прошедшего времени «avoir fini», причастие «installée» согласовано с подлежащим «elle», а перед «Canada» (мужской род) верно употреблено «au»."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Je vous saurais gré de bien vouloir me transmettre le dossier avant vendredi.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: выражение «savoir gré» употреблено верно (именно «saurais», а не «serais»), стиль формальный и естественный."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Elle joue du tennis tous les samedis avec ses collègues.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle joue au tennis tous les samedis avec ses collègues.",
+        "explanation": "С видами спорта и играми употребляется «jouer à» (jouer au tennis), а «jouer de» используется только с музыкальными инструментами."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "poser un lapin à quelqu'un",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: «poser un lapin à quelqu'un» — устойчивый разговорный оборот, означающий «не прийти на встречу, продинамить кого-то»."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Depuis qu'il a perdu son travail, il a beaucoup des soucis et il dort mal.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Depuis qu'il a perdu son travail, il a beaucoup de soucis et il dort mal.",
+        "explanation": "После слов, обозначающих количество (beaucoup, peu, trop), употребляется предлог «de» без артикля: «beaucoup de soucis», а не «beaucoup des soucis»."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "Bien que le gouvernement ait annoncé de nouvelles mesures, les prix continuent d'augmenter.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «bien que» употреблён subjonctif passé («ait annoncé»), а «continuent d'augmenter» согласовано с подлежащим «les prix»."
+      }
+    }
+  ]
+}

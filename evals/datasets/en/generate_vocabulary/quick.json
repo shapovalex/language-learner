@@ -1,0 +1,213 @@
+{
+  "language": "en",
+  "operation": "generate_vocabulary",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:14:54+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "accurate",
+        "context": "The weather forecast turned out to be surprisingly accurate."
+      },
+      "golden": {
+        "russian": "точный",
+        "russianAlternatives": [
+          "верный",
+          "правильный",
+          "достоверный"
+        ],
+        "hint": "correct and free from mistakes; matching the facts exactly",
+        "partOfSpeech": "adjective",
+        "grammar": "accurate + noun; be accurate (in/about something); comparative: more accurate; opposite: inaccurate",
+        "example": "The weather forecast turned out to be surprisingly accurate.",
+        "exampleRussian": "Прогноз погоды оказался на удивление точным."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "put up with",
+        "context": ""
+      },
+      "golden": {
+        "russian": "мириться с",
+        "russianAlternatives": [
+          "терпеть",
+          "сносить",
+          "выносить"
+        ],
+        "hint": "to tolerate something unpleasant without complaining",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "put up with + noun / -ing form; inseparable; put – put – put",
+        "example": "I don't know how she manages to put up with his constant complaining.",
+        "exampleRussian": "Не знаю, как ей удаётся мириться с его постоянными жалобами."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "draft",
+        "context": "There's a cold draft coming from under the door."
+      },
+      "golden": {
+        "russian": "сквозняк",
+        "russianAlternatives": [
+          "поток воздуха",
+          "тяга"
+        ],
+        "hint": "A current of cold air moving through a room",
+        "partOfSpeech": "noun",
+        "grammar": "countable; a draft from / under / through sth; AmE spelling (BrE: draught)",
+        "example": "Close the window, please, there's a draft in here.",
+        "exampleRussian": "Закрой окно, пожалуйста, здесь сквозняк."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "bite the bullet",
+        "context": "Said by a colleague who finally decided to book a dentist appointment."
+      },
+      "golden": {
+        "russian": "собраться с духом",
+        "russianAlternatives": [
+          "решиться",
+          "стиснуть зубы",
+          "пересилить себя"
+        ],
+        "hint": "To finally force yourself to do something unpleasant that you have been putting off",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "bite the bullet and + verb; irregular verb: bite – bit – bitten",
+        "example": "I decided to bite the bullet and book a dentist appointment.",
+        "exampleRussian": "Я решил собраться с духом и записаться к стоматологу."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "serendipity",
+        "context": ""
+      },
+      "golden": {
+        "russian": "счастливая случайность",
+        "russianAlternatives": [
+          "счастливое совпадение",
+          "серендипность",
+          "удачное стечение обстоятельств"
+        ],
+        "hint": "Finding something good by chance when you weren't looking for it",
+        "partOfSpeech": "noun",
+        "grammar": "uncountable; often used in 'by serendipity' or 'pure serendipity'",
+        "example": "It was pure serendipity that we met in that tiny bookshop.",
+        "exampleRussian": "То, что мы встретились в том крошечном книжном магазине, было чистой счастливой случайностью."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "knackered",
+        "context": "My flatmate in Manchester said this after coming home from a double shift."
+      },
+      "golden": {
+        "russian": "вымотанный",
+        "russianAlternatives": [
+          "измотанный",
+          "очень уставший",
+          "без сил",
+          "выжатый как лимон",
+          "обессиленный"
+        ],
+        "hint": "British slang: how you feel when you have no energy left after a long, hard day",
+        "partOfSpeech": "adjective",
+        "grammar": "informal, British; used after be/feel/look: be knackered; intensified with 'absolutely' or 'completely' rather than 'very'",
+        "example": "I'm absolutely knackered after that double shift, so I'm going straight to bed.",
+        "exampleRussian": "Я совершенно вымотан после этой двойной смены, так что сразу иду спать."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "simmer",
+        "context": "From a recipe: \"Reduce the heat and let the sauce simmer for 20 minutes.\""
+      },
+      "golden": {
+        "russian": "томиться на медленном огне",
+        "russianAlternatives": [
+          "кипеть на медленном огне",
+          "слабо кипеть",
+          "томиться",
+          "вариться на слабом огне",
+          "тушиться"
+        ],
+        "hint": "to cook gently just below the boiling point",
+        "partOfSpeech": "verb",
+        "grammar": "simmer (for + time); let/leave sth simmer; simmer sth (transitive); regular: simmered, simmering",
+        "example": "Reduce the heat and let the sauce simmer for 20 minutes.",
+        "exampleRussian": "Убавьте огонь и дайте соусу потомиться на медленном огне 20 минут."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "hereby",
+        "context": "From an employment contract: \"The Employee hereby agrees to the terms set out below.\""
+      },
+      "golden": {
+        "russian": "настоящим",
+        "russianAlternatives": [
+          "сим",
+          "тем самым",
+          "этим документом"
+        ],
+        "hint": "A formal adverb found in contracts and official statements: \"by means of this document or declaration\".",
+        "partOfSpeech": "adverb",
+        "grammar": "Formal/legal; placed before the main verb: subject + hereby + verb (I hereby declare / The Employee hereby agrees to...)",
+        "example": "I hereby confirm that the information provided above is true and correct.",
+        "exampleRussian": "Настоящим подтверждаю, что указанная выше информация является достоверной и точной."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "underdog",
+        "context": ""
+      },
+      "golden": {
+        "russian": "аутсайдер",
+        "russianAlternatives": [
+          "андердог",
+          "слабая сторона",
+          "заведомо слабый соперник"
+        ],
+        "hint": "The competitor nobody expects to win",
+        "partOfSpeech": "noun",
+        "grammar": "countable; often with 'the': the underdog; root for / support the underdog",
+        "example": "Everyone was cheering for the underdog in the final match.",
+        "exampleRussian": "Все болели за аутсайдера в финальном матче."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "pitch",
+        "context": "The founders had five minutes to pitch their idea to investors."
+      },
+      "golden": {
+        "russian": "презентовать",
+        "russianAlternatives": [
+          "представлять",
+          "питчить",
+          "предлагать"
+        ],
+        "hint": "to present an idea persuasively in order to win support or funding",
+        "partOfSpeech": "verb",
+        "grammar": "pitch sth to sb; regular verb: pitch – pitched – pitched",
+        "example": "She pitched her startup to a room full of investors.",
+        "exampleRussian": "Она презентовала свой стартап полному залу инвесторов."
+      }
+    }
+  ]
+}

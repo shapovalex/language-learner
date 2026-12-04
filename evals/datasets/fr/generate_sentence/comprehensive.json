@@ -1,0 +1,1677 @@
+{
+  "language": "fr",
+  "operation": "generate_sentence",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:30:52+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "Il pleut des cordes depuis ce matin.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "С утра льёт как из ведра.",
+        "russianAlternatives": [
+          "С самого утра льёт как из ведра.",
+          "С утра идёт проливной дождь.",
+          "С утра идёт сильный дождь."
+        ],
+        "hint": "Expression imagée : une très forte pluie qui dure depuis le début de la journée.",
+        "note": "«Pleuvoir des cordes» — идиома, буквально «дождь идёт верёвками». После «depuis» используется настоящее время (présent), так как действие началось в прошлом и всё ещё продолжается."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Je n'ai pas fermé l'œil de la nuit.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я не сомкнул глаз всю ночь.",
+        "russianAlternatives": [
+          "Я всю ночь не сомкнул глаз.",
+          "Я не спал всю ночь.",
+          "Я за всю ночь глаз не сомкнул."
+        ],
+        "hint": "Ce qu'on dit le matin quand on n'a pas dormi du tout.",
+        "note": "«Ne pas fermer l'œil» — идиома, «не сомкнуть глаз»; l'œil всегда в единственном числе. «De la nuit» при отрицании значит «за всю ночь» (ср. «de toute la journée»)."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Le médecin m'a prescrit des antibiotiques pour une semaine.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Врач прописал мне антибиотики на неделю.",
+        "russianAlternatives": [
+          "Доктор выписал мне антибиотики на неделю.",
+          "Врач назначил мне антибиотики на неделю."
+        ],
+        "hint": "Après la consultation : ce que le docteur a noté sur l'ordonnance.",
+        "note": "prescrire qqch à qqn — passé composé с avoir (a prescrit); косвенное местоимение me → m' перед гласной. «Pour une semaine» обозначает запланированный срок — «на неделю»."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Passe-moi un coup de fil dès que tu arrives.",
+        "context": "Texto d'une mère à son fils qui part en voyage"
+      },
+      "golden": {
+        "russian": "Позвони мне, как только приедешь.",
+        "russianAlternatives": [
+          "Набери меня как только приедешь",
+          "Позвони мне сразу как доберёшься",
+          "Звякни мне как только приедешь"
+        ],
+        "hint": "Une mère demande à son fils de l'appeler à son arrivée (registre familier).",
+        "note": "«Passer un coup de fil» — разговорный синоним «téléphoner / appeler». После «dès que» о будущем в строгой норме ставят futur (dès que tu arriveras), но в разговорной речи и в сообщениях обычно употребляют présent."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Cette blouse en soie te va à ravir.",
+        "context": "Dans une cabine d'essayage, une amie donne son avis"
+      },
+      "golden": {
+        "russian": "Эта шёлковая блузка тебе очень идёт.",
+        "russianAlternatives": [
+          "Эта шёлковая блузка тебе потрясающе идёт.",
+          "Эта блузка из шёлка тебе очень к лицу.",
+          "Эта шёлковая блузка восхитительно на тебе смотрится."
+        ],
+        "hint": "Compliment d'une amie sur un vêtement qu'on essaie en magasin.",
+        "note": "«Aller à ravir (à qqn)» — устойчивое выражение: «очень идти, быть к лицу». Материал вводится предлогом «en»: en soie — «из шёлка, шёлковый»."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "On se fait une bouffe samedi ?",
+        "context": "Message WhatsApp dans un groupe d'amis"
+      },
+      "golden": {
+        "russian": "Соберёмся поесть в субботу?",
+        "russianAlternatives": [
+          "Поедим вместе в субботу?",
+          "Устроим ужин в субботу?",
+          "Сходим куда-нибудь поесть в субботу?"
+        ],
+        "hint": "Proposition familière entre amis de partager un repas ce week-end",
+        "note": "«Se faire une bouffe» — разговорное выражение: собраться вместе поесть (дома или в ресторане). «La bouffe» — фамильярное слово для «еда», а «on» здесь значит «nous»."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "L'inflation a atteint son plus haut niveau depuis dix ans.",
+        "context": "Article de la rubrique économie d'un quotidien"
+      },
+      "golden": {
+        "russian": "Инфляция достигла самого высокого уровня за десять лет.",
+        "russianAlternatives": [
+          "Инфляция достигла максимума за десять лет.",
+          "Инфляция достигла наивысшего уровня за последние десять лет.",
+          "Инфляция вышла на самый высокий уровень за десять лет."
+        ],
+        "hint": "Hausse des prix : un record sur une décennie.",
+        "note": "« Depuis dix ans » = «за (последние) десять лет»: depuis указывает на период, длящийся до настоящего момента. Превосходная степень с притяжательным: son plus haut niveau (без артикля le). Atteindre — переходный глагол, без предлога: atteindre un niveau."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "Les abeilles jouent un rôle essentiel dans la pollinisation des cultures.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Пчёлы играют важнейшую роль в опылении сельскохозяйственных культур.",
+        "russianAlternatives": [
+          "Пчёлы играют существенную роль в опылении культур.",
+          "Пчёлы играют ключевую роль в опылении посевов."
+        ],
+        "hint": "Une phrase sur les insectes qui font du miel et leur importance pour l'agriculture.",
+        "note": "«Jouer un rôle dans» — устойчивое сочетание «играть роль в». Слово «cultures» во множественном числе здесь означает сельскохозяйственные культуры, посевы, а не культуру в смысле искусства."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Je suis tombé sur un vieil ami à la gare.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я случайно встретил старого друга на вокзале.",
+        "russianAlternatives": [
+          "Я наткнулся на старого друга на вокзале.",
+          "Я столкнулся со старым другом на вокзале."
+        ],
+        "hint": "Une rencontre inattendue avant de prendre le train.",
+        "note": "«Tomber sur quelqu'un» — случайно встретить кого-то; в passé composé спрягается с être. Перед гласной или немой h «vieux» принимает форму «vieil»: un vieil ami."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Elle a le cœur sur la main.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она очень щедрая.",
+        "russianAlternatives": [
+          "У неё широкая душа.",
+          "Она очень великодушная.",
+          "Она щедрый человек.",
+          "У неё щедрая душа."
+        ],
+        "hint": "Expression idiomatique : se dit d'une personne très généreuse.",
+        "note": "Идиома «avoir le cœur sur la main» значит «быть очень щедрым». Дословно: «иметь сердце на ладони». Не путать с русским «положа руку на сердце» (то есть «честно»)."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Pourriez-vous me communiquer vos disponibilités pour un entretien ?",
+        "context": "Courriel d'une recruteuse à un candidat"
+      },
+      "golden": {
+        "russian": "Не могли бы вы сообщить мне, когда вам удобно пройти собеседование?",
+        "russianAlternatives": [
+          "Не могли бы вы сообщить мне удобное для вас время собеседования?",
+          "Могли бы вы сообщить мне когда вы свободны для собеседования?"
+        ],
+        "hint": "Formule polie d'un recruteur pour demander quand le candidat est libre pour le rencontrer.",
+        "note": "«Pourriez-vous» — это conditionnel с инверсией, вежливая формула просьбы в деловой переписке. «Disponibilités» во множественном числе означает «свободное время, удобные даты». «Entretien» здесь значит «собеседование» (entretien d'embauche)."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "L'arbitre a sifflé un penalty à la quatre-vingt-dixième minute.",
+        "context": "Commentaire en direct d'un match de football à la radio"
+      },
+      "golden": {
+        "russian": "Судья назначил пенальти на девяностой минуте.",
+        "russianAlternatives": [
+          "Арбитр назначил пенальти на девяностой минуте.",
+          "Судья свистнул пенальти на девяностой минуте."
+        ],
+        "hint": "Décision de l'homme au sifflet en toute fin de match de football.",
+        "note": "«Siffler un penalty» — буквально «свистнуть пенальти», то есть назначить его. Минута матча вводится предлогом à с порядковым числительным: à la quatre-vingt-dixième minute (на 90-й минуте)."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "J'ai raté ma correspondance à cause du retard.",
+        "context": "À l'aéroport, un passager s'adresse au comptoir de la compagnie"
+      },
+      "golden": {
+        "russian": "Я опоздал на пересадку из-за задержки рейса.",
+        "russianAlternatives": [
+          "Я пропустил пересадку из-за задержки.",
+          "Я не успел на стыковочный рейс из-за задержки.",
+          "Я опоздал на стыковочный рейс из-за опоздания."
+        ],
+        "hint": "Ce qu'on explique au comptoir quand le premier vol est arrivé trop tard pour prendre le suivant.",
+        "note": "«Rater» — разговорный синоним «manquer» (опоздать, пропустить). «Correspondance» здесь — пересадка, стыковочный рейс. «À cause de» вводит негативную причину (в отличие от «grâce à» — благодаря); de + le = du."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "Ça ne me fait ni chaud ni froid.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мне от этого ни жарко ни холодно.",
+        "russianAlternatives": [
+          "Мне всё равно.",
+          "Мне это безразлично.",
+          "Меня это не волнует.",
+          "Мне от этого ни тепло ни холодно."
+        ],
+        "hint": "Expression idiomatique pour dire qu'une chose nous laisse totalement indifférent.",
+        "note": "Конструкция «ne… ni… ni» употребляется без «pas». Идиома почти дословно совпадает с русской «ни жарко ни холодно»; глагол faire здесь значит «вызывать ощущение» (ça me fait chaud / froid)."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Il a pris la grosse tête depuis sa promotion.",
+        "context": "Deux collègues discutent à la machine à café"
+      },
+      "golden": {
+        "russian": "После повышения он зазнался.",
+        "russianAlternatives": [
+          "Он зазнался с тех пор как его повысили.",
+          "После повышения у него началась звёздная болезнь.",
+          "После повышения он возгордился.",
+          "После повышения он задрал нос."
+        ],
+        "hint": "Se dit d'un collègue devenu prétentieux après un succès professionnel.",
+        "note": "«Prendre la grosse tête» — разговорная идиома: зазнаться, возомнить о себе (буквально «взять большую голову»). Вариант: «avoir la grosse tête» — быть зазнавшимся. «Depuis» + существительное указывает на момент, с которого началось состояние."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "La pièce se joue à guichets fermés depuis un mois.",
+        "context": "Critique de théâtre dans un hebdomadaire culturel"
+      },
+      "golden": {
+        "russian": "Спектакль уже месяц идёт с аншлагом.",
+        "russianAlternatives": [
+          "Пьеса уже месяц идёт с аншлагом.",
+          "Спектакль уже месяц идёт при полном зале.",
+          "Уже месяц все билеты на спектакль распроданы."
+        ],
+        "hint": "Un succès au théâtre : plus aucun billet à vendre, et cela dure depuis quatre semaines.",
+        "note": "«À guichets fermés» — устойчивое выражение (букв. «при закрытых кассах»): все билеты проданы, аншлаг. «Depuis» + présent обозначает действие, которое началось в прошлом и продолжается до сих пор; по-русски — «уже месяц»."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "Je kiffe trop cette chanson !",
+        "context": "Commentaire sous un clip sur YouTube"
+      },
+      "golden": {
+        "russian": "Я тащусь от этой песни!",
+        "russianAlternatives": [
+          "Обожаю эту песню!",
+          "Мне безумно нравится эта песня!",
+          "Кайфую от этой песни!"
+        ],
+        "hint": "Façon familière et jeune de dire qu'on adore un morceau de musique.",
+        "note": "«Kiffer» — молодёжный сленг (от арабского «kif»), означает «обожать, кайфовать». «Trop» в разговорной речи значит «очень, безумно», а не «слишком»."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "L'ascenseur est en panne, il faut prendre l'escalier.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Лифт не работает, нужно идти по лестнице.",
+        "russianAlternatives": [
+          "Лифт сломан — придётся идти по лестнице",
+          "Лифт сломался — надо подниматься по лестнице"
+        ],
+        "hint": "On le dit dans un immeuble quand l'appareil qui monte aux étages ne marche plus.",
+        "note": "«Être en panne» — не работать, быть сломанным (о технике). «Il faut» + инфинитив — безличная конструкция «нужно». «Prendre l'escalier» — буквально «взять лестницу», то есть пойти по лестнице."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Le tribunal a condamné l'entreprise à verser une amende de deux millions d'euros.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Суд приговорил компанию к выплате штрафа в размере двух миллионов евро.",
+        "russianAlternatives": [
+          "Суд обязал компанию выплатить штраф в два миллиона евро.",
+          "Суд присудил компании штраф в размере двух миллионов евро."
+        ],
+        "hint": "Décision de justice : une sanction financière contre une société.",
+        "note": "Конструкция «condamner qqn à + infinitif / nom» — приговорить кого-либо к чему-либо. «Million» — существительное, поэтому после него нужен предлог «de»: deux millions d'euros (но: deux mille euros)."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Quel est le plat du jour ?",
+        "context": "Au restaurant, un client interroge le serveur"
+      },
+      "golden": {
+        "russian": "Какое сегодня блюдо дня?",
+        "russianAlternatives": [
+          "Какое блюдо дня?",
+          "Какое у вас блюдо дня?",
+          "Что сегодня в качестве блюда дня?"
+        ],
+        "hint": "Question posée au serveur pour connaître la spécialité proposée aujourd'hui.",
+        "note": "Quel согласуется в роде и числе с существительным plat (м. р., ед. ч.). «Plat du jour» — устойчивое выражение: блюдо, которое ресторан предлагает именно сегодня, обычно по выгодной цене."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "Elle m'a envoyé promener quand je lui ai demandé de l'aide.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она послала меня куда подальше, когда я попросил её о помощи.",
+        "russianAlternatives": [
+          "Она отшила меня в ответ на просьбу о помощи",
+          "Она послала меня подальше в ответ на мою просьбу о помощи"
+        ],
+        "hint": "Expression familière : refuser sèchement d'aider quelqu'un, le rembarrer.",
+        "note": "«Envoyer promener qqn» — разговорная идиома: резко отказать, отшить (буквально «отправить гулять»). Синонимы: envoyer balader, envoyer paître."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "Il travaille dans un cabinet d'avocats à Bruxelles.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он работает в адвокатской конторе в Брюсселе.",
+        "russianAlternatives": [
+          "Он работает в юридической фирме в Брюсселе.",
+          "Он работает в адвокатском бюро в Брюсселе."
+        ],
+        "hint": "On parle du lieu de travail d'un juriste dans la capitale belge.",
+        "note": "«Cabinet» здесь не комната, а контора или фирма (cabinet d'avocats, cabinet médical). Перед названиями городов используется предлог à: à Bruxelles. В слове Bruxelles буква x произносится как [s]."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Je suis crevé, je vais me coucher.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я вымотался, пойду спать.",
+        "russianAlternatives": [
+          "Я без сил — пойду спать.",
+          "Я устал как собака и иду спать.",
+          "Я смертельно устал и пойду лягу."
+        ],
+        "hint": "Ce qu'on dit le soir, en langage familier, quand on est épuisé et qu'on veut aller au lit.",
+        "note": "«Crevé» — разговорное слово, означает «очень уставший» (буквально «лопнувший»); женский род — «crevée». Конструкция «aller + инфинитив» (je vais me coucher) — ближайшее будущее (futur proche)."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Il faut battre le fer tant qu'il est chaud.",
+        "context": "Réunion commerciale après la signature d'un premier contrat"
+      },
+      "golden": {
+        "russian": "Куй железо, пока горячо.",
+        "russianAlternatives": [
+          "Нужно пользоваться моментом",
+          "Нельзя упускать момент",
+          "Надо действовать не откладывая"
+        ],
+        "hint": "Proverbe : il faut profiter d'une occasion favorable sans attendre.",
+        "note": "Пословица. «Il faut + инфинитив» — безличная конструкция со значением «нужно, надо». «Tant que» значит «пока, до тех пор пока», после него идёт индикатив (il est chaud)."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Ma sœur attend un heureux événement pour le printemps.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя сестра ждёт ребёнка к весне.",
+        "russianAlternatives": [
+          "Моя сестра ждёт прибавления к весне.",
+          "Моя сестра ждёт малыша весной.",
+          "Моя сестра должна родить весной."
+        ],
+        "hint": "Une naissance est prévue dans la famille.",
+        "note": "«Attendre un heureux événement» — устойчивый эвфемизм: ждать ребёнка, быть беременной. «Pour le printemps» указывает на ожидаемый срок (к весне)."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Elle effectue un stage de six mois dans un cabinet d'architectes.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она проходит шестимесячную стажировку в архитектурном бюро.",
+        "russianAlternatives": [
+          "Она проходит полугодовую стажировку в архитектурном бюро.",
+          "Она стажируется шесть месяцев в архитектурном бюро.",
+          "Она проходит шестимесячную практику в архитектурной фирме."
+        ],
+        "hint": "Une jeune femme acquiert une expérience professionnelle pendant un semestre chez des architectes.",
+        "note": "«Effectuer un stage» — более формальный вариант «faire un stage» (проходить стажировку). Длительность вводится предлогом de: un stage de six mois. «Cabinet» здесь — бюро, фирма (cabinet d'avocats, cabinet médical), а не «кабинет»."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Il m'a raconté une anecdote amusante sur son voyage au Pérou.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он рассказал мне забавную историю о своей поездке в Перу.",
+        "russianAlternatives": [
+          "Он рассказал мне забавный случай из своей поездки в Перу.",
+          "Он рассказал мне смешную историю о своём путешествии в Перу.",
+          "Он рассказал мне забавный анекдот о своём путешествии в Перу."
+        ],
+        "hint": "Quelqu'un partage un souvenir drôle d'un séjour en Amérique du Sud.",
+        "note": "«Raconter» употребляется, когда рассказывают историю (в отличие от «dire»). Перед странами мужского рода ставится «au»: au Pérou. Французское «anecdote» — это забавный случай из жизни, а не анекдот-шутка (тот называется «blague»)."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Le conducteur du bus a freiné brusquement pour éviter un cycliste.",
+        "context": "Fait divers dans un journal régional"
+      },
+      "golden": {
+        "russian": "Водитель автобуса резко затормозил, чтобы не сбить велосипедиста.",
+        "russianAlternatives": [
+          "Водитель автобуса резко затормозил во избежание столкновения с велосипедистом",
+          "Водитель автобуса резко затормозил во избежание наезда на велосипедиста"
+        ],
+        "hint": "Fait divers : un chauffeur réagit soudainement pour ne pas heurter un vélo.",
+        "note": "«Pour + infinitif» выражает цель, когда подлежащее в обеих частях одно и то же. «Conducteur» — ложный друг переводчика: это водитель, а не кондуктор (кондуктор — «contrôleur»)."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Quel parfum tu veux, vanille ou pistache ?",
+        "context": "Chez le glacier, en vacances à Nice"
+      },
+      "golden": {
+        "russian": "Какой вкус ты хочешь: ванильный или фисташковый?",
+        "russianAlternatives": [
+          "Какой вкус хочешь: ваниль или фисташка?",
+          "Тебе какое мороженое: ванильное или фисташковое?",
+          "Ты какое будешь: ванильное или фисташковое?"
+        ],
+        "hint": "Question qu'on pose devant le comptoir à glaces pour faire choisir entre deux goûts.",
+        "note": "Слово «parfum» здесь означает вкус мороженого, а не духи. Вопрос построен разговорно, без инверсии: в более формальной речи сказали бы «Quel parfum veux-tu ?»."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "Il eût été préférable de nous en avertir plus tôt.",
+        "context": "Lettre de réclamation très formelle"
+      },
+      "golden": {
+        "russian": "Было бы предпочтительнее предупредить нас об этом раньше.",
+        "russianAlternatives": [
+          "Лучше было бы предупредить нас об этом раньше.",
+          "Было бы желательно уведомить нас об этом заранее."
+        ],
+        "hint": "Reproche poli dans une lettre de réclamation : on regrette de ne pas avoir été informé à temps.",
+        "note": "«Eût été» — conditionnel passé 2e forme (по форме совпадает с subjonctif plus-que-parfait), книжный эквивалент «aurait été»; встречается в очень официальном письменном стиле. «En» заменяет «de cela» (avertir qqn de qqch)."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "Mon téléphone n'a plus de batterie, je peux emprunter ton chargeur ?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "У меня сел телефон, можно одолжить твою зарядку?",
+        "russianAlternatives": [
+          "Мой телефон разрядился можно взять твою зарядку?",
+          "У меня разрядился телефон могу я одолжить твоё зарядное устройство?",
+          "У моего телефона села батарея можно я возьму твою зарядку?"
+        ],
+        "hint": "Une demande polie à un ami quand ton portable est déchargé.",
+        "note": "«ne... plus de» + существительное без артикля означает «больше нет»: n'a plus de batterie. Глагол emprunter — «брать взаймы» (у кого-то: emprunter à qqn), не путать с prêter — «давать взаймы». Вопрос задан интонацией, без инверсии — это разговорный стиль."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "Il joue de la batterie dans un groupe de rock depuis le lycée.",
+        "context": "Conversation sur les loisirs d'un ami"
+      },
+      "golden": {
+        "russian": "Он играет на ударных в рок-группе со старших классов.",
+        "russianAlternatives": [
+          "Он играет на барабанах в рок-группе со школы.",
+          "Он играет на ударных в рок-группе с лицея.",
+          "Он со школы играет на барабанах в рок-группе."
+        ],
+        "hint": "On parle d'un ami musicien : son instrument à percussion et depuis quand il en joue.",
+        "note": "Jouer de + музыкальный инструмент (jouer de la batterie), но jouer à + игра или спорт (jouer au foot). Depuis + настоящее время обозначает действие, которое началось в прошлом и продолжается до сих пор; по-русски — «играет со школы»."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "Il pleut des cordes, prends ton parapluie.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Льёт как из ведра, возьми зонт.",
+        "russianAlternatives": [
+          "Дождь льёт как из ведра — возьми зонтик",
+          "Идёт проливной дождь — возьми свой зонт",
+          "Льёт как из ведра — захвати зонтик"
+        ],
+        "hint": "Expression idiomatique pour dire qu'il pleut très fort, suivie d'un conseil à l'impératif.",
+        "note": "«Pleuvoir des cordes» — идиома, дословно «дождь идёт верёвками», то есть «льёт как из ведра». «Prends» — повелительное наклонение глагола prendre во 2-м лице ед. числа (tu)."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "Nous accusons réception de votre courrier du 3 mars.",
+        "context": "Lettre d'une administration"
+      },
+      "golden": {
+        "russian": "Подтверждаем получение Вашего письма от 3 марта.",
+        "russianAlternatives": [
+          "Мы подтверждаем получение вашего письма от 3 марта.",
+          "Настоящим подтверждаем получение Вашего письма от 3 марта.",
+          "Мы получили ваше письмо от 3 марта."
+        ],
+        "hint": "Formule administrative pour confirmer qu'une lettre est bien arrivée.",
+        "note": "«Accuser réception de qqch» — устойчивая формула официальной переписки: «подтвердить получение». Здесь accuser не значит «обвинять», а перед réception нет артикля. «Courrier du 3 mars» — «письмо от 3 марта»: дата вводится через du."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "T'inquiète, je gère.",
+        "context": "SMS d'un ami avant une soirée"
+      },
+      "golden": {
+        "russian": "Не переживай, я всё улажу.",
+        "russianAlternatives": [
+          "Не парься — я разберусь.",
+          "Не волнуйся — я справлюсь.",
+          "Спокойно — у меня всё под контролем."
+        ],
+        "hint": "Réponse familière pour rassurer un ami : on s'occupe de tout.",
+        "note": "«T'inquiète» — разговорное сокращение от «ne t'inquiète pas»: отрицание полностью опущено, но смысл остаётся отрицательным. «Je gère» (от gérer — управлять) в разговорной речи значит «я справлюсь, всё под контролем»."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "Ce médicament n'est délivré que sur ordonnance.",
+        "context": "Affichette dans une pharmacie"
+      },
+      "golden": {
+        "russian": "Это лекарство отпускается только по рецепту.",
+        "russianAlternatives": [
+          "Этот препарат отпускается только по рецепту.",
+          "Это лекарство выдаётся только по рецепту.",
+          "Это лекарство продаётся только по рецепту."
+        ],
+        "hint": "Sans prescription du médecin, le pharmacien ne peut pas vous le donner.",
+        "note": "Конструкция «ne… que» означает «только», это ограничение, а не отрицание. «Délivrer» здесь значит «отпускать, выдавать» (лекарство). Рецепт врача по-французски «ordonnance», а «recette» — это кулинарный рецепт."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "Le taux de chômage a reculé au deuxième trimestre.",
+        "context": "Titre d'un article économique"
+      },
+      "golden": {
+        "russian": "Уровень безработицы снизился во втором квартале.",
+        "russianAlternatives": [
+          "Уровень безработицы упал во втором квартале.",
+          "Безработица сократилась во втором квартале.",
+          "Уровень безработицы уменьшился во втором квартале."
+        ],
+        "hint": "Titre économique : moins de personnes sans emploi entre avril et juin.",
+        "note": "Глагол «reculer» (буквально «отступать») в экономических текстах значит «снижаться». «Trimestre» — это квартал (три месяца), а не триместр; с ним используется предлог «à»: au deuxième trimestre."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "L'eau bout à cent degrés au niveau de la mer.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Вода кипит при ста градусах на уровне моря.",
+        "russianAlternatives": [
+          "На уровне моря вода кипит при ста градусах.",
+          "Вода закипает при ста градусах на уровне моря."
+        ],
+        "hint": "Un fait scientifique sur la température d'ébullition.",
+        "note": "«bout» — форма 3-го лица ед. числа неправильного глагола bouillir (je bous, il bout, nous bouillons). Температура вводится предлогом à: à cent degrés. Настоящее время здесь выражает общеизвестную истину."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "L'ADN contient l'information génétique de chaque être vivant.",
+        "context": "Manuel de biologie du lycée"
+      },
+      "golden": {
+        "russian": "ДНК содержит генетическую информацию каждого живого существа.",
+        "russianAlternatives": [
+          "ДНК содержит генетическую информацию каждого живого организма.",
+          "В ДНК содержится генетическая информация каждого живого существа.",
+          "ДНК несёт генетическую информацию каждого живого существа."
+        ],
+        "hint": "Phrase de biologie : le rôle de la molécule qui porte l'hérédité.",
+        "note": "ADN (acide désoxyribonucléique) соответствует русскому «ДНК»; порядок букв во французской аббревиатуре другой. Слово мужского рода, перед гласной артикль усекается: l'ADN. «Être vivant» здесь существительное («живое существо»), а не глагол; после chaque всегда единственное число."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "Ajoutez une pincée de sel et mélangez délicatement.",
+        "context": "Recette de mousse au chocolat"
+      },
+      "golden": {
+        "russian": "Добавьте щепотку соли и аккуратно перемешайте.",
+        "russianAlternatives": [
+          "Добавьте щепотку соли и осторожно перемешайте.",
+          "Добавьте щепотку соли и бережно перемешайте."
+        ],
+        "hint": "Consigne de recette : on assaisonne légèrement puis on incorpore sans casser la mousse.",
+        "note": "В рецептах используется повелительное наклонение на «vous» (ajoutez, mélangez). «Une pincée de» — щепотка чего-либо: после выражений количества ставится «de» без артикля."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "J'ai paumé mes clés, quelle galère !",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я посеял ключи — вот засада!",
+        "russianAlternatives": [
+          "Я потерял ключи — какая морока!",
+          "Я потерял ключи — вот же засада!",
+          "Я посеял ключи — какой кошмар!"
+        ],
+        "hint": "Registre familier : on a perdu un objet du quotidien et on s'en plaint.",
+        "note": "«Paumer» — разговорный синоним «perdre» (терять). «Quelle galère !» — разговорное восклицание о неприятной, хлопотной ситуации; «galère» буквально значит «галера»."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "Je suis à la bourre, on se rejoint directement au resto ?",
+        "context": "Message vocal d'une collègue"
+      },
+      "golden": {
+        "russian": "Я опаздываю, встретимся сразу в ресторане?",
+        "russianAlternatives": [
+          "Я опаздываю — давай встретимся прямо в ресторане?",
+          "Я не успеваю — увидимся сразу в ресторане?"
+        ],
+        "hint": "Message familier : on est en retard et on propose de se retrouver sur place pour manger.",
+        "note": "«Être à la bourre» — разговорное выражение, то же что «être en retard» (опаздывать). «Resto» — разговорное сокращение от «restaurant». «On» здесь значит «nous» (мы), что типично для устной речи."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "Ça me fend le cœur de le voir dans cet état.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "У меня сердце разрывается, когда я вижу его в таком состоянии.",
+        "russianAlternatives": [
+          "Мне больно видеть его в таком состоянии.",
+          "Сердце разрывается видеть его в таком состоянии.",
+          "У меня сердце кровью обливается при виде его в таком состоянии."
+        ],
+        "hint": "On exprime une grande peine en voyant quelqu'un qui va très mal.",
+        "note": "Идиома «fendre le cœur à qqn» (букв. «раскалывать сердце») = причинять сильную душевную боль. Конструкция: ça me fend le cœur de + инфинитив. Глагол fendre спрягается как vendre: ça fend."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "La réunion a été reportée à jeudi prochain.",
+        "context": "Courriel professionnel"
+      },
+      "golden": {
+        "russian": "Совещание перенесли на следующий четверг.",
+        "russianAlternatives": [
+          "Встреча перенесена на следующий четверг.",
+          "Собрание было перенесено на следующий четверг.",
+          "Совещание перенесено на следующий четверг."
+        ],
+        "hint": "On annonce qu'un rendez-vous de travail aura lieu plus tard que prévu.",
+        "note": "Пассив в passé composé: a été reportée — причастие согласуется с подлежащим женского рода (la réunion). Reporter à + дата = «перенести на»; перед днём недели артикль не нужен: à jeudi prochain."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "Y a-t-il une correspondance pour Marseille ?",
+        "context": "Au guichet d'une gare"
+      },
+      "golden": {
+        "russian": "Есть ли пересадка на Марсель?",
+        "russianAlternatives": [
+          "Есть ли стыковочный поезд до Марселя?",
+          "Есть ли пересадка до Марселя?",
+          "Можно ли доехать с пересадкой до Марселя?"
+        ],
+        "hint": "Question au guichet : on demande s'il faut changer de train pour rejoindre une grande ville du sud.",
+        "note": "«Y a-t-il» — инверсия от «il y a» (формальный вопрос); -t- вставляется для благозвучия. «Correspondance» на транспорте значит «пересадка, стыковочный рейс», а не «переписка»."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "Ma sœur aînée attend un bébé pour le mois de juin.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя старшая сестра ждёт ребёнка в июне.",
+        "russianAlternatives": [
+          "Моя старшая сестра ждёт ребёнка к июню.",
+          "Моя старшая сестра должна родить в июне."
+        ],
+        "hint": "Une naissance est prévue dans la famille au début de l'été.",
+        "note": "«Attendre un bébé» — устойчивое выражение «ждать ребёнка, быть беременной». Предлог «pour» перед датой указывает на ожидаемый срок. «Aîné(e)» — старший по возрасту среди братьев и сестёр (антоним — «cadet / cadette»)."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "Il s'est mis au régime après les fêtes.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он сел на диету после праздников.",
+        "russianAlternatives": [
+          "После праздников он сел на диету.",
+          "Он начал соблюдать диету после праздников."
+        ],
+        "hint": "Ce qu'on décide souvent en janvier, quand on a trop mangé en fin d'année.",
+        "note": "«Se mettre au régime» — устойчивое выражение «сесть на диету»; «se mettre à + существительное» значит «начать что-то». Возвратные глаголы в passé composé спрягаются с être: il s'est mis."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "Arrête de tourner autour du pot et dis-moi ce qui se passe.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Перестань ходить вокруг да около и скажи мне, что происходит.",
+        "russianAlternatives": [
+          "Хватит ходить вокруг да около и говори прямо",
+          "Перестань юлить и расскажи мне всё как есть"
+        ],
+        "hint": "On le dit à quelqu'un qui hésite à aller droit au but.",
+        "note": "«Tourner autour du pot» — идиома: ходить вокруг да около. «Arrêter de» + инфинитив — перестать что-то делать. «Ce qui» используется, потому что это подлежащее при глаголе «se passe»."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "Il passe son bac la semaine prochaine.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он сдаёт выпускные экзамены на следующей неделе.",
+        "russianAlternatives": [
+          "На следующей неделе он сдаёт выпускные экзамены.",
+          "Он сдаёт экзамен на бакалавра на следующей неделе.",
+          "На следующей неделе у него выпускные экзамены в лицее."
+        ],
+        "hint": "Un lycéen face à son examen de fin d'études, dans sept jours.",
+        "note": "«Passer un examen» значит «сдавать экзамен», а не «сдать успешно» (для этого — réussir). «Bac» — разговорное сокращение от baccalauréat, выпускного экзамена во французском лицее. Настоящее время здесь обозначает ближайшее будущее."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "La mousse au chocolat de ma tante est une tuerie.",
+        "context": "Repas de famille"
+      },
+      "golden": {
+        "russian": "Шоколадный мусс моей тёти — просто объедение.",
+        "russianAlternatives": [
+          "Шоколадный мусс моей тёти — это бомба.",
+          "Шоколадный мусс моей тёти — пальчики оближешь.",
+          "Шоколадный мусс моей тёти просто потрясающий."
+        ],
+        "hint": "Compliment familier sur le dessert d'un proche, lors d'un repas de famille.",
+        "note": "«Une tuerie» буквально значит «бойня, резня», но в разговорной речи «c'est une tuerie» — восторженная похвала (чаще всего о еде): «невероятно вкусно». Выражение неформальное."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "Le Conseil constitutionnel a censuré plusieurs articles de la loi.",
+        "context": "Article de presse"
+      },
+      "golden": {
+        "russian": "Конституционный совет отменил несколько статей закона.",
+        "russianAlternatives": [
+          "Конституционный совет признал неконституционными несколько статей закона.",
+          "Конституционный совет отклонил несколько статей закона."
+        ],
+        "hint": "Décision des « Sages » sur un texte voté par le Parlement.",
+        "note": "В юридическом и политическом контексте «censurer» значит «признать неконституционным, отменить», а не «подвергнуть цензуре». Passé composé: a censuré."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "Je ne suis pas dans mon assiette aujourd'hui.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мне сегодня не по себе.",
+        "russianAlternatives": [
+          "Я сегодня неважно себя чувствую.",
+          "Я сегодня сам не свой.",
+          "Я сегодня не в своей тарелке."
+        ],
+        "hint": "On le dit quand on ne se sent pas très bien, sans être vraiment malade.",
+        "note": "Идиома «ne pas être dans son assiette» значит «чувствовать себя неважно» (физически или морально). Слово assiette здесь исторически означает «положение, посадка», а не «тарелка». Русское «не в своей тарелке» — калька с этого выражения, но оно чаще говорит о неловкости, а не о плохом самочувствии."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "L'arbitre a sifflé un penalty après consultation de la vidéo.",
+        "context": "Commentaire d'un match de football"
+      },
+      "golden": {
+        "russian": "Судья назначил пенальти после просмотра видеоповтора.",
+        "russianAlternatives": [
+          "Арбитр назначил пенальти после просмотра видео.",
+          "Судья дал пенальти после видеопросмотра.",
+          "Арбитр свистнул пенальти после обращения к видеоповтору."
+        ],
+        "hint": "Décision arbitrale prise avec l'aide de la VAR, pour une faute dans la surface de réparation.",
+        "note": "«Siffler un penalty» — букв. «свистнуть пенальти», то есть назначить его. «Après consultation de» + существительное — сжатый оборот без глагола, типичный для спортивных комментариев и официального стиля."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "Il a une mine épouvantable depuis qu'il travaille de nuit.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он ужасно выглядит с тех пор, как работает по ночам.",
+        "russianAlternatives": [
+          "У него ужасный вид с начала работы в ночную смену",
+          "Он выглядит ужасно с начала работы по ночам"
+        ],
+        "hint": "On décrit l'apparence très fatiguée de quelqu'un qui a changé d'horaires de travail.",
+        "note": "«Avoir une mine + прилагательное» значит «выглядеть» (о лице, о внешнем виде): avoir bonne / mauvaise mine. После «depuis que» стоит présent, потому что действие продолжается до сих пор."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "Merci de me tenir au courant de l'avancement du dossier.",
+        "context": "E-mail professionnel"
+      },
+      "golden": {
+        "russian": "Пожалуйста, держите меня в курсе продвижения дела.",
+        "russianAlternatives": [
+          "Прошу держать меня в курсе хода дела.",
+          "Просьба держать меня в курсе продвижения дела.",
+          "Буду благодарен если будете держать меня в курсе хода дела."
+        ],
+        "hint": "Formule polie dans un e-mail de travail pour demander des nouvelles régulières d'une affaire en cours.",
+        "note": "«Merci de + infinitif» в деловой переписке — это вежливая просьба, а не благодарность. «Tenir qqn au courant de qqch» значит «держать кого-либо в курсе чего-либо». «Dossier» здесь означает «дело, вопрос, проект»."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "Les bactéries deviennent de plus en plus résistantes aux antibiotiques.",
+        "context": "Podcast scientifique"
+      },
+      "golden": {
+        "russian": "Бактерии становятся всё более устойчивыми к антибиотикам.",
+        "russianAlternatives": [
+          "Бактерии становятся всё более резистентными к антибиотикам.",
+          "Бактерии всё больше приобретают устойчивость к антибиотикам.",
+          "Устойчивость бактерий к антибиотикам всё возрастает."
+        ],
+        "hint": "Un problème de santé publique : les médicaments contre les infections perdent leur efficacité.",
+        "note": "«De plus en plus» + прилагательное = «всё более». Прилагательное «résistant» требует предлога à (résistant à qqch); здесь à + les = aux. «Résistantes» согласуется с «bactéries» (ж. р.,мн. ч.)."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "Arrête de tourner autour du pot et dis-moi ce qui s'est passé.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Перестань ходить вокруг да около и скажи мне, что случилось.",
+        "russianAlternatives": [
+          "Хватит ходить вокруг да около и расскажи о случившемся",
+          "Хватит юлить и расскажи мне о случившемся",
+          "Перестань увиливать и расскажи о произошедшем"
+        ],
+        "hint": "On demande à quelqu'un d'aller droit au but et de raconter les faits.",
+        "note": "«Tourner autour du pot» — идиома, означает «ходить вокруг да около». «Arrêter de» + инфинитив значит «перестать что-то делать». «Ce qui» здесь подлежащее придаточного: «ce qui s'est passé» — «то, что произошло»."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "Mon petit frère a encore fait une bêtise à l'école.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мой младший брат опять натворил глупостей в школе.",
+        "russianAlternatives": [
+          "Мой младший брат снова сделал глупость в школе.",
+          "Мой братишка опять набедокурил в школе.",
+          "Мой младший брат опять нашалил в школе."
+        ],
+        "hint": "On parle d'un enfant de la famille qui n'a pas été sage en classe, une fois de plus.",
+        "note": "«Faire une bêtise» — устойчивое выражение: «сделать глупость, нашалить». «Encore» здесь значит «опять», а «petit frère» — «младший брат», а не буквально «маленький»."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "Votre vol a été annulé, vous pouvez prétendre à un remboursement.",
+        "context": "Annonce au comptoir de l'aéroport"
+      },
+      "golden": {
+        "russian": "Ваш рейс отменён, вы имеете право на возврат денег.",
+        "russianAlternatives": [
+          "Ваш рейс был отменён — вы можете претендовать на возмещение",
+          "Ваш рейс отменили — вы можете рассчитывать на возврат средств"
+        ],
+        "hint": "Au comptoir de l'aéroport : l'avion ne partira pas, mais le passager peut récupérer son argent.",
+        "note": "«Prétendre à qqch» значит «претендовать на что-либо, иметь право на что-либо» — это ложный друг английского «pretend» (притворяться). «A été annulé» — пассивный залог в passé composé: avoir + été + причастие."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "Il m'a donné sa parole qu'il ne recommencerait plus.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он дал мне слово, что больше так не будет.",
+        "russianAlternatives": [
+          "Он дал мне слово больше так не делать",
+          "Он пообещал мне больше так не делать",
+          "Он дал мне слово больше этого не повторять"
+        ],
+        "hint": "Une promesse solennelle de ne pas refaire la même chose.",
+        "note": "«Donner sa parole» = «дать слово». Conditionnel présent (recommencerait) здесь выражает будущее в прошедшем: главное предложение стоит в passé composé. «Ne… plus» = «больше не»."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "La manifestation contre la réforme a rassemblé des milliers de personnes.",
+        "context": "Journal télévisé"
+      },
+      "golden": {
+        "russian": "Демонстрация против реформы собрала тысячи человек.",
+        "russianAlternatives": [
+          "Манифестация против реформы собрала тысячи людей.",
+          "Акция протеста против реформы собрала тысячи человек.",
+          "На демонстрацию против реформы вышли тысячи людей."
+        ],
+        "hint": "Aux infos : beaucoup de gens dans la rue pour protester contre un projet du gouvernement.",
+        "note": "«Manifestation» здесь означает уличную демонстрацию или акцию протеста (разг. «manif»), а не «проявление». После «des milliers de» существительное идёт без артикля: des milliers de personnes."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "Je suis crevé, je vais me coucher direct.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я вымотался, сразу иду спать.",
+        "russianAlternatives": [
+          "Я без сил и сразу пойду спать",
+          "Я устал как собака и сразу иду спать",
+          "Я выдохся и сразу ложусь спать"
+        ],
+        "hint": "Ce qu'on dit le soir, en langage familier, quand on est épuisé et qu'on file au lit.",
+        "note": "«Crevé» — разговорное «очень уставший» (нейтрально: épuisé, très fatigué). «Direct» здесь — разговорная замена наречия «directement». «Je vais me coucher» — ближайшее будущее (aller + инфинитив) с возвратным глаголом se coucher."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "Elle suit un régime sans gluten sur les conseils de son médecin.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она соблюдает безглютеновую диету по совету своего врача.",
+        "russianAlternatives": [
+          "Она сидит на безглютеновой диете по совету врача.",
+          "Она придерживается безглютеновой диеты по рекомендации своего врача."
+        ],
+        "hint": "Une femme change son alimentation parce que son docteur le lui a recommandé.",
+        "note": "«Suivre un régime» — соблюдать диету; «suit» — форма 3-го лица ед. числа глагола suivre. Устойчивое выражение «sur les conseils de qqn» (по совету кого-либо) обычно употребляется во множественном числе."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "Auriez-vous l'amabilité de m'indiquer le chemin de la gare ?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Не будете ли вы так любезны подсказать мне дорогу к вокзалу?",
+        "russianAlternatives": [
+          "Не могли бы вы подсказать мне дорогу до вокзала?",
+          "Будьте любезны показать мне дорогу на вокзал",
+          "Не подскажете ли вы мне дорогу к вокзалу?"
+        ],
+        "hint": "Demande très polie adressée à un passant pour trouver d'où partent les trains.",
+        "note": "«Avoir l'amabilité de + инфинитив» — очень вежливая, формальная формула просьбы. Conditionnel (auriez) с инверсией делает её ещё учтивее; в разговорной речи чаще говорят «Pourriez-vous m'indiquer… ?»."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "Fouettez les blancs en neige avec une pincée de sel.",
+        "context": "Recette de meringue"
+      },
+      "golden": {
+        "russian": "Взбейте белки в крепкую пену со щепоткой соли.",
+        "russianAlternatives": [
+          "Взбейте белки в пену со щепоткой соли.",
+          "Взбейте белки со щепоткой соли до устойчивых пиков.",
+          "Взбейте яичные белки в крепкую пену с щепоткой соли."
+        ],
+        "hint": "Étape d'une recette : on bat la partie claire des œufs jusqu'à ce qu'elle devienne ferme et mousseuse.",
+        "note": "«Fouetter / monter les blancs en neige» — устойчивое кулинарное выражение: взбить белки в крепкую пену (буквально «в снег»). «Les blancs» = «les blancs d'œufs». «Fouettez» — повелительное наклонение на «vous», обычное для рецептов."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "Ça me fait chaud au cœur de vous voir tous réunis.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мне греет душу видеть вас всех вместе.",
+        "russianAlternatives": [
+          "Мне так приятно видеть вас всех в сборе.",
+          "У меня тепло на душе когда я вижу вас всех вместе.",
+          "Мне радостно видеть вас всех вместе."
+        ],
+        "hint": "On le dit quand on est ému de retrouver toute la famille ou tous ses amis ensemble.",
+        "note": "«Faire chaud au cœur» — устойчивое выражение: ça (me) fait chaud au cœur de + инфинитив. «Tous» здесь местоимение, поэтому конечная -s произносится: [tus]."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "Le navigateur a bouclé son tour du monde en solitaire en soixante-quatorze jours.",
+        "context": "Reportage sur le Vendée Globe"
+      },
+      "golden": {
+        "russian": "Мореплаватель завершил своё одиночное кругосветное плавание за семьдесят четыре дня.",
+        "russianAlternatives": [
+          "Яхтсмен завершил одиночную кругосветку за семьдесят четыре дня.",
+          "Моряк завершил кругосветное плавание в одиночку за семьдесят четыре дня."
+        ],
+        "hint": "Un marin termine seul une course à la voile autour du globe.",
+        "note": "«Boucler» здесь значит «завершить» (буквально «замкнуть петлю»). «En solitaire» — в одиночку. Предлог «en» + срок указывает, за какое время выполнено действие."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "Nous avons loué une voiture pour faire le tour de la Corse.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мы взяли машину напрокат, чтобы объехать Корсику.",
+        "russianAlternatives": [
+          "Мы арендовали машину для поездки вокруг Корсики",
+          "Мы взяли напрокат машину для путешествия по всей Корсике"
+        ],
+        "hint": "Location d'un véhicule pour visiter toute une île française.",
+        "note": "«Faire le tour de» значит «объехать, обойти что-либо кругом». «Pour» + инфинитив выражает цель («чтобы»). Глагол «louer» может значить и «снимать, брать напрокат», и «сдавать»."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "Elle a rougi de honte quand tout le monde s'est retourné.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она покраснела от стыда, когда все обернулись.",
+        "russianAlternatives": [],
+        "hint": "Réaction de gêne : son visage change de couleur sous les regards des autres.",
+        "note": "«Rougir de + существительное» без артикля указывает причину: rougir de honte — покраснеть от стыда. «Tout le monde» требует глагола в единственном числе: s'est retourné."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "Cette pièce a été jouée à guichets fermés pendant trois mois.",
+        "context": "Из рецензии на театральную постановку в газете Le Monde"
+      },
+      "golden": {
+        "russian": "Этот спектакль три месяца шёл с аншлагом.",
+        "russianAlternatives": [
+          "Эта пьеса шла с аншлагом в течение трёх месяцев.",
+          "Эту пьесу три месяца играли при полных залах.",
+          "Этот спектакль три месяца шёл при полном аншлаге."
+        ],
+        "hint": "Succès au théâtre : toutes les places sont vendues.",
+        "note": "«À guichets fermés» — устойчивое выражение, буквально «при закрытых кассах»: все билеты распроданы, аншлаг. «A été jouée» — пассив в passé composé, причастие согласуется с подлежащим женского рода «pièce»."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "Tu peux me passer un coup de fil demain ?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Можешь позвонить мне завтра?",
+        "russianAlternatives": [
+          "Ты можешь мне завтра позвонить?",
+          "Можешь набрать меня завтра?",
+          "Можешь звякнуть мне завтра?"
+        ],
+        "hint": "Demande informelle à un ami de te téléphoner le jour suivant.",
+        "note": "«Passer un coup de fil» — разговорное выражение = téléphoner (позвонить). «Fil» — провод; буквально «дать удар по проводу». Вариант: «donner un coup de fil»."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "Elle travaille dans une usine de conserves en Bretagne.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она работает на консервном заводе в Бретани.",
+        "russianAlternatives": [
+          "Она работает на консервной фабрике в Бретани.",
+          "Она трудится на консервном заводе в Бретани."
+        ],
+        "hint": "Son lieu de travail : on y met du poisson en boîte, dans l'ouest de la France.",
+        "note": "«Dans une usine» — по-французски предлог dans, хотя по-русски «на заводе». «En Bretagne» — перед названиями регионов женского рода ставится en без артикля. В «usine de conserves» после de артикль не нужен."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Le médecin m'a fait une ordonnance pour des antibiotiques.",
+        "context": "Разговор в аптеке во время поездки в Лион"
+      },
+      "golden": {
+        "russian": "Врач выписал мне рецепт на антибиотики.",
+        "russianAlternatives": [
+          "Доктор выписал мне рецепт на антибиотики.",
+          "Врач выписал мне антибиотики."
+        ],
+        "hint": "Ce qu'on explique au pharmacien en lui tendant le papier du docteur.",
+        "note": "Ordonnance — это медицинский рецепт; recette — только кулинарный. Устойчивое сочетание: faire une ordonnance (pour qqch) — выписать рецепт (на что-либо). Более формальный вариант глагола — prescrire."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "On se fait une bouffe ce week-end ?",
+        "context": "Сообщение от французского друга в WhatsApp"
+      },
+      "golden": {
+        "russian": "Поедим вместе на выходных?",
+        "russianAlternatives": [
+          "Сходим куда-нибудь поесть на выходных?",
+          "Давай поедим вместе в эти выходные?",
+          "Может посидим где-нибудь на выходных?"
+        ],
+        "hint": "Invitation familière entre amis à partager un repas samedi ou dimanche.",
+        "note": "«Se faire une bouffe» — разговорное выражение: «поесть вместе, устроить посиделки с едой» (la bouffe — разг. «еда»). «On» здесь заменяет «nous», а вопрос передаётся только интонацией — типично для устной речи и переписки."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "Le taux de chômage a reculé de 0,3 point au deuxième trimestre.",
+        "context": "Выпуск новостей на радио France Info"
+      },
+      "golden": {
+        "russian": "Уровень безработицы снизился на 0,3 пункта во втором квартале.",
+        "russianAlternatives": [
+          "Во втором квартале уровень безработицы упал на три десятых пункта.",
+          "Безработица сократилась на три десятых процентного пункта во втором квартале."
+        ],
+        "hint": "Info économique : la part des personnes sans emploi a baissé entre avril et juin.",
+        "note": "«Reculer de + число» значит «снизиться на» (предлог de указывает величину изменения). «Point» здесь означает процентный пункт, а не процент. После числа меньше 2 существительное стоит в единственном числе: 0,3 point. «Au deuxième trimestre» переводится как «во втором квартале»."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "Il a glissé sur une plaque de verglas et s'est foulé la cheville.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он поскользнулся на обледенелом участке и подвернул лодыжку.",
+        "russianAlternatives": [
+          "Он поскользнулся на льду и растянул лодыжку.",
+          "Он поскользнулся на гололёде и подвернул ногу."
+        ],
+        "hint": "Accident d'hiver : une chute sur un trottoir gelé et une blessure au pied.",
+        "note": "«Se fouler la cheville»: с частями тела используется возвратный глагол и определённый артикль (la cheville, а не sa cheville). Причастие foulé не согласуется, так как прямое дополнение стоит после глагола. «Une plaque de verglas» — участок гололёда."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "Les mitochondries produisent l'énergie nécessaire à la cellule.",
+        "context": "Учебник биологии для французского лицея"
+      },
+      "golden": {
+        "russian": "Митохондрии вырабатывают энергию, необходимую клетке.",
+        "russianAlternatives": [
+          "Митохондрии производят необходимую клетке энергию",
+          "Митохондрии вырабатывают нужную клетке энергию",
+          "Митохондрии производят энергию для клетки"
+        ],
+        "hint": "Rôle des « centrales énergétiques » dans la biologie cellulaire.",
+        "note": "Прилагательное nécessaire требует предлога à: nécessaire à la cellule (необходимый клетке). Определённый артикль (les mitochondries) используется для обобщения — речь о митохондриях вообще."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "Ne t'inquiète pas, ça va s'arranger.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Не волнуйся, всё наладится.",
+        "russianAlternatives": [
+          "Не переживай — всё образуется.",
+          "Не беспокойся — всё уладится."
+        ],
+        "hint": "Phrase pour rassurer quelqu'un qui se fait du souci.",
+        "note": "S'inquiéter — возвратный глагол: в отрицательном императиве местоимение стоит перед глаголом (ne t'inquiète pas). «Ça va s'arranger» — futur proche: aller + инфинитив."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "Mon frère aîné vient d'avoir des jumeaux.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "У моего старшего брата только что родились близнецы.",
+        "russianAlternatives": [
+          "У моего старшего брата недавно родились близнецы.",
+          "У моего старшего брата только что родилась двойня.",
+          "Мой старший брат только что стал отцом близнецов."
+        ],
+        "hint": "Une double naissance récente dans la famille.",
+        "note": "«Venir de + infinitif» — это passé récent: действие произошло только что. «Avoir des jumeaux» буквально «иметь близнецов», по-русски — «родились близнецы». «Aîné» значит «старший» (о брате или сестре)."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "Je suis à la bourre, commence sans moi !",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я опаздываю, начинай без меня!",
+        "russianAlternatives": [
+          "Я опаздываю — начни без меня!",
+          "Я не успеваю — начинай без меня!",
+          "Я задерживаюсь — начинай без меня!"
+        ],
+        "hint": "Message familier à un ami quand on est très en retard et qu'il ne doit pas attendre.",
+        "note": "«Être à la bourre» — разговорное выражение со значением «опаздывать, быть в запарке»; нейтральный вариант — «être en retard». «Commence» — повелительное наклонение на «ты» (у глаголов на -er без -s на конце)."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "Le dentiste a ouvert son cabinet en centre-ville.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Стоматолог открыл свой кабинет в центре города.",
+        "russianAlternatives": [
+          "Дантист открыл свой кабинет в центре города.",
+          "Зубной врач открыл свою практику в центре города.",
+          "Стоматолог открыл свою клинику в центре города."
+        ],
+        "hint": "Un professionnel des dents s'installe au cœur de la ville.",
+        "note": "«Cabinet» здесь — кабинет или частная практика врача (а не шкаф). «En centre-ville» употребляется без артикля; можно также сказать «au centre-ville»."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "Nous avons le regret de vous informer que votre candidature n'a pas été retenue.",
+        "context": "Письмо с отказом от работодателя после собеседования"
+      },
+      "golden": {
+        "russian": "С сожалением сообщаем вам, что ваша кандидатура не была отобрана.",
+        "russianAlternatives": [
+          "К сожалению вынуждены сообщить вам что ваша кандидатура была отклонена.",
+          "С сожалением сообщаем что ваша кандидатура не прошла отбор.",
+          "Мы вынуждены с сожалением сообщить что ваша заявка не была принята."
+        ],
+        "hint": "Formule de refus polie dans une lettre d'un employeur après un entretien d'embauche.",
+        "note": "«Avoir le regret de + infinitif» — официальная формула для сообщения плохой новости. «Retenir une candidature» — отобрать кандидатуру; здесь пассив в passé composé: «n'a pas été retenue» (причастие согласуется с женским родом «candidature»)."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "Ajoutez une pincée de sel et fouettez les blancs en neige.",
+        "context": "Рецепт шоколадного мусса на кулинарном сайте"
+      },
+      "golden": {
+        "russian": "Добавьте щепотку соли и взбейте белки в крепкую пену.",
+        "russianAlternatives": [
+          "Добавьте щепотку соли и взбейте белки до пиков.",
+          "Добавьте щепотку соли и взбейте белки в пену."
+        ],
+        "hint": "Instruction de recette : préparer les blancs d'œufs pour une mousse.",
+        "note": "«Fouetter / monter les blancs en neige» — устойчивое кулинарное выражение: взбить белки в крепкую пену (буквально «в снег»). Повелительное наклонение на -ez (vous) типично для рецептов."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "Il a dû mettre de l'eau dans son vin pour éviter la dispute.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Ему пришлось пойти на уступки, чтобы избежать ссоры.",
+        "russianAlternatives": [
+          "Ему пришлось умерить свои требования во избежание ссоры",
+          "Ему пришлось сбавить тон во избежание ссоры",
+          "Он был вынужден пойти на компромисс во избежание ссоры"
+        ],
+        "hint": "Expression imagée avec une boisson : modérer ses exigences, faire des concessions.",
+        "note": "«Mettre de l'eau dans son vin» — идиома (букв. «разбавить своё вино водой»): умерить требования, пойти на уступки. «Il a dû» — passé composé глагола devoir, здесь в значении «ему пришлось»."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "J'ai un chat dans la gorge, excusez-moi.",
+        "context": "Преподаватель откашливается в начале лекции"
+      },
+      "golden": {
+        "russian": "У меня першит в горле, извините.",
+        "russianAlternatives": [
+          "Извините — у меня першит в горле",
+          "Я охрип — прошу прощения",
+          "Простите — у меня в горле першит"
+        ],
+        "hint": "Ce qu'on dit quand on est enroué et qu'on doit se racler la gorge avant de parler.",
+        "note": "Avoir un chat dans la gorge — идиома: «першит в горле, охрип» (дословно «иметь кота в горле»). Английский аналог — to have a frog in one's throat."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "À quelle heure ferme le guichet ?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Во сколько закрывается касса?",
+        "russianAlternatives": [
+          "В котором часу закрывается касса?",
+          "Во сколько закрывается окошко?",
+          "Когда закрывается касса?"
+        ],
+        "hint": "On pose cette question à la gare pour savoir jusqu'à quand on peut acheter un billet.",
+        "note": "После вопросительного оборота «à quelle heure» подлежащее-существительное ставится после глагола (простая инверсия): ferme le guichet. В разговорной речи чаще: «Le guichet ferme à quelle heure ?». Глагол fermer здесь непереходный и означает «закрываться», без se."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "Elle a éclaté en sanglots en apprenant la nouvelle.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она разрыдалась, узнав эту новость.",
+        "russianAlternatives": [
+          "Она разрыдалась от этой новости",
+          "Она залилась слезами при этом известии",
+          "Она расплакалась навзрыд от этой новости"
+        ],
+        "hint": "Réaction de grande tristesse : des pleurs soudains au moment où l'on reçoit une information.",
+        "note": "«Éclater en sanglots» — устойчивое выражение «разрыдаться» (ср. «éclater de rire» — «расхохотаться»). «En apprenant» — gérondif (en + participe présent): действие, одновременное с главным, у того же подлежащего; на русский обычно переводится деепричастием («узнав»)."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "Ce resto, c'est une tuerie !",
+        "context": "Отзыв о ресторане в Instagram"
+      },
+      "golden": {
+        "russian": "Этот ресторан — просто бомба!",
+        "russianAlternatives": [
+          "Этот ресторан — просто огонь!",
+          "Этот ресторан просто потрясающий!",
+          "Этот рестик — отвал башки!"
+        ],
+        "hint": "Avis très enthousiaste et familier sur un endroit où l'on mange.",
+        "note": "«Une tuerie» буквально значит «бойня», но в разговорной речи «c'est une tuerie» — восторженная похвала (особенно о еде): «это нечто, объедение». «Resto» — разговорное сокращение от «restaurant». Конструкция с выносом темы («Ce resto, c'est…») типична для устной речи."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "La sonde a recueilli des échantillons à la surface de l'astéroïde.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Зонд собрал образцы на поверхности астероида.",
+        "russianAlternatives": [
+          "Зонд взял пробы с поверхности астероида.",
+          "Космический аппарат собрал образцы на поверхности астероида."
+        ],
+        "hint": "Une mission spatiale prélève de la matière sur un petit corps céleste.",
+        "note": "«a recueilli» — passé composé глагола recueillir (спрягается как cueillir: je recueille, причастие recueilli). «La sonde» — женского рода; «échantillon» — образец, проба."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "Il a retourné sa veste dès que le vent a tourné.",
+        "context": "Статья о политике, сменившем партию перед выборами"
+      },
+      "golden": {
+        "russian": "Он переметнулся, как только ветер переменился.",
+        "russianAlternatives": [
+          "Он сменил лагерь при первой же перемене ветра",
+          "Он переобулся при первой же смене ветра",
+          "Он поменял убеждения едва переменился ветер"
+        ],
+        "hint": "Un politicien opportuniste change de camp quand la situation évolue.",
+        "note": "«Retourner sa veste» — идиома: резко сменить убеждения или лагерь ради выгоды (букв. «вывернуть пиджак»). «Le vent tourne» — обстоятельства меняются. После «dès que» здесь passé composé, так как действие однократное и завершённое."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "Il a raté son bac, mais il le repassera l'an prochain.",
+        "context": "Разговор двух матерей о детях-старшеклассниках"
+      },
+      "golden": {
+        "russian": "Он провалил выпускные экзамены, но пересдаст их в следующем году.",
+        "russianAlternatives": [
+          "Он не сдал выпускные экзамены и будет пересдавать их в следующем году",
+          "Он завалил бак — пересдаст его в следующем году"
+        ],
+        "hint": "Une mère parle de l'échec de son fils à l'examen de fin de lycée et de sa deuxième tentative.",
+        "note": "«Rater son bac» — разговорное «провалить выпускной экзамен»; bac = baccalauréat. «Repasser un examen» — пересдавать: приставка re- означает повтор. Осторожно: «passer un examen» значит «сдавать», а не «сдать» (сдать — «réussir», «avoir son bac»). Местоимение «le» заменяет «son bac»."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "Ma fille a passé son permis du premier coup.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя дочь сдала на права с первого раза.",
+        "russianAlternatives": [
+          "Моя дочь получила права с первого раза.",
+          "Моя дочь сдала экзамен на права с первой попытки.",
+          "Дочь сдала на права с первого раза."
+        ],
+        "hint": "Une réussite à l'examen de conduite, sans avoir besoin d'une deuxième tentative.",
+        "note": "«Passer un examen» обычно значит «сдавать экзамен» (не обязательно успешно; успешно сдать — «réussir», «avoir son permis»), но с «du premier coup» подразумевается успех. «Le permis» — разговорное сокращение от «le permis de conduire»."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "Les Bleus se sont inclinés en demi-finale face à l'Argentine.",
+        "context": "Headline in the sports section of a French news site"
+      },
+      "golden": {
+        "russian": "Сборная Франции уступила Аргентине в полуфинале.",
+        "russianAlternatives": [
+          "Сборная Франции проиграла Аргентине в полуфинале.",
+          "Французы уступили в полуфинале сборной Аргентины.",
+          "«Синие» проиграли Аргентине в полуфинале."
+        ],
+        "hint": "Défaite de l'équipe de France juste avant la finale.",
+        "note": "«S'incliner face à / devant qqn» в спортивном языке значит «уступить, проиграть» (букв. «склониться»). «Les Bleus» — прозвище сборной Франции. Глагол возвратный, поэтому passé composé образуется с être и причастие согласуется: se sont inclinés."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "Je me suis fait un sang d'encre en t'attendant.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я ужасно волновался, пока ждал тебя.",
+        "russianAlternatives": [
+          "Я места себе не находил в ожидании тебя",
+          "Я весь извёлся в ожидании тебя",
+          "Я страшно переживал в ожидании тебя"
+        ],
+        "hint": "Expression imagée : être extrêmement inquiet pendant une attente.",
+        "note": "«Se faire un sang d'encre» — идиома «сильно тревожиться» (букв. «сделать себе чернильную кровь»). Причастие fait не согласуется, так как прямое дополнение (un sang d'encre) стоит после глагола. «En t'attendant» — герундий (gérondif): «пока ждал тебя»."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "Nous vous saurions gré de régler cette facture sous huitaine.",
+        "context": "Payment reminder letter from a supplier"
+      },
+      "golden": {
+        "russian": "Мы были бы вам признательны за оплату этого счёта в течение недели.",
+        "russianAlternatives": [
+          "Будем признательны за оплату этого счёта в недельный срок.",
+          "Просим вас оплатить этот счёт в течение недели."
+        ],
+        "hint": "Formule de politesse dans une lettre de relance : demande de paiement dans un délai d'une semaine.",
+        "note": "«Savoir gré à qqn de + infinitif» — формальный оборот «быть признательным за что-либо». Глагол здесь savoir в conditionnel (nous saurions), а не être: «nous serions gré» — частая ошибка. «Sous huitaine» — канцелярское «в течение недели» (буквально «в восьмидневный срок»)."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "Ce bouquin m'a scotché du début à la fin.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Эта книга захватила меня от начала до конца.",
+        "russianAlternatives": [
+          "Эта книжка не отпускала меня от начала до конца",
+          "Я не мог оторваться от этой книги от начала до конца",
+          "Эта книга держала меня с первой до последней страницы"
+        ],
+        "hint": "Registre familier : on parle d'un livre impossible à lâcher.",
+        "note": "«Bouquin» — разговорное слово для «livre». «Scotcher» (от «scotch» — клейкая лента) в разговорной речи значит «приковать внимание, ошеломить»; буквально «приклеить»."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "Le loyer se situe dans une fourchette de 800 à 1 000 euros.",
+        "context": "Email from a real-estate agent about flats in Lyon"
+      },
+      "golden": {
+        "russian": "Арендная плата составляет от 800 до 1000 евро.",
+        "russianAlternatives": [
+          "Арендная плата находится в диапазоне от 800 до 1000 евро.",
+          "Стоимость аренды колеблется от 800 до 1000 евро.",
+          "Аренда стоит от 800 до 1000 евро."
+        ],
+        "hint": "L'agent indique le prix minimum et maximum à payer chaque mois pour le logement.",
+        "note": "«Fourchette» — буквально «вилка», но здесь это «диапазон» (цен, значений). Устойчивая конструкция: se situer dans une fourchette de X à Y — «находиться в пределах от X до Y»."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "La lumière du Soleil met environ huit minutes à nous parvenir.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Свет Солнца доходит до нас примерно за восемь минут.",
+        "russianAlternatives": [
+          "Солнечный свет достигает нас примерно за восемь минут.",
+          "Солнечному свету нужно около восьми минут на путь до нас.",
+          "Свет от Солнца идёт до нас около восьми минут."
+        ],
+        "hint": "Fait d'astronomie : la durée du trajet entre notre étoile et la Terre.",
+        "note": "Конструкция «mettre + время + à + инфинитив» означает «тратить столько-то времени на что-либо». «Parvenir à qqn» — «доходить до кого-либо»; местоимение «nous» ставится перед инфинитивом."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "J'ai un petit creux, on grignote un truc ?",
+        "context": "Text message from a friend in the middle of the afternoon"
+      },
+      "golden": {
+        "russian": "Я немного проголодался, перекусим чем-нибудь?",
+        "russianAlternatives": [
+          "Что-то я проголодался — перекусим?",
+          "Я слегка проголодалась — может перекусим чем-нибудь?",
+          "Захотелось есть — пожуём что-нибудь?"
+        ],
+        "hint": "Message familier pour proposer de manger quelque chose de léger entre les repas.",
+        "note": "«Avoir un petit creux» — разговорное выражение «слегка проголодаться» (буквально «иметь маленькую пустоту»). «On» здесь заменяет «nous», как обычно в разговорной речи. «Grignoter» — перекусывать, «un truc» — разговорное «что-нибудь, штука»."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "Le prévenu a nié les faits devant le tribunal.",
+        "context": "Radio news bulletin about a court case"
+      },
+      "golden": {
+        "russian": "Подсудимый отрицал обвинения в суде.",
+        "russianAlternatives": [
+          "Обвиняемый отрицал факты перед судом.",
+          "Подсудимый не признал вину в суде.",
+          "Подсудимый отрицал содеянное перед судом."
+        ],
+        "hint": "Au procès, la personne jugée affirme qu'elle n'a rien fait.",
+        "note": "«Le prévenu» — подсудимый по делу о менее тяжком правонарушении (délit) в tribunal correctionnel; в cour d'assises говорят «l'accusé». «Nier les faits» — устойчивое выражение судебной хроники: отрицать вменяемые деяния."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1620 @@
+{
+  "language": "en",
+  "operation": "examples",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:19:07+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "accurate",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "My watch is accurate.",
+                "russian": "Мои часы точные."
+              },
+              {
+                "sentence": "Is this map accurate?",
+                "russian": "Эта карта точная?"
+              },
+              {
+                "sentence": "The time on my phone is accurate.",
+                "russian": "Время на моём телефоне точное."
+              },
+              {
+                "sentence": "Your answer is accurate.",
+                "russian": "Твой ответ точный."
+              },
+              {
+                "sentence": "This clock is not accurate.",
+                "russian": "Эти часы неточные."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "The weather forecast was accurate yesterday.",
+                "russian": "Вчера прогноз погоды был точным."
+              },
+              {
+                "sentence": "I need an accurate address to find your house.",
+                "russian": "Мне нужен точный адрес, чтобы найти твой дом."
+              },
+              {
+                "sentence": "Her description of the man was very accurate.",
+                "russian": "Её описание этого мужчины было очень точным."
+              },
+              {
+                "sentence": "This dictionary gives accurate translations.",
+                "russian": "Этот словарь даёт точные переводы."
+              },
+              {
+                "sentence": "Please check that the numbers are accurate.",
+                "russian": "Пожалуйста, проверь, что цифры точные."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "The journalist tried to give an accurate report of what had happened.",
+                "russian": "Журналист постарался дать точный отчёт о том, что произошло."
+              },
+              {
+                "sentence": "If the scales aren't accurate, we'll have to buy new ones.",
+                "russian": "Если весы неточные, нам придётся купить новые."
+              },
+              {
+                "sentence": "It's difficult to get accurate information about the accident.",
+                "russian": "Трудно получить точную информацию об аварии."
+              },
+              {
+                "sentence": "The film is not historically accurate, but I enjoyed it anyway.",
+                "russian": "Фильм исторически не достоверен, но он мне всё равно понравился."
+              },
+              {
+                "sentence": "She is a fast and accurate typist.",
+                "russian": "Она печатает быстро и без ошибок."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "To be accurate, the meeting lasted three hours and ten minutes.",
+                "russian": "Если быть точным, собрание длилось три часа десять минут."
+              },
+              {
+                "sentence": "The test provides a reasonably accurate picture of a student's abilities.",
+                "russian": "Тест даёт довольно точное представление о способностях ученика."
+              },
+              {
+                "sentence": "Although the device is expensive, it is far more accurate than cheaper models.",
+                "russian": "Хотя прибор и дорогой, он гораздо точнее более дешёвых моделей."
+              },
+              {
+                "sentence": "Witnesses were unable to give an accurate account of the robbery.",
+                "russian": "Свидетели не смогли точно описать ограбление."
+              },
+              {
+                "sentence": "The company's sales predictions turned out to be surprisingly accurate.",
+                "russian": "Прогнозы продаж компании оказались на удивление точными."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "It would be more accurate to describe the reform as a compromise than as a breakthrough.",
+                "russian": "Точнее было бы назвать эту реформу компромиссом, а не прорывом."
+              },
+              {
+                "sentence": "The model yields accurate estimates only when the underlying data are reliable.",
+                "russian": "Модель даёт точные оценки только тогда, когда исходные данные надёжны."
+              },
+              {
+                "sentence": "Her memoir offers a painfully accurate portrayal of life in a provincial town.",
+                "russian": "Её мемуары дают до боли точное изображение жизни в провинциальном городке."
+              },
+              {
+                "sentence": "Without accurate records, it is virtually impossible to trace where the money went.",
+                "russian": "Без точных записей практически невозможно отследить, куда ушли деньги."
+              },
+              {
+                "sentence": "The midfielder's passes were so accurate that the defenders had no chance to intercept them.",
+                "russian": "Передачи полузащитника были настолько точными, что у защитников не было шансов их перехватить."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "However accurate the figures may be, they convey little of the human cost of the crisis.",
+                "russian": "Какими бы точными ни были эти цифры, они мало что говорят о человеческой цене кризиса."
+              },
+              {
+                "sentence": "The translation, while scrupulously accurate, fails to capture the wry humour of the original.",
+                "russian": "Перевод, хотя и скрупулёзно точный, не передаёт ироничного юмора оригинала."
+              },
+              {
+                "sentence": "Strictly speaking, it is not accurate to equate correlation with causation, yet commentators do so routinely.",
+                "russian": "Строго говоря, приравнивать корреляцию к причинно-следственной связи неверно, однако комментаторы делают это постоянно."
+              },
+              {
+                "sentence": "His caricature of the minister was uncannily accurate, right down to the nervous twitch of the eyebrow.",
+                "russian": "Его карикатура на министра была поразительно точной, вплоть до нервного подёргивания брови."
+              },
+              {
+                "sentence": "Only by cross-checking the archives could historians arrive at an accurate chronology of the uprising.",
+                "russian": "Лишь сопоставив архивные данные, историки смогли прийти к точной хронологии восстания."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "pitch",
+        "context": "The startup founders had only ten minutes to deliver their pitch to the investors."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Her pitch is very short.",
+                "russian": "Её презентация очень короткая."
+              },
+              {
+                "sentence": "I like your pitch.",
+                "russian": "Мне нравится твоя презентация."
+              },
+              {
+                "sentence": "The pitch is at ten o'clock.",
+                "russian": "Презентация в десять часов."
+              },
+              {
+                "sentence": "This is a good pitch.",
+                "russian": "Это хорошая презентация."
+              },
+              {
+                "sentence": "We have a pitch today.",
+                "russian": "У нас сегодня презентация."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "He gave a pitch to three investors yesterday.",
+                "russian": "Вчера он выступил с презентацией перед тремя инвесторами."
+              },
+              {
+                "sentence": "Our pitch was only five minutes long.",
+                "russian": "Наша презентация длилась всего пять минут."
+              },
+              {
+                "sentence": "She is writing a pitch for her new business.",
+                "russian": "Она пишет презентацию для своего нового бизнеса."
+              },
+              {
+                "sentence": "The investors liked our pitch very much.",
+                "russian": "Инвесторам очень понравилась наша презентация."
+              },
+              {
+                "sentence": "I was nervous before my first pitch.",
+                "russian": "Я нервничал перед своей первой презентацией."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "We practised our pitch many times before the meeting with the investors.",
+                "russian": "Мы много раз репетировали нашу презентацию перед встречей с инвесторами."
+              },
+              {
+                "sentence": "If the pitch goes well, we will get the money we need.",
+                "russian": "Если презентация пройдёт хорошо, мы получим деньги, которые нам нужны."
+              },
+              {
+                "sentence": "The founders made their pitch to a group of business angels.",
+                "russian": "Основатели выступили с презентацией перед группой бизнес-ангелов."
+              },
+              {
+                "sentence": "His sales pitch was so convincing that I bought the product.",
+                "russian": "Его рекламная презентация была настолько убедительной, что я купил этот товар."
+              },
+              {
+                "sentence": "You should start your pitch with a clear description of the problem.",
+                "russian": "Презентацию следует начинать с чёткого описания проблемы."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Although the pitch was well rehearsed, the investors remained unconvinced by the financial projections.",
+                "russian": "Хотя презентация была хорошо отрепетирована, финансовые прогнозы инвесторов так и не убедили."
+              },
+              {
+                "sentence": "She had been refining her pitch for weeks before she finally presented it to the board.",
+                "russian": "Она неделями оттачивала свою презентацию, прежде чем наконец представила её совету директоров."
+              },
+              {
+                "sentence": "A successful pitch should explain not only what the product does but also why anyone would pay for it.",
+                "russian": "Удачная презентация должна объяснять не только то, что делает продукт, но и почему кто-то станет за него платить."
+              },
+              {
+                "sentence": "The agency lost the contract because its pitch failed to address the client's main concerns.",
+                "russian": "Агентство потеряло контракт, потому что в его презентации не были учтены главные опасения клиента."
+              },
+              {
+                "sentence": "Having delivered their pitch, the founders waited anxiously for the investors' questions.",
+                "russian": "Выступив с презентацией, основатели с тревогой ждали вопросов инвесторов."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "The founders tailored their pitch to each investor, emphasising scalability for some and social impact for others.",
+                "russian": "Основатели адаптировали свою презентацию под каждого инвестора, подчёркивая для одних масштабируемость, а для других — социальную значимость."
+              },
+              {
+                "sentence": "However polished the pitch may have been, it glossed over the company's alarming rate of spending.",
+                "russian": "Какой бы отшлифованной ни была презентация, в ней замалчивались тревожные темпы, с которыми компания тратила деньги."
+              },
+              {
+                "sentence": "Her elevator pitch was so succinct that it piqued the interest of even the most jaded venture capitalists.",
+                "russian": "Её короткая презентация для лифта была настолько ёмкой, что заинтересовала даже самых пресыщенных венчурных инвесторов."
+              },
+              {
+                "sentence": "Rarely have I heard a pitch that struck such a deft balance between ambition and realism.",
+                "russian": "Мне редко доводилось слышать презентацию, в которой так искусно сочетались бы амбициозность и реализм."
+              },
+              {
+                "sentence": "The pitch fell flat, largely because the team had underestimated how sceptical the panel would be.",
+                "russian": "Презентация не произвела впечатления, главным образом потому, что команда недооценила скептицизм комиссии."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "For all its rhetorical flourish, the pitch amounted to little more than a thinly veiled plea for a bailout.",
+                "russian": "При всех своих риторических красотах презентация сводилась, по сути, к плохо завуалированной просьбе о финансовом спасении."
+              },
+              {
+                "sentence": "Seasoned investors can usually tell within the first ninety seconds whether a pitch is grounded in substance or merely buoyed by bravado.",
+                "russian": "Опытные инвесторы обычно уже за первые полторы минуты понимают, стоит ли за презентацией что-то существенное или она держится на одной браваде."
+              },
+              {
+                "sentence": "Had the pitch not been so relentlessly upbeat, the panel might have been less inclined to probe the cracks in the business model.",
+                "russian": "Не будь презентация столь неуёмно оптимистичной, комиссия, возможно, не стала бы так настойчиво выискивать изъяны в бизнес-модели."
+              },
+              {
+                "sentence": "The minister's speech was less a statement of policy than a shameless pitch to wavering voters.",
+                "russian": "Речь министра была не столько изложением политического курса, сколько беззастенчивой агитацией, рассчитанной на колеблющихся избирателей."
+              },
+              {
+                "sentence": "What ultimately clinched the deal was not the slick pitch itself but the founders' unflinching candour when pressed about their earlier failures.",
+                "russian": "В конечном счёте исход сделки решила не сама гладкая презентация, а непоколебимая откровенность основателей, когда их стали расспрашивать о прежних неудачах."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "put up with",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "I can't put up with this noise.",
+                "russian": "Я не могу терпеть этот шум."
+              },
+              {
+                "sentence": "She puts up with her little brother.",
+                "russian": "Она терпит своего младшего брата."
+              },
+              {
+                "sentence": "We put up with the cold weather.",
+                "russian": "Мы терпим холодную погоду."
+              },
+              {
+                "sentence": "I don't put up with bad food.",
+                "russian": "Я не терплю плохую еду."
+              },
+              {
+                "sentence": "He can't put up with his loud neighbours.",
+                "russian": "Он не может терпеть своих шумных соседей."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "I had to put up with a lot of noise last night.",
+                "russian": "Прошлой ночью мне пришлось терпеть сильный шум."
+              },
+              {
+                "sentence": "My sister is not going to put up with his lies.",
+                "russian": "Моя сестра не собирается терпеть его ложь."
+              },
+              {
+                "sentence": "How do you put up with such a long trip to work every day?",
+                "russian": "Как ты выдерживаешь такую долгую дорогу на работу каждый день?"
+              },
+              {
+                "sentence": "We put up with the small room because the hotel was cheap.",
+                "russian": "Мы мирились с маленькой комнатой, потому что отель был дешёвым."
+              },
+              {
+                "sentence": "Why do you put up with her bad jokes?",
+                "russian": "Почему ты терпишь её плохие шутки?"
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "I've put up with his rude behaviour for too long.",
+                "russian": "Я слишком долго терпел его грубое поведение."
+              },
+              {
+                "sentence": "If you want to live in the city centre, you'll have to put up with the traffic.",
+                "russian": "Если хочешь жить в центре города, придётся мириться с пробками."
+              },
+              {
+                "sentence": "She said she wouldn't put up with being treated like a child.",
+                "russian": "Она сказала, что не потерпит, чтобы с ней обращались как с ребёнком."
+              },
+              {
+                "sentence": "I don't know how the teacher puts up with such a noisy class.",
+                "russian": "Не знаю, как учитель терпит такой шумный класс."
+              },
+              {
+                "sentence": "We had to put up with constant delays while we were travelling by train.",
+                "russian": "Нам приходилось мириться с постоянными задержками, пока мы путешествовали на поезде."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Having put up with the constant building work for months, the residents finally complained to the council.",
+                "russian": "Несколько месяцев протерпев непрекращающиеся строительные работы, жильцы наконец пожаловались в муниципалитет."
+              },
+              {
+                "sentence": "I'd rather pay more rent than put up with a flatmate who never cleans.",
+                "russian": "Я лучше буду платить больше за аренду, чем терпеть соседа по квартире, который никогда не убирается."
+              },
+              {
+                "sentence": "She wondered how much longer she could put up with her boss's unreasonable demands.",
+                "russian": "Она задавалась вопросом, сколько ещё сможет терпеть необоснованные требования своего начальника."
+              },
+              {
+                "sentence": "Customers shouldn't be expected to put up with such poor service.",
+                "russian": "Нельзя ожидать, что клиенты будут мириться с таким плохим обслуживанием."
+              },
+              {
+                "sentence": "He's difficult to live with, but she puts up with him because she loves him.",
+                "russian": "С ним трудно жить, но она терпит его, потому что любит."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Few employees are willing to put up with a toxic workplace culture, however generous the salary may be.",
+                "russian": "Мало кто из сотрудников готов мириться с токсичной атмосферой на работе, какой бы щедрой ни была зарплата."
+              },
+              {
+                "sentence": "What I refuse to put up with is the assumption that my time is less valuable than anyone else's.",
+                "russian": "С чем я отказываюсь мириться, так это с представлением, будто моё время менее ценно, чем чьё-либо ещё."
+              },
+              {
+                "sentence": "Had I known how much bureaucracy I would have to put up with, I would never have applied for the grant.",
+                "russian": "Знай я, сколько бюрократии мне придётся вытерпеть, я бы никогда не подал заявку на грант."
+              },
+              {
+                "sentence": "The locals have long put up with the inconvenience of tourism in exchange for the income it brings.",
+                "russian": "Местные жители давно мирятся с неудобствами от туризма в обмен на доход, который он приносит."
+              },
+              {
+                "sentence": "She put up with his condescending remarks through gritted teeth, determined not to make a scene.",
+                "russian": "Она сквозь зубы терпела его снисходительные замечания, твёрдо решив не устраивать сцену."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Voters will only put up with so much obfuscation before their patience gives way to outright contempt.",
+                "russian": "Избиратели готовы терпеть увиливания лишь до известного предела, после чего их терпение сменяется откровенным презрением."
+              },
+              {
+                "sentence": "That he put up with her caprices for decades says rather more about his stoicism than about her charm.",
+                "russian": "То, что он десятилетиями терпел её капризы, говорит скорее о его стоицизме, чем о её обаянии."
+              },
+              {
+                "sentence": "Seldom has a nation put up with such flagrant mismanagement with so little outcry.",
+                "russian": "Редко какая страна сносила столь вопиющую бесхозяйственность, почти не ропща."
+              },
+              {
+                "sentence": "The indignities she was obliged to put up with as a junior clerk would have broken a less resilient spirit.",
+                "russian": "Унижения, которые ей приходилось сносить в должности младшего клерка, сломили бы менее стойкую натуру."
+              },
+              {
+                "sentence": "I'm not about to put up with being fobbed off with platitudes when a straight answer is what's called for.",
+                "russian": "Я не намерен мириться с тем, что от меня отделываются общими фразами, когда требуется прямой ответ."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "draft",
+        "context": "There's a cold draft coming from under the door, so I put a towel there."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "There is a cold draft in my room.",
+                "russian": "В моей комнате холодный сквозняк."
+              },
+              {
+                "sentence": "Close the door, there is a draft.",
+                "russian": "Закрой дверь, тут сквозняк."
+              },
+              {
+                "sentence": "I feel a draft from the window.",
+                "russian": "Я чувствую сквозняк от окна."
+              },
+              {
+                "sentence": "The draft is very cold today.",
+                "russian": "Сегодня сквозняк очень холодный."
+              },
+              {
+                "sentence": "I don't like the draft in this room.",
+                "russian": "Мне не нравится сквозняк в этой комнате."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Don't sit in the draft, or you will get sick.",
+                "russian": "Не сиди на сквозняке, а то заболеешь."
+              },
+              {
+                "sentence": "There was a draft in the kitchen, so I closed the window.",
+                "russian": "На кухне был сквозняк, поэтому я закрыл окно."
+              },
+              {
+                "sentence": "The baby is sleeping, so please keep her away from the draft.",
+                "russian": "Малышка спит, поэтому, пожалуйста, держите её подальше от сквозняка."
+              },
+              {
+                "sentence": "A cold draft came into the room when he opened the door.",
+                "russian": "Когда он открыл дверь, в комнату ворвался холодный сквозняк."
+              },
+              {
+                "sentence": "I put on a sweater because I felt a draft on my back.",
+                "russian": "Я надел свитер, потому что почувствовал, как по спине тянет сквозняком."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "If you leave both windows open, there will be a strong draft through the apartment.",
+                "russian": "Если оставить оба окна открытыми, по квартире будет гулять сильный сквозняк."
+              },
+              {
+                "sentence": "The candle went out because of a sudden draft.",
+                "russian": "Свеча погасла из-за внезапного сквозняка."
+              },
+              {
+                "sentence": "We bought a thick curtain to stop the draft from the front door.",
+                "russian": "Мы купили плотную штору, чтобы избавиться от сквозняка от входной двери."
+              },
+              {
+                "sentence": "I've been sitting in a draft all day, and now my neck hurts.",
+                "russian": "Я весь день просидел на сквозняке, и теперь у меня болит шея."
+              },
+              {
+                "sentence": "The old house was full of drafts, so it was hard to keep warm in winter.",
+                "russian": "В старом доме повсюду были сквозняки, поэтому зимой в нём было трудно согреться."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Despite the new windows, I could still feel a faint draft whenever the wind picked up.",
+                "russian": "Несмотря на новые окна, я всё равно чувствовал лёгкий сквозняк всякий раз, когда усиливался ветер."
+              },
+              {
+                "sentence": "A draft caught the papers on the desk and scattered them all over the floor.",
+                "russian": "Сквозняк подхватил бумаги со стола и разбросал их по всему полу."
+              },
+              {
+                "sentence": "She traced the source of the draft to a small gap around the window frame.",
+                "russian": "Она выяснила, что источник сквозняка — небольшая щель вокруг оконной рамы."
+              },
+              {
+                "sentence": "Sealing the cracks around the door got rid of the draft and lowered our heating bills.",
+                "russian": "Заделав щели вокруг двери, мы избавились от сквозняка и снизили счета за отопление."
+              },
+              {
+                "sentence": "He blamed his stiff shoulder on the draft from the air conditioner above his seat.",
+                "russian": "Он винил в своём затёкшем плече сквозняк от кондиционера над его местом."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "An icy draft crept along the corridor, making the candle flames flicker uneasily.",
+                "russian": "Ледяной сквозняк полз по коридору, заставляя пламя свечей тревожно дрожать."
+              },
+              {
+                "sentence": "However thoroughly we insulated the attic, a persistent draft still managed to find its way into the bedroom.",
+                "russian": "Как бы тщательно мы ни утепляли чердак, упорный сквозняк всё равно находил дорогу в спальню."
+              },
+              {
+                "sentence": "The curtains stirred in a draft that seemed to come from nowhere, since every window was firmly shut.",
+                "russian": "Шторы колыхались от сквозняка, который, казалось, брался из ниоткуда, ведь все окна были плотно закрыты."
+              },
+              {
+                "sentence": "My grandmother is unshakeable in her conviction that a mere draft can bring on all manner of illnesses.",
+                "russian": "Моя бабушка непоколебимо убеждена, что обычный сквозняк способен вызвать какие угодно болезни."
+              },
+              {
+                "sentence": "The surveyor pointed out that the draft was a symptom of poorly fitted frames rather than of the building's age.",
+                "russian": "Инспектор отметил, что сквозняк — следствие плохо подогнанных рам, а не возраста здания."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "A treacherous draft snaked under the ill-fitting door, undoing whatever warmth the feeble radiator had managed to muster.",
+                "russian": "Коварный сквозняк змеился под плохо пригнанной дверью, сводя на нет то немногое тепло, которое сумела накопить хилая батарея."
+              },
+              {
+                "sentence": "No sooner had she settled by the fire than a draft, sly and insistent, began to gnaw at her ankles.",
+                "russian": "Едва она устроилась у камина, как сквозняк, хитрый и настойчивый, принялся покусывать её за лодыжки."
+              },
+              {
+                "sentence": "The manuscript pages lifted and settled in the draft, as though the house itself were leafing idly through them.",
+                "russian": "Страницы рукописи приподнимались и опадали на сквозняке, словно сам дом лениво их перелистывал."
+              },
+              {
+                "sentence": "Were it not for the draft whistling through the warped sash windows, the cottage might have passed for cozy.",
+                "russian": "Если бы не сквозняк, свистевший в перекошенных подъёмных окнах, домик мог бы сойти за уютный."
+              },
+              {
+                "sentence": "He attributed every ailment, from lumbago to melancholy, to the pernicious draft that haunted his study.",
+                "russian": "Любой свой недуг, от прострела до меланхолии, он приписывал зловредному сквозняку, который не покидал его кабинет."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "under the weather",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "I am under the weather today.",
+                "russian": "Сегодня я неважно себя чувствую."
+              },
+              {
+                "sentence": "My mom is under the weather.",
+                "russian": "Моя мама приболела."
+              },
+              {
+                "sentence": "He is at home because he is under the weather.",
+                "russian": "Он дома, потому что ему нездоровится."
+              },
+              {
+                "sentence": "Are you under the weather?",
+                "russian": "Тебе нездоровится?"
+              },
+              {
+                "sentence": "She is a little under the weather.",
+                "russian": "Она немного приболела."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "I felt under the weather yesterday, so I stayed in bed.",
+                "russian": "Вчера я неважно себя чувствовал, поэтому остался в постели."
+              },
+              {
+                "sentence": "Tom didn't come to school because he was under the weather.",
+                "russian": "Том не пришёл в школу, потому что ему нездоровилось."
+              },
+              {
+                "sentence": "You look a bit under the weather. Do you want some tea?",
+                "russian": "Ты выглядишь немного нездоровым. Хочешь чаю?"
+              },
+              {
+                "sentence": "My sister is feeling under the weather, so we can't go to the cinema.",
+                "russian": "Моя сестра неважно себя чувствует, поэтому мы не можем пойти в кино."
+              },
+              {
+                "sentence": "When I am under the weather, I drink hot tea with lemon.",
+                "russian": "Когда мне нездоровится, я пью горячий чай с лимоном."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "I've been feeling under the weather all week, so I haven't done much work.",
+                "russian": "Я всю неделю неважно себя чувствую, поэтому почти ничего не сделал по работе."
+              },
+              {
+                "sentence": "If you're still under the weather tomorrow, you should see a doctor.",
+                "russian": "Если завтра тебе всё ещё будет нездоровиться, тебе стоит сходить к врачу."
+              },
+              {
+                "sentence": "She called her boss to say she was a bit under the weather and would work from home.",
+                "russian": "Она позвонила начальнику и сказала, что немного приболела и будет работать из дома."
+              },
+              {
+                "sentence": "He didn't want to cancel the meeting, even though he was feeling under the weather.",
+                "russian": "Он не хотел отменять встречу, хотя и чувствовал себя неважно."
+              },
+              {
+                "sentence": "I think I'm going to skip the gym tonight because I'm a little under the weather.",
+                "russian": "Пожалуй, я сегодня вечером пропущу спортзал, потому что мне немного нездоровится."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Having felt under the weather for several days, she finally decided to take some time off.",
+                "russian": "Несколько дней чувствуя недомогание, она наконец решила взять отгул."
+              },
+              {
+                "sentence": "Although he claimed to be merely under the weather, it was obvious that he needed proper rest.",
+                "russian": "Хотя он утверждал, что ему просто слегка нездоровится, было очевидно, что ему нужен полноценный отдых."
+              },
+              {
+                "sentence": "I would have joined you at the party if I hadn't been feeling so under the weather.",
+                "russian": "Я бы присоединился к вам на вечеринке, если бы не чувствовал себя так плохо."
+              },
+              {
+                "sentence": "The coach admitted that several players had been under the weather before the match, which might explain the poor result.",
+                "russian": "Тренер признал, что нескольким игрокам нездоровилось перед матчем, чем, возможно, и объясняется плохой результат."
+              },
+              {
+                "sentence": "She tends to push through when she's under the weather rather than admitting she needs a break.",
+                "russian": "Когда ей нездоровится, она обычно продолжает работать через силу, вместо того чтобы признать, что ей нужен перерыв."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "He put his lacklustre performance down to being under the weather, though few of his colleagues were convinced.",
+                "russian": "Своё невыразительное выступление он объяснил недомоганием, хотя мало кого из коллег это убедило."
+              },
+              {
+                "sentence": "Feeling decidedly under the weather, she nevertheless delivered the keynote speech with remarkable composure.",
+                "russian": "Чувствуя себя откровенно неважно, она тем не менее произнесла основной доклад с поразительным самообладанием."
+              },
+              {
+                "sentence": "Whenever a deadline looms, he conveniently finds himself under the weather.",
+                "russian": "Всякий раз, когда приближается срок сдачи, ему очень кстати начинает нездоровиться."
+              },
+              {
+                "sentence": "I've been somewhat under the weather lately, which accounts for my slow response to your emails.",
+                "russian": "В последнее время мне несколько нездоровится, этим и объясняется то, что я так медленно отвечаю на ваши письма."
+              },
+              {
+                "sentence": "Far from being seriously ill, she was merely under the weather and expected to be back on her feet within days.",
+                "russian": "Она вовсе не была серьёзно больна, а лишь слегка приболела и рассчитывала встать на ноги через несколько дней."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "The minister, said to be under the weather, was conspicuously absent from the debate, fuelling speculation about a rift in the cabinet.",
+                "russian": "Министр, которому, как сообщалось, нездоровилось, демонстративно отсутствовал на дебатах, что подогрело слухи о расколе в кабинете."
+              },
+              {
+                "sentence": "\"A touch under the weather\" was his habitual euphemism for the hangovers that punctuated his weekends.",
+                "russian": "«Слегка нездоровится» — таков был его привычный эвфемизм для похмелья, которым неизменно отмечались его выходные."
+              },
+              {
+                "sentence": "Had she not been so stubbornly reluctant to admit she was under the weather, the infection might never have spread through the whole office.",
+                "russian": "Не упорствуй она так в нежелании признать, что ей нездоровится, инфекция, возможно, и не разошлась бы по всему офису."
+              },
+              {
+                "sentence": "Being under the weather is hardly an excuse for the slapdash manner in which the report was cobbled together.",
+                "russian": "Недомогание едва ли может служить оправданием той небрежности, с которой был наспех состряпан отчёт."
+              },
+              {
+                "sentence": "Under the weather though he was, he soldiered on through the rehearsal, loath to let the rest of the cast down.",
+                "russian": "Как бы ему ни нездоровилось, он стойко продержался до конца репетиции, не желая подводить остальных актёров."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "knackered",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "I am knackered.",
+                "russian": "Я совсем без сил."
+              },
+              {
+                "sentence": "He is knackered today.",
+                "russian": "Он сегодня ужасно устал."
+              },
+              {
+                "sentence": "We are knackered after work.",
+                "russian": "Мы вымотаны после работы."
+              },
+              {
+                "sentence": "Are you knackered?",
+                "russian": "Ты вымотался?"
+              },
+              {
+                "sentence": "My mum is knackered.",
+                "russian": "Моя мама очень устала."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "I was knackered after the long walk.",
+                "russian": "Я был без сил после долгой прогулки."
+              },
+              {
+                "sentence": "She felt knackered because she didn't sleep well.",
+                "russian": "Она чувствовала себя разбитой, потому что плохо спала."
+              },
+              {
+                "sentence": "The children were knackered, so they went to bed early.",
+                "russian": "Дети вымотались, поэтому рано легли спать."
+              },
+              {
+                "sentence": "I can't go out tonight, I'm too knackered.",
+                "russian": "Я не могу никуда пойти сегодня вечером, я слишком вымотался."
+              },
+              {
+                "sentence": "You look knackered. Sit down and have some tea.",
+                "russian": "Ты выглядишь измотанным. Сядь и выпей чаю."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "I've been working since six in the morning, and I'm absolutely knackered.",
+                "russian": "Я работаю с шести утра и совершенно выбился из сил."
+              },
+              {
+                "sentence": "If I don't get a holiday soon, I'll be completely knackered.",
+                "russian": "Если я в ближайшее время не уйду в отпуск, я буду совершенно вымотан."
+              },
+              {
+                "sentence": "By the time we got home from the airport, we were all knackered.",
+                "russian": "К тому времени, как мы добрались домой из аэропорта, мы все были без сил."
+              },
+              {
+                "sentence": "He was so knackered that he fell asleep in front of the TV.",
+                "russian": "Он так вымотался, что уснул перед телевизором."
+              },
+              {
+                "sentence": "My old bike is knackered, so I need to buy a new one.",
+                "russian": "Мой старый велосипед совсем развалился, так что мне нужно купить новый."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Having spent the whole weekend moving house, we were far too knackered to cook.",
+                "russian": "Потратив все выходные на переезд, мы были слишком вымотаны, чтобы готовить."
+              },
+              {
+                "sentence": "I wouldn't have agreed to the night shift if I'd known how knackered I'd feel afterwards.",
+                "russian": "Я бы не согласился на ночную смену, если бы знал, каким разбитым буду себя чувствовать после неё."
+              },
+              {
+                "sentence": "The washing machine is completely knackered; it's not worth getting it repaired.",
+                "russian": "Стиральная машина окончательно сломалась, чинить её нет смысла."
+              },
+              {
+                "sentence": "She looked knackered, though she insisted she was fine.",
+                "russian": "Она выглядела измотанной, хотя и уверяла, что с ней всё в порядке."
+              },
+              {
+                "sentence": "Looking after three small kids all day leaves me utterly knackered.",
+                "russian": "Я целый день присматриваю за тремя маленькими детьми, и это выматывает меня до предела."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Knackered as I was, I still managed to drag myself to the gym after work.",
+                "russian": "Как бы я ни был вымотан, я всё же заставил себя дотащиться до спортзала после работы."
+              },
+              {
+                "sentence": "After a fortnight of back-to-back deadlines, the whole team was understandably knackered.",
+                "russian": "После двух недель сплошных дедлайнов вся команда, что неудивительно, была без сил."
+              },
+              {
+                "sentence": "I'd love to come along, but frankly I'm too knackered to be good company tonight.",
+                "russian": "Я бы с удовольствием пошёл с вами, но, честно говоря, я слишком вымотан, чтобы быть сегодня хорошей компанией."
+              },
+              {
+                "sentence": "The clutch on my car is knackered, which is going to cost me a small fortune.",
+                "russian": "Сцепление в моей машине накрылось, и это влетит мне в копеечку."
+              },
+              {
+                "sentence": "He turned up looking thoroughly knackered, having driven through the night to get there.",
+                "russian": "Он появился совершенно измотанным: чтобы добраться туда, он ехал всю ночь."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Knackered though we were after the climb, none of us would have traded the view from the summit for a lie-in.",
+                "russian": "Хоть мы и были чуть живы после восхождения, никто из нас не променял бы вид с вершины на возможность подольше поваляться в постели."
+              },
+              {
+                "sentence": "I was so utterly knackered by the end of term that I could barely string a sentence together.",
+                "russian": "К концу семестра я был настолько выжат, что с трудом мог связать пару слов."
+              },
+              {
+                "sentence": "No sooner had the last guests left than we collapsed on the sofa, completely and gloriously knackered.",
+                "russian": "Едва ушли последние гости, как мы рухнули на диван — совершенно обессиленные, но довольные."
+              },
+              {
+                "sentence": "Years of heavy lifting had left his knees well and truly knackered long before he reached retirement.",
+                "russian": "Годы таскания тяжестей окончательно угробили его колени задолго до выхода на пенсию."
+              },
+              {
+                "sentence": "For all his bravado, he was plainly knackered and running on little more than caffeine and stubbornness.",
+                "russian": "Несмотря на всю свою браваду, он явно был на последнем издыхании и держался разве что на кофеине и упрямстве."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "seasoned",
+        "context": "She is a seasoned diplomat with twenty years of experience in the region."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "She is a seasoned teacher.",
+                "russian": "Она опытный учитель."
+              },
+              {
+                "sentence": "My dad is a seasoned driver.",
+                "russian": "Мой папа — опытный водитель."
+              },
+              {
+                "sentence": "He is a seasoned doctor.",
+                "russian": "Он опытный врач."
+              },
+              {
+                "sentence": "We have a seasoned coach.",
+                "russian": "У нас опытный тренер."
+              },
+              {
+                "sentence": "Anna is a seasoned pilot.",
+                "russian": "Анна — опытный пилот."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "A seasoned traveller always packs a small bag.",
+                "russian": "Опытный путешественник всегда берёт небольшую сумку."
+              },
+              {
+                "sentence": "Our team needs a seasoned player.",
+                "russian": "Нашей команде нужен опытный игрок."
+              },
+              {
+                "sentence": "She is a seasoned nurse and works very fast.",
+                "russian": "Она опытная медсестра и работает очень быстро."
+              },
+              {
+                "sentence": "The seasoned guide showed us the best places in the city.",
+                "russian": "Опытный гид показал нам лучшие места в городе."
+              },
+              {
+                "sentence": "He was a seasoned sailor, so he was not afraid of the storm.",
+                "russian": "Он был бывалым моряком, поэтому не боялся шторма."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Even seasoned travellers can lose their passports sometimes.",
+                "russian": "Даже опытные путешественники иногда теряют паспорта."
+              },
+              {
+                "sentence": "The company hired a seasoned manager to solve the problem.",
+                "russian": "Компания наняла опытного менеджера, чтобы решить эту проблему."
+              },
+              {
+                "sentence": "As a seasoned journalist, she knows how to ask difficult questions.",
+                "russian": "Как опытный журналист, она умеет задавать трудные вопросы."
+              },
+              {
+                "sentence": "If you are not a seasoned hiker, you should choose an easier route.",
+                "russian": "Если вы не опытный турист, вам стоит выбрать маршрут полегче."
+              },
+              {
+                "sentence": "He has become a seasoned speaker since he started giving lectures.",
+                "russian": "Он стал опытным оратором с тех пор, как начал читать лекции."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "She is a seasoned diplomat who has spent twenty years working in the region.",
+                "russian": "Она опытный дипломат, проработавший в этом регионе двадцать лет."
+              },
+              {
+                "sentence": "Despite being a seasoned performer, he still gets nervous before going on stage.",
+                "russian": "Хотя он опытный артист, он до сих пор волнуется перед выходом на сцену."
+              },
+              {
+                "sentence": "The project was led by a team of seasoned engineers who had dealt with similar challenges before.",
+                "russian": "Проектом руководила команда опытных инженеров, которые уже сталкивались с подобными задачами."
+              },
+              {
+                "sentence": "Seasoned investors tend to stay calm when the market falls sharply.",
+                "russian": "Опытные инвесторы обычно сохраняют спокойствие, когда рынок резко падает."
+              },
+              {
+                "sentence": "The mountain is dangerous even for seasoned climbers, let alone beginners.",
+                "russian": "Эта гора опасна даже для бывалых альпинистов, не говоря уже о новичках."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Even the most seasoned negotiators were taken aback by the delegation's sudden change of position.",
+                "russian": "Даже самые искушённые переговорщики были ошеломлены внезапной сменой позиции делегации."
+              },
+              {
+                "sentence": "A seasoned campaigner, she knew better than to make promises she could not keep.",
+                "russian": "Будучи закалённым политическим бойцом, она прекрасно понимала, что не стоит давать обещаний, которые не сможет выполнить."
+              },
+              {
+                "sentence": "The firm prides itself on pairing young graduates with seasoned professionals who can mentor them.",
+                "russian": "Фирма гордится тем, что прикрепляет молодых выпускников к опытным специалистам, которые могут стать их наставниками."
+              },
+              {
+                "sentence": "Seasoned observers of the region had long warned that the ceasefire was unlikely to hold.",
+                "russian": "Опытные наблюдатели, хорошо знающие регион, давно предупреждали, что перемирие вряд ли продержится."
+              },
+              {
+                "sentence": "Having covered three wars, he was a seasoned correspondent not easily rattled by gunfire.",
+                "russian": "Освещавший три войны, он был бывалым корреспондентом, которого нелегко было вывести из равновесия стрельбой."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Seasoned though she was in the art of diplomacy, she found herself wrong-footed by the minister's disarming candour.",
+                "russian": "Как ни была она искушена в искусстве дипломатии, обезоруживающая откровенность министра застала её врасплох."
+              },
+              {
+                "sentence": "The scandal blindsided even seasoned political operatives, who had assumed the matter was dead and buried.",
+                "russian": "Скандал застал врасплох даже матёрых политтехнологов, полагавших, что дело давно похоронено."
+              },
+              {
+                "sentence": "It takes a seasoned eye to tell a genuine manuscript from a skilful forgery, and even then certainty is elusive.",
+                "russian": "Нужен намётанный глаз, чтобы отличить подлинную рукопись от искусной подделки, но и тогда полной уверенности быть не может."
+              },
+              {
+                "sentence": "He bore the setback with the weary equanimity of a seasoned veteran who had seen far worse.",
+                "russian": "Он перенёс эту неудачу с усталой невозмутимостью закалённого ветерана, видавшего вещи и похуже."
+              },
+              {
+                "sentence": "Only a seasoned litigator would have spotted the loophole buried in the small print of the contract.",
+                "russian": "Только опытный судебный юрист заметил бы лазейку, спрятанную в мелком шрифте договора."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "notwithstanding",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding the rain, we go to the park.",
+                "russian": "Несмотря на дождь, мы идём в парк."
+              },
+              {
+                "sentence": "Notwithstanding the cold, he is happy.",
+                "russian": "Несмотря на холод, он счастлив."
+              },
+              {
+                "sentence": "Notwithstanding her age, she walks a lot.",
+                "russian": "Несмотря на возраст, она много ходит."
+              },
+              {
+                "sentence": "Notwithstanding the bad weather, the shop is open.",
+                "russian": "Несмотря на плохую погоду, магазин открыт."
+              },
+              {
+                "sentence": "I like this house, notwithstanding its small rooms.",
+                "russian": "Мне нравится этот дом, несмотря на его маленькие комнаты."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding the high price, he bought the car.",
+                "russian": "Несмотря на высокую цену, он купил машину."
+              },
+              {
+                "sentence": "We enjoyed the trip, notwithstanding the long journey.",
+                "russian": "Нам понравилась поездка, несмотря на долгую дорогу."
+              },
+              {
+                "sentence": "Notwithstanding his fear, the boy jumped into the water.",
+                "russian": "Несмотря на страх, мальчик прыгнул в воду."
+              },
+              {
+                "sentence": "She came to the party, notwithstanding her headache.",
+                "russian": "Она пришла на вечеринку, несмотря на головную боль."
+              },
+              {
+                "sentence": "Notwithstanding the noise, the baby slept all night.",
+                "russian": "Несмотря на шум, малыш проспал всю ночь."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding the difficulties, the team finished the project on time.",
+                "russian": "Несмотря на трудности, команда закончила проект вовремя."
+              },
+              {
+                "sentence": "The match was played, notwithstanding the heavy snow.",
+                "russian": "Матч состоялся, несмотря на сильный снегопад."
+              },
+              {
+                "sentence": "Notwithstanding his lack of experience, he was offered the job.",
+                "russian": "Несмотря на отсутствие опыта, ему предложили эту работу."
+              },
+              {
+                "sentence": "She decided to move abroad, notwithstanding her parents' advice.",
+                "russian": "Она решила переехать за границу, несмотря на совет родителей."
+              },
+              {
+                "sentence": "The weather was terrible; notwithstanding, we had a great holiday.",
+                "russian": "Погода была ужасная; тем не менее мы отлично отдохнули."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding the evidence against him, he continued to insist that he was innocent.",
+                "russian": "Несмотря на улики против него, он продолжал настаивать на своей невиновности."
+              },
+              {
+                "sentence": "The company made a profit, notwithstanding the fall in sales during the summer.",
+                "russian": "Компания получила прибыль, несмотря на падение продаж летом."
+              },
+              {
+                "sentence": "His objections notwithstanding, the committee approved the plan.",
+                "russian": "Несмотря на его возражения, комитет одобрил план."
+              },
+              {
+                "sentence": "Notwithstanding several warnings from doctors, he refused to give up smoking.",
+                "russian": "Несмотря на неоднократные предупреждения врачей, он отказался бросить курить."
+              },
+              {
+                "sentence": "The festival was a success, the organisational problems notwithstanding.",
+                "russian": "Фестиваль прошёл успешно, несмотря на организационные проблемы."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding the provisions of the previous clause, the tenant may terminate the agreement with one month's notice.",
+                "russian": "Невзирая на положения предыдущего пункта, арендатор вправе расторгнуть договор, уведомив об этом за один месяц."
+              },
+              {
+                "sentence": "The reforms were pushed through, widespread public opposition notwithstanding.",
+                "russian": "Реформы были продавлены, несмотря на широкое общественное сопротивление."
+              },
+              {
+                "sentence": "Notwithstanding that the deadline had passed, the court agreed to hear the appeal.",
+                "russian": "Несмотря на то что срок истёк, суд согласился рассмотреть апелляцию."
+              },
+              {
+                "sentence": "The author's reputation notwithstanding, the novel received a lukewarm reception from critics.",
+                "russian": "Несмотря на репутацию автора, критики встретили роман довольно прохладно."
+              },
+              {
+                "sentence": "They were aware of the risks; notwithstanding, they chose to proceed with the merger.",
+                "russian": "Они сознавали риски; тем не менее они решили продолжить слияние."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Notwithstanding anything to the contrary contained herein, the liability of the supplier shall not exceed the total contract value.",
+                "russian": "Независимо от каких-либо положений настоящего договора об ином, ответственность поставщика не может превышать общей стоимости договора."
+              },
+              {
+                "sentence": "His protestations of impartiality notwithstanding, the chairman's ruling betrayed an unmistakable bias towards the incumbents.",
+                "russian": "Вопреки всем его заверениям в беспристрастности, решение председателя выдавало явную предвзятость в пользу действующих должностных лиц."
+              },
+              {
+                "sentence": "Notwithstanding that the doctrine has long since fallen out of favour, its residue lingers in the reasoning of the lower courts.",
+                "russian": "Хотя эта доктрина давно утратила популярность, её отголоски всё ещё ощущаются в аргументации нижестоящих судов."
+              },
+              {
+                "sentence": "The treaty, its lofty preamble notwithstanding, amounted to little more than a codification of the status quo.",
+                "russian": "Договор, несмотря на свою возвышенную преамбулу, по сути лишь закреплял существующее положение вещей."
+              },
+              {
+                "sentence": "She was acutely conscious of the futility of the gesture and, notwithstanding, could not bring herself to refrain from it.",
+                "russian": "Она остро сознавала тщетность этого жеста и тем не менее не могла заставить себя от него удержаться."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "tackle",
+        "context": "The government has promised to tackle rising inflation before the end of the year."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "We must tackle this problem.",
+                "russian": "Мы должны решить эту проблему."
+              },
+              {
+                "sentence": "I want to tackle my homework now.",
+                "russian": "Я хочу взяться за домашнее задание сейчас."
+              },
+              {
+                "sentence": "Let's tackle the problem together.",
+                "russian": "Давайте решим эту проблему вместе."
+              },
+              {
+                "sentence": "She can tackle this task.",
+                "russian": "Она может справиться с этой задачей."
+              },
+              {
+                "sentence": "They tackle a new problem every day.",
+                "russian": "Они каждый день берутся за новую проблему."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "The teacher helped us tackle the difficult exercise.",
+                "russian": "Учитель помог нам справиться с трудным упражнением."
+              },
+              {
+                "sentence": "We need to tackle the problem of rubbish in our street.",
+                "russian": "Нам нужно решить проблему мусора на нашей улице."
+              },
+              {
+                "sentence": "He is going to tackle the hardest question first.",
+                "russian": "Он собирается сначала взяться за самый трудный вопрос."
+              },
+              {
+                "sentence": "The city wants to tackle its traffic problems.",
+                "russian": "Город хочет решить свои проблемы с дорожным движением."
+              },
+              {
+                "sentence": "I didn't know how to tackle the problem.",
+                "russian": "Я не знал, как подойти к решению этой проблемы."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "The government has promised to tackle unemployment.",
+                "russian": "Правительство пообещало бороться с безработицей."
+              },
+              {
+                "sentence": "If we don't tackle pollution now, it will get worse.",
+                "russian": "Если мы не займёмся проблемой загрязнения сейчас, она станет ещё серьёзнее."
+              },
+              {
+                "sentence": "The school has introduced new rules to tackle bullying.",
+                "russian": "Школа ввела новые правила, чтобы бороться с травлей."
+              },
+              {
+                "sentence": "I've decided to tackle the issue by talking to my manager directly.",
+                "russian": "Я решил заняться этим вопросом, поговорив напрямую со своим руководителем."
+              },
+              {
+                "sentence": "Scientists are looking for new ways to tackle climate change.",
+                "russian": "Учёные ищут новые способы борьбы с изменением климата."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "The government has promised to tackle rising inflation before the end of the year.",
+                "russian": "Правительство пообещало справиться с растущей инфляцией до конца года."
+              },
+              {
+                "sentence": "Unless the root causes of crime are tackled, building more prisons will achieve very little.",
+                "russian": "Если не устранить коренные причины преступности, строительство новых тюрем мало что даст."
+              },
+              {
+                "sentence": "The company hired a consultant to tackle its growing cash-flow problems.",
+                "russian": "Компания наняла консультанта, чтобы решить усугубляющиеся проблемы с движением денежных средств."
+              },
+              {
+                "sentence": "Having tackled the budget deficit, the minister turned her attention to healthcare reform.",
+                "russian": "Справившись с дефицитом бюджета, министр переключила внимание на реформу здравоохранения."
+              },
+              {
+                "sentence": "The report criticises the council for failing to tackle the housing shortage.",
+                "russian": "В докладе городской совет критикуют за то, что он не смог решить проблему нехватки жилья."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Successive administrations have failed to tackle the structural inequalities that underpin the housing crisis.",
+                "russian": "Сменявшие друг друга правительства так и не смогли устранить структурное неравенство, лежащее в основе жилищного кризиса."
+              },
+              {
+                "sentence": "The central bank's attempts to tackle inflation head-on risk tipping the economy into recession.",
+                "russian": "Попытки центрального банка бороться с инфляцией в лоб грозят столкнуть экономику в рецессию."
+              },
+              {
+                "sentence": "Rather than tackling the underlying issue, the new legislation merely addresses its most visible symptoms.",
+                "russian": "Вместо того чтобы решать глубинную проблему, новый закон лишь устраняет её наиболее заметные симптомы."
+              },
+              {
+                "sentence": "A coordinated international effort is required if tax evasion is to be tackled effectively.",
+                "russian": "Чтобы эффективно бороться с уклонением от уплаты налогов, необходимы согласованные международные усилия."
+              },
+              {
+                "sentence": "The charity has been widely praised for tackling the stigma surrounding mental illness.",
+                "russian": "Эта благотворительная организация получила широкое признание за борьбу со стигмой, окружающей психические заболевания."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Were policymakers to tackle inflation with the bluntest of instruments, they would risk stifling the very growth they seek to protect.",
+                "russian": "Если бы власти взялись бороться с инфляцией самыми грубыми инструментами, они рисковали бы задушить тот самый рост, который стремятся защитить."
+              },
+              {
+                "sentence": "Seldom has a government tackled so intractable a problem with so little regard for its political consequences.",
+                "russian": "Редко когда правительство бралось за столь трудноразрешимую проблему, так мало заботясь о политических последствиях."
+              },
+              {
+                "sentence": "The essay tackles the thorny question of whether monetary tightening can ever be reconciled with full employment.",
+                "russian": "В эссе рассматривается щекотливый вопрос о том, можно ли вообще совместить ужесточение денежно-кредитной политики с полной занятостью."
+              },
+              {
+                "sentence": "For all its rhetoric about tackling entrenched poverty, the administration has done little more than tinker at the margins.",
+                "russian": "При всей своей риторике о борьбе с укоренившейся бедностью администрация ограничилась лишь косметическими мерами."
+              },
+              {
+                "sentence": "Tackling corruption on this scale calls for nothing short of a wholesale overhaul of the judiciary.",
+                "russian": "Борьба с коррупцией такого масштаба требует не чего иного, как полной перестройки судебной системы."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "simmer",
+        "context": "Tensions between the two neighbours continued to simmer for months after the argument."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "She is quiet, but her anger simmers.",
+                "russian": "Она молчит, но внутри у неё кипит злость."
+              },
+              {
+                "sentence": "The two men do not talk, but the problem simmers.",
+                "russian": "Эти двое мужчин не разговаривают, но проблема продолжает тлеть."
+              },
+              {
+                "sentence": "The fight is over, but bad feelings simmer.",
+                "russian": "Ссора закончилась, но обида всё ещё тлеет."
+              },
+              {
+                "sentence": "He is not happy, and his anger simmers all day.",
+                "russian": "Он недоволен, и злость кипит в нём весь день."
+              },
+              {
+                "sentence": "Anger simmers in the small town.",
+                "russian": "В маленьком городке зреет злость."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "The argument between the brothers simmered for weeks.",
+                "russian": "Ссора между братьями тлела несколько недель."
+              },
+              {
+                "sentence": "Tom was simmering with anger after the meeting.",
+                "russian": "После собрания Том кипел от злости."
+              },
+              {
+                "sentence": "The problem simmered because nobody wanted to talk about it.",
+                "russian": "Проблема тлела, потому что никто не хотел о ней говорить."
+              },
+              {
+                "sentence": "Tension simmered in the office all week.",
+                "russian": "Всю неделю в офисе сохранялось скрытое напряжение."
+              },
+              {
+                "sentence": "Her anger was still simmering when she got home.",
+                "russian": "Когда она пришла домой, злость в ней всё ещё кипела."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Tensions between the two families have been simmering since last summer.",
+                "russian": "Напряжение между двумя семьями тлеет с прошлого лета."
+              },
+              {
+                "sentence": "He said nothing, but I could see he was simmering with anger.",
+                "russian": "Он ничего не сказал, но я видел, что внутри он кипит от злости."
+              },
+              {
+                "sentence": "The conflict simmered for years before anyone tried to solve it.",
+                "russian": "Конфликт тлел годами, прежде чем кто-то попытался его разрешить."
+              },
+              {
+                "sentence": "If you let a disagreement simmer, it usually gets worse.",
+                "russian": "Если позволить разногласию тлеть, обычно становится только хуже."
+              },
+              {
+                "sentence": "Bad feelings were still simmering between the two teams after the match.",
+                "russian": "После матча между двумя командами всё ещё тлела неприязнь."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Resentment had been simmering among the staff long before the manager announced the pay cuts.",
+                "russian": "Недовольство зрело среди сотрудников задолго до того, как руководитель объявил о сокращении зарплат."
+              },
+              {
+                "sentence": "The dispute over the fence continued to simmer, even though both neighbours pretended everything was fine.",
+                "russian": "Спор из-за забора продолжал тлеть, хотя оба соседа делали вид, что всё в порядке."
+              },
+              {
+                "sentence": "Tensions that had simmered for months finally boiled over at the family dinner.",
+                "russian": "Напряжение, которое копилось месяцами, наконец выплеснулось наружу за семейным ужином."
+              },
+              {
+                "sentence": "She simmered with frustration while her colleague took credit for her idea.",
+                "russian": "Она кипела от досады, пока коллега приписывал себе её идею."
+              },
+              {
+                "sentence": "Unless the government addresses these complaints, discontent will keep simmering beneath the surface.",
+                "russian": "Если правительство не отреагирует на эти жалобы, недовольство будет и дальше подспудно зреть."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Beneath the polite exchanges, a long-standing rivalry simmered between the two departments.",
+                "russian": "За вежливым обменом репликами тлело давнее соперничество между двумя отделами."
+              },
+              {
+                "sentence": "The border dispute has simmered for decades, occasionally flaring up into open hostility.",
+                "russian": "Пограничный спор тлеет десятилетиями, время от времени перерастая в открытую вражду."
+              },
+              {
+                "sentence": "Public anger over the scandal was left to simmer, with ministers refusing to comment.",
+                "russian": "Общественное возмущение скандалом продолжало подспудно нарастать, а министры отказывались от комментариев."
+              },
+              {
+                "sentence": "He sat through the speech simmering with barely concealed indignation.",
+                "russian": "Он высидел всю речь, кипя от едва скрываемого возмущения."
+              },
+              {
+                "sentence": "Ethnic tensions that had been simmering under the old regime erupted once it collapsed.",
+                "russian": "Этническая напряжённость, тлевшая при старом режиме, вырвалась наружу, как только он рухнул."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "The grievances that had simmered unacknowledged for a generation ultimately found expression in a wave of strikes.",
+                "russian": "Обиды, которые целое поколение тлели, оставаясь непризнанными, в конце концов вылились в волну забастовок."
+              },
+              {
+                "sentence": "For all the diplomatic niceties, mutual distrust continued to simmer just beneath the veneer of cooperation.",
+                "russian": "При всех дипломатических любезностях взаимное недоверие продолжало тлеть под тонким налётом сотрудничества."
+              },
+              {
+                "sentence": "She left the insult to simmer in his mind, knowing it would gnaw at him far more than any outburst would.",
+                "russian": "Она оставила это оскорбление тлеть в его сознании, зная, что оно будет терзать его куда сильнее любой вспышки гнева."
+              },
+              {
+                "sentence": "The feud, having simmered quietly through years of strained civility, needed only the slightest provocation to ignite.",
+                "russian": "Вражде, тихо тлевшей все эти годы натянутой учтивости, хватило бы малейшего повода, чтобы вспыхнуть."
+              },
+              {
+                "sentence": "Simmering resentment over the botched reforms threatened to undermine whatever fragile consensus the coalition had cobbled together.",
+                "russian": "Глухое недовольство провальными реформами грозило подорвать тот хрупкий консенсус, который коалиции удалось кое-как сколотить."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

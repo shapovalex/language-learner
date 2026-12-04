@@ -1,0 +1,210 @@
+{
+  "language": "fr",
+  "operation": "generate_vocabulary",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:30+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "poser un lapin",
+        "context": "Text message from a French friend: \"Il m'a encore posé un lapin hier soir, j'ai attendu une heure devant le cinéma.\""
+      },
+      "golden": {
+        "russian": "не прийти на встречу",
+        "russianAlternatives": [
+          "продинамить",
+          "не прийти на свидание",
+          "не явиться на встречу"
+        ],
+        "hint": "Ne pas venir à un rendez-vous sans prévenir la personne qui attend.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "poser un lapin à quelqu'un (familier) ; se conjugue avec avoir : il m'a posé un lapin",
+        "example": "Elle m'a posé un lapin : je l'ai attendue une heure au café.",
+        "exampleRussian": "Она не пришла на встречу: я прождал её целый час в кафе."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "sympathique",
+        "context": ""
+      },
+      "golden": {
+        "russian": "приятный",
+        "russianAlternatives": [
+          "симпатичный",
+          "милый",
+          "славный"
+        ],
+        "hint": "Se dit d'une personne agréable, qu'on aime bien.",
+        "partOfSpeech": "adjectif",
+        "grammar": "Même forme au masculin et au féminin; pluriel: sympathiques; forme familière: sympa; trouver qqn sympathique",
+        "example": "Notre nouveau voisin est très sympathique.",
+        "exampleRussian": "Наш новый сосед очень приятный."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "louer",
+        "context": "Airbnb listing for Lyon: \"Studio à louer à deux pas de la gare, idéal pour un court séjour.\""
+      },
+      "golden": {
+        "russian": "сдавать в аренду",
+        "russianAlternatives": [
+          "сдавать",
+          "снимать",
+          "арендовать",
+          "брать напрокат"
+        ],
+        "hint": "Proposer ou occuper un logement contre un loyer",
+        "partOfSpeech": "verbe",
+        "grammar": "verbe transitif du 1er groupe : louer qqch à qqn ; « à louer » = сдаётся",
+        "example": "Ils ont décidé de louer leur studio aux touristes pendant l'été.",
+        "exampleRussian": "Они решили сдавать свою студию туристам на лето."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "s'en sortir",
+        "context": "From a podcast about working life: \"Avec deux emplois et trois enfants, elle s'en sort à peine.\""
+      },
+      "golden": {
+        "russian": "справляться",
+        "russianAlternatives": [
+          "выкручиваться",
+          "сводить концы с концами",
+          "выпутываться",
+          "выкарабкиваться"
+        ],
+        "hint": "Réussir à faire face à une situation difficile, souvent financière.",
+        "partOfSpeech": "verbe pronominal (locution verbale)",
+        "grammar": "s'en sortir (avec qqch / sans qqch) ; « en » est invariable : je m'en sors, il s'en sort ; auxiliaire être au passé composé : elle s'en est sortie",
+        "example": "Depuis qu'il a perdu son travail, il a du mal à s'en sortir.",
+        "exampleRussian": "С тех пор как он потерял работу, он с трудом справляется."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "bosser",
+        "context": ""
+      },
+      "golden": {
+        "russian": "вкалывать",
+        "russianAlternatives": [
+          "работать",
+          "пахать",
+          "трудиться"
+        ],
+        "hint": "Synonyme familier de « travailler »",
+        "partOfSpeech": "verbe",
+        "grammar": "Verbe régulier du 1er groupe, registre familier : bosser sur qqch, bosser dur, bosser pour qqn",
+        "example": "Je dois bosser ce week-end pour finir le projet.",
+        "exampleRussian": "Мне придётся вкалывать в эти выходные, чтобы закончить проект."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "néanmoins",
+        "context": "Science article in Le Monde: \"Les résultats de l'essai clinique restent néanmoins encourageants.\""
+      },
+      "golden": {
+        "russian": "тем не менее",
+        "russianAlternatives": [
+          "однако",
+          "всё же",
+          "всё-таки",
+          "тем не менее всё же"
+        ],
+        "hint": "Connecteur logique du registre soutenu : synonyme de « cependant » ou « toutefois ».",
+        "partOfSpeech": "adverbe",
+        "grammar": "Adverbe invariable marquant l'opposition ou la concession ; se place en tête de phrase (suivi d'une virgule) ou après le verbe conjugué : « Néanmoins, ... » / « ... restent néanmoins ... ».",
+        "example": "Les résultats de l'essai clinique restent néanmoins encourageants.",
+        "exampleRussian": "Тем не менее результаты клинического испытания остаются обнадёживающими."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "belle-mère",
+        "context": "From a novel: \"Sa belle-mère l'avait élevé comme son propre fils après le remariage de son père.\""
+      },
+      "golden": {
+        "russian": "мачеха",
+        "russianAlternatives": [
+          "свекровь",
+          "тёща"
+        ],
+        "hint": "La nouvelle épouse du père après son remariage",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la belle-mère; pluriel : les belles-mères; souvent avec un possessif : ma / sa belle-mère",
+        "example": "Sa belle-mère a épousé son père quand il avait cinq ans.",
+        "exampleRussian": "Его мачеха вышла замуж за его отца, когда ему было пять лет."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "avoir le cafard",
+        "context": ""
+      },
+      "golden": {
+        "russian": "хандрить",
+        "russianAlternatives": [
+          "тосковать",
+          "грустить",
+          "быть в подавленном настроении"
+        ],
+        "hint": "Expression familière : se sentir triste et déprimé, broyer du noir.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "avoir (conjugué) + le cafard ; registre familier : j'ai le cafard, il a eu le cafard",
+        "example": "Depuis qu'il a déménagé loin de ses amis, il a souvent le cafard.",
+        "exampleRussian": "С тех пор как он переехал далеко от друзей, он часто хандрит."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "la mi-temps",
+        "context": "Football commentary on TV: \"À la mi-temps, les Bleus mènent deux buts à zéro.\""
+      },
+      "golden": {
+        "russian": "перерыв между таймами",
+        "russianAlternatives": [
+          "перерыв",
+          "тайм",
+          "половина матча"
+        ],
+        "hint": "Pause entre les deux périodes d'un match de football.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "à la mi-temps ; invariable au pluriel : les mi-temps ; à distinguer de « le mi-temps » (travail à temps partiel)",
+        "example": "Les joueurs sont rentrés aux vestiaires à la mi-temps.",
+        "exampleRussian": "В перерыве между таймами игроки ушли в раздевалку."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "pâte feuilletée",
+        "context": "Recipe for a galette des rois: \"Déroulez la pâte feuilletée et étalez la crème d'amande au centre.\""
+      },
+      "golden": {
+        "russian": "слоёное тесто",
+        "russianAlternatives": [
+          "слоёнка"
+        ],
+        "hint": "Préparation de farine et de beurre pliée plusieurs fois, qui gonfle en fines couches à la cuisson ; base du mille-feuille et de la galette des rois.",
+        "partOfSpeech": "nom féminin (locution nominale)",
+        "grammar": "Féminin : la / une pâte feuilletée ; pluriel : des pâtes feuilletées. L'adjectif « feuilletée » s'accorde avec « pâte ». Souvent avec l'article partitif : de la pâte feuilletée.",
+        "example": "J'ai acheté de la pâte feuilletée pour préparer une tarte aux pommes.",
+        "exampleRussian": "Я купил слоёное тесто, чтобы приготовить яблочный пирог."
+      }
+    }
+  ]
+}

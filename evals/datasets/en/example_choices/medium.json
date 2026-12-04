@@ -1,0 +1,1570 @@
+{
+  "language": "en",
+  "operation": "example_choices",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:24:21+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "spring",
+        "context": "",
+        "meaning": "пружина"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The spring inside the pen broke, so it no longer clicks.",
+            "russian": "Пружина внутри ручки сломалась, поэтому она больше не щёлкает."
+          },
+          {
+            "sentence": "Can you feel a spring poking through the old mattress?",
+            "russian": "Ты чувствуешь, как из старого матраса торчит пружина?"
+          },
+          {
+            "sentence": "The mechanic replaced a rusty spring in the car's suspension.",
+            "russian": "Механик заменил ржавую пружину в подвеске автомобиля."
+          },
+          {
+            "sentence": "When you press the button, a small spring pushes the lid open.",
+            "russian": "Когда нажимаешь на кнопку, маленькая пружина открывает крышку."
+          },
+          {
+            "sentence": "This watch doesn't need a battery because it is powered by a spring.",
+            "russian": "Этим часам не нужна батарейка, потому что они работают от пружины."
+          },
+          {
+            "sentence": "Be careful not to lose the tiny spring when you take the lock apart.",
+            "russian": "Смотри не потеряй крошечную пружину, когда будешь разбирать замок."
+          },
+          {
+            "sentence": "The door closes by itself thanks to a strong spring at the top.",
+            "russian": "Дверь закрывается сама благодаря мощной пружине наверху."
+          },
+          {
+            "sentence": "If you stretch the spring too far, it won't return to its original shape.",
+            "russian": "Если растянуть пружину слишком сильно, она не вернётся к своей первоначальной форме."
+          },
+          {
+            "sentence": "The toy jumped out of the box because there was a spring under it.",
+            "russian": "Игрушка выпрыгнула из коробки, потому что под ней была пружина."
+          },
+          {
+            "sentence": "Our physics teacher hung a weight on a spring to show how force works.",
+            "russian": "Наш учитель физики подвесил груз на пружину, чтобы показать, как действует сила."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "sympathetic",
+        "context": "a friend who has just lost their job",
+        "meaning": "сочувствующий"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "When Mark told me he'd been laid off, I tried to be sympathetic rather than give advice.",
+            "russian": "Когда Марк сказал мне, что его сократили, я постарался проявить сочувствие, а не давать советы."
+          },
+          {
+            "sentence": "She gave him a sympathetic look when he mentioned losing his job.",
+            "russian": "Она бросила на него сочувствующий взгляд, когда он упомянул, что потерял работу."
+          },
+          {
+            "sentence": "Why weren't you more sympathetic when Anna said she had been fired?",
+            "russian": "Почему ты не отнёсся с большим сочувствием, когда Анна сказала, что её уволили?"
+          },
+          {
+            "sentence": "All Tom needed after losing his job was a sympathetic friend who would listen to him.",
+            "russian": "Всё, что нужно было Тому после потери работы, — это сочувствующий друг, который бы его выслушал."
+          },
+          {
+            "sentence": "I'm very sympathetic to your situation, but you can't sit at home forever.",
+            "russian": "Я очень сочувствую твоей ситуации, но ты не можешь вечно сидеть дома."
+          },
+          {
+            "sentence": "Be sympathetic: he lost his job only yesterday.",
+            "russian": "Прояви сочувствие: он потерял работу только вчера."
+          },
+          {
+            "sentence": "His friends were sympathetic at first, but after three months they started asking when he would find work.",
+            "russian": "Сначала друзья ему сочувствовали, но через три месяца начали спрашивать, когда он найдёт работу."
+          },
+          {
+            "sentence": "A sympathetic ear can help more than money when a friend is out of work.",
+            "russian": "Сочувствующий слушатель может помочь больше, чем деньги, когда друг остался без работы."
+          },
+          {
+            "sentence": "If I hadn't lost a job myself, I wouldn't have been so sympathetic towards Kate.",
+            "russian": "Если бы я сам не терял работу, я бы не относился к Кейт с таким сочувствием."
+          },
+          {
+            "sentence": "Lena sent him a short, sympathetic message as soon as she heard about the layoffs at his company.",
+            "russian": "Лена отправила ему короткое сочувственное сообщение, как только услышала о сокращениях в его компании."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "break the ice",
+        "context": "the first day at a new job",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "On my first day at the new job, I brought doughnuts to break the ice with my teammates.",
+            "russian": "В первый день на новой работе я принёс пончики, чтобы растопить лёд в отношениях с коллегами."
+          },
+          {
+            "sentence": "How did you break the ice with your new colleagues on your first day?",
+            "russian": "Как тебе удалось наладить контакт с новыми коллегами в первый рабочий день?"
+          },
+          {
+            "sentence": "My manager told a funny story about her own first day to break the ice.",
+            "russian": "Моя начальница рассказала забавную историю о своём первом рабочем дне, чтобы разрядить обстановку."
+          },
+          {
+            "sentence": "If you're nervous on your first day, asking someone where the coffee machine is can help break the ice.",
+            "russian": "Если вы нервничаете в первый рабочий день, вопрос о том, где стоит кофемашина, поможет завязать разговор."
+          },
+          {
+            "sentence": "The team lunch really broke the ice, and by the afternoon I no longer felt like a stranger in the office.",
+            "russian": "Обед с командой действительно растопил лёд, и после обеда я уже не чувствовал себя чужим в офисе."
+          },
+          {
+            "sentence": "I didn't know how to break the ice, so I just sat quietly at my new desk until someone said hello.",
+            "russian": "Я не знал, как завязать разговор, поэтому просто тихо сидел за своим новым столом, пока кто-то не поздоровался."
+          },
+          {
+            "sentence": "Breaking the ice on the first day of a new job is always the hardest part for me.",
+            "russian": "Сделать первый шаг к знакомству в первый день на новой работе для меня всегда труднее всего."
+          },
+          {
+            "sentence": "A quick game at the morning meeting helped the new hires break the ice with the rest of the department.",
+            "russian": "Короткая игра на утреннем собрании помогла новичкам наладить контакт с остальными сотрудниками отдела."
+          },
+          {
+            "sentence": "Don't worry, someone will break the ice before you even finish setting up your computer on your first day.",
+            "russian": "Не волнуйся, в первый рабочий день кто-нибудь заговорит с тобой первым ещё до того, как ты закончишь настраивать компьютер."
+          },
+          {
+            "sentence": "She had hoped a joke would break the ice at her first team meeting, but nobody laughed.",
+            "russian": "Она надеялась, что шутка разрядит обстановку на её первом собрании команды, но никто не засмеялся."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "address",
+        "context": "",
+        "meaning": "решать (проблему), заниматься (вопросом)"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The government has promised to address the housing shortage by the end of the year.",
+            "russian": "Правительство пообещало решить проблему нехватки жилья к концу года."
+          },
+          {
+            "sentence": "We need to address this issue before it gets any worse.",
+            "russian": "Нам нужно заняться этим вопросом, пока ситуация не ухудшилась."
+          },
+          {
+            "sentence": "How does your company plan to address customer complaints about late deliveries?",
+            "russian": "Как ваша компания планирует решать проблему жалоб клиентов на задержки доставки?"
+          },
+          {
+            "sentence": "The new law fails to address the root causes of unemployment.",
+            "russian": "Новый закон не решает коренных причин безработицы."
+          },
+          {
+            "sentence": "Our team is currently addressing a security flaw that was discovered last week.",
+            "russian": "Наша команда сейчас занимается уязвимостью в системе безопасности, обнаруженной на прошлой неделе."
+          },
+          {
+            "sentence": "If these concerns are not addressed soon, many employees will start looking for other jobs.",
+            "russian": "Если эти проблемы не будут решены в ближайшее время, многие сотрудники начнут искать другую работу."
+          },
+          {
+            "sentence": "The manager called a meeting to address the growing tension between the two departments.",
+            "russian": "Менеджер созвал совещание, чтобы разобраться с растущим напряжением между двумя отделами."
+          },
+          {
+            "sentence": "Scientists believe that climate change cannot be addressed by one country alone.",
+            "russian": "Учёные считают, что проблему изменения климата невозможно решить силами одной страны."
+          },
+          {
+            "sentence": "She wrote a detailed report addressing the problem of bullying in schools.",
+            "russian": "Она написала подробный доклад, посвящённый решению проблемы травли в школах."
+          },
+          {
+            "sentence": "Have you addressed the budget question with your boss yet?",
+            "russian": "Ты уже решил вопрос с бюджетом со своим начальником?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "give up",
+        "context": "quitting smoking",
+        "meaning": "бросить (привычку)"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "My father gave up smoking ten years ago and has never looked back.",
+            "russian": "Мой отец бросил курить десять лет назад и ни разу об этом не пожалел."
+          },
+          {
+            "sentence": "Why don't you give up cigarettes before the baby is born?",
+            "russian": "Почему бы тебе не бросить сигареты до рождения ребёнка?"
+          },
+          {
+            "sentence": "The doctor told her that if she didn't give up smoking, her cough would only get worse.",
+            "russian": "Врач сказал ей, что если она не бросит курить, кашель будет только усиливаться."
+          },
+          {
+            "sentence": "I've been trying to give up smoking for months, but it's harder than I expected.",
+            "russian": "Я уже несколько месяцев пытаюсь бросить курить, но это труднее, чем я ожидал."
+          },
+          {
+            "sentence": "Giving up smoking was the best decision I have ever made.",
+            "russian": "Бросить курить было лучшим решением в моей жизни."
+          },
+          {
+            "sentence": "He used to smoke a pack a day, but he gave it up after his heart attack.",
+            "russian": "Раньше он выкуривал пачку в день, но бросил после инфаркта."
+          },
+          {
+            "sentence": "Have you ever thought about giving up smoking for good?",
+            "russian": "Ты когда-нибудь думал о том, чтобы бросить курить навсегда?"
+          },
+          {
+            "sentence": "She promised her children she would give up smoking by New Year.",
+            "russian": "Она пообещала детям, что бросит курить к Новому году."
+          },
+          {
+            "sentence": "Nicotine patches helped my brother give up smoking without too much stress.",
+            "russian": "Никотиновые пластыри помогли моему брату бросить курить без особого стресса."
+          },
+          {
+            "sentence": "If I had given up smoking earlier, I would have saved a lot of money.",
+            "russian": "Если бы я бросил курить раньше, я бы сэкономил кучу денег."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "fabric",
+        "context": "",
+        "meaning": "ткань"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "This fabric feels very soft against the skin.",
+            "russian": "Эта ткань очень мягкая на ощупь."
+          },
+          {
+            "sentence": "She bought three metres of fabric to make a dress.",
+            "russian": "Она купила три метра ткани, чтобы сшить платье."
+          },
+          {
+            "sentence": "What kind of fabric is this jacket made of?",
+            "russian": "Из какой ткани сшита эта куртка?"
+          },
+          {
+            "sentence": "The sofa is covered in a thick grey fabric.",
+            "russian": "Диван обит плотной серой тканью."
+          },
+          {
+            "sentence": "Don't wash this fabric in hot water, or it will shrink.",
+            "russian": "Не стирай эту ткань в горячей воде, иначе она сядет."
+          },
+          {
+            "sentence": "My grandmother taught me how to choose good fabric for curtains.",
+            "russian": "Бабушка научила меня выбирать хорошую ткань для штор."
+          },
+          {
+            "sentence": "The designer prefers natural fabrics such as cotton and linen.",
+            "russian": "Дизайнер предпочитает натуральные ткани, такие как хлопок и лён."
+          },
+          {
+            "sentence": "If the fabric tears easily, the quality is probably poor.",
+            "russian": "Если ткань легко рвётся, качество, скорее всего, плохое."
+          },
+          {
+            "sentence": "We found a small shop that sells beautiful Italian fabric.",
+            "russian": "Мы нашли маленький магазин, где продают красивую итальянскую ткань."
+          },
+          {
+            "sentence": "He cut the fabric carefully along the chalk line.",
+            "russian": "Он аккуратно разрезал ткань по меловой линии."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "ephemeral",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Fame on social media is often ephemeral.",
+            "russian": "Слава в социальных сетях часто бывает мимолётной."
+          },
+          {
+            "sentence": "She tried to capture the ephemeral beauty of the cherry blossoms in her paintings.",
+            "russian": "Она пыталась запечатлеть мимолётную красоту цветущей сакуры в своих картинах."
+          },
+          {
+            "sentence": "Why do we spend so much money on such ephemeral pleasures?",
+            "russian": "Почему мы тратим столько денег на такие мимолётные удовольствия?"
+          },
+          {
+            "sentence": "The artist builds ephemeral sculptures out of ice that melt within a few hours.",
+            "russian": "Художник создаёт недолговечные скульптуры изо льда, которые тают за несколько часов."
+          },
+          {
+            "sentence": "Fashion trends are ephemeral, but good taste lasts a lifetime.",
+            "russian": "Модные тенденции недолговечны, а хороший вкус остаётся на всю жизнь."
+          },
+          {
+            "sentence": "He realized that his happiness had been ephemeral, like a dream that fades at dawn.",
+            "russian": "Он понял, что его счастье было мимолётным, как сон, который рассеивается на рассвете."
+          },
+          {
+            "sentence": "Don't build your career on something as ephemeral as popularity.",
+            "russian": "Не строй свою карьеру на чём-то столь эфемерном, как популярность."
+          },
+          {
+            "sentence": "After heavy rain, ephemeral streams appear in the desert and vanish by the next day.",
+            "russian": "После сильного дождя в пустыне появляются временные ручьи, которые исчезают уже на следующий день."
+          },
+          {
+            "sentence": "However ephemeral the moment was, I will remember it forever.",
+            "russian": "Каким бы мимолётным ни было это мгновение, я запомню его навсегда."
+          },
+          {
+            "sentence": "The app is known for its ephemeral messages, which disappear right after you read them.",
+            "russian": "Это приложение известно своими исчезающими сообщениями, которые пропадают сразу после прочтения."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "seal",
+        "context": "a wildlife documentary about the Arctic",
+        "meaning": "тюлень"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "A seal rests on the ice, unaware that a polar bear is watching.",
+            "russian": "Тюлень отдыхает на льду, не подозревая, что за ним наблюдает белый медведь."
+          },
+          {
+            "sentence": "The polar bear can smell a seal from more than a kilometre away.",
+            "russian": "Белый медведь может учуять тюленя на расстоянии более километра."
+          },
+          {
+            "sentence": "Every few minutes, the seal must come up to a hole in the ice to breathe.",
+            "russian": "Каждые несколько минут тюлень должен подниматься к лунке во льду, чтобы подышать."
+          },
+          {
+            "sentence": "How does a young seal survive its first Arctic winter?",
+            "russian": "Как молодой тюлень переживает свою первую арктическую зиму?"
+          },
+          {
+            "sentence": "Beneath the frozen surface, the seal moves with astonishing grace.",
+            "russian": "Под замёрзшей поверхностью тюлень движется с поразительной грацией."
+          },
+          {
+            "sentence": "The film crew waited three weeks to film a seal with her newborn pup.",
+            "russian": "Съёмочная группа ждала три недели, чтобы снять тюленя с новорождённым детёнышем."
+          },
+          {
+            "sentence": "As the ice melts earlier each year, the seal is losing the place where it raises its young.",
+            "russian": "Поскольку лёд с каждым годом тает всё раньше, тюлень теряет место, где он выращивает потомство."
+          },
+          {
+            "sentence": "A thick layer of fat keeps the seal warm in the freezing water.",
+            "russian": "Толстый слой жира сохраняет тюленю тепло в ледяной воде."
+          },
+          {
+            "sentence": "If the seal notices the slightest movement, it will slip back into the sea.",
+            "russian": "Если тюлень заметит малейшее движение, он ускользнёт обратно в море."
+          },
+          {
+            "sentence": "This old seal has been hunting fish under the ice since dawn.",
+            "russian": "Этот старый тюлень с рассвета охотится на рыбу подо льдом."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "salty",
+        "context": "losing an online video game",
+        "meaning": "обиженный, раздражённый (сленг)"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "He got so salty after losing the ranked match that he quit the lobby without saying a word.",
+            "russian": "Он так разозлился после поражения в рейтинговом матче, что вышел из лобби, не сказав ни слова."
+          },
+          {
+            "sentence": "Don't be salty just because I beat you three times in a row.",
+            "russian": "Не дуйся только из-за того, что я обыграл тебя три раза подряд."
+          },
+          {
+            "sentence": "Why are you still salty about last night's game?",
+            "russian": "Почему ты до сих пор злишься из-за вчерашней игры?"
+          },
+          {
+            "sentence": "The other team was really salty in the chat after we won in overtime.",
+            "russian": "Команда соперников сильно бесилась в чате после того, как мы выиграли в овертайме."
+          },
+          {
+            "sentence": "I'll admit I was a little salty when a beginner knocked me out of the tournament.",
+            "russian": "Признаю, я был слегка раздражён, когда новичок выбил меня из турнира."
+          },
+          {
+            "sentence": "Whenever my brother loses at FIFA online, he gets salty and blames the lag.",
+            "russian": "Каждый раз, когда мой брат проигрывает в FIFA онлайн, он обижается и винит во всём лаги."
+          },
+          {
+            "sentence": "She sounded pretty salty on voice chat after our squad got eliminated first.",
+            "russian": "В голосовом чате она звучала довольно раздражённо после того, как наш отряд выбыл первым."
+          },
+          {
+            "sentence": "If you weren't so salty about losing, you might actually learn from your mistakes.",
+            "russian": "Если бы ты так не злился из-за поражений, то, возможно, учился бы на своих ошибках."
+          },
+          {
+            "sentence": "That salty player reported me for cheating just because he lost the duel.",
+            "russian": "Этот обиженный игрок пожаловался на меня за читерство только потому, что проиграл дуэль."
+          },
+          {
+            "sentence": "Losing ten matches in one evening would make anyone salty.",
+            "russian": "Десять проигранных матчей за один вечер кого угодно выведут из себя."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "bark",
+        "context": "",
+        "meaning": "кора дерева"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The bark of the old oak was rough and covered in moss.",
+            "russian": "Кора старого дуба была шершавой и покрытой мхом."
+          },
+          {
+            "sentence": "Deer often strip the bark from young trees in winter.",
+            "russian": "Зимой олени часто обдирают кору с молодых деревьев."
+          },
+          {
+            "sentence": "She carved their initials into the bark of a birch.",
+            "russian": "Она вырезала их инициалы на коре берёзы."
+          },
+          {
+            "sentence": "Can you tell what kind of tree it is just by looking at its bark?",
+            "russian": "Можешь определить, что это за дерево, просто посмотрев на его кору?"
+          },
+          {
+            "sentence": "Cinnamon is made from the inner bark of a tropical tree.",
+            "russian": "Корицу делают из внутренней коры тропического дерева."
+          },
+          {
+            "sentence": "We used pieces of dry bark to start the campfire.",
+            "russian": "Мы использовали кусочки сухой коры, чтобы разжечь костёр."
+          },
+          {
+            "sentence": "Beetles had burrowed under the bark, and the pine slowly died.",
+            "russian": "Жуки забрались под кору, и сосна медленно погибла."
+          },
+          {
+            "sentence": "If you peel off too much bark, the tree may not survive.",
+            "russian": "Если содрать слишком много коры, дерево может не выжить."
+          },
+          {
+            "sentence": "The boy ran his fingers over the smooth white bark.",
+            "russian": "Мальчик провёл пальцами по гладкой белой коре."
+          },
+          {
+            "sentence": "Gardeners spread shredded bark around the roses to keep the soil moist.",
+            "russian": "Садовники разбросали измельчённую кору вокруг роз, чтобы почва оставалась влажной."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "take off",
+        "context": "a delayed flight at the airport",
+        "meaning": "взлетать"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Our plane was supposed to take off at noon, but we're still sitting at the gate.",
+            "russian": "Наш самолёт должен был взлететь в полдень, но мы всё ещё сидим у выхода на посадку."
+          },
+          {
+            "sentence": "When are we finally going to take off?",
+            "russian": "Когда же мы наконец взлетим?"
+          },
+          {
+            "sentence": "The pilot announced that we couldn't take off because of the thick fog.",
+            "russian": "Пилот объявил, что мы не можем взлететь из-за густого тумана."
+          },
+          {
+            "sentence": "We took off three hours late and missed our connection in Frankfurt.",
+            "russian": "Мы взлетели с опозданием на три часа и не успели на пересадку во Франкфурте."
+          },
+          {
+            "sentence": "If the plane doesn't take off within the next hour, the airline will give us meal vouchers.",
+            "russian": "Если самолёт не взлетит в течение часа, авиакомпания выдаст нам талоны на питание."
+          },
+          {
+            "sentence": "Nobody at the information desk knows when our plane will take off.",
+            "russian": "Никто на стойке информации не знает, когда взлетит наш самолёт."
+          },
+          {
+            "sentence": "I've been watching other planes take off all morning while ours is still being repaired.",
+            "russian": "Я всё утро смотрю, как взлетают другие самолёты, пока наш всё ещё ремонтируют."
+          },
+          {
+            "sentence": "The plane was about to take off when the captain reported a technical problem.",
+            "russian": "Самолёт уже собирался взлететь, когда командир сообщил о технической неполадке."
+          },
+          {
+            "sentence": "Don't worry, I'll text you right before we take off.",
+            "russian": "Не волнуйся, я напишу тебе прямо перед тем, как мы взлетим."
+          },
+          {
+            "sentence": "Has the plane to London taken off yet, or is it still delayed?",
+            "russian": "Самолёт в Лондон уже взлетел или рейс всё ещё задерживается?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "light",
+        "context": "",
+        "meaning": "лёгкий (по весу)"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "This suitcase is surprisingly light, even when it's full.",
+            "russian": "Этот чемодан на удивление лёгкий, даже когда он полон."
+          },
+          {
+            "sentence": "Can you carry this box? It's very light.",
+            "russian": "Можешь понести эту коробку? Она очень лёгкая."
+          },
+          {
+            "sentence": "My new laptop is so light that I forget it's in my bag.",
+            "russian": "Мой новый ноутбук такой лёгкий, что я забываю, что он лежит у меня в сумке."
+          },
+          {
+            "sentence": "Aluminium is a light metal, which is why it's used in planes.",
+            "russian": "Алюминий — лёгкий металл, поэтому его используют в самолётах."
+          },
+          {
+            "sentence": "The little girl was as light as a feather when I picked her up.",
+            "russian": "Девочка была лёгкой как пёрышко, когда я взял её на руки."
+          },
+          {
+            "sentence": "Why is your backpack so light today?",
+            "russian": "Почему твой рюкзак сегодня такой лёгкий?"
+          },
+          {
+            "sentence": "She chose this bike because it was light enough to carry up the stairs.",
+            "russian": "Она выбрала этот велосипед, потому что он был достаточно лёгким, чтобы носить его по лестнице."
+          },
+          {
+            "sentence": "Put only light things on the top shelf.",
+            "russian": "Клади на верхнюю полку только лёгкие вещи."
+          },
+          {
+            "sentence": "The tent is light but strong, which makes it perfect for long hikes.",
+            "russian": "Палатка лёгкая, но прочная, поэтому она идеально подходит для долгих походов."
+          },
+          {
+            "sentence": "If the parcel were light, the postage wouldn't cost so much.",
+            "russian": "Если бы посылка была лёгкой, пересылка не стоила бы так дорого."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "piece of cake",
+        "context": "a school exam",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The math exam was a piece of cake.",
+            "russian": "Экзамен по математике оказался проще простого."
+          },
+          {
+            "sentence": "Don't worry, the history test will be a piece of cake for you.",
+            "russian": "Не переживай, контрольная по истории будет для тебя пустяком."
+          },
+          {
+            "sentence": "I thought the final exam would be a piece of cake, but I was wrong.",
+            "russian": "Я думал, что итоговый экзамен будет плёвым делом, но ошибся."
+          },
+          {
+            "sentence": "Was the English exam really a piece of cake, or are you just showing off?",
+            "russian": "Экзамен по английскому правда был таким лёгким, или ты просто хвастаешься?"
+          },
+          {
+            "sentence": "If you study every day, the chemistry exam will be a piece of cake.",
+            "russian": "Если заниматься каждый день, экзамен по химии покажется сущим пустяком."
+          },
+          {
+            "sentence": "After weeks of revision, the first part of the physics exam felt like a piece of cake.",
+            "russian": "После нескольких недель повторения первая часть экзамена по физике показалась парой пустяков."
+          },
+          {
+            "sentence": "Our teacher said the test wouldn't be a piece of cake, so we prepared carefully.",
+            "russian": "Учитель сказал, что контрольная не будет лёгкой, поэтому мы тщательно подготовились."
+          },
+          {
+            "sentence": "The oral exam was no piece of cake, but everyone in our class passed it.",
+            "russian": "Устный экзамен был совсем не простым, но все в нашем классе его сдали."
+          },
+          {
+            "sentence": "Compared to last year's exam, this one is a piece of cake!",
+            "russian": "По сравнению с прошлогодним экзаменом этот — просто ерунда!"
+          },
+          {
+            "sentence": "She finished the geography exam in twenty minutes and called it a piece of cake.",
+            "russian": "Она закончила экзамен по географии за двадцать минут и сказала, что это было проще простого."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "notwithstanding",
+        "context": "",
+        "meaning": "несмотря на"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Notwithstanding the heavy rain, the match went ahead as planned.",
+            "russian": "Несмотря на сильный дождь, матч состоялся, как и планировалось."
+          },
+          {
+            "sentence": "She accepted the job, notwithstanding the low salary.",
+            "russian": "Она согласилась на эту работу, несмотря на низкую зарплату."
+          },
+          {
+            "sentence": "His objections notwithstanding, the committee approved the budget.",
+            "russian": "Несмотря на его возражения, комитет утвердил бюджет."
+          },
+          {
+            "sentence": "Notwithstanding her young age, she runs the company with great confidence.",
+            "russian": "Несмотря на юный возраст, она очень уверенно руководит компанией."
+          },
+          {
+            "sentence": "Did they really open the bridge, notwithstanding the engineers' warnings?",
+            "russian": "Неужели они действительно открыли мост, несмотря на предупреждения инженеров?"
+          },
+          {
+            "sentence": "The film became a hit, a few bad reviews notwithstanding.",
+            "russian": "Фильм стал хитом, несмотря на несколько плохих отзывов."
+          },
+          {
+            "sentence": "Notwithstanding the difficulties we faced, I would do it all again.",
+            "russian": "Несмотря на трудности, с которыми мы столкнулись, я бы сделал всё это снова."
+          },
+          {
+            "sentence": "The tenant must pay the rent on time, notwithstanding any dispute with the landlord.",
+            "russian": "Арендатор обязан вносить плату вовремя, несмотря на любые споры с арендодателем."
+          },
+          {
+            "sentence": "We remained good friends, notwithstanding our political differences.",
+            "russian": "Мы остались хорошими друзьями, несмотря на наши политические разногласия."
+          },
+          {
+            "sentence": "Notwithstanding his fear of heights, Tom climbed to the top of the tower.",
+            "russian": "Несмотря на страх высоты, Том поднялся на вершину башни."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "novel",
+        "context": "scientific research",
+        "meaning": "новый, оригинальный"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The team proposed a novel method for detecting cancer cells at an early stage.",
+            "russian": "Команда предложила новый метод обнаружения раковых клеток на ранней стадии."
+          },
+          {
+            "sentence": "Is this approach really novel, or has it already been described in the literature?",
+            "russian": "Действительно ли этот подход оригинален, или он уже был описан в литературе?"
+          },
+          {
+            "sentence": "Reviewers rejected the paper because its findings were not novel enough.",
+            "russian": "Рецензенты отклонили статью, потому что её результаты были недостаточно новыми."
+          },
+          {
+            "sentence": "Using a novel algorithm, the researchers analyzed millions of genetic sequences in a few hours.",
+            "russian": "Используя новый алгоритм, исследователи проанализировали миллионы генетических последовательностей за несколько часов."
+          },
+          {
+            "sentence": "What makes this study novel is the way it combines physics with biology.",
+            "russian": "Оригинальным это исследование делает то, как в нём сочетаются физика и биология."
+          },
+          {
+            "sentence": "Her dissertation offers a novel explanation for the sudden decline of bee populations.",
+            "russian": "В её диссертации предлагается оригинальное объяснение резкого сокращения популяций пчёл."
+          },
+          {
+            "sentence": "The laboratory received a large grant to develop novel materials for solar panels.",
+            "russian": "Лаборатория получила крупный грант на разработку новых материалов для солнечных батарей."
+          },
+          {
+            "sentence": "Although the idea seemed novel at first, similar experiments had been carried out in the 1970s.",
+            "russian": "Хотя идея поначалу казалась новой, подобные эксперименты уже проводились в 1970-х годах."
+          },
+          {
+            "sentence": "Scientists have discovered a novel type of bacteria that can break down plastic.",
+            "russian": "Учёные открыли новый вид бактерий, способных разлагать пластик."
+          },
+          {
+            "sentence": "If you want to publish in a top journal, your hypothesis must be both novel and testable.",
+            "russian": "Если вы хотите опубликоваться в ведущем журнале, ваша гипотеза должна быть и оригинальной, и проверяемой."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "decent",
+        "context": "",
+        "meaning": "приличный, неплохой"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "We finally found a decent restaurant near the hotel.",
+            "russian": "Мы наконец нашли приличный ресторан рядом с отелем."
+          },
+          {
+            "sentence": "Is there a decent coffee shop around here?",
+            "russian": "Здесь поблизости есть приличная кофейня?"
+          },
+          {
+            "sentence": "She earns a decent salary, but she still wants to change jobs.",
+            "russian": "Она получает приличную зарплату, но всё равно хочет сменить работу."
+          },
+          {
+            "sentence": "The movie wasn't great, but the acting was decent.",
+            "russian": "Фильм был не очень, но актёрская игра была неплохой."
+          },
+          {
+            "sentence": "If you want to take decent photos, you don't need an expensive camera.",
+            "russian": "Если хочешь делать неплохие фотографии, дорогая камера тебе не нужна."
+          },
+          {
+            "sentence": "I haven't had a decent night's sleep in weeks.",
+            "russian": "Я уже несколько недель толком не высыпался."
+          },
+          {
+            "sentence": "For that price, it's a pretty decent laptop.",
+            "russian": "За такую цену это весьма приличный ноутбук."
+          },
+          {
+            "sentence": "He speaks decent French after only a year of lessons.",
+            "russian": "Он неплохо говорит по-французски всего после года занятий."
+          },
+          {
+            "sentence": "They live in a small but decent apartment downtown.",
+            "russian": "Они живут в маленькой, но приличной квартире в центре города."
+          },
+          {
+            "sentence": "Buy yourself a decent pair of shoes before the trip.",
+            "russian": "Купи себе приличную пару обуви перед поездкой."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "bail out",
+        "context": "news about a struggling company",
+        "meaning": "спасать от банкротства, выручать финансово"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The government has refused to bail out the struggling airline for a second time.",
+            "russian": "Правительство отказалось во второй раз спасать от банкротства авиакомпанию, испытывающую трудности."
+          },
+          {
+            "sentence": "Will taxpayers have to bail out the steel company again?",
+            "russian": "Придётся ли налогоплательщикам снова спасать сталелитейную компанию от банкротства?"
+          },
+          {
+            "sentence": "Investors are hoping that a foreign bank will bail out the retailer before the end of the month.",
+            "russian": "Инвесторы надеются, что иностранный банк спасёт розничную сеть от банкротства до конца месяца."
+          },
+          {
+            "sentence": "If nobody bails out the carmaker, thousands of workers will lose their jobs.",
+            "russian": "Если никто не спасёт автопроизводителя от банкротства, тысячи рабочих потеряют работу."
+          },
+          {
+            "sentence": "The company's founder used his own savings to bail it out last year, but the debts kept growing.",
+            "russian": "В прошлом году основатель компании выручил её собственными сбережениями, но долги продолжали расти."
+          },
+          {
+            "sentence": "According to the report, the state spent two billion dollars to bail out the troubled energy firm.",
+            "russian": "Согласно отчёту, государство потратило два миллиарда долларов на спасение проблемной энергетической компании от банкротства."
+          },
+          {
+            "sentence": "Critics say it is unfair to bail out a business that has been badly managed for years.",
+            "russian": "Критики считают несправедливым спасать от банкротства предприятие, которым годами плохо управляли."
+          },
+          {
+            "sentence": "The shipbuilder was bailed out by its largest shareholder just days before it ran out of cash.",
+            "russian": "Крупнейший акционер спас судостроительную компанию от банкротства всего за несколько дней до того, как у неё закончились деньги."
+          },
+          {
+            "sentence": "The minister said she had no plans to bail the company out, despite pressure from the unions.",
+            "russian": "Министр заявила, что не планирует выручать компанию финансово, несмотря на давление профсоюзов."
+          },
+          {
+            "sentence": "Shares in the tech firm jumped after news that a rival had agreed to bail it out.",
+            "russian": "Акции технологической компании подскочили после новости о том, что конкурент согласился спасти её от банкротства."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "tackle",
+        "context": "a football match",
+        "meaning": "отбор мяча"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The defender made a perfect tackle just outside the penalty area.",
+            "russian": "Защитник выполнил идеальный отбор мяча прямо у штрафной площади."
+          },
+          {
+            "sentence": "Was that tackle really worth a red card?",
+            "russian": "Неужели этот отбор мяча действительно заслуживал красной карточки?"
+          },
+          {
+            "sentence": "After a late tackle from behind, the striker stayed down on the grass.",
+            "russian": "После запоздалого отбора сзади нападающий остался лежать на газоне."
+          },
+          {
+            "sentence": "The referee blew his whistle because the tackle was too dangerous.",
+            "russian": "Судья дал свисток, потому что отбор мяча был слишком опасным."
+          },
+          {
+            "sentence": "If he hadn't timed his tackle so well, they would have scored.",
+            "russian": "Если бы он не рассчитал свой отбор так точно, они бы забили."
+          },
+          {
+            "sentence": "What a tackle by the captain in the last minute of the match!",
+            "russian": "Какой отбор мяча в исполнении капитана на последней минуте матча!"
+          },
+          {
+            "sentence": "She won the ball with a clean sliding tackle and started a counterattack.",
+            "russian": "Она завладела мячом после чистого отбора в подкате и начала контратаку."
+          },
+          {
+            "sentence": "The commentator said it was the best tackle of the whole game.",
+            "russian": "Комментатор сказал, что это был лучший отбор мяча за всю игру."
+          },
+          {
+            "sentence": "Our midfielder missed his tackle, and the winger ran straight towards the goal.",
+            "russian": "Наш полузащитник не сумел выполнить отбор, и вингер побежал прямо к воротам."
+          },
+          {
+            "sentence": "\"Don't go into the tackle so early!\" the coach shouted from the touchline.",
+            "russian": "«Не иди в отбор так рано!» — крикнул тренер с бровки."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "homesick",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "I felt homesick during my first week at university.",
+            "russian": "В первую неделю в университете я скучал по дому."
+          },
+          {
+            "sentence": "Are you ever homesick when you travel for work?",
+            "russian": "Ты когда-нибудь скучаешь по дому, когда ездишь в командировки?"
+          },
+          {
+            "sentence": "The smell of fresh bread always makes her homesick.",
+            "russian": "Запах свежего хлеба всегда вызывает у неё тоску по дому."
+          },
+          {
+            "sentence": "He wasn't homesick at all until the holidays came around.",
+            "russian": "Он совсем не скучал по дому, пока не наступили праздники."
+          },
+          {
+            "sentence": "If you get homesick, just call us, no matter what time it is.",
+            "russian": "Если затоскуешь по дому, просто позвони нам, в любое время."
+          },
+          {
+            "sentence": "Many exchange students become homesick after the excitement of the first month wears off.",
+            "russian": "Многие студенты по обмену начинают тосковать по дому, когда проходит восторг первого месяца."
+          },
+          {
+            "sentence": "Listening to that old song, I suddenly realized how homesick I was.",
+            "russian": "Слушая ту старую песню, я вдруг понял, как сильно тоскую по дому."
+          },
+          {
+            "sentence": "The homesick soldier wrote a letter to his mother every evening.",
+            "russian": "Тоскующий по дому солдат каждый вечер писал письмо матери."
+          },
+          {
+            "sentence": "Don't worry, being homesick is completely normal when you move abroad.",
+            "russian": "Не переживай, скучать по дому — совершенно нормально, когда переезжаешь за границу."
+          },
+          {
+            "sentence": "She had been living in Canada for ten years, yet she still got homesick every winter.",
+            "russian": "Она жила в Канаде уже десять лет, но всё равно каждую зиму тосковала по дому."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "simmer",
+        "context": "cooking a soup",
+        "meaning": "томить на медленном огне"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Let the soup simmer for twenty minutes before adding the noodles.",
+            "russian": "Дайте супу потомиться на медленном огне двадцать минут, прежде чем добавлять лапшу."
+          },
+          {
+            "sentence": "My grandmother always simmers her chicken soup for at least three hours.",
+            "russian": "Моя бабушка всегда томит куриный суп на медленном огне не меньше трёх часов."
+          },
+          {
+            "sentence": "How long should I simmer the lentil soup?",
+            "russian": "Как долго мне томить чечевичный суп на медленном огне?"
+          },
+          {
+            "sentence": "Reduce the heat and simmer the broth until the vegetables are tender.",
+            "russian": "Убавьте огонь и томите бульон на медленном огне, пока овощи не станут мягкими."
+          },
+          {
+            "sentence": "The tomato soup was simmering on the stove when the guests arrived.",
+            "russian": "Томатный суп томился на медленном огне на плите, когда пришли гости."
+          },
+          {
+            "sentence": "If you simmer the soup too long, the potatoes will fall apart.",
+            "russian": "Если томить суп на медленном огне слишком долго, картошка разварится."
+          },
+          {
+            "sentence": "Don't let it boil; just simmer the onion soup gently with the lid on.",
+            "russian": "Не давайте ему кипеть, просто томите луковый суп на медленном огне под крышкой."
+          },
+          {
+            "sentence": "After simmering the bones all night, she strained the stock for the soup.",
+            "russian": "Протомив кости на медленном огне всю ночь, она процедила бульон для супа."
+          },
+          {
+            "sentence": "I've been simmering this pea soup since noon, and it still isn't thick enough.",
+            "russian": "Я томлю этот гороховый суп на медленном огне с полудня, а он всё ещё недостаточно густой."
+          },
+          {
+            "sentence": "The recipe says to simmer the mushroom soup uncovered so that it thickens.",
+            "russian": "В рецепте сказано томить грибной суп на медленном огне без крышки, чтобы он загустел."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "date",
+        "context": "",
+        "meaning": "финик"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "She ate a date with her morning coffee.",
+            "russian": "Она съела финик с утренним кофе."
+          },
+          {
+            "sentence": "Would you like a date or a fig?",
+            "russian": "Хочешь финик или инжир?"
+          },
+          {
+            "sentence": "This date is so sweet that I don't need any dessert.",
+            "russian": "Этот финик такой сладкий, что мне не нужен никакой десерт."
+          },
+          {
+            "sentence": "My grandmother puts a chopped date in her oatmeal instead of sugar.",
+            "russian": "Моя бабушка кладёт в овсянку нарезанный финик вместо сахара."
+          },
+          {
+            "sentence": "Be careful, there is a stone inside every date.",
+            "russian": "Осторожно, в каждом финике есть косточка."
+          },
+          {
+            "sentence": "He had never tasted a fresh date before his trip to Morocco.",
+            "russian": "Он никогда не пробовал свежий финик до поездки в Марокко."
+          },
+          {
+            "sentence": "The recipe says to stuff each date with an almond.",
+            "russian": "В рецепте сказано начинить каждый финик миндалём."
+          },
+          {
+            "sentence": "A single date gave the hiker enough energy to reach the top.",
+            "russian": "Одного финика хватило туристу, чтобы набраться сил и добраться до вершины."
+          },
+          {
+            "sentence": "The child picked the last date from the bowl and smiled.",
+            "russian": "Ребёнок взял последний финик из миски и улыбнулся."
+          },
+          {
+            "sentence": "If you wrap a date in bacon and bake it, you get a delicious snack.",
+            "russian": "Если завернуть финик в бекон и запечь, получится вкусная закуска."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "hit the road",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "It's getting late, so we should hit the road.",
+            "russian": "Уже поздно, так что нам пора отправляться в путь."
+          },
+          {
+            "sentence": "We hit the road at dawn to avoid the morning traffic.",
+            "russian": "Мы выехали на рассвете, чтобы не попасть в утренние пробки."
+          },
+          {
+            "sentence": "Are you ready to hit the road, or do you need a few more minutes?",
+            "russian": "Ты готов ехать или тебе нужно ещё несколько минут?"
+          },
+          {
+            "sentence": "After a quick breakfast, the band hit the road for their next concert.",
+            "russian": "После быстрого завтрака группа отправилась в дорогу на свой следующий концерт."
+          },
+          {
+            "sentence": "Let's grab some coffee before we hit the road.",
+            "russian": "Давай возьмём кофе, прежде чем отправимся в путь."
+          },
+          {
+            "sentence": "I'd love to stay longer, but I really have to hit the road.",
+            "russian": "Я бы с удовольствием остался подольше, но мне правда пора ехать."
+          },
+          {
+            "sentence": "As soon as the car is fixed, we'll hit the road again.",
+            "russian": "Как только машину починят, мы снова двинемся в путь."
+          },
+          {
+            "sentence": "He packed his bags, said goodbye to his parents, and hit the road.",
+            "russian": "Он собрал сумки, попрощался с родителями и отправился в путь."
+          },
+          {
+            "sentence": "If we don't hit the road now, we'll miss the ferry.",
+            "russian": "Если мы не выедем сейчас, то опоздаем на паром."
+          },
+          {
+            "sentence": "Every summer, my family hits the road and drives to the seaside.",
+            "russian": "Каждое лето моя семья отправляется в путь и едет на машине к морю."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "actually",
+        "context": "",
+        "meaning": "на самом деле"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "He looks strict, but he's actually very kind.",
+            "russian": "Он выглядит строгим, но на самом деле он очень добрый."
+          },
+          {
+            "sentence": "Nobody knows what actually happened that night.",
+            "russian": "Никто не знает, что на самом деле произошло той ночью."
+          },
+          {
+            "sentence": "I thought the test would be hard, but it was actually quite easy.",
+            "russian": "Я думал, что тест будет трудным, но на самом деле он оказался довольно лёгким."
+          },
+          {
+            "sentence": "Do you actually believe his story?",
+            "russian": "Ты на самом деле веришь его истории?"
+          },
+          {
+            "sentence": "She said she was fine, though she was actually very upset.",
+            "russian": "Она сказала, что у неё всё в порядке, хотя на самом деле была очень расстроена."
+          },
+          {
+            "sentence": "The restaurant isn't actually as expensive as it looks.",
+            "russian": "Этот ресторан на самом деле не такой дорогой, каким кажется."
+          },
+          {
+            "sentence": "How much time do we actually have before the train leaves?",
+            "russian": "Сколько времени у нас на самом деле есть до отправления поезда?"
+          },
+          {
+            "sentence": "Tomatoes are actually fruits, not vegetables.",
+            "russian": "Помидоры на самом деле фрукты, а не овощи."
+          },
+          {
+            "sentence": "My grandfather is actually much older than he looks.",
+            "russian": "Мой дедушка на самом деле гораздо старше, чем выглядит."
+          },
+          {
+            "sentence": "If you want to know what she actually thinks, just ask her.",
+            "russian": "Если хочешь узнать, что она на самом деле думает, просто спроси её."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "gig",
+        "context": "a local band playing in a pub",
+        "meaning": "концерт, выступление"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The band played their first gig at the pub on the corner last Friday.",
+            "russian": "В прошлую пятницу группа сыграла свой первый концерт в пабе на углу."
+          },
+          {
+            "sentence": "Are you coming to the gig at the Red Lion tonight?",
+            "russian": "Ты придёшь сегодня вечером на концерт в «Красном льве»?"
+          },
+          {
+            "sentence": "Only twenty people turned up for the gig, but the atmosphere was great.",
+            "russian": "На концерт пришло всего двадцать человек, но атмосфера была отличная."
+          },
+          {
+            "sentence": "If the gig goes well, the pub owner will invite us back next month.",
+            "russian": "Если выступление пройдёт хорошо, хозяин паба пригласит нас снова в следующем месяце."
+          },
+          {
+            "sentence": "My brother's band has a gig at our local pub every Saturday.",
+            "russian": "У группы моего брата каждую субботу концерт в нашем местном пабе."
+          },
+          {
+            "sentence": "The drummer was so nervous before the gig that he dropped his sticks twice.",
+            "russian": "Барабанщик так нервничал перед концертом, что дважды уронил палочки."
+          },
+          {
+            "sentence": "We didn't get paid for the gig, but the landlord gave us free beer.",
+            "russian": "Нам не заплатили за выступление, но хозяин паба угостил нас бесплатным пивом."
+          },
+          {
+            "sentence": "What a gig! The whole pub was singing along by the end.",
+            "russian": "Вот это концерт! К концу весь паб подпевал."
+          },
+          {
+            "sentence": "The pub was too small for a gig, so the band set up in the garden.",
+            "russian": "Паб был слишком тесным для концерта, поэтому группа расположилась в саду."
+          },
+          {
+            "sentence": "She has been to every gig the band has ever played in this pub.",
+            "russian": "Она была на каждом концерте, который группа когда-либо играла в этом пабе."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "grumpy",
+        "context": "a family breakfast on a Monday morning",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Dad is always grumpy on Monday mornings until he has had his first cup of coffee.",
+            "russian": "Папа всегда ворчит по утрам в понедельник, пока не выпьет первую чашку кофе."
+          },
+          {
+            "sentence": "Why are you so grumpy today? It's just breakfast, not a math test.",
+            "russian": "Почему ты сегодня такой сердитый? Это всего лишь завтрак, а не контрольная по математике."
+          },
+          {
+            "sentence": "My grumpy little sister pushed her porridge away and refused to say a word.",
+            "russian": "Моя недовольная младшая сестра отодвинула кашу и отказалась говорить хоть слово."
+          },
+          {
+            "sentence": "Don't be grumpy, eat your toast and we'll leave for school in ten minutes.",
+            "russian": "Не ворчи, ешь свой тост, и через десять минут мы поедем в школу."
+          },
+          {
+            "sentence": "Mom gets grumpy when nobody helps her set the table before work.",
+            "russian": "Мама становится раздражительной, когда никто не помогает ей накрыть на стол перед работой."
+          },
+          {
+            "sentence": "Even the smell of fresh pancakes couldn't cheer up our grumpy teenager this Monday.",
+            "russian": "Даже запах свежих блинчиков не смог развеселить нашего угрюмого подростка в этот понедельник."
+          },
+          {
+            "sentence": "Grandpa looked grumpy at first, but he smiled as soon as he saw the scrambled eggs.",
+            "russian": "Дедушка сначала выглядел хмурым, но улыбнулся, как только увидел яичницу-болтунью."
+          },
+          {
+            "sentence": "If I hadn't gone to bed so late on Sunday, I wouldn't be so grumpy at breakfast now.",
+            "russian": "Если бы я не лёг так поздно в воскресенье, я бы сейчас не был таким ворчливым за завтраком."
+          },
+          {
+            "sentence": "Everyone at the table was grumpy because the alarm clock had gone off an hour too early.",
+            "russian": "Все за столом были не в духе, потому что будильник прозвенел на час раньше, чем нужно."
+          },
+          {
+            "sentence": "\"I'm not grumpy, I'm just tired,\" my brother muttered, staring into his bowl of cereal.",
+            "russian": "«Я не сердитый, я просто устал», — пробормотал мой брат, уставившись в свою миску с хлопьями."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "call off",
+        "context": "a football match in bad weather",
+        "meaning": "отменить"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The referee decided to call off the match because of the heavy rain.",
+            "russian": "Судья решил отменить матч из-за сильного дождя."
+          },
+          {
+            "sentence": "If the snow doesn't stop by noon, they will call off the game.",
+            "russian": "Если снег не прекратится к полудню, игру отменят."
+          },
+          {
+            "sentence": "Why did they call off the match only ten minutes before kick-off?",
+            "russian": "Почему матч отменили всего за десять минут до начала?"
+          },
+          {
+            "sentence": "The match was called off after lightning struck near the stadium.",
+            "russian": "Матч отменили после того, как рядом со стадионом ударила молния."
+          },
+          {
+            "sentence": "Fans were furious when the club called off the final due to thick fog.",
+            "russian": "Болельщики были в ярости, когда клуб отменил финал из-за густого тумана."
+          },
+          {
+            "sentence": "They should have called the game off before we drove all the way here in the storm.",
+            "russian": "Им следовало отменить игру до того, как мы проехали весь этот путь в бурю."
+          },
+          {
+            "sentence": "Do you think they will call off tonight's match if the pitch is still flooded?",
+            "russian": "Как ты думаешь, отменят ли сегодняшний матч, если поле всё ещё будет затоплено?"
+          },
+          {
+            "sentence": "The coach said the officials had never called off a match because of wind before.",
+            "russian": "Тренер сказал, что раньше судьи никогда не отменяли матч из-за ветра."
+          },
+          {
+            "sentence": "Calling off the match was the only safe option with the pitch frozen solid.",
+            "russian": "Отменить матч было единственным безопасным решением, ведь поле полностью промёрзло."
+          },
+          {
+            "sentence": "Don't call off the game yet, the forecast says the rain will stop in an hour.",
+            "russian": "Пока не отменяйте игру: по прогнозу дождь закончится через час."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "crash",
+        "context": "travelling on a budget and staying at a friend's place",
+        "meaning": "переночевать"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Can I crash at your place for a couple of nights while I'm in Berlin?",
+            "russian": "Можно мне переночевать у тебя пару ночей, пока я в Берлине?"
+          },
+          {
+            "sentence": "Hotels in Paris were too expensive, so we crashed on my friend's couch.",
+            "russian": "Отели в Париже были слишком дорогими, поэтому мы переночевали на диване у моего друга."
+          },
+          {
+            "sentence": "If you ever come to Lisbon, you're welcome to crash with me.",
+            "russian": "Если когда-нибудь приедешь в Лиссабон, можешь переночевать у меня."
+          },
+          {
+            "sentence": "She saved a lot of money by crashing at friends' apartments all over Europe.",
+            "russian": "Она сэкономила кучу денег, ночуя у друзей по всей Европе."
+          },
+          {
+            "sentence": "I can't afford a hostel, so I'm going to crash at Tom's tonight.",
+            "russian": "Хостел мне не по карману, так что сегодня я переночую у Тома."
+          },
+          {
+            "sentence": "Do you know anyone in Prague who would let us crash for a night?",
+            "russian": "Ты знаешь кого-нибудь в Праге, кто пустил бы нас переночевать на одну ночь?"
+          },
+          {
+            "sentence": "We missed the last train and had to crash at Anna's place.",
+            "russian": "Мы опоздали на последний поезд, и нам пришлось переночевать у Анны."
+          },
+          {
+            "sentence": "Thanks for letting me crash here, I'll buy you dinner tomorrow.",
+            "russian": "Спасибо, что разрешил мне здесь переночевать, завтра я угощу тебя ужином."
+          },
+          {
+            "sentence": "Instead of booking a room, he asked his old roommate whether he could crash on the floor.",
+            "russian": "Вместо того чтобы бронировать номер, он спросил бывшего соседа по комнате, можно ли переночевать у него на полу."
+          },
+          {
+            "sentence": "My budget is tight, so crashing at a friend's place is my only option in London.",
+            "russian": "У меня ограниченный бюджет, поэтому переночевать у друга — мой единственный вариант в Лондоне."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "mitigate",
+        "context": "",
+        "meaning": "смягчать"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The government introduced new subsidies to mitigate the impact of rising energy prices.",
+            "russian": "Правительство ввело новые субсидии, чтобы смягчить последствия роста цен на энергоносители."
+          },
+          {
+            "sentence": "Planting trees along the river can help mitigate the effects of flooding.",
+            "russian": "Посадка деревьев вдоль реки может помочь смягчить последствия наводнений."
+          },
+          {
+            "sentence": "Nothing could mitigate the pain she felt after losing her best friend.",
+            "russian": "Ничто не могло смягчить боль, которую она испытывала после потери лучшей подруги."
+          },
+          {
+            "sentence": "How can we mitigate the risks associated with this investment?",
+            "russian": "Как мы можем смягчить риски, связанные с этой инвестицией?"
+          },
+          {
+            "sentence": "His sincere apology did little to mitigate her anger.",
+            "russian": "Его искренние извинения мало смягчили её гнев."
+          },
+          {
+            "sentence": "The judge said that the defendant's young age might mitigate the sentence.",
+            "russian": "Судья сказал, что молодой возраст подсудимого может смягчить приговор."
+          },
+          {
+            "sentence": "Engineers are working on technology that would mitigate the damage caused by earthquakes.",
+            "russian": "Инженеры работают над технологией, которая смягчила бы ущерб от землетрясений."
+          },
+          {
+            "sentence": "If you had warned us earlier, we could have mitigated the consequences.",
+            "russian": "Если бы вы предупредили нас раньше, мы смогли бы смягчить последствия."
+          },
+          {
+            "sentence": "Drinking plenty of water mitigates the side effects of the medication.",
+            "russian": "Обильное питьё смягчает побочные эффекты лекарства."
+          },
+          {
+            "sentence": "The company is taking steps to mitigate the negative effect of the layoffs on staff morale.",
+            "russian": "Компания принимает меры, чтобы смягчить негативное влияние увольнений на моральный дух сотрудников."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "charge",
+        "context": "news report about a court case",
+        "meaning": "обвинение"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The former mayor pleaded not guilty to a charge of bribery at Tuesday's hearing.",
+            "russian": "Бывший мэр не признал себя виновным по обвинению во взяточничестве на слушании во вторник."
+          },
+          {
+            "sentence": "Prosecutors dropped the charge after a key witness changed her testimony.",
+            "russian": "Прокуратура сняла обвинение после того, как ключевой свидетель изменила показания."
+          },
+          {
+            "sentence": "If convicted on the fraud charge, the banker could spend up to ten years in prison.",
+            "russian": "Если банкира признают виновным по обвинению в мошенничестве, ему грозит до десяти лет тюрьмы."
+          },
+          {
+            "sentence": "The judge ruled that there was not enough evidence to support the murder charge.",
+            "russian": "Судья постановил, что доказательств недостаточно для подтверждения обвинения в убийстве."
+          },
+          {
+            "sentence": "Why did it take the police almost a year to bring a charge against the driver?",
+            "russian": "Почему полиции понадобился почти год, чтобы предъявить обвинение водителю?"
+          },
+          {
+            "sentence": "A jury in Manchester has cleared the nurse of the most serious charge against her.",
+            "russian": "Присяжные в Манчестере оправдали медсестру по самому тяжкому из предъявленных ей обвинений."
+          },
+          {
+            "sentence": "The charge, which the defendant strongly denies, relates to events in 2019.",
+            "russian": "Обвинение, которое подсудимый решительно отрицает, связано с событиями 2019 года."
+          },
+          {
+            "sentence": "Her lawyer told reporters outside the court that the charge was politically motivated.",
+            "russian": "Её адвокат заявил журналистам у здания суда, что обвинение политически мотивировано."
+          },
+          {
+            "sentence": "The court heard that the suspect had been held for three days before a formal charge was filed.",
+            "russian": "Суду сообщили, что подозреваемого удерживали три дня, прежде чем было предъявлено официальное обвинение."
+          },
+          {
+            "sentence": "Facing a new charge of tax evasion, the businessman will return to court next month.",
+            "russian": "Бизнесмен, которому предъявлено новое обвинение в уклонении от уплаты налогов, вернётся в суд в следующем месяце."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "sit on the fence",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "You can't sit on the fence forever; sooner or later you'll have to choose a side.",
+            "russian": "Ты не можешь вечно сохранять нейтралитет; рано или поздно тебе придётся выбрать сторону."
+          },
+          {
+            "sentence": "Whenever my parents argue, I prefer to sit on the fence.",
+            "russian": "Когда мои родители спорят, я предпочитаю не принимать ничью сторону."
+          },
+          {
+            "sentence": "Why do you always sit on the fence when we need your opinion?",
+            "russian": "Почему ты всегда занимаешь выжидательную позицию, когда нам нужно твоё мнение?"
+          },
+          {
+            "sentence": "The minister was criticized for sitting on the fence during the debate on tax reform.",
+            "russian": "Министра раскритиковали за то, что он уклонялся от чёткой позиции во время дебатов о налоговой реформе."
+          },
+          {
+            "sentence": "Stop sitting on the fence and tell us what you really think!",
+            "russian": "Хватит увиливать, скажи нам, что ты думаешь на самом деле!"
+          },
+          {
+            "sentence": "She sat on the fence for months before finally accepting the job offer.",
+            "russian": "Она колебалась несколько месяцев, прежде чем наконец приняла предложение о работе."
+          },
+          {
+            "sentence": "If the manager keeps sitting on the fence, the team will lose confidence in him.",
+            "russian": "Если руководитель и дальше будет уходить от решения, команда потеряет к нему доверие."
+          },
+          {
+            "sentence": "I'm not going to sit on the fence this time: I think your plan is a mistake.",
+            "russian": "На этот раз я не собираюсь отмалчиваться: я считаю, что твой план — ошибка."
+          },
+          {
+            "sentence": "Many voters are still sitting on the fence just a week before the election.",
+            "russian": "Многие избиратели всё ещё не определились всего за неделю до выборов."
+          },
+          {
+            "sentence": "He tends to sit on the fence because he hates upsetting his friends.",
+            "russian": "Он обычно не встаёт ни на чью сторону, потому что терпеть не может расстраивать друзей."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "language": "fr",
+  "operation": "example_choices",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:48+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "louer",
+        "context": "аренда машины во время отпуска на Корсике",
+        "meaning": "брать напрокат, арендовать"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Nous avons décidé de louer une voiture à l'aéroport d'Ajaccio.",
+            "russian": "Мы решили взять машину напрокат в аэропорту Аяччо."
+          },
+          {
+            "sentence": "Combien ça coûte de louer une petite voiture pour une semaine en Corse ?",
+            "russian": "Сколько стоит арендовать маленькую машину на неделю на Корсике?"
+          },
+          {
+            "sentence": "Si tu veux voir les villages de montagne, il vaut mieux louer une voiture.",
+            "russian": "Если хочешь увидеть горные деревни, лучше взять машину напрокат."
+          },
+          {
+            "sentence": "L'été dernier, on a loué un cabriolet pour longer la côte corse.",
+            "russian": "Прошлым летом мы арендовали кабриолет, чтобы проехать вдоль корсиканского побережья."
+          },
+          {
+            "sentence": "Je louerai une voiture dès notre arrivée à Bastia.",
+            "russian": "Я возьму машину напрокат сразу по приезде в Бастию."
+          },
+          {
+            "sentence": "Sans permis de conduire, vous ne pouvez pas louer de voiture sur l'île.",
+            "russian": "Без водительских прав вы не сможете взять машину напрокат на острове."
+          },
+          {
+            "sentence": "Mes parents louent toujours la même voiture quand ils passent leurs vacances en Corse.",
+            "russian": "Мои родители всегда берут напрокат одну и ту же машину, когда проводят отпуск на Корсике."
+          },
+          {
+            "sentence": "Faut-il réserver à l'avance pour louer une voiture à Calvi en août ?",
+            "russian": "Нужно ли бронировать заранее, чтобы арендовать машину в Кальви в августе?"
+          },
+          {
+            "sentence": "Nous aurions dû louer un véhicule plus petit : les routes corses sont très étroites.",
+            "russian": "Нам следовало арендовать машину поменьше: корсиканские дороги очень узкие."
+          },
+          {
+            "sentence": "Ne loue pas la voiture en ligne avant d'avoir comparé les prix des agences de Porto-Vecchio.",
+            "russian": "Не арендуй машину онлайн, пока не сравнишь цены в агентствах Порто-Веккьо."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "poser un lapin",
+        "context": "",
+        "meaning": "не прийти на встречу, продинамить"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Elle m'a posé un lapin hier soir.",
+            "russian": "Вчера вечером она не пришла ко мне на свидание."
+          },
+          {
+            "sentence": "Je l'ai attendu une heure devant le cinéma, mais il m'a posé un lapin.",
+            "russian": "Я ждала его целый час у кинотеатра, но он так и не пришёл."
+          },
+          {
+            "sentence": "Si tu me poses encore un lapin, je ne t'inviterai plus jamais.",
+            "russian": "Если ты ещё раз меня продинамишь, я больше никогда тебя не приглашу."
+          },
+          {
+            "sentence": "Pourquoi est-ce que tu lui as posé un lapin ?",
+            "russian": "Почему ты не пришёл на встречу с ним?"
+          },
+          {
+            "sentence": "Ne t'inquiète pas, je ne te poserai pas de lapin.",
+            "russian": "Не волнуйся, я тебя не продинамлю."
+          },
+          {
+            "sentence": "Le client nous a posé un lapin pour la deuxième fois cette semaine.",
+            "russian": "Клиент уже второй раз за эту неделю не пришёл к нам на встречу."
+          },
+          {
+            "sentence": "Je déteste qu'on me pose un lapin sans même prévenir.",
+            "russian": "Терпеть не могу, когда меня динамят, даже не предупредив."
+          },
+          {
+            "sentence": "Marc a peur que sa copine lui pose un lapin ce soir.",
+            "russian": "Марк боится, что его девушка сегодня вечером не придёт на свидание."
+          },
+          {
+            "sentence": "Après s'être fait poser un lapin trois fois, il a arrêté de lui écrire.",
+            "russian": "После того как его трижды продинамили, он перестал ей писать."
+          },
+          {
+            "sentence": "Tu crois vraiment qu'elle viendra, ou elle va encore nous poser un lapin ?",
+            "russian": "Ты правда думаешь, что она придёт, или она опять нас продинамит?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "bosser",
+        "context": "разговор коллег о переработках в офисе",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Tu vas encore bosser jusqu'à minuit ce soir ?",
+            "russian": "Ты сегодня опять будешь работать до полуночи?"
+          },
+          {
+            "sentence": "J'en ai marre de bosser tous les week-ends sans être payé en heures sup.",
+            "russian": "Мне надоело вкалывать каждые выходные без оплаты сверхурочных."
+          },
+          {
+            "sentence": "Hier, on a bossé jusqu'à vingt-deux heures pour boucler le dossier.",
+            "russian": "Вчера мы работали до десяти вечера, чтобы закончить проект."
+          },
+          {
+            "sentence": "Si le chef nous demande de bosser samedi, moi je refuse.",
+            "russian": "Если начальник попросит нас работать в субботу, я откажусь."
+          },
+          {
+            "sentence": "Ça fait trois semaines que je bosse soixante heures par semaine, je suis crevé.",
+            "russian": "Я уже три недели работаю по шестьдесят часов в неделю, я совершенно вымотан."
+          },
+          {
+            "sentence": "Franchement, bosser tard tous les soirs, ce n'est pas une vie.",
+            "russian": "Честно говоря, работать допоздна каждый вечер — это не жизнь."
+          },
+          {
+            "sentence": "Pourquoi est-ce que Julie bosse toujours pendant sa pause déjeuner ?",
+            "russian": "Почему Жюли всегда работает во время обеденного перерыва?"
+          },
+          {
+            "sentence": "Ne bosse pas trop tard, tu as déjà fait dix heures aujourd'hui !",
+            "russian": "Не работай слишком допоздна, ты сегодня уже отработал десять часов!"
+          },
+          {
+            "sentence": "Le mois dernier, toute l'équipe bossait le soir et personne ne se plaignait.",
+            "russian": "В прошлом месяце вся команда работала по вечерам, и никто не жаловался."
+          },
+          {
+            "sentence": "Je ne bosserai plus le dimanche, même si le client insiste.",
+            "russian": "Я больше не буду работать по воскресеньям, даже если клиент настаивает."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "la veste",
+        "context": "",
+        "meaning": "пиджак, куртка"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "La veste que tu m'as offerte me va parfaitement.",
+            "russian": "Куртка, которую ты мне подарил, сидит на мне идеально."
+          },
+          {
+            "sentence": "N'oublie pas de prendre la veste, il fait froid ce soir.",
+            "russian": "Не забудь взять куртку, сегодня вечером холодно."
+          },
+          {
+            "sentence": "Où as-tu acheté la veste que tu portais hier ?",
+            "russian": "Где ты купил пиджак, который был на тебе вчера?"
+          },
+          {
+            "sentence": "Il a accroché la veste au portemanteau avant de s'asseoir.",
+            "russian": "Он повесил пиджак на вешалку, прежде чем сесть."
+          },
+          {
+            "sentence": "La veste en cuir coûte trop cher pour moi.",
+            "russian": "Кожаная куртка слишком дорогая для меня."
+          },
+          {
+            "sentence": "Peux-tu me passer la veste qui est sur le canapé ?",
+            "russian": "Можешь передать мне куртку, которая лежит на диване?"
+          },
+          {
+            "sentence": "Elle a retrouvé ses clés dans la poche de la veste.",
+            "russian": "Она нашла свои ключи в кармане куртки."
+          },
+          {
+            "sentence": "Je trouve que la veste bleue est plus élégante que la noire.",
+            "russian": "По-моему, синий пиджак элегантнее чёрного."
+          },
+          {
+            "sentence": "Si la veste est trop grande, nous pouvons l'échanger.",
+            "russian": "Если пиджак велик, мы можем его обменять."
+          },
+          {
+            "sentence": "Quel dommage, j'ai taché la veste de mon frère avec du café !",
+            "russian": "Как жаль, я испачкал пиджак брата кофе!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "s'en sortir",
+        "context": "семья с финансовыми трудностями",
+        "meaning": "справляться, выкарабкиваться"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Avec un seul salaire, nous avons du mal à nous en sortir.",
+            "russian": "На одну зарплату нам трудно справляться."
+          },
+          {
+            "sentence": "Depuis que papa a perdu son travail, mes parents ne s'en sortent plus.",
+            "russian": "С тех пор как папа потерял работу, мои родители больше не справляются."
+          },
+          {
+            "sentence": "Comment allons-nous nous en sortir si le loyer augmente encore ?",
+            "russian": "Как мы будем выкарабкиваться, если арендная плата снова вырастет?"
+          },
+          {
+            "sentence": "Ne t'inquiète pas, on s'en sortira, même s'il faut vendre la voiture.",
+            "russian": "Не волнуйся, мы выкарабкаемся, даже если придётся продать машину."
+          },
+          {
+            "sentence": "Ma mère faisait des ménages le soir pour que la famille puisse s'en sortir.",
+            "russian": "Мама по вечерам подрабатывала уборкой, чтобы семья могла справиться."
+          },
+          {
+            "sentence": "Sans l'aide de mes grands-parents, nous ne nous en serions jamais sortis.",
+            "russian": "Без помощи бабушки и дедушки мы бы никогда не выкарабкались."
+          },
+          {
+            "sentence": "Elle élève seule trois enfants et s'en sort à peine à la fin du mois.",
+            "russian": "Она одна растит троих детей и к концу месяца едва справляется."
+          },
+          {
+            "sentence": "Ils se sont lourdement endettés, mais ils finiront bien par s'en sortir.",
+            "russian": "Они сильно влезли в долги, но в конце концов выкарабкаются."
+          },
+          {
+            "sentence": "Tu crois vraiment qu'on peut s'en sortir avec toutes ces factures à payer ?",
+            "russian": "Ты правда думаешь, что мы сможем справиться, когда нужно оплатить все эти счета?"
+          },
+          {
+            "sentence": "Grâce à un deuxième emploi, mon frère et sa femme s'en sortent un peu mieux cette année.",
+            "russian": "Благодаря второй работе мой брат с женой в этом году справляются немного лучше."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "la grève",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "La grève des transports a paralysé toute la ville ce matin.",
+            "russian": "Забастовка транспортников парализовала весь город сегодня утром."
+          },
+          {
+            "sentence": "Les enseignants ont voté la grève à une large majorité.",
+            "russian": "Учителя подавляющим большинством проголосовали за забастовку."
+          },
+          {
+            "sentence": "À cause de la grève, mon train a été annulé.",
+            "russian": "Из-за забастовки мой поезд отменили."
+          },
+          {
+            "sentence": "Sais-tu combien de temps la grève va durer ?",
+            "russian": "Ты знаешь, сколько продлится забастовка?"
+          },
+          {
+            "sentence": "Les ouvriers de l'usine poursuivent la grève depuis trois semaines.",
+            "russian": "Рабочие завода продолжают забастовку уже три недели."
+          },
+          {
+            "sentence": "Si la direction refuse de négocier, la grève continuera lundi.",
+            "russian": "Если руководство откажется вести переговоры, забастовка продолжится в понедельник."
+          },
+          {
+            "sentence": "Le syndicat a annoncé la fin de la grève après un accord sur les salaires.",
+            "russian": "Профсоюз объявил об окончании забастовки после достижения соглашения о зарплатах."
+          },
+          {
+            "sentence": "Je ne pense pas que la grève soit la meilleure solution.",
+            "russian": "Я не думаю, что забастовка — лучшее решение."
+          },
+          {
+            "sentence": "Pendant la grève, beaucoup de gens sont allés au travail à vélo.",
+            "russian": "Во время забастовки многие ездили на работу на велосипеде."
+          },
+          {
+            "sentence": "Malgré la grève, l'aéroport est resté ouvert.",
+            "russian": "Несмотря на забастовку, аэропорт оставался открытым."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "néanmoins",
+        "context": "",
+        "meaning": "тем не менее"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Il pleuvait à verse ; néanmoins, nous sommes sortis nous promener.",
+            "russian": "Лил сильный дождь; тем не менее мы вышли погулять."
+          },
+          {
+            "sentence": "Ce restaurant est cher, mais il reste néanmoins très populaire.",
+            "russian": "Этот ресторан дорогой, но тем не менее он остаётся очень популярным."
+          },
+          {
+            "sentence": "Elle était fatiguée, néanmoins elle a terminé son rapport avant minuit.",
+            "russian": "Она устала, тем не менее закончила отчёт до полуночи."
+          },
+          {
+            "sentence": "Le film a reçu de mauvaises critiques ; il a néanmoins attiré des millions de spectateurs.",
+            "russian": "Фильм получил плохие отзывы; тем не менее он привлёк миллионы зрителей."
+          },
+          {
+            "sentence": "Je ne partage pas ton avis, néanmoins je respecte ta décision.",
+            "russian": "Я не разделяю твоего мнения, тем не менее уважаю твоё решение."
+          },
+          {
+            "sentence": "Les résultats sont encourageants. Néanmoins, il faut rester prudent.",
+            "russian": "Результаты обнадёживают. Тем не менее нужно оставаться осторожными."
+          },
+          {
+            "sentence": "Bien qu'il soit très jeune, il a néanmoins beaucoup d'expérience.",
+            "russian": "Хотя он очень молод, у него тем не менее большой опыт."
+          },
+          {
+            "sentence": "Pourquoi as-tu néanmoins accepté ce travail si le salaire ne te convenait pas ?",
+            "russian": "Почему ты тем не менее согласился на эту работу, если зарплата тебя не устраивала?"
+          },
+          {
+            "sentence": "L'appartement est petit, néanmoins il est lumineux et bien situé.",
+            "russian": "Квартира маленькая, тем не менее она светлая и хорошо расположена."
+          },
+          {
+            "sentence": "Le médecin lui avait conseillé de se reposer ; néanmoins, il est retourné au bureau dès le lendemain.",
+            "russian": "Врач посоветовал ему отдохнуть; тем не менее он вернулся в офис уже на следующий день."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "kiffer",
+        "context": "подростки обсуждают музыку и концерты",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Je kiffe trop le dernier album d'Angèle, je l'écoute en boucle.",
+            "russian": "Я просто обожаю последний альбом Анжель, слушаю его на повторе."
+          },
+          {
+            "sentence": "Tu kiffes le rap ou t'es plutôt pop ?",
+            "russian": "Тебе нравится рэп или ты больше по попсе?"
+          },
+          {
+            "sentence": "On a kiffé le concert d'hier soir, l'ambiance était dingue !",
+            "russian": "Нам дико понравился вчерашний концерт, атмосфера была просто безумная!"
+          },
+          {
+            "sentence": "Franchement, je kiffe pas trop ce groupe, leurs chansons se ressemblent toutes.",
+            "russian": "Честно, мне не особо заходит эта группа, у них все песни похожи одна на другую."
+          },
+          {
+            "sentence": "Si tu viens au festival avec nous, tu vas kiffer, c'est sûr.",
+            "russian": "Если пойдёшь с нами на фестиваль, тебе точно понравится."
+          },
+          {
+            "sentence": "Ma sœur kiffe tellement ce chanteur qu'elle a acheté des billets pour trois concerts.",
+            "russian": "Моя сестра так фанатеет от этого певца, что купила билеты на три концерта."
+          },
+          {
+            "sentence": "C'est le genre de son que je kiffais quand j'étais au collège.",
+            "russian": "Это та музыка, от которой я тащился, когда учился в средней школе."
+          },
+          {
+            "sentence": "Qu'est-ce que j'aurais kiffé voir Stromae sur scène !",
+            "russian": "Как бы я кайфанул, если бы увидел Стромае на сцене!"
+          },
+          {
+            "sentence": "Léa et Tom kiffent chanter à fond dans la fosse pendant les concerts.",
+            "russian": "Леа и Том обожают петь во всё горло в фан-зоне на концертах."
+          },
+          {
+            "sentence": "Kiffer un artiste, c'est une chose, mais payer cent euros la place, c'est abusé.",
+            "russian": "Тащиться от артиста — это одно, но платить сто евро за билет — это уже перебор."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "la pièce",
+        "context": "вечер в театре",
+        "meaning": "пьеса"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "La pièce commence à vingt heures, ne sois pas en retard.",
+            "russian": "Пьеса начинается в восемь вечера, не опаздывай."
+          },
+          {
+            "sentence": "Nous avons adoré la pièce que nous avons vue hier soir au théâtre.",
+            "russian": "Нам очень понравилась пьеса, которую мы посмотрели вчера вечером в театре."
+          },
+          {
+            "sentence": "À la fin de la pièce, tout le public s'est levé pour applaudir.",
+            "russian": "В конце пьесы вся публика встала, чтобы аплодировать."
+          },
+          {
+            "sentence": "Est-ce que la pièce dure plus de deux heures ?",
+            "russian": "Пьеса длится больше двух часов?"
+          },
+          {
+            "sentence": "Pendant l'entracte, nous avons discuté de la pièce autour d'un verre.",
+            "russian": "Во время антракта мы обсуждали пьесу за бокалом."
+          },
+          {
+            "sentence": "Je n'ai pas tout compris à la pièce, mais les décors étaient magnifiques.",
+            "russian": "Я не всё понял в пьесе, но декорации были великолепны."
+          },
+          {
+            "sentence": "Si la pièce te plaît, nous reviendrons samedi prochain.",
+            "russian": "Если пьеса тебе понравится, мы придём снова в следующую субботу."
+          },
+          {
+            "sentence": "L'acteur principal a oublié son texte au milieu de la pièce.",
+            "russian": "Исполнитель главной роли забыл текст посреди пьесы."
+          },
+          {
+            "sentence": "Quelle surprise : la pièce était encore plus drôle que le roman !",
+            "russian": "Какой сюрприз: пьеса оказалась ещё смешнее романа!"
+          },
+          {
+            "sentence": "Éteignez vos téléphones avant que la pièce ne commence.",
+            "russian": "Выключите телефоны до того, как начнётся пьеса."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "mijoter",
+        "context": "",
+        "meaning": "тушить на медленном огне"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Laisse mijoter la sauce pendant vingt minutes à feu doux.",
+            "russian": "Оставь соус тушиться двадцать минут на слабом огне."
+          },
+          {
+            "sentence": "Ma grand-mère faisait mijoter le bœuf toute la matinée.",
+            "russian": "Моя бабушка тушила говядину всё утро."
+          },
+          {
+            "sentence": "Qu'est-ce qui mijote dans cette cocotte ? Ça sent tellement bon !",
+            "russian": "Что это тушится в этой кастрюле? Так вкусно пахнет!"
+          },
+          {
+            "sentence": "Plus le ragoût mijote longtemps, plus la viande devient tendre.",
+            "russian": "Чем дольше тушится рагу, тем нежнее становится мясо."
+          },
+          {
+            "sentence": "J'ai mijoté des légumes avec un peu de vin blanc pour le dîner.",
+            "russian": "Я потушил овощи с небольшим количеством белого вина на ужин."
+          },
+          {
+            "sentence": "Il faut couvrir la casserole et laisser mijoter sans remuer.",
+            "russian": "Нужно накрыть кастрюлю крышкой и оставить тушиться, не помешивая."
+          },
+          {
+            "sentence": "Pendant que le poulet mijotait, nous avons mis la table.",
+            "russian": "Пока курица тушилась, мы накрыли на стол."
+          },
+          {
+            "sentence": "Si tu fais mijoter les lentilles trop longtemps, elles vont se transformer en purée.",
+            "russian": "Если ты будешь тушить чечевицу слишком долго, она превратится в пюре."
+          },
+          {
+            "sentence": "Le chef nous a conseillé de mijoter l'agneau avec des épices orientales.",
+            "russian": "Шеф-повар посоветовал нам тушить ягнёнка с восточными специями."
+          },
+          {
+            "sentence": "Ce plat doit-il mijoter au four ou sur la cuisinière ?",
+            "russian": "Это блюдо должно тушиться в духовке или на плите?"
+          }
+        ]
+      }
+    }
+  ]
+}

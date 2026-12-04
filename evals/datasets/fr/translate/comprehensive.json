@@ -1,0 +1,910 @@
+{
+  "language": "fr",
+  "operation": "translate",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:29:26+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "mettre les pieds dans le plat"
+      },
+      "golden": {
+        "russian": "ляпнуть бестактность"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Ça coûte les yeux de la tête."
+      },
+      "golden": {
+        "russian": "Это стоит бешеных денег."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Peinture fraîche"
+      },
+      "golden": {
+        "russian": "Осторожно, окрашено"
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Sortie de secours – ne pas encombrer"
+      },
+      "golden": {
+        "russian": "Запасной выход – не загромождать"
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "J'ai trop la flemme de sortir ce soir."
+      },
+      "golden": {
+        "russian": "Мне жутко лень куда-то идти сегодня вечером."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "On se fait une bouffe ce week-end ?"
+      },
+      "golden": {
+        "russian": "Может, соберёмся на выходных, поедим вместе?"
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Je me permets de vous relancer au sujet de ma candidature au poste de chef de projet."
+      },
+      "golden": {
+        "russian": "Позволю себе напомнить Вам о моей кандидатуре на должность руководителя проекта."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "Le gouvernement a annoncé un gel des prix de l'énergie jusqu'à la fin de l'hiver."
+      },
+      "golden": {
+        "russian": "Правительство объявило о заморозке цен на энергоносители до конца зимы."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "La fonte des glaciers s'accélère sous l'effet du réchauffement climatique."
+      },
+      "golden": {
+        "russian": "Таяние ледников ускоряется под воздействием глобального потепления."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Laissez reposer la pâte une heure au frais avant de l'étaler."
+      },
+      "golden": {
+        "russian": "Дайте тесту отдохнуть час в прохладном месте, прежде чем его раскатывать."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Il s'est déchiré un ligament à l'entraînement et sera absent des terrains pendant trois mois."
+      },
+      "golden": {
+        "russian": "Он порвал связку на тренировке и не сможет выходить на поле в течение трёх месяцев."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "Ça me fait chaud au cœur."
+      },
+      "golden": {
+        "russian": "У меня от этого теплеет на душе."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "Cette pièce donne sur le jardin."
+      },
+      "golden": {
+        "russian": "Эта комната выходит в сад."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "Ce film n'est pas terrible."
+      },
+      "golden": {
+        "russian": "Этот фильм так себе."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "On m'a volé mon portefeuille dans le métro."
+      },
+      "golden": {
+        "russian": "У меня украли кошелёк в метро."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "flâner"
+      },
+      "golden": {
+        "russian": "бесцельно прогуливаться"
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "retrouvailles"
+      },
+      "golden": {
+        "russian": "встреча после разлуки"
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Je ne t'en veux pas."
+      },
+      "golden": {
+        "russian": "Я на тебя не сержусь."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Aujourd'hui, maman est morte. Ou peut-être hier, je ne sais pas."
+      },
+      "golden": {
+        "russian": "Сегодня умерла мама. А может быть, вчера — не знаю."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Le train en provenance de Lyon arrivera voie 4 avec un retard d'environ vingt minutes."
+      },
+      "golden": {
+        "russian": "Поезд из Лиона прибудет на четвёртый путь с опозданием примерно на двадцать минут."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "Mes beaux-parents viennent passer les fêtes chez nous."
+      },
+      "golden": {
+        "russian": "Родители мужа/жены приезжают к нам на праздники."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "La réunion est reportée à jeudi, faute de participants."
+      },
+      "golden": {
+        "russian": "Собрание перенесено на четверг из-за нехватки участников."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Il m'a donné sa parole."
+      },
+      "golden": {
+        "russian": "Он дал мне слово."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Elle s'est cassé un talon en courant après le bus."
+      },
+      "golden": {
+        "russian": "Она сломала каблук, когда бежала за автобусом."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Le conducteur du bus a freiné brusquement."
+      },
+      "golden": {
+        "russian": "Водитель автобуса резко затормозил."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Mon fils fait un stage de six mois dans une banque."
+      },
+      "golden": {
+        "russian": "Мой сын проходит шестимесячную стажировку в банке."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Ton voisin est vraiment sympathique."
+      },
+      "golden": {
+        "russian": "Твой сосед очень приятный человек."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Il joue de la batterie dans un groupe de rock."
+      },
+      "golden": {
+        "russian": "Он играет на ударных в рок-группе."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Je suis au régime depuis lundi, donc pas de dessert pour moi."
+      },
+      "golden": {
+        "russian": "Я с понедельника на диете, так что мне без десерта."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "avoir la pêche"
+      },
+      "golden": {
+        "russian": "быть бодрячком"
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "Ça me prend la tête."
+      },
+      "golden": {
+        "russian": "Это выносит мне мозг."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "Franchement, ce film n'est pas terrible."
+      },
+      "golden": {
+        "russian": "Честно говоря, фильм так себе."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "Passe-moi un coup de fil dès que tu atterris."
+      },
+      "golden": {
+        "russian": "Набери меня, как только приземлишься."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "Le gouvernement a annoncé une hausse du salaire minimum à compter du 1er janvier."
+      },
+      "golden": {
+        "russian": "Правительство объявило о повышении минимальной заработной платы с 1 января."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "La fonte des glaciers s'accélère plus vite que prévu."
+      },
+      "golden": {
+        "russian": "Таяние ледников ускоряется быстрее, чем ожидалось."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "La nageuse a battu son propre record du monde."
+      },
+      "golden": {
+        "russian": "Пловчиха побила свой собственный мировой рекорд."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "Laissez reposer la pâte une heure au frais."
+      },
+      "golden": {
+        "russian": "Дайте тесту отдохнуть один час в прохладном месте."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "Je vous saurais gré de bien vouloir me répondre dans les meilleurs délais."
+      },
+      "golden": {
+        "russian": "Буду признателен, если вы ответите мне в кратчайшие сроки."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "retrousser ses manches"
+      },
+      "golden": {
+        "russian": "засучить рукава"
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "Elle a le cœur sur la main."
+      },
+      "golden": {
+        "russian": "Она человек щедрой души."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "La pièce a été jouée à guichets fermés."
+      },
+      "golden": {
+        "russian": "Спектакль прошёл с аншлагом."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "Elle a éclaté en sanglots en apprenant la nouvelle."
+      },
+      "golden": {
+        "russian": "Она разрыдалась, узнав эту новость."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "Ma sœur aînée attend son premier enfant."
+      },
+      "golden": {
+        "russian": "Моя старшая сестра ждёт первого ребёнка."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "De quel quai part le train pour Marseille ?"
+      },
+      "golden": {
+        "russian": "С какой платформы отправляется поезд на Марсель?"
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "Je n'en reviens pas !"
+      },
+      "golden": {
+        "russian": "Поверить не могу!"
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "tant pis"
+      },
+      "golden": {
+        "russian": "ну и ладно"
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "Il a donné sa démission sans prévenir personne."
+      },
+      "golden": {
+        "russian": "Он подал заявление об уходе, никого не предупредив."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "Il a acheté un magazine de cuisine à la gare."
+      },
+      "golden": {
+        "russian": "Он купил кулинарный журнал на вокзале."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "Sortie de secours"
+      },
+      "golden": {
+        "russian": "Запасной выход"
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "Le gouvernement a annoncé une hausse du SMIC à compter du 1er janvier."
+      },
+      "golden": {
+        "russian": "Правительство объявило о повышении минимальной зарплаты (SMIC) с 1 января."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "Ça marche, on se retrouve devant le ciné à vingt heures."
+      },
+      "golden": {
+        "russian": "Договорились, встречаемся у кинотеатра в восемь вечера."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "Elle enfile sa blouse blanche avant d'entrer au laboratoire."
+      },
+      "golden": {
+        "russian": "Она надевает белый халат перед тем, как войти в лабораторию."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "Tu as vu le journal de vingt heures hier soir ?"
+      },
+      "golden": {
+        "russian": "Ты смотрел вчера вечером восьмичасовые новости?"
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "quand les poules auront des dents"
+      },
+      "golden": {
+        "russian": "когда рак на горе свистнет"
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "Laissez reposer la pâte une heure au réfrigérateur."
+      },
+      "golden": {
+        "russian": "Оставьте тесто на час в холодильнике."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "Je n'ai plus un rond jusqu'à la fin du mois."
+      },
+      "golden": {
+        "russian": "У меня до конца месяца не осталось ни гроша."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "La Terre met environ 365 jours à faire le tour du Soleil."
+      },
+      "golden": {
+        "russian": "Земля совершает оборот вокруг Солнца примерно за 365 дней."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "Prière de ne pas déranger"
+      },
+      "golden": {
+        "russian": "Просьба не беспокоить"
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "Il a marqué de la tête à la dernière minute."
+      },
+      "golden": {
+        "russian": "Он забил головой на последней минуте."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "Je t'en veux encore pour ce que tu as dit."
+      },
+      "golden": {
+        "russian": "Я всё ещё злюсь на тебя за то, что ты сказал."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "Mon neveu a soufflé ses cinq bougies hier."
+      },
+      "golden": {
+        "russian": "Вчера моему племяннику исполнилось пять лет."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "Suite à votre candidature, nous avons le plaisir de vous convier à un entretien."
+      },
+      "golden": {
+        "russian": "В связи с вашим откликом на вакансию мы рады пригласить вас на собеседование."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "Le train en provenance de Lyon aura vingt minutes de retard."
+      },
+      "golden": {
+        "russian": "Поезд из Лиона опоздает на двадцать минут."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "coûter les yeux de la tête"
+      },
+      "golden": {
+        "russian": "стоить бешеных денег"
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "Tu aurais une pièce de deux euros pour le chariot ?"
+      },
+      "golden": {
+        "russian": "У тебя не найдётся монетки в два евро для тележки?"
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "Il s'en est sorti sans une égratignure."
+      },
+      "golden": {
+        "russian": "Он отделался без единой царапины."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "La randonnée, c'est pas trop mon truc."
+      },
+      "golden": {
+        "russian": "Походы — это не совсем моё."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "Le vent se lève !… Il faut tenter de vivre !"
+      },
+      "golden": {
+        "russian": "Поднимается ветер!.. Надо пытаться жить!"
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "Nous avons pris le car pour aller à l'aéroport."
+      },
+      "golden": {
+        "russian": "Мы поехали в аэропорт на автобусе."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "Elle joue de la batterie dans un groupe de rock."
+      },
+      "golden": {
+        "russian": "Она играет на барабанах в рок-группе."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "Il a donné sa démission ce matin, sans prévenir personne."
+      },
+      "golden": {
+        "russian": "Он подал заявление об уходе сегодня утром, никого не предупредив."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "Je cherche un stage de six mois dans le marketing."
+      },
+      "golden": {
+        "russian": "Я ищу шестимесячную стажировку в сфере маркетинга."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Ça marche, on se retrouve à huit heures !"
+      },
+      "golden": {
+        "russian": "Договорились, встречаемся в восемь!"
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "Tu peux me filer un coup de main pour le déménagement ?"
+      },
+      "golden": {
+        "russian": "Можешь подсобить мне с переездом?"
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "La banque centrale a relevé ses taux directeurs pour freiner l'inflation."
+      },
+      "golden": {
+        "russian": "Центральный банк повысил ключевые ставки, чтобы сдержать инфляцию."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "Le petit fait ses dents, il pleure toute la nuit."
+      },
+      "golden": {
+        "russian": "У малыша режутся зубки, он плачет всю ночь."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "Je n'ai pas fermé l'œil de la nuit tellement j'étais angoissé."
+      },
+      "golden": {
+        "russian": "Я всю ночь не сомкнул глаз — так сильно я тревожился."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "Un trou noir déforme l'espace-temps autour de lui."
+      },
+      "golden": {
+        "russian": "Чёрная дыра искривляет пространство-время вокруг себя."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "Laissez mijoter à couvert pendant une vingtaine de minutes."
+      },
+      "golden": {
+        "russian": "Оставьте томиться под крышкой минут на двадцать."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "Le gardien a détourné le penalty du bout des doigts."
+      },
+      "golden": {
+        "russian": "Вратарь отбил пенальти кончиками пальцев."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "Suite à notre entretien téléphonique, je vous fais parvenir le devis demandé."
+      },
+      "golden": {
+        "russian": "По итогам нашего телефонного разговора направляю Вам запрошенную смету."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "C'est un truc de ouf !"
+      },
+      "golden": {
+        "russian": "Это просто жесть!"
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "Il n'est pas très beau, mais il est vraiment sympathique."
+      },
+      "golden": {
+        "russian": "Он не очень красивый, но правда очень приятный."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "J'ai raté ma correspondance à Lyon. Le prochain train ne part que dans deux heures."
+      },
+      "golden": {
+        "russian": "Я опоздал на пересадку в Лионе. Следующий поезд отправляется только через два часа."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "s'en sortir"
+      },
+      "golden": {
+        "russian": "справиться"
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "Il a pris la mouche pour une simple remarque."
+      },
+      "golden": {
+        "russian": "Он вспылил из-за простого замечания."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "Cette mousse au chocolat est à tomber par terre."
+      },
+      "golden": {
+        "russian": "Этот шоколадный мусс — просто умереть не встать."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "chercher midi à quatorze heures"
+      },
+      "golden": {
+        "russian": "искать сложности там, где их нет"
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "Baignade interdite"
+      },
+      "golden": {
+        "russian": "Купаться запрещено"
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "Ma fille entre au collège en septembre."
+      },
+      "golden": {
+        "russian": "Моя дочь в сентябре идёт в среднюю школу."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "Je prendrai le plat du jour, avec une carafe d'eau."
+      },
+      "golden": {
+        "russian": "Я возьму блюдо дня и графин воды."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "Tu as bonne mine aujourd'hui !"
+      },
+      "golden": {
+        "russian": "Ты сегодня хорошо выглядишь!"
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "C'est chelou, cette histoire."
+      },
+      "golden": {
+        "russian": "Мутная какая-то история."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "Tout retard de paiement entraînera l'application de pénalités."
+      },
+      "golden": {
+        "russian": "Любая просрочка платежа повлечёт за собой начисление пени."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "Les antibiotiques sont inefficaces contre les virus."
+      },
+      "golden": {
+        "russian": "Антибиотики неэффективны против вирусов."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "Elle a décroché la médaille d'or au saut à la perche."
+      },
+      "golden": {
+        "russian": "Она завоевала золотую медаль в прыжках с шестом."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "J'ai le trac avant chaque prise de parole en public."
+      },
+      "golden": {
+        "russian": "Я волнуюсь перед каждым публичным выступлением."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "crépuscule"
+      },
+      "golden": {
+        "russian": "сумерки"
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux."
+      },
+      "golden": {
+        "russian": "Зорко одно лишь сердце. Самого главного глазами не увидишь."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "Je ne sais pas comment m'y prendre avec lui."
+      },
+      "golden": {
+        "russian": "Я не знаю, как найти к нему подход."
+      }
+    }
+  ]
+}

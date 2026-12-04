@@ -1,0 +1,2019 @@
+{
+  "language": "fr",
+  "operation": "generate_vocabulary",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:32:47+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "le magazine",
+        "context": "Seen at a kiosk in Lyon: «Nouveau magazine de cuisine, 4,90 €»"
+      },
+      "golden": {
+        "russian": "журнал",
+        "russianAlternatives": [
+          "иллюстрированный журнал",
+          "глянцевый журнал"
+        ],
+        "hint": "Publication périodique illustrée qu'on achète au kiosque",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un magazine / des magazines; magazine de + nom (magazine de cuisine, magazine de mode)",
+        "example": "J'ai acheté un magazine de cuisine au kiosque près de la gare.",
+        "exampleRussian": "Я купил кулинарный журнал в киоске рядом с вокзалом."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "la note",
+        "context": "A mother at the school gate: «Ma fille a eu une très bonne note en maths.»"
+      },
+      "golden": {
+        "russian": "оценка",
+        "russianAlternatives": [
+          "отметка",
+          "балл"
+        ],
+        "hint": "Ce que le professeur met sur une copie pour évaluer le travail d'un élève, par exemple 15 sur 20.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "avoir / obtenir une bonne (mauvaise) note en + matière; une note sur 20; pluriel: les notes",
+        "example": "Il a eu une mauvaise note à son examen d'histoire.",
+        "exampleRussian": "Он получил плохую оценку на экзамене по истории."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "la pêche",
+        "context": "«Mon grand-père va à la pêche tous les dimanches matin.»"
+      },
+      "golden": {
+        "russian": "рыбалка",
+        "russianAlternatives": [
+          "рыбная ловля",
+          "ловля рыбы",
+          "рыболовство"
+        ],
+        "hint": "Loisir au bord de l'eau, avec une canne et un hameçon (pas le fruit).",
+        "partOfSpeech": "nom féminin",
+        "grammar": "aller à la pêche ; la pêche à + nom (la pêche à la ligne, la pêche au thon)",
+        "example": "Cet été, nous irons à la pêche au bord du lac.",
+        "exampleRussian": "Этим летом мы пойдём на рыбалку на берег озера."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "faire la grasse matinée",
+        "context": ""
+      },
+      "golden": {
+        "russian": "поспать подольше утром",
+        "russianAlternatives": [
+          "долго спать по утрам",
+          "валяться в постели допоздна",
+          "отсыпаться"
+        ],
+        "hint": "Rester au lit très tard le matin, souvent le week-end",
+        "partOfSpeech": "locution verbale",
+        "grammar": "Спрягается глагол faire, остальная часть не меняется: je fais / j'ai fait la grasse matinée. Употребляется без дополнения.",
+        "example": "Le dimanche, j'aime faire la grasse matinée.",
+        "exampleRussian": "По воскресеньям я люблю поспать подольше."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "il pleut des cordes",
+        "context": "Text from a friend in Brest: «Reste chez toi, il pleut des cordes !»"
+      },
+      "golden": {
+        "russian": "льёт как из ведра",
+        "russianAlternatives": [
+          "дождь льёт как из ведра",
+          "идёт проливной дождь",
+          "идёт сильный ливень"
+        ],
+        "hint": "Se dit quand la pluie tombe très fort (expression imagée, familière)",
+        "partOfSpeech": "locution verbale (expression idiomatique)",
+        "grammar": "Tournure impersonnelle, toujours avec « il » ; le verbe pleuvoir se conjugue : il pleuvait des cordes, il a plu des cordes, il va pleuvoir des cordes.",
+        "example": "Prends ton parapluie, il pleut des cordes depuis ce matin.",
+        "exampleRussian": "Возьми зонт, с утра льёт как из ведра."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "ne pas être dans son assiette",
+        "context": ""
+      },
+      "golden": {
+        "russian": "быть не в своей тарелке",
+        "russianAlternatives": [
+          "неважно себя чувствовать",
+          "плохо себя чувствовать",
+          "быть не в форме"
+        ],
+        "hint": "Se sentir un peu mal, ne pas être en forme (expression avec un mot de vaisselle)",
+        "partOfSpeech": "locution verbale",
+        "grammar": "Expression idiomatique familière ; le possessif s'accorde avec le sujet : je ne suis pas dans mon assiette, tu n'es pas dans ton assiette, il n'est pas dans son assiette",
+        "example": "Je ne suis pas dans mon assiette aujourd'hui, je vais rentrer plus tôt.",
+        "exampleRussian": "Я сегодня не в своей тарелке, пойду домой пораньше."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "relou",
+        "context": "In a group chat: «Il est trop relou avec ses questions.»"
+      },
+      "golden": {
+        "russian": "доставучий",
+        "russianAlternatives": [
+          "надоедливый",
+          "душный",
+          "занудный",
+          "приставучий"
+        ],
+        "hint": "Mot d'argot (verlan) pour dire de quelqu'un qu'il est pénible, agaçant.",
+        "partOfSpeech": "adjectif",
+        "grammar": "Familier, verlan de « lourd ». Invariable en genre : il/elle est relou ; pluriel : relous. Structure : être relou avec qqch.",
+        "example": "Mon petit frère est vraiment relou quand il s'ennuie.",
+        "exampleRussian": "Мой младший брат очень доставучий, когда ему скучно."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "le fric",
+        "context": ""
+      },
+      "golden": {
+        "russian": "бабки",
+        "russianAlternatives": [
+          "деньги",
+          "бабло",
+          "деньжата"
+        ],
+        "hint": "Mot familier pour désigner l'argent.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "Registre familier; indénombrable, s'emploie au singulier: du fric, avoir du fric, gagner du fric.",
+        "example": "Il a gagné beaucoup de fric en vendant sa société.",
+        "exampleRussian": "Он заработал кучу бабок, продав свою компанию."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "se barrer",
+        "context": "Line from a crime film: «Allez, on se barre d'ici !»"
+      },
+      "golden": {
+        "russian": "сваливать",
+        "russianAlternatives": [
+          "свалить",
+          "смываться",
+          "валить",
+          "убираться",
+          "уходить"
+        ],
+        "hint": "Partir vite, en langage familier ; synonyme de « se casser » ou « se tirer ».",
+        "partOfSpeech": "verbe pronominal (familier)",
+        "grammar": "se barrer de + lieu ; aux temps composés avec « être » : il s'est barré",
+        "example": "Dès que la police est arrivée, ils se sont barrés par la porte de derrière.",
+        "exampleRussian": "Как только приехала полиция, они свалили через заднюю дверь."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "en revanche",
+        "context": "From a newspaper article about the economy: «Les exportations ont baissé ; en revanche, la consommation reste stable.»"
+      },
+      "golden": {
+        "russian": "зато",
+        "russianAlternatives": [
+          "напротив",
+          "с другой стороны",
+          "однако",
+          "наоборот"
+        ],
+        "hint": "Locution qui introduit une idée opposée à la précédente ; synonyme de « par contre ».",
+        "partOfSpeech": "locution adverbiale",
+        "grammar": "Connecteur d'opposition ; se place en début de proposition ou après le sujet, généralement suivi d'une virgule. Registre plus soutenu que « par contre ».",
+        "example": "Les exportations ont baissé ; en revanche, la consommation reste stable.",
+        "exampleRussian": "Экспорт сократился; зато потребление остаётся стабильным."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "ci-joint",
+        "context": "Work email: «Veuillez trouver ci-joint le contrat signé.»"
+      },
+      "golden": {
+        "russian": "во вложении",
+        "russianAlternatives": [
+          "в приложении",
+          "прилагается",
+          "приложенный"
+        ],
+        "hint": "Formule d'e-mail ou de lettre pour annoncer un document envoyé avec le message.",
+        "partOfSpeech": "locution adjectivale / adverbiale",
+        "grammar": "Invariable devant le nom (ci-joint la facture) ; s'accorde après le nom (la facture ci-jointe, les documents ci-joints).",
+        "example": "Vous trouverez ci-joint mon CV et ma lettre de motivation.",
+        "exampleRussian": "Во вложении вы найдёте моё резюме и мотивационное письмо."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "le télétravail",
+        "context": ""
+      },
+      "golden": {
+        "russian": "удалённая работа",
+        "russianAlternatives": [
+          "удалёнка",
+          "дистанционная работа",
+          "работа из дома",
+          "телеработа"
+        ],
+        "hint": "Travailler depuis chez soi, sans aller au bureau.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "être en télétravail; faire du télétravail; pas de pluriel courant",
+        "example": "Depuis la pandémie, beaucoup d'entreprises autorisent le télétravail deux jours par semaine.",
+        "exampleRussian": "После пандемии многие компании разрешают удалённую работу два дня в неделю."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "composter",
+        "context": "Sign at a train station: «N'oubliez pas de composter votre billet avant de monter à bord.»"
+      },
+      "golden": {
+        "russian": "компостировать",
+        "russianAlternatives": [
+          "пробивать",
+          "прокомпостировать",
+          "пробить билет",
+          "валидировать"
+        ],
+        "hint": "Valider son billet dans une machine avant de prendre le train.",
+        "partOfSpeech": "verb",
+        "grammar": "composter qqch (un billet, un ticket) — verbe transitif régulier du 1er groupe",
+        "example": "Il a reçu une amende parce qu'il n'avait pas composté son billet.",
+        "exampleRussian": "Его оштрафовали, потому что он не прокомпостировал билет."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "toucher",
+        "context": "Overheard at the office: «Elle touche 2 000 euros par mois.»"
+      },
+      "golden": {
+        "russian": "получать (деньги, зарплату)",
+        "russianAlternatives": [
+          "зарабатывать",
+          "получать зарплату",
+          "получать"
+        ],
+        "hint": "Recevoir une somme d'argent, par exemple un salaire.",
+        "partOfSpeech": "verbe",
+        "grammar": "toucher + somme / salaire (verbe transitif, 1er groupe) : toucher un salaire, toucher 2 000 euros par mois",
+        "example": "Il touche un bon salaire depuis qu'il a changé d'entreprise.",
+        "exampleRussian": "Он получает хорошую зарплату с тех пор, как сменил компанию."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "la garde alternée",
+        "context": "A colleague talking about her divorce and the children"
+      },
+      "golden": {
+        "russian": "поочерёдная опека",
+        "russianAlternatives": [
+          "совместная опека",
+          "попеременное проживание детей у родителей",
+          "чередующаяся опека"
+        ],
+        "hint": "Après une séparation, les enfants vivent une semaine chez un parent, une semaine chez l'autre.",
+        "partOfSpeech": "nom féminin (locution nominale)",
+        "grammar": "avoir / obtenir / choisir la garde alternée (de qqn) ; être en garde alternée",
+        "example": "Depuis le divorce, nous avons choisi la garde alternée : les enfants passent une semaine chez moi, une semaine chez leur père.",
+        "exampleRussian": "После развода мы выбрали поочерёдную опеку: дети проводят неделю у меня, неделю у отца."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "la canicule",
+        "context": ""
+      },
+      "golden": {
+        "russian": "сильная жара",
+        "russianAlternatives": [
+          "зной",
+          "аномальная жара",
+          "пекло",
+          "период сильной жары"
+        ],
+        "hint": "Période de très forte chaleur en été, qui dure plusieurs jours.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la canicule; pendant la canicule, en période de canicule; adjectif: caniculaire",
+        "example": "Pendant la canicule, il faut boire beaucoup d'eau et éviter de sortir l'après-midi.",
+        "exampleRussian": "Во время сильной жары нужно пить много воды и не выходить на улицу днём."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "le scrutin",
+        "context": "Radio headline: «Le scrutin a été marqué par une forte abstention.»"
+      },
+      "golden": {
+        "russian": "голосование",
+        "russianAlternatives": [
+          "выборы",
+          "баллотировка"
+        ],
+        "hint": "Opération électorale où les citoyens déposent leur bulletin dans l'urne",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le scrutin (pl. les scrutins); souvent : mode de scrutin, jour du scrutin, dépouiller le scrutin, scrutin majoritaire / proportionnel",
+        "example": "Les résultats du scrutin seront annoncés dimanche soir.",
+        "exampleRussian": "Результаты голосования будут объявлены в воскресенье вечером."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "la pesanteur",
+        "context": "Science podcast about astronauts living on the International Space Station"
+      },
+      "golden": {
+        "russian": "сила тяжести",
+        "russianAlternatives": [
+          "гравитация",
+          "тяготение",
+          "тяжесть"
+        ],
+        "hint": "Force qui nous retient au sol sur Terre et que les astronautes ne ressentent plus en orbite.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "Nom féminin, généralement au singulier avec l'article défini : la pesanteur. Expressions courantes : l'absence de pesanteur, la force de pesanteur.",
+        "example": "À bord de la station, les astronautes doivent s'adapter à l'absence de pesanteur.",
+        "exampleRussian": "На борту станции астронавтам приходится приспосабливаться к отсутствию силы тяжести."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "l'échantillon",
+        "context": "At a perfume shop: «Je vous mets un échantillon gratuit dans le sac.»"
+      },
+      "golden": {
+        "russian": "пробник",
+        "russianAlternatives": [
+          "образец",
+          "проба",
+          "выборка"
+        ],
+        "hint": "Petite quantité d'un produit qu'on vous offre pour l'essayer avant d'acheter.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un échantillon de + nom (un échantillon de parfum); pluriel : des échantillons",
+        "example": "La vendeuse m'a offert un échantillon de parfum.",
+        "exampleRussian": "Продавщица подарила мне пробник духов."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "émincer",
+        "context": "Recipe: «Émincer les oignons et les faire revenir dans du beurre.»"
+      },
+      "golden": {
+        "russian": "тонко нарезать",
+        "russianAlternatives": [
+          "нашинковать",
+          "шинковать",
+          "нарезать тонкими ломтиками",
+          "нарезать тонкой соломкой"
+        ],
+        "hint": "Couper un aliment en tranches très fines (terme de cuisine).",
+        "partOfSpeech": "verbe",
+        "grammar": "Verbe transitif du 1er groupe : émincer qqch. Attention à la cédille devant a et o : nous éminçons, il éminçait.",
+        "example": "Il faut émincer les champignons avant de les ajouter à la sauce.",
+        "exampleRussian": "Нужно тонко нарезать грибы, прежде чем добавить их в соус."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "le compas",
+        "context": ""
+      },
+      "golden": {
+        "russian": "циркуль",
+        "russianAlternatives": [
+          "компас"
+        ],
+        "hint": "Instrument à deux branches pour tracer des cercles.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un compas, des compas (pluriel identique); tracer un cercle au compas / avec un compas",
+        "example": "L'élève trace un cercle avec son compas.",
+        "exampleRussian": "Ученик чертит круг своим циркулем."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "les prolongations",
+        "context": "TV commentator during a World Cup match: «On se dirige vers les prolongations.»"
+      },
+      "golden": {
+        "russian": "дополнительное время",
+        "russianAlternatives": [
+          "овертайм",
+          "дополнительные таймы",
+          "экстра-тайм"
+        ],
+        "hint": "Au football, période de jeu supplémentaire quand le score est nul après 90 minutes.",
+        "partOfSpeech": "nom féminin pluriel",
+        "grammar": "Au sens sportif, généralement au pluriel : jouer les prolongations, aller en prolongations, pendant les prolongations.",
+        "example": "Le score était nul après 90 minutes, alors les deux équipes ont dû jouer les prolongations.",
+        "exampleRussian": "После 90 минут счёт был ничейным, поэтому обеим командам пришлось играть дополнительное время."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "en avoir marre",
+        "context": ""
+      },
+      "golden": {
+        "russian": "быть сытым по горло",
+        "russianAlternatives": [
+          "надоесть",
+          "осточертеть",
+          "достать"
+        ],
+        "hint": "Expression familière : ne plus supporter quelque chose, être excédé.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "en avoir marre de + nom / infinitif (registre familier) : j'en ai marre de...",
+        "example": "J'en ai marre de ce bruit tous les soirs.",
+        "exampleRussian": "Я сыт по горло этим шумом каждый вечер."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "bouleversé",
+        "context": "A friend after the cinema: «J'ai été bouleversée par ce film.»"
+      },
+      "golden": {
+        "russian": "потрясённый",
+        "russianAlternatives": [
+          "глубоко тронутый",
+          "взволнованный",
+          "растроганный"
+        ],
+        "hint": "Très ému, touché au plus profond de soi",
+        "partOfSpeech": "adjectif (participe passé de « bouleverser »)",
+        "grammar": "être bouleversé par qqch / qqn; s'accorde en genre et en nombre: bouleversée, bouleversés, bouleversées",
+        "example": "Elle est sortie de la salle bouleversée par la fin du film.",
+        "exampleRussian": "Она вышла из зала, потрясённая концовкой фильма."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "se rendre compte",
+        "context": ""
+      },
+      "golden": {
+        "russian": "осознавать",
+        "russianAlternatives": [
+          "понимать",
+          "отдавать себе отчёт",
+          "замечать",
+          "осознать",
+          "понять"
+        ],
+        "hint": "Prendre conscience de quelque chose, s'en apercevoir.",
+        "partOfSpeech": "locution verbale (verbe pronominal)",
+        "grammar": "se rendre compte de qqch / que + indicatif ; participe passé invariable : elle s'est rendu compte",
+        "example": "Elle s'est rendu compte qu'elle avait oublié ses clés à la maison.",
+        "exampleRussian": "Она поняла, что забыла ключи дома."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "la bourse",
+        "context": "Email from the university: \"Votre demande de bourse a été acceptée pour l'année 2024-2025.\""
+      },
+      "golden": {
+        "russian": "стипендия",
+        "russianAlternatives": [
+          "грант",
+          "биржа",
+          "кошелёк"
+        ],
+        "hint": "Aide financière accordée à un étudiant pour ses études.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une bourse d'études ; demander / obtenir une bourse ; une demande de bourse",
+        "example": "Elle a obtenu une bourse pour étudier à Lyon.",
+        "exampleRussian": "Она получила стипендию, чтобы учиться в Лионе."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "le conducteur",
+        "context": "Notice inside a Paris bus: \"Merci de ne pas parler au conducteur pendant le trajet.\""
+      },
+      "golden": {
+        "russian": "водитель",
+        "russianAlternatives": [
+          "шофёр",
+          "водитель автобуса"
+        ],
+        "hint": "La personne qui est au volant d'un bus ou d'une voiture.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le conducteur, féminin : la conductrice, pluriel : les conducteurs ; conducteur de bus / de train ; faux ami : « кондуктор » se dit « le contrôleur »",
+        "example": "Le conducteur du bus a ouvert les portes à l'arrêt.",
+        "exampleRussian": "Водитель автобуса открыл двери на остановке."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "le parfum",
+        "context": "At an ice cream stand in Nice: \"Quel parfum voulez-vous, vanille ou pistache ?\""
+      },
+      "golden": {
+        "russian": "вкус (мороженого)",
+        "russianAlternatives": [
+          "аромат",
+          "вкус"
+        ],
+        "hint": "Ce qu'on choisit pour une glace : fraise, chocolat, citron…",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un parfum de glace ; « Quel parfum ? » ; une glace parfum vanille ; pluriel : des parfums",
+        "example": "Mon parfum de glace préféré, c'est la pistache.",
+        "exampleRussian": "Мой любимый вкус мороженого — фисташковый."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "licencier",
+        "context": "News headline: \"L'usine va licencier 200 salariés d'ici la fin de l'année.\""
+      },
+      "golden": {
+        "russian": "увольнять",
+        "russianAlternatives": [
+          "уволить",
+          "сокращать",
+          "сократить"
+        ],
+        "hint": "Mettre fin au contrat de travail d'un employé (décision de l'employeur).",
+        "partOfSpeech": "verbe",
+        "grammar": "verbe transitif du 1er groupe: licencier qqn (pour qqch); nous licencions; passif: être licencié",
+        "example": "L'entreprise a dû licencier une partie de son personnel à cause de la crise.",
+        "exampleRussian": "Компании пришлось уволить часть персонала из-за кризиса."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "l'escale",
+        "context": ""
+      },
+      "golden": {
+        "russian": "промежуточная остановка",
+        "russianAlternatives": [
+          "пересадка",
+          "промежуточная посадка",
+          "стоянка",
+          "заход в порт"
+        ],
+        "hint": "Arrêt temporaire d'un avion ou d'un bateau au cours d'un voyage, avant la destination finale.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une escale; faire escale à + ville; un vol sans escale; une escale de + durée",
+        "example": "Notre vol pour Tokyo fait une escale de deux heures à Dubaï.",
+        "exampleRussian": "Наш рейс в Токио делает двухчасовую промежуточную остановку в Дубае."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "la famille recomposée",
+        "context": "Heard in a podcast about modern parenting."
+      },
+      "golden": {
+        "russian": "смешанная семья",
+        "russianAlternatives": [
+          "сводная семья",
+          "семья с детьми от предыдущих браков"
+        ],
+        "hint": "Foyer où un couple élève des enfants nés d'unions précédentes",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une famille recomposée; pluriel : des familles recomposées; vivre / grandir dans une famille recomposée",
+        "example": "Dans une famille recomposée, chaque enfant a besoin de temps pour trouver sa place.",
+        "exampleRussian": "В смешанной семье каждому ребёнку нужно время, чтобы найти своё место."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "mijoter",
+        "context": "Recipe for bœuf bourguignon: \"Laisser mijoter deux heures à feu doux.\""
+      },
+      "golden": {
+        "russian": "тушиться на медленном огне",
+        "russianAlternatives": [
+          "томиться на медленном огне",
+          "томиться",
+          "тушить",
+          "варить на медленном огне",
+          "готовить на слабом огне"
+        ],
+        "hint": "Cuire lentement et longtemps, à petit feu.",
+        "partOfSpeech": "verbe",
+        "grammar": "verbe du 1er groupe; souvent : laisser mijoter / faire mijoter qqch (à feu doux)",
+        "example": "Elle laisse mijoter la sauce tomate pendant une heure.",
+        "exampleRussian": "Она оставляет томатный соус томиться на медленном огне в течение часа."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "le hors-jeu",
+        "context": ""
+      },
+      "golden": {
+        "russian": "офсайд",
+        "russianAlternatives": [
+          "положение вне игры",
+          "вне игры"
+        ],
+        "hint": "Au football, position irrégulière d'un attaquant trop avancé au moment de la passe.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "H aspiré : le hors-jeu (pas d'élision). Invariable au pluriel : des hors-jeu. Expressions : être en position de hors-jeu ; siffler un hors-jeu.",
+        "example": "L'arbitre a sifflé un hors-jeu et le but a été refusé.",
+        "exampleRussian": "Судья зафиксировал офсайд, и гол не был засчитан."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "être aux anges",
+        "context": "Message from my host mother: \"Léa a eu son bac, elle est aux anges !\""
+      },
+      "golden": {
+        "russian": "быть на седьмом небе от счастья",
+        "russianAlternatives": [
+          "быть вне себя от радости",
+          "быть в восторге",
+          "быть безмерно счастливым",
+          "ликовать"
+        ],
+        "hint": "Expression imagée : être extrêmement heureux, comme au paradis.",
+        "partOfSpeech": "locution verbale (expression idiomatique)",
+        "grammar": "être (conjugué) + aux anges ; la partie « aux anges » est invariable : je suis aux anges, ils étaient aux anges",
+        "example": "Quand il a appris qu'il allait devenir grand-père, il était aux anges.",
+        "exampleRussian": "Когда он узнал, что станет дедушкой, он был на седьмом небе от счастья."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "en avoir ras-le-bol",
+        "context": ""
+      },
+      "golden": {
+        "russian": "быть сытым по горло",
+        "russianAlternatives": [
+          "надоесть",
+          "осточертеть",
+          "достать",
+          "быть по горло сытым"
+        ],
+        "hint": "Expression familière : ne plus pouvoir supporter quelque chose, en avoir assez.",
+        "partOfSpeech": "locution verbale (familier)",
+        "grammar": "en avoir ras-le-bol de + nom / infinitif ; « avoir » se conjugue : j'en ai ras-le-bol",
+        "example": "J'en ai ras-le-bol de ces embouteillages tous les matins.",
+        "exampleRussian": "Я сыт по горло этими пробками каждое утро."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "en l'occurrence",
+        "context": ""
+      },
+      "golden": {
+        "russian": "в данном случае",
+        "russianAlternatives": [
+          "в этом случае",
+          "а именно",
+          "в данном конкретном случае"
+        ],
+        "hint": "Dans ce cas précis ; pour préciser de qui ou de quoi on parle.",
+        "partOfSpeech": "locution adverbiale",
+        "grammar": "Устойчивое выражение; часто выделяется запятыми и вводит уточнение: en l'occurrence + nom / proposition.",
+        "example": "Il faut prévenir le responsable, en l'occurrence le directeur.",
+        "exampleRussian": "Нужно предупредить ответственного, в данном случае — директора."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "se passer de",
+        "context": "A colleague said: \"Je ne peux pas me passer de café le matin.\""
+      },
+      "golden": {
+        "russian": "обходиться без",
+        "russianAlternatives": [
+          "обойтись без",
+          "жить без",
+          "не нуждаться в"
+        ],
+        "hint": "Vivre sans quelque chose, ne pas en avoir besoin.",
+        "partOfSpeech": "verbe pronominal",
+        "grammar": "se passer de + nom / infinitif ; avec pronom : s'en passer (Je peux m'en passer)",
+        "example": "Je ne peux pas me passer de café le matin.",
+        "exampleRussian": "Я не могу обойтись без кофе по утрам."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "désuet",
+        "context": ""
+      },
+      "golden": {
+        "russian": "устаревший",
+        "russianAlternatives": [
+          "старомодный",
+          "вышедший из употребления",
+          "отживший"
+        ],
+        "hint": "Se dit d'un mot ou d'une coutume qui n'est plus en usage et paraît d'un autre temps.",
+        "partOfSpeech": "adjectif",
+        "grammar": "désuet (m.), désuète (f.); se place après le nom: un charme désuet, une expression désuète",
+        "example": "Ce mot est désuet, plus personne ne l'emploie aujourd'hui.",
+        "exampleRussian": "Это слово устаревшее, сегодня его уже никто не употребляет."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "la veste",
+        "context": "Label in a shop in Lyon: « Veste en laine, -30 % »"
+      },
+      "golden": {
+        "russian": "пиджак",
+        "russianAlternatives": [
+          "куртка",
+          "жакет"
+        ],
+        "hint": "Vêtement à manches, ouvert devant, qu'on porte par-dessus une chemise ou un pull.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une veste en + matière : une veste en laine, en cuir. Faux ami : ce n'est pas « жилет » (= le gilet).",
+        "example": "J'ai acheté une veste en laine pour l'hiver.",
+        "exampleRussian": "Я купил шерстяной пиджак на зиму."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "le cabinet",
+        "context": "News headline: « Le cabinet du ministre dément l'information. »"
+      },
+      "golden": {
+        "russian": "аппарат (министра)",
+        "russianAlternatives": [
+          "канцелярия",
+          "секретариат",
+          "кабинет",
+          "пресс-служба министра"
+        ],
+        "hint": "L'équipe de conseillers et de collaborateurs proches d'un ministre.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le cabinet de + nom : le cabinet du ministre; travailler au cabinet de qqn; pluriel : les cabinets",
+        "example": "Elle travaille au cabinet du Premier ministre depuis deux ans.",
+        "exampleRussian": "Она уже два года работает в аппарате премьер-министра."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "défendre",
+        "context": "Sign in a park: « Il est défendu de marcher sur la pelouse. »"
+      },
+      "golden": {
+        "russian": "запрещать",
+        "russianAlternatives": [
+          "запретить",
+          "воспрещать",
+          "не разрешать"
+        ],
+        "hint": "Synonyme d'« interdire » ; contraire de « permettre ».",
+        "partOfSpeech": "verbe transitif",
+        "grammar": "défendre à qqn de + infinitif ; il est défendu de + infinitif",
+        "example": "Le médecin lui a défendu de fumer.",
+        "exampleRussian": "Врач запретил ему курить."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "manquer à",
+        "context": "Text message from a friend: « Tu me manques. »"
+      },
+      "golden": {
+        "russian": "не хватать (кому-то)",
+        "russianAlternatives": [
+          "скучать по кому-то",
+          "недоставать",
+          "тосковать по кому-то"
+        ],
+        "hint": "Ce qu'on dit d'une personne chère qui est loin et dont l'absence rend triste.",
+        "partOfSpeech": "verbe (transitif indirect)",
+        "grammar": "qqn/qqch manque à qqn: подлежащее — тот, по кому скучают, а тот, кто скучает, — косвенное дополнение (me, te, lui…). Tu me manques = Я скучаю по тебе.",
+        "example": "Sa famille manque beaucoup à Paul depuis qu'il vit à l'étranger.",
+        "exampleRussian": "Полю очень не хватает семьи с тех пор, как он живёт за границей."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "passer du coq à l'âne",
+        "context": ""
+      },
+      "golden": {
+        "russian": "перескакивать с одной темы на другую",
+        "russianAlternatives": [
+          "перескакивать с пятого на десятое",
+          "скакать с темы на тему",
+          "резко менять тему разговора"
+        ],
+        "hint": "Changer brusquement de sujet dans une conversation, sans aucune transition (expression avec deux animaux).",
+        "partOfSpeech": "locution verbale",
+        "grammar": "Expression figée, registre courant; seul « passer » se conjugue: il passe du coq à l'âne, il est passé du coq à l'âne.",
+        "example": "Il est difficile de suivre son discours, car il passe sans cesse du coq à l'âne.",
+        "exampleRussian": "Трудно следить за его речью, потому что он постоянно перескакивает с одной темы на другую."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "la thune",
+        "context": "Heard from a student: « J'ai plus de thune jusqu'à la fin du mois. »"
+      },
+      "golden": {
+        "russian": "бабки",
+        "russianAlternatives": [
+          "деньги",
+          "бабло",
+          "деньжата",
+          "лавэ"
+        ],
+        "hint": "Mot familier, synonyme de « fric » ou de « pognon ».",
+        "partOfSpeech": "nom féminin",
+        "grammar": "Registre familier. S'emploie au singulier collectif (de la thune) ou au pluriel (des thunes) : avoir de la thune, ne plus avoir de thune, gagner de la thune.",
+        "example": "Il gagne pas mal de thune avec son nouveau boulot.",
+        "exampleRussian": "Он зарабатывает неплохие бабки на новой работе."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "avoir la dalle",
+        "context": "In a TV series: « J'ai trop la dalle, on mange quoi ? »"
+      },
+      "golden": {
+        "russian": "умирать с голоду",
+        "russianAlternatives": [
+          "быть очень голодным",
+          "хотеть жрать",
+          "быть голодным как волк",
+          "проголодаться"
+        ],
+        "hint": "Expression familière : ce qu'on ressent quand on n'a rien mangé depuis longtemps",
+        "partOfSpeech": "locution verbale (familier)",
+        "grammar": "avoir la dalle : seul « avoir » se conjugue (j'ai la dalle, on avait la dalle) ; souvent renforcé à l'oral : avoir trop / grave la dalle",
+        "example": "Je n'ai rien mangé depuis ce matin, j'ai la dalle !",
+        "exampleRussian": "Я с утра ничего не ел, умираю с голоду!"
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "à l'instar de",
+        "context": "Newspaper article: « À l'instar de l'Allemagne, la France investit dans l'hydrogène. »"
+      },
+      "golden": {
+        "russian": "по примеру",
+        "russianAlternatives": [
+          "подобно",
+          "вслед за",
+          "так же как",
+          "наподобие"
+        ],
+        "hint": "Locution soutenue : en suivant l'exemple de quelqu'un, de la même manière que…",
+        "partOfSpeech": "locution prépositive",
+        "grammar": "à l'instar de + nom / pronom (de + le = du, de + les = des) ; registre soutenu, souvent en tête de phrase",
+        "example": "À l'instar de ses voisins, le pays a décidé de réduire ses émissions de CO2.",
+        "exampleRussian": "По примеру своих соседей страна решила сократить выбросы CO2."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "la marraine",
+        "context": "At a baptism: « Voici Claire, la marraine de Léo. »"
+      },
+      "golden": {
+        "russian": "крёстная мать",
+        "russianAlternatives": [
+          "крёстная",
+          "крестная мать",
+          "крестная"
+        ],
+        "hint": "Au baptême, c'est l'équivalent féminin du parrain.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la marraine de qqn ; pluriel : les marraines ; masculin : le parrain",
+        "example": "Ma marraine m'offre toujours un cadeau pour mon anniversaire.",
+        "exampleRussian": "Моя крёстная всегда дарит мне подарок на день рождения."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "le goûter",
+        "context": ""
+      },
+      "golden": {
+        "russian": "полдник",
+        "russianAlternatives": [
+          "перекус",
+          "послеобеденный перекус"
+        ],
+        "hint": "Petit repas sucré que les enfants prennent vers quatre heures de l'après-midi.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "prendre le goûter; à l'heure du goûter; pluriel : les goûters",
+        "example": "Après l'école, les enfants prennent le goûter dans la cuisine.",
+        "exampleRussian": "После школы дети едят полдник на кухне."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "assister à",
+        "context": "Work email: « Pourriez-vous assister à la réunion de jeudi ? »"
+      },
+      "golden": {
+        "russian": "присутствовать на",
+        "russianAlternatives": [
+          "посещать",
+          "быть на",
+          "принимать участие в",
+          "быть свидетелем"
+        ],
+        "hint": "être présent à un événement, par exemple une réunion",
+        "partOfSpeech": "verbe (transitif indirect)",
+        "grammar": "assister à qqch (à + le = au ; à + les = aux) ; auxiliaire avoir : j'ai assisté à… ; pronom : y (j'y assiste) ; ≠ assister qqn (помогать кому-то)",
+        "example": "Je ne pourrai malheureusement pas assister à la réunion de jeudi.",
+        "exampleRussian": "К сожалению, я не смогу присутствовать на собрании в четверг."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "la famille",
+        "context": ""
+      },
+      "golden": {
+        "russian": "семья",
+        "russianAlternatives": [
+          "семейство",
+          "родня",
+          "родственники"
+        ],
+        "hint": "Les parents, les enfants, les grands-parents… tous ensemble.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la famille, pluriel : les familles ; en famille = в кругу семьи ; une famille nombreuse = многодетная семья",
+        "example": "Je passe toujours les fêtes de Noël avec la famille.",
+        "exampleRussian": "Я всегда провожу рождественские праздники с семьёй."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "raconter des salades",
+        "context": ""
+      },
+      "golden": {
+        "russian": "вешать лапшу на уши",
+        "russianAlternatives": [
+          "рассказывать небылицы",
+          "врать",
+          "заливать",
+          "рассказывать сказки"
+        ],
+        "hint": "Expression familière : dire des mensonges, inventer des histoires pour tromper quelqu'un.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "raconter des salades à qqn ; registre familier, « salades » toujours au pluriel",
+        "example": "Arrête de me raconter des salades, je sais que tu n'étais pas au bureau hier.",
+        "exampleRussian": "Хватит вешать мне лапшу на уши, я знаю, что вчера тебя не было в офисе."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "la baguette",
+        "context": "Concert review: \"Le chef d'orchestre a levé sa baguette et la salle s'est tue.\""
+      },
+      "golden": {
+        "russian": "дирижёрская палочка",
+        "russianAlternatives": [
+          "палочка",
+          "палочка дирижёра",
+          "багет"
+        ],
+        "hint": "Fin bâton que le chef d'orchestre tient à la main pour diriger les musiciens.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une baguette, des baguettes; souvent : la baguette du chef d'orchestre, lever sa baguette, sous la baguette de + nom",
+        "example": "D'un geste de sa baguette, le chef a lancé le premier mouvement de la symphonie.",
+        "exampleRussian": "Взмахом дирижёрской палочки дирижёр начал первую часть симфонии."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "tomber en panne",
+        "context": "Text from a friend on holiday: \"Notre voiture est tombée en panne sur l'autoroute près d'Avignon.\""
+      },
+      "golden": {
+        "russian": "сломаться",
+        "russianAlternatives": [
+          "выйти из строя",
+          "заглохнуть",
+          "поломаться"
+        ],
+        "hint": "Ce qui arrive à une voiture ou à une machine quand elle cesse soudain de fonctionner.",
+        "partOfSpeech": "глагольное выражение",
+        "grammar": "tomber en panne — спрягается с être в passé composé; причастие согласуется с подлежащим (la voiture est tombée en panne). Причина топлива: tomber en panne d'essence.",
+        "example": "Notre voiture est tombée en panne sur l'autoroute près d'Avignon.",
+        "exampleRussian": "Наша машина сломалась на автостраде недалеко от Авиньона."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "la démission",
+        "context": "Headline in Le Figaro: \"Le ministre a présenté sa démission ce matin.\""
+      },
+      "golden": {
+        "russian": "отставка",
+        "russianAlternatives": [
+          "уход в отставку",
+          "увольнение по собственному желанию",
+          "заявление об уходе"
+        ],
+        "hint": "Acte de quitter volontairement son poste ou ses fonctions.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "présenter / donner sa démission ; la démission de qqn",
+        "example": "Après le scandale, le directeur a donné sa démission.",
+        "exampleRussian": "После скандала директор подал в отставку."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "le décalage horaire",
+        "context": ""
+      },
+      "golden": {
+        "russian": "разница во времени",
+        "russianAlternatives": [
+          "джетлаг",
+          "смена часовых поясов",
+          "разница часовых поясов"
+        ],
+        "hint": "Différence d'heure entre deux pays éloignés ; on en souffre souvent après un long vol.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "Locution nominale : nom + adjectif. Souvent : « souffrir du décalage horaire », « X heures de décalage horaire entre A et B ».",
+        "example": "Il y a six heures de décalage horaire entre Paris et New York.",
+        "exampleRussian": "Между Парижем и Нью-Йорком шесть часов разницы во времени."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "le terrain",
+        "context": "Football commentary: \"Les joueurs entrent sur le terrain sous les applaudissements.\""
+      },
+      "golden": {
+        "russian": "поле",
+        "russianAlternatives": [
+          "футбольное поле",
+          "игровое поле",
+          "площадка"
+        ],
+        "hint": "Surface délimitée où se joue un match de football",
+        "partOfSpeech": "nom masculin",
+        "grammar": "sur le terrain (предлог « sur »); entrer sur le terrain / quitter le terrain; un terrain de football",
+        "example": "L'arbitre a demandé aux joueurs de quitter le terrain à cause de l'orage.",
+        "exampleRussian": "Судья попросил игроков покинуть поле из-за грозы."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "être à l'ouest",
+        "context": "A colleague on Monday morning: \"Excuse-moi, je suis complètement à l'ouest aujourd'hui.\""
+      },
+      "golden": {
+        "russian": "плохо соображать",
+        "russianAlternatives": [
+          "быть рассеянным",
+          "быть не в себе",
+          "витать в облаках",
+          "быть в прострации"
+        ],
+        "hint": "Expression familière : avoir la tête ailleurs, ne pas être bien réveillé ni concentré.",
+        "partOfSpeech": "locution verbale (familier)",
+        "grammar": "être (conjugué) + à l'ouest ; souvent renforcé par « complètement » ou « totalement » : je suis complètement à l'ouest",
+        "example": "Je n'ai dormi que trois heures, je suis complètement à l'ouest ce matin.",
+        "exampleRussian": "Я спал всего три часа и сегодня утром совсем ничего не соображаю."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "le match nul",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ничья",
+        "russianAlternatives": [
+          "ничейный результат",
+          "игра вничью"
+        ],
+        "hint": "Résultat d'une rencontre sportive où aucune des deux équipes ne gagne.",
+        "partOfSpeech": "nom masculin (locution nominale)",
+        "grammar": "faire match nul (contre qqn) — сыграть вничью; se terminer par un match nul; pluriel : les matchs nuls",
+        "example": "La rencontre s'est terminée par un match nul, deux buts partout.",
+        "exampleRussian": "Встреча закончилась ничьей со счётом два — два."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "émouvant",
+        "context": ""
+      },
+      "golden": {
+        "russian": "трогательный",
+        "russianAlternatives": [
+          "волнующий",
+          "трогающий",
+          "умилительный"
+        ],
+        "hint": "Qui touche le cœur et peut faire monter les larmes aux yeux.",
+        "partOfSpeech": "adjectif",
+        "grammar": "émouvant (m.), émouvante (f.), émouvants / émouvantes (pl.); se place généralement après le nom : un discours émouvant",
+        "example": "Le film était si émouvant que toute la salle pleurait à la fin.",
+        "exampleRussian": "Фильм был настолько трогательным, что в конце весь зал плакал."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "le bouchon",
+        "context": "Radio traffic report: \"Dix kilomètres de bouchon sur l'A7 ce matin.\""
+      },
+      "golden": {
+        "russian": "пробка (на дороге)",
+        "russianAlternatives": [
+          "затор",
+          "дорожная пробка",
+          "автомобильная пробка"
+        ],
+        "hint": "File de voitures qui n'avancent plus sur la route.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un bouchon, des bouchons; être coincé dans un bouchon / dans les bouchons; un bouchon sur + route",
+        "example": "Nous sommes restés coincés dans un bouchon pendant deux heures.",
+        "exampleRussian": "Мы простояли в пробке два часа."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "la mine",
+        "context": "A colleague said to me: \"Tu as mauvaise mine, tu as bien dormi ?\""
+      },
+      "golden": {
+        "russian": "вид",
+        "russianAlternatives": [
+          "внешний вид",
+          "выражение лица",
+          "цвет лица"
+        ],
+        "hint": "L'aspect du visage qui montre si l'on est en forme ou fatigué.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "avoir bonne / mauvaise mine ; avoir une mine + adjectif (une mine fatiguée)",
+        "example": "Depuis son retour de vacances, elle a vraiment bonne mine.",
+        "exampleRussian": "После возвращения из отпуска она действительно хорошо выглядит."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "se planter",
+        "context": "A classmate after the test: \"Je me suis complètement planté à l'exam de maths.\""
+      },
+      "golden": {
+        "russian": "провалиться",
+        "russianAlternatives": [
+          "облажаться",
+          "ошибиться",
+          "напортачить",
+          "завалить экзамен"
+        ],
+        "hint": "Familier : échouer à quelque chose ou se tromper.",
+        "partOfSpeech": "verbe pronominal (familier)",
+        "grammar": "se planter à / dans qqch ; passé composé avec être : je me suis planté(e)",
+        "example": "Elle s'est plantée à son examen de conduite.",
+        "exampleRussian": "Она провалилась на экзамене по вождению."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "le coup de foudre",
+        "context": ""
+      },
+      "golden": {
+        "russian": "любовь с первого взгляда",
+        "russianAlternatives": [
+          "внезапная влюблённость",
+          "удар молнии"
+        ],
+        "hint": "Un amour soudain et immédiat, dès la première rencontre",
+        "partOfSpeech": "locution nominale (masculin)",
+        "grammar": "avoir le coup de foudre pour qqn / qqch",
+        "example": "Quand il l'a vue pour la première fois, ça a été le coup de foudre.",
+        "exampleRussian": "Когда он увидел её впервые, это была любовь с первого взгляда."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "la cravate",
+        "context": ""
+      },
+      "golden": {
+        "russian": "галстук",
+        "russianAlternatives": [],
+        "hint": "Accessoire que l'on noue autour du cou, porté avec une chemise et un costume.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la cravate, pluriel : les cravates ; porter une cravate, nouer sa cravate",
+        "example": "Il porte toujours une cravate bleue au bureau.",
+        "exampleRussian": "Он всегда носит синий галстук в офисе."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "la cuisson",
+        "context": "Waiter in a Paris bistro: \"Quelle cuisson pour votre entrecôte ?\""
+      },
+      "golden": {
+        "russian": "степень прожарки",
+        "russianAlternatives": [
+          "прожарка",
+          "приготовление",
+          "варка",
+          "жарка"
+        ],
+        "hint": "Saignant, à point ou bien cuit ?",
+        "partOfSpeech": "nom féminin",
+        "grammar": "la cuisson de qqch ; « Quelle cuisson ? » — question du serveur sur la viande",
+        "example": "Le serveur m'a demandé la cuisson de mon steak.",
+        "exampleRussian": "Официант спросил меня о степени прожарки стейка."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "donner sa langue au chat",
+        "context": ""
+      },
+      "golden": {
+        "russian": "сдаться (отказаться отгадывать)",
+        "russianAlternatives": [
+          "сдаваться",
+          "отказаться угадывать",
+          "признать что не знаешь ответа"
+        ],
+        "hint": "Expression familière : renoncer à trouver la réponse à une devinette.",
+        "partOfSpeech": "locution verbale (expression idiomatique)",
+        "grammar": "donner + possessif accordé avec le sujet + langue au chat : je donne ma langue au chat, tu donnes ta langue au chat",
+        "example": "Je ne trouve pas la réponse, je donne ma langue au chat !",
+        "exampleRussian": "Я не могу найти ответ, сдаюсь!"
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "le dépistage",
+        "context": "From a health news article: \"Le dépistage du cancer du sein est gratuit à partir de 50 ans.\""
+      },
+      "golden": {
+        "russian": "скрининг",
+        "russianAlternatives": [
+          "раннее выявление",
+          "обследование",
+          "выявление",
+          "диагностика"
+        ],
+        "hint": "Examen médical qui permet de détecter une maladie avant l'apparition des symptômes.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le dépistage de + nom de maladie (le dépistage du cancer); faire / passer un dépistage; verbe associé : dépister",
+        "example": "Le médecin lui a conseillé de faire un dépistage du diabète.",
+        "exampleRussian": "Врач посоветовал ему пройти скрининг на диабет."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "quant à",
+        "context": "From a formal email: \"Quant à votre seconde question, nous y répondrons sous peu.\""
+      },
+      "golden": {
+        "russian": "что касается",
+        "russianAlternatives": [
+          "касательно",
+          "относительно",
+          "что до",
+          "в отношении"
+        ],
+        "hint": "Locution pour introduire un sujet dont on va parler ; synonyme de « en ce qui concerne ».",
+        "partOfSpeech": "locution prépositive",
+        "grammar": "quant à + nom / pronom tonique / infinitif ; se contracte avec l'article : quant au, quant aux. Ne pas confondre avec « quand ».",
+        "example": "Quant à la date de livraison, nous vous la confirmerons demain.",
+        "exampleRussian": "Что касается даты доставки, мы подтвердим её вам завтра."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "la trêve",
+        "context": "Headline in Le Monde: \"Une trêve de 48 heures a été annoncée dans la région.\""
+      },
+      "golden": {
+        "russian": "перемирие",
+        "russianAlternatives": [
+          "прекращение огня",
+          "передышка",
+          "затишье"
+        ],
+        "hint": "Arrêt temporaire des combats entre deux camps en guerre.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une trêve de + durée; conclure / annoncer / rompre une trêve; « sans trêve » = sans arrêt",
+        "example": "Les deux armées ont conclu une trêve pour permettre l'évacuation des civils.",
+        "exampleRussian": "Две армии заключили перемирие, чтобы обеспечить эвакуацию мирных жителей."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "le pote",
+        "context": ""
+      },
+      "golden": {
+        "russian": "приятель",
+        "russianAlternatives": [
+          "кореш",
+          "дружбан",
+          "друг",
+          "товарищ"
+        ],
+        "hint": "Mot familier pour désigner un ami, un copain.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un pote / des potes; registre familier; souvent avec un possessif: mon pote, ses potes; féminin: une pote",
+        "example": "Ce soir, je sors boire un verre avec un pote.",
+        "exampleRussian": "Сегодня вечером я иду выпить с приятелем."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "râler",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ворчать",
+        "russianAlternatives": [
+          "брюзжать",
+          "возмущаться",
+          "жаловаться",
+          "хрипеть"
+        ],
+        "hint": "Se plaindre sans arrêt, de mauvaise humeur (familier).",
+        "partOfSpeech": "verbe",
+        "grammar": "Verbe intransitif du 1er groupe (familier) : râler contre qqn / qqch ; faire râler qqn.",
+        "example": "Il passe son temps à râler contre les embouteillages.",
+        "exampleRussian": "Он постоянно ворчит из-за пробок."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "le neveu",
+        "context": ""
+      },
+      "golden": {
+        "russian": "племянник",
+        "russianAlternatives": [],
+        "hint": "Le fils de ton frère ou de ta sœur.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le neveu, pluriel : les neveux; féminin : la nièce",
+        "example": "Mon neveu vient passer les vacances chez nous cet été.",
+        "exampleRussian": "Мой племянник приедет к нам на каникулы этим летом."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "la marée",
+        "context": "Sign on a beach in Brittany: \"À marée basse, on peut rejoindre l'île à pied.\""
+      },
+      "golden": {
+        "russian": "прилив и отлив",
+        "russianAlternatives": [
+          "прилив",
+          "отлив",
+          "морской прилив"
+        ],
+        "hint": "Mouvement de la mer qui monte et descend deux fois par jour.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "à marée basse / à marée haute; la marée monte / descend",
+        "example": "À marée basse, les enfants ramassent des coquillages sur la plage.",
+        "exampleRussian": "Во время отлива дети собирают ракушки на пляже."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "le noyau",
+        "context": "Physics textbook: \"Le noyau de l'atome est constitué de protons et de neutrons.\""
+      },
+      "golden": {
+        "russian": "ядро",
+        "russianAlternatives": [
+          "атомное ядро",
+          "косточка",
+          "сердцевина"
+        ],
+        "hint": "Partie centrale de l'atome, autour de laquelle gravitent les électrons.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le noyau, pluriel : les noyaux ; le noyau de + nom (le noyau de l'atome, le noyau d'une cellule)",
+        "example": "Les électrons se déplacent autour du noyau de l'atome.",
+        "exampleRussian": "Электроны движутся вокруг ядра атома."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "l'entretien",
+        "context": "A friend looking for a job: \"J'ai un entretien d'embauche jeudi matin.\""
+      },
+      "golden": {
+        "russian": "собеседование",
+        "russianAlternatives": [
+          "интервью",
+          "беседа"
+        ],
+        "hint": "Rencontre avec un recruteur quand on cherche un travail.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un entretien d'embauche; passer un entretien; avoir un entretien avec qqn",
+        "example": "Elle a passé un entretien pour un poste de comptable.",
+        "exampleRussian": "Она прошла собеседование на должность бухгалтера."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "le quai",
+        "context": "Station announcement: \"Le TGV à destination de Lyon partira du quai numéro 5.\""
+      },
+      "golden": {
+        "russian": "платформа",
+        "russianAlternatives": [
+          "перрон",
+          "путь"
+        ],
+        "hint": "Dans une gare, l'endroit où les voyageurs attendent et montent dans le train.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le quai, pluriel : les quais ; sur le quai — на платформе ; partir du quai numéro… — отправляться с платформы №…",
+        "example": "Les voyageurs attendent le train sur le quai numéro 3.",
+        "exampleRussian": "Пассажиры ждут поезд на платформе номер 3."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "l'entraîneur",
+        "context": "Football commentary: \"L'entraîneur a décidé de remplacer son attaquant à la 70e minute.\""
+      },
+      "golden": {
+        "russian": "тренер",
+        "russianAlternatives": [
+          "наставник",
+          "главный тренер"
+        ],
+        "hint": "La personne qui dirige une équipe sportive et prépare les joueurs.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un entraîneur / une entraîneuse (ou une entraîneure); pluriel: les entraîneurs; l'entraîneur de + équipe",
+        "example": "L'entraîneur a demandé à ses joueurs de défendre plus haut.",
+        "exampleRussian": "Тренер попросил своих игроков обороняться выше."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "casser les pieds",
+        "context": "My flatmate complaining: \"Il me casse les pieds avec ses histoires de voiture.\""
+      },
+      "golden": {
+        "russian": "доставать",
+        "russianAlternatives": [
+          "надоедать",
+          "действовать на нервы",
+          "докучать",
+          "утомлять"
+        ],
+        "hint": "Expression familière : ennuyer ou agacer quelqu'un, l'importuner sans cesse.",
+        "partOfSpeech": "locution verbale (familier)",
+        "grammar": "casser les pieds à qqn (avec qqch) : il me casse les pieds, tu nous casses les pieds",
+        "example": "Arrête de me casser les pieds avec tes questions !",
+        "exampleRussian": "Хватит доставать меня своими вопросами!"
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "soulagé",
+        "context": "Text message from my host mother: \"Je suis tellement soulagée que tu sois bien rentré !\""
+      },
+      "golden": {
+        "russian": "испытывающий облегчение",
+        "russianAlternatives": [
+          "успокоенный",
+          "облегчённый"
+        ],
+        "hint": "Ce qu'on ressent quand une grande inquiétude disparaît enfin.",
+        "partOfSpeech": "adjectif",
+        "grammar": "être soulagé de + infinitif ; être soulagé que + subjonctif ; féminin : soulagée",
+        "example": "Je suis soulagé que l'examen soit enfin terminé.",
+        "exampleRussian": "Я испытываю облегчение от того, что экзамен наконец закончился."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "le bâton",
+        "context": ""
+      },
+      "golden": {
+        "russian": "палка",
+        "russianAlternatives": [
+          "посох",
+          "жезл",
+          "палочка"
+        ],
+        "hint": "Long morceau de bois que l'on tient à la main pour marcher ou frapper.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un bâton, des bâtons; bâton de + nom (bâton de marche, bâton de ski)",
+        "example": "Le vieil homme marchait lentement en s'appuyant sur un bâton.",
+        "exampleRussian": "Старик медленно шёл, опираясь на палку."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "déposer",
+        "context": "A coworker offered: \"Je peux te déposer à la gare si tu veux.\""
+      },
+      "golden": {
+        "russian": "подвезти",
+        "russianAlternatives": [
+          "подбросить",
+          "довезти",
+          "высадить",
+          "завезти"
+        ],
+        "hint": "Emmener quelqu'un en voiture et le laisser à l'endroit où il veut aller.",
+        "partOfSpeech": "verbe transitif",
+        "grammar": "déposer qqn à / devant + lieu (verbe du 1er groupe, auxiliaire avoir)",
+        "example": "Mon père me dépose à l'école tous les matins avant d'aller au travail.",
+        "exampleRussian": "Папа подвозит меня до школы каждое утро перед тем, как ехать на работу."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "bouffer",
+        "context": "Heard among students: \"On va bouffer quoi ce soir ?\""
+      },
+      "golden": {
+        "russian": "жрать",
+        "russianAlternatives": [
+          "есть",
+          "хавать",
+          "лопать",
+          "трескать"
+        ],
+        "hint": "Manger, mais en langage familier",
+        "partOfSpeech": "verbe",
+        "grammar": "bouffer qqch ; verbe régulier du 1er groupe, auxiliaire avoir ; registre familier",
+        "example": "Il n'y a plus rien à bouffer dans le frigo.",
+        "exampleRussian": "В холодильнике больше нечего жрать."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "dans la mesure où",
+        "context": ""
+      },
+      "golden": {
+        "russian": "поскольку",
+        "russianAlternatives": [
+          "в той мере в какой",
+          "так как",
+          "постольку поскольку",
+          "насколько"
+        ],
+        "hint": "Locution qui introduit une cause ou une limite : « étant donné que », « pour autant que ».",
+        "partOfSpeech": "locution conjonctive",
+        "grammar": "dans la mesure où + indicatif (ou conditionnel)",
+        "example": "Cette décision est surprenante dans la mesure où personne n'a été consulté.",
+        "exampleRussian": "Это решение удивляет, поскольку ни с кем не посоветовались."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "l'ordonnance",
+        "context": "At the pharmacy: \"Ce médicament est délivré uniquement sur ordonnance.\""
+      },
+      "golden": {
+        "russian": "рецепт",
+        "russianAlternatives": [
+          "рецепт врача",
+          "медицинский рецепт",
+          "врачебное предписание"
+        ],
+        "hint": "Document rédigé par le médecin que l'on présente à la pharmacie pour obtenir un médicament.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une ordonnance, des ordonnances; sur ordonnance — по рецепту; sans ordonnance — без рецепта; faire / rédiger une ordonnance — выписать рецепт",
+        "example": "Le médecin m'a fait une ordonnance pour des antibiotiques.",
+        "exampleRussian": "Врач выписал мне рецепт на антибиотики."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "faire revenir",
+        "context": "Recipe on Marmiton: \"Faites revenir les oignons dans l'huile d'olive pendant cinq minutes.\""
+      },
+      "golden": {
+        "russian": "обжаривать",
+        "russianAlternatives": [
+          "пассеровать",
+          "поджаривать",
+          "обжарить",
+          "слегка обжарить"
+        ],
+        "hint": "Terme de cuisine : cuire un aliment à feu vif dans un corps gras jusqu'à ce qu'il dore légèrement.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "faire revenir qqch (dans l'huile / dans du beurre) ; seul « faire » se conjugue, « revenir » reste à l'infinitif",
+        "example": "Il faut faire revenir l'ail dans un peu de beurre avant d'ajouter les champignons.",
+        "exampleRussian": "Нужно обжарить чеснок в небольшом количестве сливочного масла, прежде чем добавлять грибы."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "l'anecdote",
+        "context": ""
+      },
+      "golden": {
+        "russian": "случай из жизни",
+        "russianAlternatives": [
+          "забавная история",
+          "байка",
+          "занятный случай",
+          "история"
+        ],
+        "hint": "Petit récit d'un fait curieux ou amusant, souvent vécu par celui qui le raconte.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une anecdote (l' devant voyelle); raconter une anecdote sur qqn / qqch. Faux ami : « анекдот » en russe se dit « une blague ».",
+        "example": "Mon grand-père raconte toujours la même anecdote sur son service militaire.",
+        "exampleRussian": "Мой дедушка всегда рассказывает один и тот же случай из жизни о своей службе в армии."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "grave",
+        "context": "Text from a French friend: \"Ce film est grave bien, tu dois le voir !\""
+      },
+      "golden": {
+        "russian": "реально",
+        "russianAlternatives": [
+          "очень",
+          "жутко",
+          "дико",
+          "капец как"
+        ],
+        "hint": "Mot familier des jeunes, synonyme de « très » ou « vraiment »",
+        "partOfSpeech": "adverbe (familier)",
+        "grammar": "grave + adjectif / adverbe (grave bien, grave sympa) ; invariable, registre familier",
+        "example": "Elle est grave sympa, ta sœur !",
+        "exampleRussian": "Твоя сестра реально классная!"
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "le compte rendu",
+        "context": "Work email: \"Merci de m'envoyer le compte rendu de la réunion avant vendredi.\""
+      },
+      "golden": {
+        "russian": "протокол (совещания)",
+        "russianAlternatives": [
+          "отчёт",
+          "отчёт о встрече",
+          "краткий отчёт",
+          "резюме встречи"
+        ],
+        "hint": "Document écrit qui résume ce qui s'est dit et décidé pendant une réunion.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le compte rendu de qqch ; faire / rédiger / envoyer un compte rendu ; pluriel : des comptes rendus",
+        "example": "J'ai rédigé le compte rendu de la réunion d'hier et je l'ai envoyé à toute l'équipe.",
+        "exampleRussian": "Я составил протокол вчерашнего совещания и отправил его всей команде."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "rater",
+        "context": "Overheard at Gare de Lyon: \"On a raté le TGV de 8h12.\""
+      },
+      "golden": {
+        "russian": "опоздать (на поезд, автобус)",
+        "russianAlternatives": [
+          "пропустить",
+          "упустить",
+          "не успеть на",
+          "прозевать"
+        ],
+        "hint": "Arriver trop tard pour prendre un train, un bus ou un avion (familier pour « manquer »).",
+        "partOfSpeech": "verbe",
+        "grammar": "rater qqch (sans préposition) : rater le train, rater son avion ; passé composé avec avoir : j'ai raté",
+        "example": "Dépêche-toi, sinon on va rater le dernier métro !",
+        "exampleRussian": "Поторопись, иначе мы опоздаем на последнее метро!"
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "la manifestation",
+        "context": "News headline: \"La manifestation contre la réforme des retraites a rassemblé 80 000 personnes à Paris.\""
+      },
+      "golden": {
+        "russian": "демонстрация",
+        "russianAlternatives": [
+          "манифестация",
+          "митинг",
+          "акция протеста",
+          "шествие"
+        ],
+        "hint": "Rassemblement de personnes dans la rue pour protester ou soutenir une cause.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une manifestation contre / pour qqch; participer à une manifestation; pluriel: les manifestations; familier: la manif",
+        "example": "Des milliers d'étudiants ont participé à la manifestation contre la hausse des frais d'inscription.",
+        "exampleRussian": "Тысячи студентов приняли участие в демонстрации против повышения платы за обучение."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "le trou noir",
+        "context": "From a science podcast about astrophysics"
+      },
+      "golden": {
+        "russian": "чёрная дыра",
+        "russianAlternatives": [],
+        "hint": "Objet céleste dont la gravité est si forte que même la lumière ne peut s'en échapper",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un trou noir, des trous noirs; l'adjectif « noir » se place après le nom et s'accorde",
+        "example": "Les astronomes ont découvert un trou noir géant au centre de cette galaxie.",
+        "exampleRussian": "Астрономы обнаружили гигантскую чёрную дыру в центре этой галактики."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "la gueule de bois",
+        "context": ""
+      },
+      "golden": {
+        "russian": "похмелье",
+        "russianAlternatives": [
+          "бодун",
+          "похмельный синдром"
+        ],
+        "hint": "Ce qu'on ressent le lendemain d'une soirée trop arrosée.",
+        "partOfSpeech": "nom féminin (locution nominale)",
+        "grammar": "avoir la gueule de bois (registre familier)",
+        "example": "J'ai trop bu hier soir et ce matin j'ai la gueule de bois.",
+        "exampleRussian": "Вчера вечером я слишком много выпил, и сегодня утром у меня похмелье."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "le gendre",
+        "context": ""
+      },
+      "golden": {
+        "russian": "зять",
+        "russianAlternatives": [
+          "муж дочери"
+        ],
+        "hint": "Le mari de ta fille.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le gendre, pluriel : les gendres ; synonyme : le beau-fils ; féminin correspondant : la belle-fille (la bru)",
+        "example": "Mon gendre travaille à Lyon, mais il vient nous voir chaque week-end avec ma fille.",
+        "exampleRussian": "Мой зять работает в Лионе, но каждые выходные приезжает к нам с моей дочерью."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "marquer",
+        "context": "Football commentary: \"Il a marqué à la 89e minute !\""
+      },
+      "golden": {
+        "russian": "забить",
+        "russianAlternatives": [
+          "забить гол",
+          "забивать",
+          "забивать гол"
+        ],
+        "hint": "Au football : envoyer le ballon au fond des filets",
+        "partOfSpeech": "verbe",
+        "grammar": "marquer (un but) ; verbe du 1er groupe, auxiliaire avoir : il a marqué",
+        "example": "Notre attaquant a marqué deux buts en première mi-temps.",
+        "exampleRussian": "Наш нападающий забил два гола в первом тайме."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "veuillez agréer",
+        "context": "End of a formal letter: \"Veuillez agréer, Madame, l'expression de mes salutations distinguées.\""
+      },
+      "golden": {
+        "russian": "примите",
+        "russianAlternatives": [
+          "соблаговолите принять",
+          "прошу принять",
+          "извольте принять"
+        ],
+        "hint": "Formule de politesse très soutenue pour terminer une lettre officielle",
+        "partOfSpeech": "locution verbale",
+        "grammar": "veuillez (impératif de « vouloir », 2e pers. du pluriel) + infinitif ; veuillez agréer + (Madame / Monsieur) + nom : l'expression de…, mes salutations…",
+        "example": "Veuillez agréer, Monsieur le Directeur, mes salutations respectueuses.",
+        "exampleRussian": "Примите, господин директор, уверения в моём глубоком уважении."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "avoir le cœur gros",
+        "context": ""
+      },
+      "golden": {
+        "russian": "тяжело на сердце",
+        "russianAlternatives": [
+          "тяжело на душе",
+          "грустить",
+          "быть опечаленным",
+          "с тяжёлым сердцем"
+        ],
+        "hint": "Être très triste, avoir beaucoup de peine.",
+        "partOfSpeech": "locution verbale (expression idiomatique)",
+        "grammar": "avoir le cœur gros (de + infinitif / à l'idée de…) ; le verbe « avoir » se conjugue : j'ai le cœur gros, elle avait le cœur gros",
+        "example": "J'ai le cœur gros depuis le départ de mon meilleur ami.",
+        "exampleRussian": "У меня тяжело на сердце с тех пор, как уехал мой лучший друг."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "le biscuit",
+        "context": "Sign above a supermarket aisle: \"Biscuits et gâteaux secs\""
+      },
+      "golden": {
+        "russian": "печенье",
+        "russianAlternatives": [
+          "бисквит",
+          "галета",
+          "сухое печенье"
+        ],
+        "hint": "Petit gâteau sec et croquant qu'on mange avec le thé ou le café",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un biscuit / des biscuits; souvent : un paquet de biscuits, des biscuits au chocolat",
+        "example": "J'ai acheté un paquet de biscuits au chocolat pour le goûter.",
+        "exampleRussian": "Я купил пачку шоколадного печенья на полдник."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "le plafond",
+        "context": "Titre lu dans Le Monde : « Le gouvernement envisage de relever le plafond du livret A. »"
+      },
+      "golden": {
+        "russian": "верхний предел",
+        "russianAlternatives": [
+          "лимит",
+          "потолок",
+          "максимальная сумма"
+        ],
+        "hint": "Montant maximal autorisé qu'on ne peut pas dépasser (sens figuré, finance).",
+        "partOfSpeech": "nom masculin",
+        "grammar": "le plafond de qqch ; relever / abaisser / atteindre / dépasser le plafond",
+        "example": "J'ai atteint le plafond de ma carte bancaire et je ne peux plus payer.",
+        "exampleRussian": "Я достиг лимита по банковской карте и больше не могу платить."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "décrocher",
+        "context": "Une collègue au déjeuner : « Elle a enfin décroché un CDI après deux ans de galère. »"
+      },
+      "golden": {
+        "russian": "заполучить",
+        "russianAlternatives": [
+          "получить",
+          "добиться",
+          "урвать",
+          "снять трубку"
+        ],
+        "hint": "Obtenir enfin quelque chose de très convoité, souvent après beaucoup d'efforts (familier).",
+        "partOfSpeech": "verbe transitif",
+        "grammar": "décrocher qqch (un emploi, un contrat, un diplôme) ; registre familier ; auxiliaire « avoir » : j'ai décroché",
+        "example": "Il a décroché un stage dans une grande entreprise à Lyon.",
+        "exampleRussian": "Он заполучил стажировку в крупной компании в Лионе."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "avoir un chat dans la gorge",
+        "context": ""
+      },
+      "golden": {
+        "russian": "быть охрипшим",
+        "russianAlternatives": [
+          "охрипнуть",
+          "першит в горле",
+          "осипнуть",
+          "хрипеть"
+        ],
+        "hint": "Expression imagée avec un animal : avoir la voix enrouée",
+        "partOfSpeech": "locution verbale",
+        "grammar": "avoir (conjugué) + un chat dans la gorge ; expression idiomatique familière",
+        "example": "Excusez-moi, j'ai un chat dans la gorge ce matin.",
+        "exampleRussian": "Извините, я сегодня утром охрип."
+      }
+    }
+  ]
+}

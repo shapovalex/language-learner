@@ -1,0 +1,612 @@
+{
+  "language": "fr",
+  "operation": "generate_vocabulary",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:24:11+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "la pièce",
+        "context": "Real estate ad: \"Appartement de trois pièces, lumineux, proche du métro.\""
+      },
+      "golden": {
+        "russian": "комната",
+        "russianAlternatives": [
+          "помещение"
+        ],
+        "hint": "Partie d'un logement entourée de murs ; on en compte le nombre dans les annonces immobilières.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une pièce, des pièces ; un appartement de + nombre + pièces (la cuisine et la salle de bains ne sont pas comptées)",
+        "example": "Le salon est la plus grande pièce de notre appartement.",
+        "exampleRussian": "Гостиная — самая большая комната в нашей квартире."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "le journal",
+        "context": ""
+      },
+      "golden": {
+        "russian": "газета",
+        "russianAlternatives": [
+          "дневник",
+          "выпуск новостей",
+          "журнал"
+        ],
+        "hint": "On le lit chaque matin pour connaître les nouvelles.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "Pluriel irrégulier : les journaux. Usage : lire le journal, dans le journal.",
+        "example": "Mon père lit le journal tous les matins en buvant son café.",
+        "exampleRussian": "Мой отец каждое утро читает газету за чашкой кофе."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "tomber dans les pommes",
+        "context": "A colleague telling a story: \"Il faisait tellement chaud dans le métro qu'elle est tombée dans les pommes.\""
+      },
+      "golden": {
+        "russian": "упасть в обморок",
+        "russianAlternatives": [
+          "потерять сознание",
+          "грохнуться в обморок",
+          "лишиться чувств"
+        ],
+        "hint": "Expression familière : perdre connaissance, s'évanouir.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "Registre familier ; « tomber » se conjugue avec l'auxiliaire être et le participe s'accorde avec le sujet : elle est tombée dans les pommes.",
+        "example": "Quand il a vu le sang, il est tombé dans les pommes.",
+        "exampleRussian": "Когда он увидел кровь, он упал в обморок."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "avoir la flemme",
+        "context": "Text message from a friend: \"J'ai la flemme de sortir ce soir, on reste à la maison ?\""
+      },
+      "golden": {
+        "russian": "лень",
+        "russianAlternatives": [
+          "быть не в настроении что-то делать",
+          "не хотеть напрягаться",
+          "ломает"
+        ],
+        "hint": "Expression familière : ne pas avoir envie de faire un effort, se sentir paresseux.",
+        "partOfSpeech": "locution verbale (familier)",
+        "grammar": "avoir la flemme de + infinitif; se conjugue avec « avoir » : j'ai la flemme, tu as la flemme…",
+        "example": "J'ai la flemme de faire la vaisselle maintenant, je la ferai demain.",
+        "exampleRussian": "Мне лень мыть посуду сейчас, помою завтра."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "le cas échéant",
+        "context": "From a work email: \"Merci de me transmettre le rapport et, le cas échéant, vos remarques avant vendredi.\""
+      },
+      "golden": {
+        "russian": "при необходимости",
+        "russianAlternatives": [
+          "если потребуется",
+          "в случае необходимости",
+          "если таковые имеются",
+          "в соответствующем случае"
+        ],
+        "hint": "Locution formelle, fréquente dans les courriels professionnels : « si la situation se présente »",
+        "partOfSpeech": "locution adverbiale",
+        "grammar": "Устойчивое неизменяемое выражение; обычно выделяется запятыми в середине фразы; характерно для официально-делового стиля.",
+        "example": "Vous pouvez, le cas échéant, demander un délai supplémentaire.",
+        "exampleRussian": "При необходимости вы можете попросить дополнительный срок."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "la correspondance",
+        "context": "Announcement at Gare de Lyon: \"Les voyageurs en correspondance pour Marseille sont priés de se rendre voie 7.\""
+      },
+      "golden": {
+        "russian": "пересадка",
+        "russianAlternatives": [
+          "стыковка",
+          "стыковочный рейс",
+          "переписка",
+          "соответствие"
+        ],
+        "hint": "Changement de train, de métro ou d'avion au cours d'un trajet.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une correspondance pour + destination; être en correspondance; avoir / rater sa correspondance",
+        "example": "J'ai raté ma correspondance pour Marseille à cause du retard du premier train.",
+        "exampleRussian": "Я не успел на пересадку до Марселя из-за опоздания первого поезда."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "l'avocat",
+        "context": "On a café menu: \"Toast à l'avocat et œuf poché.\""
+      },
+      "golden": {
+        "russian": "авокадо",
+        "russianAlternatives": [
+          "адвокат"
+        ],
+        "hint": "Fruit vert à gros noyau, ingrédient principal du guacamole.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "un avocat, des avocats; article élidé l' devant voyelle; « à l'avocat » = с авокадо (о блюде)",
+        "example": "J'ai ajouté de l'avocat dans ma salade.",
+        "exampleRussian": "Я добавил авокадо в свой салат."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "kiffer",
+        "context": ""
+      },
+      "golden": {
+        "russian": "обожать",
+        "russianAlternatives": [
+          "тащиться",
+          "кайфовать",
+          "очень нравиться",
+          "любить"
+        ],
+        "hint": "Verbe familier, synonyme d'« adorer », très courant chez les jeunes.",
+        "partOfSpeech": "verbe",
+        "grammar": "kiffer qqn / qqch ; kiffer + infinitif (registre familier, verbe régulier du 1er groupe)",
+        "example": "Je kiffe trop cette chanson !",
+        "exampleRussian": "Я просто обожаю эту песню!"
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "le réchauffement climatique",
+        "context": ""
+      },
+      "golden": {
+        "russian": "глобальное потепление",
+        "russianAlternatives": [
+          "потепление климата",
+          "климатическое потепление"
+        ],
+        "hint": "La hausse des températures moyennes sur la Terre, causée par les gaz à effet de serre.",
+        "partOfSpeech": "noun phrase (masculine)",
+        "grammar": "Nom masculin singulier : le réchauffement climatique ; lutter contre le réchauffement climatique ; avec « de » : les effets du réchauffement climatique.",
+        "example": "Le réchauffement climatique provoque la fonte des glaciers.",
+        "exampleRussian": "Глобальное потепление вызывает таяние ледников."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "saignant",
+        "context": "At a restaurant: \"Quelle cuisson pour votre steak ? — Saignant, s'il vous plaît.\""
+      },
+      "golden": {
+        "russian": "с кровью",
+        "russianAlternatives": [
+          "слабой прожарки",
+          "слабо прожаренный",
+          "кровоточащий"
+        ],
+        "hint": "Cuisson d'une viande peu cuite, encore rouge à l'intérieur (entre « bleu » et « à point »).",
+        "partOfSpeech": "adjectif",
+        "grammar": "saignant (m.) / saignante (f.) ; se place après le nom : un steak saignant, une viande saignante. Échelle de cuisson : bleu, saignant, à point, bien cuit.",
+        "example": "Je voudrais une entrecôte saignante avec des frites.",
+        "exampleRussian": "Я бы хотел антрекот с кровью и картошку фри."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "le coup d'envoi",
+        "context": "Sports radio: \"Le coup d'envoi du match sera donné à 21 heures au Stade de France.\""
+      },
+      "golden": {
+        "russian": "стартовый свисток",
+        "russianAlternatives": [
+          "начальный удар",
+          "начало матча",
+          "старт"
+        ],
+        "hint": "Le moment précis où un match de football commence",
+        "partOfSpeech": "nom masculin (locution nominale)",
+        "grammar": "donner le coup d'envoi (de qqch) ; pluriel : les coups d'envoi ; s'emploie aussi au figuré pour le lancement d'un événement",
+        "example": "L'arbitre a donné le coup d'envoi avec dix minutes de retard à cause de la pluie.",
+        "exampleRussian": "Из-за дождя судья дал стартовый свисток с опозданием на десять минут."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "avoir le trac",
+        "context": ""
+      },
+      "golden": {
+        "russian": "волноваться перед выступлением",
+        "russianAlternatives": [
+          "испытывать страх сцены",
+          "бояться сцены",
+          "нервничать",
+          "мандражировать"
+        ],
+        "hint": "Ce que ressent un acteur juste avant d'entrer en scène.",
+        "partOfSpeech": "locution verbale",
+        "grammar": "avoir le trac (avant qqch / avant de + infinitif) ; seul « avoir » se conjugue : j'ai le trac, elle avait le trac",
+        "example": "J'ai toujours le trac avant de monter sur scène.",
+        "exampleRussian": "Я всегда волнуюсь перед выходом на сцену."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "en vouloir à",
+        "context": "From a TV series: \"Tu m'en veux encore pour hier soir ?\""
+      },
+      "golden": {
+        "russian": "сердиться на (кого-либо)",
+        "russianAlternatives": [
+          "обижаться на",
+          "злиться на",
+          "держать обиду на",
+          "быть в обиде на"
+        ],
+        "hint": "Être fâché contre quelqu'un, lui garder rancune",
+        "partOfSpeech": "locution verbale",
+        "grammar": "en vouloir à qqn (de / pour qqch) ; avec pronom COI : je lui en veux, tu m'en veux ; « en » est figé et obligatoire",
+        "example": "Je ne t'en veux pas, tout le monde peut se tromper.",
+        "exampleRussian": "Я на тебя не сержусь, каждый может ошибиться."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "la grève",
+        "context": "News headline: \"Grève des contrôleurs aériens : des centaines de vols annulés ce jeudi.\""
+      },
+      "golden": {
+        "russian": "забастовка",
+        "russianAlternatives": [
+          "стачка"
+        ],
+        "hint": "Arrêt collectif du travail pour protester ou réclamer quelque chose.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "faire grève / faire la grève; être en grève; se mettre en grève; la grève de + groupe (la grève des cheminots)",
+        "example": "Les conducteurs de train sont en grève depuis lundi.",
+        "exampleRussian": "Машинисты поездов бастуют с понедельника."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "intelligent",
+        "context": ""
+      },
+      "golden": {
+        "russian": "умный",
+        "russianAlternatives": [
+          "сообразительный",
+          "разумный",
+          "смышлёный",
+          "интеллектуальный"
+        ],
+        "hint": "Qui comprend vite et réfléchit bien ; le contraire de « bête ».",
+        "partOfSpeech": "adjectif",
+        "grammar": "Féminin : intelligente ; pluriel : intelligents / intelligentes. Se place généralement après le nom : un élève intelligent.",
+        "example": "Ce garçon est très intelligent, il comprend tout très vite.",
+        "exampleRussian": "Этот мальчик очень умный, он всё очень быстро понимает."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "se débrouiller",
+        "context": ""
+      },
+      "golden": {
+        "russian": "справляться",
+        "russianAlternatives": [
+          "выкручиваться",
+          "выпутываться",
+          "обходиться своими силами",
+          "управляться"
+        ],
+        "hint": "Réussir à s'en sortir seul, sans l'aide de personne.",
+        "partOfSpeech": "verbe pronominal",
+        "grammar": "se débrouiller pour + infinitif; se débrouiller avec qqch; se débrouiller en + langue/matière (je me débrouille en anglais)",
+        "example": "Ne t'inquiète pas, je vais me débrouiller tout seul.",
+        "exampleRussian": "Не волнуйся, я справлюсь сам."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "coûter les yeux de la tête",
+        "context": "My landlady about her new car: \"Elle est belle, mais elle m'a coûté les yeux de la tête.\""
+      },
+      "golden": {
+        "russian": "стоить бешеных денег",
+        "russianAlternatives": [
+          "стоить целое состояние",
+          "обойтись в копеечку",
+          "влететь в копеечку",
+          "стоить очень дорого"
+        ],
+        "hint": "Expression familière : être extrêmement cher, hors de prix.",
+        "partOfSpeech": "locution verbale (idiome)",
+        "grammar": "coûter les yeux de la tête à qqn ; souvent au passé composé : ça m'a coûté les yeux de la tête",
+        "example": "Ce voyage au Japon nous a coûté les yeux de la tête.",
+        "exampleRussian": "Эта поездка в Японию обошлась нам в бешеные деньги."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "dépaysé",
+        "context": "From a travel blog about Japan: \"Dès la sortie de l'aéroport, je me suis senti complètement dépaysé.\""
+      },
+      "golden": {
+        "russian": "оказавшийся в непривычной обстановке",
+        "russianAlternatives": [
+          "не в своей тарелке",
+          "чувствующий себя чужим",
+          "потерянный",
+          "выбитый из привычной среды"
+        ],
+        "hint": "Se dit de quelqu'un qui perd ses repères habituels dans un lieu ou une culture inconnus.",
+        "partOfSpeech": "adjectif (participe passé de « dépayser »)",
+        "grammar": "être / se sentir dépaysé ; féminin : dépaysée, pluriel : dépaysés / dépaysées",
+        "example": "Il s'est senti dépaysé en arrivant dans ce petit village de montagne.",
+        "exampleRussian": "Приехав в эту горную деревушку, он почувствовал себя в совершенно непривычной обстановке."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "l'aîné",
+        "context": "A neighbour talking about her children: \"L'aîné fait ses études à Lyon, la petite est encore au collège.\""
+      },
+      "golden": {
+        "russian": "старший",
+        "russianAlternatives": [
+          "старший сын",
+          "старший ребёнок",
+          "первенец"
+        ],
+        "hint": "Celui des enfants d'une famille qui est né le premier.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "l'aîné (m.) / l'aînée (f.); l'aîné de + nom : l'aîné de la famille; aussi adjectif : mon frère aîné",
+        "example": "L'aîné de la famille a déjà quitté la maison.",
+        "exampleRussian": "Старший из детей в семье уже уехал из дома."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "d'ores et déjà",
+        "context": ""
+      },
+      "golden": {
+        "russian": "уже сейчас",
+        "russianAlternatives": [
+          "уже",
+          "отныне",
+          "уже теперь"
+        ],
+        "hint": "Locution soutenue qui signifie « dès maintenant »",
+        "partOfSpeech": "locution adverbiale",
+        "grammar": "Неизменяемое наречное выражение; обычно ставится после спрягаемого глагола или между вспомогательным глаголом и причастием: « nous pouvons d'ores et déjà... », « il a d'ores et déjà... ». Книжный и официальный стиль.",
+        "example": "Les billets sont d'ores et déjà disponibles sur notre site.",
+        "exampleRussian": "Билеты уже сейчас доступны на нашем сайте."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "la batterie",
+        "context": "\"Mon frère joue de la batterie dans un groupe de rock.\""
+      },
+      "golden": {
+        "russian": "ударная установка",
+        "russianAlternatives": [
+          "ударные",
+          "барабаны"
+        ],
+        "hint": "Instrument de musique à percussion, avec des caisses et des cymbales, qu'on frappe avec des baguettes.",
+        "partOfSpeech": "nom féminin",
+        "grammar": "jouer de la batterie (jouer de + instrument)",
+        "example": "Elle apprend à jouer de la batterie depuis deux ans.",
+        "exampleRussian": "Она уже два года учится играть на ударной установке."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "flâner",
+        "context": ""
+      },
+      "golden": {
+        "russian": "прогуливаться без цели",
+        "russianAlternatives": [
+          "бродить",
+          "слоняться",
+          "гулять не спеша",
+          "фланировать",
+          "бездельничать"
+        ],
+        "hint": "Se promener lentement, sans but précis, pour le plaisir.",
+        "partOfSpeech": "verbe",
+        "grammar": "Verbe intransitif du 1er groupe (auxiliaire avoir) : flâner dans les rues, flâner le long de la Seine.",
+        "example": "Le dimanche, j'aime flâner dans les petites rues du vieux quartier.",
+        "exampleRussian": "По воскресеньям я люблю бесцельно прогуливаться по улочкам старого квартала."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "le pouvoir d'achat",
+        "context": "From a newspaper article on inflation: \"Le pouvoir d'achat des ménages a encore reculé ce trimestre.\""
+      },
+      "golden": {
+        "russian": "покупательная способность",
+        "russianAlternatives": [
+          "покупательская способность",
+          "покупательная сила"
+        ],
+        "hint": "Ce que les revenus d'un ménage permettent réellement d'acheter ; il baisse quand les prix montent plus vite que les salaires.",
+        "partOfSpeech": "nom masculin (locution nominale)",
+        "grammar": "le pouvoir d'achat + de/des + nom (le pouvoir d'achat des ménages); s'emploie au singulier; verbes fréquents : augmenter, baisser, reculer, perdre du pouvoir d'achat",
+        "example": "Avec la hausse des prix, le pouvoir d'achat des retraités diminue chaque année.",
+        "exampleRussian": "Из-за роста цен покупательная способность пенсионеров снижается с каждым годом."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "chelou",
+        "context": "Overheard from teenagers on the bus: \"Ce mec est trop chelou, il nous suit depuis tout à l'heure.\""
+      },
+      "golden": {
+        "russian": "подозрительный",
+        "russianAlternatives": [
+          "стрёмный",
+          "мутный",
+          "странный"
+        ],
+        "hint": "Mot d'argot des jeunes (verlan) : bizarre, pas net, qui n'inspire pas confiance.",
+        "partOfSpeech": "adjectif",
+        "grammar": "Familier, verlan de « louche ». Invariable en genre (un mec chelou, une fille chelou) ; pluriel : chelous. Souvent avec être, avoir l'air, trouver qqn/qqch chelou.",
+        "example": "Ne monte pas dans cette voiture, le chauffeur a l'air chelou.",
+        "exampleRussian": "Не садись в эту машину, водитель выглядит подозрительно."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "voler",
+        "context": "Local news: \"On lui a volé son portefeuille dans le tramway.\""
+      },
+      "golden": {
+        "russian": "красть",
+        "russianAlternatives": [
+          "украсть",
+          "воровать",
+          "похитить"
+        ],
+        "hint": "Prendre ce qui appartient à quelqu'un d'autre sans sa permission.",
+        "partOfSpeech": "verbe",
+        "grammar": "voler qqch à qqn (verbe transitif du 1er groupe; auxiliaire avoir: on lui a volé qqch)",
+        "example": "Quelqu'un a volé mon vélo devant la gare.",
+        "exampleRussian": "Кто-то украл мой велосипед у вокзала."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "la figure",
+        "context": "Heard a mother tell her son at a campsite: « Va te laver la figure avant de manger ! »"
+      },
+      "golden": {
+        "russian": "лицо",
+        "russianAlternatives": [
+          "физиономия",
+          "личико"
+        ],
+        "hint": "Synonyme courant et un peu familier de « visage »",
+        "partOfSpeech": "nom féminin",
+        "grammar": "se laver la figure — с частями тела используется определённый артикль, а не притяжательное прилагательное (la figure, а не sa figure)",
+        "example": "Il a reçu le ballon en pleine figure.",
+        "exampleRussian": "Мяч попал ему прямо в лицо."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "le préavis",
+        "context": "Titre dans Le Monde : « Les syndicats de la SNCF ont déposé un préavis de grève pour lundi. »"
+      },
+      "golden": {
+        "russian": "предварительное уведомление",
+        "russianAlternatives": [
+          "уведомление",
+          "предупреждение",
+          "извещение",
+          "срок уведомления"
+        ],
+        "hint": "Avertissement officiel donné à l'avance, par exemple avant une grève ou un départ.",
+        "partOfSpeech": "nom masculin",
+        "grammar": "préavis de + nom (préavis de grève); déposer / lever un préavis; invariable au pluriel : les préavis",
+        "example": "Les pilotes ont déposé un préavis de grève pour le week-end prochain.",
+        "exampleRussian": "Пилоты подали предварительное уведомление о забастовке на следующие выходные."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "la glace",
+        "context": "Read in a novel: \"Elle se regarda longuement dans la glace avant de sortir.\""
+      },
+      "golden": {
+        "russian": "зеркало",
+        "russianAlternatives": [
+          "лёд",
+          "мороженое",
+          "стекло"
+        ],
+        "hint": "On s'y regarde pour voir son reflet ; synonyme de « miroir ».",
+        "partOfSpeech": "nom féminin",
+        "grammar": "une glace, la glace, les glaces ; souvent : se regarder dans la glace",
+        "example": "Il s'est regardé dans la glace et a remarqué une tache sur sa chemise.",
+        "exampleRussian": "Он посмотрел на себя в зеркало и заметил пятно на рубашке."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "mettre les pieds dans le plat",
+        "context": ""
+      },
+      "golden": {
+        "russian": "допустить бестактность",
+        "russianAlternatives": [
+          "ляпнуть лишнее",
+          "сказать что-то некстати",
+          "попасть впросак",
+          "затронуть щекотливую тему напрямик"
+        ],
+        "hint": "Aborder sans tact un sujet délicat ou gênant",
+        "partOfSpeech": "locution verbale (expression idiomatique)",
+        "grammar": "Registre familier. Se conjugue avec le verbe « mettre » (participe passé : mis) : j'ai mis les pieds dans le plat.",
+        "example": "En parlant de son ex devant tout le monde, j'ai vraiment mis les pieds dans le plat.",
+        "exampleRussian": "Заговорив о её бывшем при всех, я действительно допустил бестактность."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "le stage",
+        "context": "From a job ad on a French site: \"Stage de six mois rémunéré, convention de stage obligatoire.\""
+      },
+      "golden": {
+        "russian": "стажировка",
+        "russianAlternatives": [
+          "практика",
+          "производственная практика"
+        ],
+        "hint": "Période de formation pratique en entreprise, souvent pour les étudiants",
+        "partOfSpeech": "nom masculin",
+        "grammar": "faire un stage (dans / chez / en) ; stage de + durée ; faux ami : ne signifie pas « сцена »",
+        "example": "Elle fait un stage de six mois dans une banque à Lyon.",
+        "exampleRussian": "Она проходит шестимесячную стажировку в банке в Лионе."
+      }
+    }
+  ]
+}

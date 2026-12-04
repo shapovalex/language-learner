@@ -1,0 +1,607 @@
+{
+  "language": "en",
+  "operation": "generate_vocabulary",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:20:29+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "physician",
+        "context": ""
+      },
+      "golden": {
+        "russian": "врач",
+        "russianAlternatives": [
+          "доктор",
+          "терапевт",
+          "медик"
+        ],
+        "hint": "A formal word for a medical doctor, especially one who treats patients without surgery",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun; plural: physicians; formal, common in American English",
+        "example": "You should consult your physician before starting a new diet.",
+        "exampleRussian": "Вам следует проконсультироваться со своим врачом, прежде чем начинать новую диету."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "conductor",
+        "context": "The conductor checked our tickets just before the train reached Leeds."
+      },
+      "golden": {
+        "russian": "кондуктор",
+        "russianAlternatives": [
+          "проводник",
+          "контролёр"
+        ],
+        "hint": "a person who checks passengers' tickets on a train or bus",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: conductors; often used as 'the conductor on a train/bus'",
+        "example": "The conductor asked to see my ticket as soon as I sat down.",
+        "exampleRussian": "Кондуктор попросил показать билет, как только я сел."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "genial",
+        "context": "From a novel: 'Our host was a genial old man who kept refilling our glasses.'"
+      },
+      "golden": {
+        "russian": "радушный",
+        "russianAlternatives": [
+          "добродушный",
+          "приветливый",
+          "дружелюбный",
+          "сердечный"
+        ],
+        "hint": "Warm, friendly and cheerful in manner; often said of a host or a smile (nothing to do with genius)",
+        "partOfSpeech": "adjective",
+        "grammar": "genial + noun (a genial host, a genial smile) or after 'be' (he was genial); comparative: more genial; adverb: genially",
+        "example": "The genial innkeeper greeted every guest with a warm smile.",
+        "exampleRussian": "Радушный хозяин гостиницы встречал каждого гостя тёплой улыбкой."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "seal",
+        "context": "Seen in a contract: 'signed and stamped with the company seal'."
+      },
+      "golden": {
+        "russian": "печать",
+        "russianAlternatives": [
+          "штамп",
+          "оттиск печати"
+        ],
+        "hint": "An official mark put on a document to show that it is genuine and approved by an organization",
+        "partOfSpeech": "noun",
+        "grammar": "countable; typical patterns: company/official seal, to affix a seal to sth, to bear a seal",
+        "example": "The certificate is not valid without the official seal of the university.",
+        "exampleRussian": "Сертификат недействителен без официальной печати университета."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "fine",
+        "context": "I got a £60 fine for parking on a double yellow line."
+      },
+      "golden": {
+        "russian": "штраф",
+        "russianAlternatives": [
+          "денежный штраф",
+          "взыскание"
+        ],
+        "hint": "Money you have to pay as a punishment for breaking a rule or law.",
+        "partOfSpeech": "noun",
+        "grammar": "countable; get / pay a fine for (doing) sth; a heavy fine",
+        "example": "He had to pay a heavy fine for speeding.",
+        "exampleRussian": "Ему пришлось заплатить крупный штраф за превышение скорости."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "pupil",
+        "context": "The doctor shone a light to check how my pupils reacted."
+      },
+      "golden": {
+        "russian": "зрачок",
+        "russianAlternatives": [],
+        "hint": "the dark round opening in the centre of the eye",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: pupils; common collocations: pupils dilate / constrict",
+        "example": "Her pupils dilated as soon as she stepped into the dark room.",
+        "exampleRussian": "Её зрачки расширились, как только она вошла в тёмную комнату."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "beat around the bush",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ходить вокруг да около",
+        "russianAlternatives": [
+          "говорить обиняками",
+          "увиливать от прямого ответа",
+          "юлить",
+          "тянуть резину"
+        ],
+        "hint": "to avoid saying something directly, to delay getting to the main point",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "beat around the bush (beat – beat – beaten); often used in the negative imperative: don't / stop beating around the bush; BrE variant: beat about the bush",
+        "example": "Stop beating around the bush and tell me what really happened.",
+        "exampleRussian": "Хватит ходить вокруг да около, скажи мне, что произошло на самом деле."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "the last straw",
+        "context": "Said by a colleague after the third cancelled meeting in a week."
+      },
+      "golden": {
+        "russian": "последняя капля",
+        "russianAlternatives": [
+          "предел терпения",
+          "последняя соломинка"
+        ],
+        "hint": "The final small annoyance that makes you lose your patience completely",
+        "partOfSpeech": "idiom (noun phrase)",
+        "grammar": "to be the last straw (for sb); often: that was / this is the last straw",
+        "example": "The third cancelled meeting this week was the last straw for me.",
+        "exampleRussian": "Третья отменённая встреча за эту неделю стала для меня последней каплей."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "cost an arm and a leg",
+        "context": ""
+      },
+      "golden": {
+        "russian": "стоить целое состояние",
+        "russianAlternatives": [
+          "стоить бешеных денег",
+          "влететь в копеечку",
+          "обойтись очень дорого"
+        ],
+        "hint": "to be extremely expensive (informal idiom with body parts)",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "sth costs (sb) an arm and a leg; informal; the verb 'cost' is irregular: cost – cost – cost",
+        "example": "The repairs to our car cost an arm and a leg.",
+        "exampleRussian": "Ремонт нашей машины стоил целое состояние."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "come across",
+        "context": "I came across an old photo of my grandmother while clearing the attic."
+      },
+      "golden": {
+        "russian": "наткнуться",
+        "russianAlternatives": [
+          "случайно найти",
+          "случайно обнаружить",
+          "натолкнуться",
+          "случайно встретить"
+        ],
+        "hint": "to find something or meet someone by chance",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "come across + sb/sth (inseparable); irregular: come – came – come",
+        "example": "I came across an old photo of my grandmother while clearing the attic.",
+        "exampleRussian": "Я наткнулся на старую фотографию бабушки, когда разбирал чердак."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "work out",
+        "context": "A friend reassured me: 'Don't worry, things will work out in the end.'"
+      },
+      "golden": {
+        "russian": "наладиться",
+        "russianAlternatives": [
+          "уладиться",
+          "устроиться",
+          "сложиться удачно",
+          "получиться"
+        ],
+        "hint": "to end well; (of a situation) to resolve itself successfully",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "intransitive: things / it will work out (for sb); often with 'fine', 'well', 'in the end'",
+        "example": "I hope things work out for you in your new job.",
+        "exampleRussian": "Надеюсь, на новой работе у тебя всё наладится."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "set off",
+        "context": "We set off at dawn to avoid the traffic."
+      },
+      "golden": {
+        "russian": "отправиться в путь",
+        "russianAlternatives": [
+          "отправиться",
+          "выехать",
+          "тронуться в путь",
+          "двинуться в путь",
+          "выдвинуться"
+        ],
+        "hint": "to begin a journey",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "intransitive; irregular: set – set – set; set off (for a place / on a journey)",
+        "example": "They set off for the mountains early in the morning.",
+        "exampleRussian": "Они отправились в горы рано утром."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "wind down",
+        "context": ""
+      },
+      "golden": {
+        "russian": "расслабляться",
+        "russianAlternatives": [
+          "отдыхать",
+          "успокаиваться",
+          "сбавлять обороты",
+          "постепенно сворачивать"
+        ],
+        "hint": "to gradually relax after a busy or stressful day",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "wind down (after sth); wind sth down = gradually bring to an end; irregular: wind – wound – wound",
+        "example": "I usually read a book to wind down before bed.",
+        "exampleRussian": "Я обычно читаю книгу, чтобы расслабиться перед сном."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "forthwith",
+        "context": "From a landlord's formal notice to a tenant."
+      },
+      "golden": {
+        "russian": "незамедлительно",
+        "russianAlternatives": [
+          "немедленно",
+          "безотлагательно",
+          "тотчас",
+          "сразу же"
+        ],
+        "hint": "A formal, legal-sounding adverb meaning 'immediately, without any delay'.",
+        "partOfSpeech": "adverb",
+        "grammar": "Formal/legal register; usually placed after the verb or at the end of the clause: 'must pay forthwith', 'vacate the premises forthwith'.",
+        "example": "The tenant is required to pay the outstanding rent forthwith.",
+        "exampleRussian": "Арендатор обязан незамедлительно погасить задолженность по арендной плате."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "in lieu of",
+        "context": ""
+      },
+      "golden": {
+        "russian": "вместо",
+        "russianAlternatives": [
+          "взамен",
+          "в качестве замены"
+        ],
+        "hint": "A formal way to say \"instead of\"",
+        "partOfSpeech": "preposition (phrase)",
+        "grammar": "in lieu of + noun / gerund; formal",
+        "example": "The company offered extra vacation days in lieu of a bonus.",
+        "exampleRussian": "Компания предложила дополнительные дни отпуска вместо премии."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "chuffed",
+        "context": "A British friend texted: 'Passed my driving test, absolutely chuffed!'"
+      },
+      "golden": {
+        "russian": "очень довольный",
+        "russianAlternatives": [
+          "страшно довольный",
+          "очень рад",
+          "в восторге",
+          "счастливый"
+        ],
+        "hint": "British informal: very pleased about something you achieved or received",
+        "partOfSpeech": "adjective",
+        "grammar": "informal, British; usually after the verb 'be': be chuffed about/with/at sth, be chuffed to do sth, be chuffed (that)...; often intensified: absolutely/really chuffed, chuffed to bits",
+        "example": "She was really chuffed with her exam results.",
+        "exampleRussian": "Она была очень довольна результатами экзамена."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "no-brainer",
+        "context": ""
+      },
+      "golden": {
+        "russian": "очевидное решение",
+        "russianAlternatives": [
+          "проще простого",
+          "пустяк",
+          "элементарная задача",
+          "дело ясное"
+        ],
+        "hint": "An informal word for a choice so easy that you don't need to think about it",
+        "partOfSpeech": "noun",
+        "grammar": "countable, informal; usually in the pattern \"be a no-brainer\" (It's a no-brainer; a no-brainer decision)",
+        "example": "Accepting the job offer was a no-brainer: better pay and a shorter commute.",
+        "exampleRussian": "Принять это предложение о работе было очевидным решением: зарплата выше, а дорога короче."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "skint",
+        "context": ""
+      },
+      "golden": {
+        "russian": "на мели",
+        "russianAlternatives": [
+          "без гроша",
+          "без денег",
+          "безденежный"
+        ],
+        "hint": "British informal word for having no money at all",
+        "partOfSpeech": "adjective",
+        "grammar": "be skint; informal British English, normally used after a verb (predicative), not before a noun",
+        "example": "I can't come to the pub tonight, I'm completely skint until payday.",
+        "exampleRussian": "Я не могу пойти сегодня в паб — я совсем на мели до зарплаты."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "whistleblower",
+        "context": "Headline about an employee who leaked documents on safety violations."
+      },
+      "golden": {
+        "russian": "разоблачитель",
+        "russianAlternatives": [
+          "информатор",
+          "осведомитель"
+        ],
+        "hint": "An insider who exposes wrongdoing in their own organization",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: whistleblowers; often used attributively (whistleblower protection); related idiom: to blow the whistle on sth",
+        "example": "The whistleblower handed the documents on safety violations to journalists.",
+        "exampleRussian": "Разоблачитель передал журналистам документы о нарушениях техники безопасности."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "catalyst",
+        "context": "Chemistry lecture on reaction rates."
+      },
+      "golden": {
+        "russian": "катализатор",
+        "russianAlternatives": [
+          "ускоритель реакции"
+        ],
+        "hint": "A substance that speeds up a chemical reaction without being used up itself.",
+        "partOfSpeech": "noun",
+        "grammar": "Countable noun (plural: catalysts); common patterns: a catalyst for + noun, act as a catalyst, in the presence of a catalyst.",
+        "example": "Adding a catalyst lowers the activation energy and makes the reaction go much faster.",
+        "exampleRussian": "Добавление катализатора снижает энергию активации, и реакция идёт гораздо быстрее."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "knead",
+        "context": "Recipe step: 'Knead the dough for ten minutes until smooth.'"
+      },
+      "golden": {
+        "russian": "месить",
+        "russianAlternatives": [
+          "замешивать",
+          "вымешивать",
+          "разминать"
+        ],
+        "hint": "to press and fold dough with your hands before baking",
+        "partOfSpeech": "verb",
+        "grammar": "transitive: knead + object (knead the dough); regular verb: kneaded / kneading; the letter 'k' is silent",
+        "example": "She kneaded the bread dough on the table before leaving it to rise.",
+        "exampleRussian": "Она месила тесто для хлеба на столе, прежде чем оставить его подниматься."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "offside",
+        "context": "The commentator shouted that the goal was disallowed for offside."
+      },
+      "golden": {
+        "russian": "офсайд",
+        "russianAlternatives": [
+          "вне игры",
+          "положение вне игры"
+        ],
+        "hint": "A football rule: an attacker is too far forward when the ball is passed",
+        "partOfSpeech": "noun",
+        "grammar": "Usually uncountable: disallowed for offside; also used as an adjective/adverb: to be offside, an offside position",
+        "example": "The striker scored, but the goal was ruled out for offside.",
+        "exampleRussian": "Нападающий забил, но гол отменили из-за офсайда."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "hand-me-downs",
+        "context": ""
+      },
+      "golden": {
+        "russian": "вещи с чужого плеча",
+        "russianAlternatives": [
+          "обноски",
+          "одежда с чужого плеча",
+          "вещи от старших",
+          "поношенные вещи"
+        ],
+        "hint": "Clothes that an older brother or sister wore before you",
+        "partOfSpeech": "noun",
+        "grammar": "Countable, usually plural (singular: a hand-me-down). Common patterns: wear hand-me-downs; hand-me-downs from sb. Can also be used attributively: hand-me-down clothes.",
+        "example": "As the youngest of four, I grew up wearing my brothers' hand-me-downs.",
+        "exampleRussian": "Я был младшим из четверых детей и всё детство донашивал вещи за братьями."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "dread",
+        "context": "From a podcast about burnout: 'I dread Monday mornings.'"
+      },
+      "golden": {
+        "russian": "с ужасом ждать",
+        "russianAlternatives": [
+          "страшиться",
+          "бояться",
+          "очень не хотеть"
+        ],
+        "hint": "to feel very anxious or unhappy about something that is going to happen",
+        "partOfSpeech": "verb",
+        "grammar": "dread + noun; dread + -ing (dread doing sth); regular: dreaded, dreaded",
+        "example": "I dread going back to work after a long holiday.",
+        "exampleRussian": "Я с ужасом жду возвращения на работу после долгого отпуска."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "off the beaten track",
+        "context": "Travel blog about small villages in Portugal."
+      },
+      "golden": {
+        "russian": "вдали от туристических маршрутов",
+        "russianAlternatives": [
+          "в стороне от проторённых дорог",
+          "в глуши",
+          "в малоизвестном месте"
+        ],
+        "hint": "Far from the places most tourists visit",
+        "partOfSpeech": "idiom",
+        "grammar": "be / go / get off the beaten track; a place off the beaten track",
+        "example": "This small village in Portugal is off the beaten track, so it is very quiet.",
+        "exampleRussian": "Эта маленькая деревня в Португалии находится вдали от туристических маршрутов, поэтому там очень тихо."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "proof",
+        "context": "From a bread recipe: \"Leave the dough to proof for an hour in a warm place.\""
+      },
+      "golden": {
+        "russian": "расстаиваться",
+        "russianAlternatives": [
+          "подходить",
+          "подниматься",
+          "расстаивать"
+        ],
+        "hint": "What yeast dough does while it rests and rises before baking",
+        "partOfSpeech": "verb",
+        "grammar": "regular verb (proof – proofed – proofed); intransitive: the dough proofs; transitive: to proof the dough; common pattern: leave/let sth (to) proof",
+        "example": "Cover the bowl and let the dough proof until it doubles in size.",
+        "exampleRussian": "Накройте миску и дайте тесту расстояться, пока оно не увеличится вдвое."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "fall through",
+        "context": "Our plans for a week in Lisbon fell through at the last minute."
+      },
+      "golden": {
+        "russian": "сорваться",
+        "russianAlternatives": [
+          "провалиться",
+          "не состояться",
+          "расстроиться"
+        ],
+        "hint": "what a plan or a deal does when it fails to happen in the end",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "intransitive, no object: a plan / deal / sale falls through; irregular: fall – fell – fallen",
+        "example": "The deal fell through because the buyer couldn't get a loan.",
+        "exampleRussian": "Сделка сорвалась, потому что покупатель не смог получить кредит."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "cheeky",
+        "context": "A British colleague suggested \"a cheeky pint\" after work on a Tuesday."
+      },
+      "golden": {
+        "russian": "внеплановый и слегка «запретный» (о маленьком удовольствии)",
+        "russianAlternatives": [
+          "шальной",
+          "озорной",
+          "дерзкий",
+          "нахальный"
+        ],
+        "hint": "British informal word for a small treat you allow yourself although you probably shouldn't",
+        "partOfSpeech": "adjective",
+        "grammar": "informal British English; used before a noun: a cheeky + pint / nap / takeaway",
+        "example": "It's only Tuesday, but does anyone fancy a cheeky pint after work?",
+        "exampleRussian": "Сегодня только вторник, но, может, кто-нибудь хочет пропустить по кружечке после работы?"
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "tip",
+        "context": "The waiter was so helpful that we left a generous tip at the diner in Chicago."
+      },
+      "golden": {
+        "russian": "чаевые",
+        "russianAlternatives": [
+          "на чай"
+        ],
+        "hint": "Extra money you give to a waiter or driver for good service",
+        "partOfSpeech": "noun",
+        "grammar": "countable; leave/give a tip; a tip for somebody",
+        "example": "She left a five-dollar tip for the taxi driver.",
+        "exampleRussian": "Она оставила таксисту пять долларов чаевых."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "give someone the cold shoulder",
+        "context": ""
+      },
+      "golden": {
+        "russian": "демонстративно игнорировать кого-либо",
+        "russianAlternatives": [
+          "холодно относиться к кому-либо",
+          "оказывать холодный приём",
+          "подчёркнуто не замечать"
+        ],
+        "hint": "To deliberately ignore a person or treat them in an unfriendly way",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "give + sb + the cold shoulder; also: give the cold shoulder to sb",
+        "example": "After our argument, she gave me the cold shoulder for a whole week.",
+        "exampleRussian": "После нашей ссоры она целую неделю демонстративно меня игнорировала."
+      }
+    }
+  ]
+}

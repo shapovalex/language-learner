@@ -1,0 +1,910 @@
+{
+  "language": "en",
+  "operation": "translate",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:29:11+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "actually"
+      },
+      "golden": {
+        "russian": "на самом деле"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "to beat around the bush"
+      },
+      "golden": {
+        "russian": "ходить вокруг да около"
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "This lift is out of order. Please use the stairs."
+      },
+      "golden": {
+        "russian": "Лифт не работает. Пожалуйста, пользуйтесь лестницей."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "The novel is set in a small fishing village in Cornwall."
+      },
+      "golden": {
+        "russian": "Действие романа происходит в маленькой рыбацкой деревушке в Корнуолле."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "She is by far the most intelligent student in the class."
+      },
+      "golden": {
+        "russian": "Она, безусловно, самая умная ученица в классе."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "to get cold feet"
+      },
+      "golden": {
+        "russian": "струсить в последний момент"
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "The match went to extra time and was decided on penalties."
+      },
+      "golden": {
+        "russian": "Матч перешёл в дополнительное время, и всё решилось в серии пенальти."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "He was made redundant last month and is still looking for work."
+      },
+      "golden": {
+        "russian": "В прошлом месяце его сократили, и он до сих пор ищет работу."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Could we have the bill, please?"
+      },
+      "golden": {
+        "russian": "Можно нам счёт, пожалуйста?"
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "The crane lifted the steel beams onto the roof."
+      },
+      "golden": {
+        "russian": "Кран поднял стальные балки на крышу."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Shake well before use. Keep out of reach of children."
+      },
+      "golden": {
+        "russian": "Перед употреблением взбалтывать. Хранить в недоступном для детей месте."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "Pursuant to clause 7, either party may terminate the agreement by giving written notice."
+      },
+      "golden": {
+        "russian": "В соответствии с пунктом 7 любая из сторон вправе расторгнуть договор, направив письменное уведомление."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "I reckon we should head off before it gets dark."
+      },
+      "golden": {
+        "russian": "Думаю, нам стоит выдвигаться, пока не стемнело."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "My mother-in-law is coming to stay with us over the holidays."
+      },
+      "golden": {
+        "russian": "Моя тёща приедет к нам погостить на праздники."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "The vaccine triggers an immune response without causing the disease."
+      },
+      "golden": {
+        "russian": "Вакцина вызывает иммунный ответ, не вызывая самого заболевания."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "a piece of cake"
+      },
+      "golden": {
+        "russian": "пара пустяков"
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "I'm skint until payday."
+      },
+      "golden": {
+        "russian": "Я на мели до зарплаты."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "The wildfires forced thousands of residents to evacuate their homes."
+      },
+      "golden": {
+        "russian": "Лесные пожары вынудили тысячи жителей покинуть свои дома."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Would you mind keeping an eye on my luggage for a minute?"
+      },
+      "golden": {
+        "russian": "Вы не могли бы минутку присмотреть за моим багажом?"
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "to figure out"
+      },
+      "golden": {
+        "russian": "разобраться"
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "bittersweet"
+      },
+      "golden": {
+        "russian": "горько-сладкий"
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "The lecture was so dull that half the audience fell asleep."
+      },
+      "golden": {
+        "russian": "Лекция была настолько скучной, что половина слушателей уснула."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "decade"
+      },
+      "golden": {
+        "russian": "десятилетие"
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Stop being such a couch potato and come for a walk with us."
+      },
+      "golden": {
+        "russian": "Хватит быть таким лежебокой, пойдём с нами прогуляемся."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "I was so homesick during my first term abroad that I nearly dropped out."
+      },
+      "golden": {
+        "russian": "В первом семестре за границей я так тосковал по дому, что чуть не бросил учёбу."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "The company has doubled its revenue over the past decade."
+      },
+      "golden": {
+        "russian": "За последнее десятилетие компания удвоила свою выручку."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Take the second turning on the left and you'll see the chemist's on the corner."
+      },
+      "golden": {
+        "russian": "Сверните на втором повороте налево, и вы увидите аптеку на углу."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "I'm afraid the position has already been filled."
+      },
+      "golden": {
+        "russian": "К сожалению, эта вакансия уже занята."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "I came across an old photo of us while clearing out the attic."
+      },
+      "golden": {
+        "russian": "Я наткнулся на нашу старую фотографию, когда разбирал чердак."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "Opera isn't really my cup of tea."
+      },
+      "golden": {
+        "russian": "Опера — это не совсем моё."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "The match was called off due to a waterlogged pitch."
+      },
+      "golden": {
+        "russian": "Матч отменили из-за того, что поле было залито водой."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "Wet paint. Do not touch."
+      },
+      "golden": {
+        "russian": "Осторожно, окрашено! Не прикасаться."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "Plants convert sunlight into chemical energy through photosynthesis."
+      },
+      "golden": {
+        "russian": "Растения преобразуют солнечный свет в химическую энергию посредством фотосинтеза."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "She's expecting her second child in the spring."
+      },
+      "golden": {
+        "russian": "Весной она ждёт второго ребёнка."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "I'm gutted we lost, but fair play to them."
+      },
+      "golden": {
+        "russian": "Мне жутко обидно, что мы проиграли, но надо отдать им должное."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "One of the springs in the mattress has snapped."
+      },
+      "golden": {
+        "russian": "Одна из пружин в матрасе лопнула."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "Out of order. Please use the stairs."
+      },
+      "golden": {
+        "russian": "Не работает. Пожалуйста, пользуйтесь лестницей."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "Season generously with salt and pepper, then roast until golden brown."
+      },
+      "golden": {
+        "russian": "Щедро посолите и поперчите, затем запекайте до золотисто-коричневого цвета."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "The jury is still out on whether the new policy will work."
+      },
+      "golden": {
+        "russian": "Пока ещё рано судить, сработает ли новая политика."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "to rule out"
+      },
+      "golden": {
+        "russian": "исключить"
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "Would you mind keeping an eye on my bag for a minute?"
+      },
+      "golden": {
+        "russian": "Вы не могли бы минутку присмотреть за моей сумкой?"
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "That sounds like a sensible decision to me."
+      },
+      "golden": {
+        "russian": "По-моему, это разумное решение."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "hangry"
+      },
+      "golden": {
+        "russian": "злой от голода"
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "Kindly note that the deadline has been brought forward to Friday."
+      },
+      "golden": {
+        "russian": "Просим обратить внимание: крайний срок перенесён на более раннюю дату — на пятницу."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "Thousands of residents were evacuated as wildfires spread across the region."
+      },
+      "golden": {
+        "russian": "Тысячи жителей были эвакуированы из-за лесных пожаров, охвативших регион."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "My brother has turned into a real couch potato since he started working from home."
+      },
+      "golden": {
+        "russian": "Мой брат превратился в настоящего лежебоку с тех пор, как начал работать из дома."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "She felt a pang of homesickness when she heard that song."
+      },
+      "golden": {
+        "russian": "Услышав эту песню, она почувствовала острый приступ тоски по дому."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "Put your wallet away — this one's on me."
+      },
+      "golden": {
+        "russian": "Убери кошелёк — я угощаю."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "The dog's bark woke up the whole street."
+      },
+      "golden": {
+        "russian": "Лай собаки разбудил всю улицу."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "I'm halfway through a novel by a Nigerian author."
+      },
+      "golden": {
+        "russian": "Я прочитал половину романа одного нигерийского автора."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "to look forward to"
+      },
+      "golden": {
+        "russian": "с нетерпением ждать"
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "My brother-in-law is a total couch potato."
+      },
+      "golden": {
+        "russian": "Мой зять — законченный лежебока."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "I'm afraid we're going to have to let you go."
+      },
+      "golden": {
+        "russian": "Боюсь, нам придётся с вами расстаться."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "A spring in my mattress snapped, so I barely slept."
+      },
+      "golden": {
+        "russian": "У меня в матрасе лопнула пружина, так что я почти не спал."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "Hang on, I'll look it up."
+      },
+      "golden": {
+        "russian": "Подожди, я сейчас посмотрю."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "The home side equalised in stoppage time."
+      },
+      "golden": {
+        "russian": "Хозяева сравняли счёт в компенсированное время."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "Season the chicken generously and let it rest overnight."
+      },
+      "golden": {
+        "russian": "Щедро приправьте курицу и оставьте её на ночь."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "homesick"
+      },
+      "golden": {
+        "russian": "тоскующий по дому"
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "The tenant shall be liable for any damage caused to the premises."
+      },
+      "golden": {
+        "russian": "Арендатор несёт ответственность за любой ущерб, причинённый помещению."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "Thousands of residents were evacuated as wildfires swept across the region."
+      },
+      "golden": {
+        "russian": "Тысячи жителей были эвакуированы, когда лесные пожары охватили регион."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "It's none of your business what I spend my money on."
+      },
+      "golden": {
+        "russian": "Не твоё дело, на что я трачу свои деньги."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "She burst into tears as soon as she hung up."
+      },
+      "golden": {
+        "russian": "Она разрыдалась, как только повесила трубку."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "Is this seat taken?"
+      },
+      "golden": {
+        "russian": "Здесь занято?"
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "That's a bit rich coming from you."
+      },
+      "golden": {
+        "russian": "Уж кто бы говорил!"
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "He's a very intelligent boy, but he lacks common sense."
+      },
+      "golden": {
+        "russian": "Он очень умный мальчик, но ему не хватает здравого смысла."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "Is breakfast included, or do we have to pay extra?"
+      },
+      "golden": {
+        "russian": "Завтрак включён, или за него нужно платить отдельно?"
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "She has a clear, healthy complexion."
+      },
+      "golden": {
+        "russian": "У неё чистая, здоровая кожа лица."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "Please be patient: the doctor is still with another patient."
+      },
+      "golden": {
+        "russian": "Пожалуйста, наберитесь терпения: врач всё ещё занят с другим пациентом."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "I'll look into it and get back to you by Friday."
+      },
+      "golden": {
+        "russian": "Я разберусь с этим и свяжусь с вами до пятницы."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "a blessing in disguise"
+      },
+      "golden": {
+        "russian": "нет худа без добра"
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "He was fined for speeding, but he acts as if everything is fine."
+      },
+      "golden": {
+        "russian": "Его оштрафовали за превышение скорости, но он ведёт себя так, будто всё в порядке."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "I'm absolutely gutted we lost on penalties."
+      },
+      "golden": {
+        "russian": "Мне безумно обидно, что мы проиграли по пенальти."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Season the lamb generously and let it rest before carving."
+      },
+      "golden": {
+        "russian": "Щедро приправьте баранину и дайте ей отдохнуть перед нарезкой."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "Enzymes speed up chemical reactions without being consumed in the process."
+      },
+      "golden": {
+        "russian": "Ферменты ускоряют химические реакции, но сами при этом не расходуются."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "It's been over a decade since we last saw each other."
+      },
+      "golden": {
+        "russian": "Прошло больше десяти лет с тех пор, как мы виделись в последний раз."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "ubiquitous"
+      },
+      "golden": {
+        "russian": "вездесущий"
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "I'm broke until payday, so dinner's on you."
+      },
+      "golden": {
+        "russian": "Я на мели до зарплаты, так что ужин с тебя."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "She's the spitting image of her mother."
+      },
+      "golden": {
+        "russian": "Она вылитая мать."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "My heart sank when I saw the exam results."
+      },
+      "golden": {
+        "russian": "У меня сердце упало, когда я увидел результаты экзамена."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "Thousands were evacuated as the wildfire spread towards the coastal towns."
+      },
+      "golden": {
+        "russian": "Тысячи людей были эвакуированы, поскольку лесной пожар распространялся в сторону прибрежных городов."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "He comes across as arrogant, but he's just shy."
+      },
+      "golden": {
+        "russian": "Он производит впечатление высокомерного человека, но на самом деле он просто стеснительный."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "A single or a return ticket?"
+      },
+      "golden": {
+        "russian": "Билет в один конец или туда и обратно?"
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "cheeky"
+      },
+      "golden": {
+        "russian": "нахальный"
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "The Cabinet met this morning to discuss the budget cuts."
+      },
+      "golden": {
+        "russian": "Кабинет министров собрался сегодня утром, чтобы обсудить сокращение бюджета."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "Out of order. Please use the lift on the other side of the building."
+      },
+      "golden": {
+        "russian": "Не работает. Пожалуйста, воспользуйтесь лифтом с другой стороны здания."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "physician"
+      },
+      "golden": {
+        "russian": "врач"
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "to hit the nail on the head"
+      },
+      "golden": {
+        "russian": "попасть в самую точку"
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "The plane took off on time, but his career never really took off."
+      },
+      "golden": {
+        "russian": "Самолёт взлетел вовремя, а вот его карьера так по-настоящему и не взлетела."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "Staff only. No entry beyond this point."
+      },
+      "golden": {
+        "russian": "Только для персонала. Дальше прохода нет."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "Not gonna lie, that film was pretty mid."
+      },
+      "golden": {
+        "russian": "Врать не буду, фильм был такой себе."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "We regret to inform you that your application has been unsuccessful on this occasion."
+      },
+      "golden": {
+        "russian": "С сожалением сообщаем, что на этот раз ваша заявка была отклонена."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "The glacier has retreated by nearly two kilometres since the 1980s."
+      },
+      "golden": {
+        "russian": "С 1980-х годов ледник отступил почти на два километра."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "I'll have the steak medium rare, with the dressing on the side."
+      },
+      "golden": {
+        "russian": "Я буду стейк слабой прожарки, а заправку подайте отдельно."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "She pulled a hamstring during the warm-up and had to withdraw from the final."
+      },
+      "golden": {
+        "russian": "На разминке она потянула заднюю поверхность бедра, и ей пришлось сняться с финала."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "I've been on edge all week waiting for the test results."
+      },
+      "golden": {
+        "russian": "Я всю неделю на нервах в ожидании результатов анализов."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "My parents split up when I was six, and I was raised by my stepfather."
+      },
+      "golden": {
+        "russian": "Мои родители разошлись, когда мне было шесть, и меня воспитывал отчим."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "The ceasefire collapsed within hours of being announced."
+      },
+      "golden": {
+        "russian": "Перемирие рухнуло уже через несколько часов после объявления."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "The pupils of her eyes widened in the dark."
+      },
+      "golden": {
+        "russian": "Её зрачки расширились в темноте."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "flabbergasted"
+      },
+      "golden": {
+        "russian": "ошарашенный"
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "Keep the receipt in case you need to return the shoes."
+      },
+      "golden": {
+        "russian": "Сохраните чек на случай, если понадобится вернуть обувь."
+      }
+    }
+  ]
+}

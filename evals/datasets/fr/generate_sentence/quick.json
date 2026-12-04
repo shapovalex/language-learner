@@ -1,0 +1,177 @@
+{
+  "language": "fr",
+  "operation": "generate_sentence",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:28+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "Il a posé un lapin à sa copine hier soir.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Вчера вечером он не пришёл на свидание со своей девушкой.",
+        "russianAlternatives": [
+          "Вчера вечером он продинамил свою девушку.",
+          "Он вчера вечером не явился на встречу со своей подругой.",
+          "Вчера вечером он подвёл свою девушку и не пришёл на свидание."
+        ],
+        "hint": "Expression idiomatique avec un animal : ne pas venir à un rendez-vous sans prévenir.",
+        "note": "«Poser un lapin à quelqu'un» — разговорная идиома: не прийти на назначенную встречу, не предупредив. Дословно «подложить кролика». Тот, кого подвели, вводится предлогом à."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Je vous prie de bien vouloir trouver ci-joint mon curriculum vitæ.",
+        "context": "Lettre de motivation pour un poste de comptable"
+      },
+      "golden": {
+        "russian": "Прошу Вас ознакомиться с моим резюме во вложении.",
+        "russianAlternatives": [
+          "К письму прилагаю своё резюме.",
+          "Направляю Вам своё резюме во вложении.",
+          "Прошу принять моё резюме во вложении."
+        ],
+        "hint": "Formule de politesse très soutenue pour annoncer une pièce jointe dans une lettre de candidature.",
+        "note": "«Je vous prie de bien vouloir + инфинитив» — очень формальная формула вежливой просьбы в деловой переписке. «Ci-joint» перед существительным не изменяется: «ci-joint mon CV», «ci-joint les documents»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "La grève des contrôleurs aériens a cloué des milliers de voyageurs au sol.",
+        "context": "Titre d'un article de presse sur les perturbations dans les aéroports"
+      },
+      "golden": {
+        "russian": "Забастовка авиадиспетчеров оставила тысячи пассажиров на земле.",
+        "russianAlternatives": [
+          "Из-за забастовки авиадиспетчеров тысячи пассажиров не смогли вылететь.",
+          "Забастовка авиадиспетчеров приковала тысячи путешественников к земле."
+        ],
+        "hint": "Titre de presse : un mouvement social dans les tours de contrôle empêche les avions de décoller.",
+        "note": "«Clouer au sol» — буквально «прибить гвоздями к земле»: устойчивое выражение о самолётах и пассажирах, которые не могут вылететь. «Contrôleur aérien» — авиадиспетчер, а не контролёр."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "J'ai la flemme de faire la vaisselle ce soir.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мне лень мыть посуду сегодня вечером.",
+        "russianAlternatives": [
+          "Мне неохота мыть посуду сегодня вечером.",
+          "Сегодня вечером мне лень мыть посуду.",
+          "Мне влом мыть посуду сегодня вечером."
+        ],
+        "hint": "Phrase familière : on n'a aucune envie de s'occuper des assiettes sales après le dîner.",
+        "note": "«Avoir la flemme de + infinitif» — разговорное выражение со значением «лень что-то делать». Нейтральный вариант: «Je n'ai pas envie de…»."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Le magasin au coin de la rue vend aussi des magazines.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Магазин на углу улицы также продаёт журналы.",
+        "russianAlternatives": [
+          "Магазин на углу тоже продаёт журналы.",
+          "В магазине на углу улицы продаются и журналы.",
+          "Магазин на углу улицы продаёт ещё и журналы."
+        ],
+        "hint": "Une boutique tout près, à l'angle, où l'on trouve aussi de la presse.",
+        "note": "Не путать: «magasin» — магазин, а «magazine» — журнал (ложный друг переводчика). «Au coin de la rue» — на углу улицы; au = à + le."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Faites revenir les oignons à feu doux jusqu'à ce qu'ils soient translucides.",
+        "context": "Recette de soupe à l'oignon dans un livre de cuisine"
+      },
+      "golden": {
+        "russian": "Обжаривайте лук на слабом огне, пока он не станет прозрачным.",
+        "russianAlternatives": [
+          "Обжарьте лук на медленном огне до прозрачности",
+          "Пассеруйте лук на слабом огне до прозрачности"
+        ],
+        "hint": "Étape d'une recette : première cuisson des oignons dans la matière grasse, sans les brûler.",
+        "note": "«Faire revenir» — кулинарный термин: слегка обжаривать, пассеровать (не «заставить вернуться»). После «jusqu'à ce que» всегда употребляется subjonctif: «qu'ils soient». «À feu doux» — на слабом огне."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Les trous noirs déforment l'espace-temps autour d'eux.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Чёрные дыры искривляют пространство-время вокруг себя.",
+        "russianAlternatives": [
+          "Чёрные дыры деформируют пространство-время вокруг себя.",
+          "Чёрные дыры искажают пространство-время вокруг себя.",
+          "Чёрные дыры искривляют пространство-время вокруг них."
+        ],
+        "hint": "Une phrase d'astrophysique : l'effet de la gravité extrême de ces objets célestes.",
+        "note": "После предлога употребляется ударное местоимение: autour d'eux (eux = les trous noirs, м. р. мн. ч.). По-русски здесь естественнее «вокруг себя». Слово espace-temps мужского рода и пишется через дефис."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "L'avocat a demandé le report de l'audience.",
+        "context": "Série policière française, scène au tribunal"
+      },
+      "golden": {
+        "russian": "Адвокат попросил перенести слушание.",
+        "russianAlternatives": [
+          "Адвокат ходатайствовал об отложении заседания.",
+          "Адвокат попросил отложить слушание.",
+          "Адвокат запросил перенос судебного заседания."
+        ],
+        "hint": "Au tribunal : le défenseur veut que la séance ait lieu à une date ultérieure.",
+        "note": "«Le report» — существительное от глагола «reporter» (перенести, отложить). «Audience» в юридическом контексте — судебное заседание, а не «аудитория». Конструкция «demander + существительное» часто переводится на русский глаголом: «попросил перенести»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Ce mec est grave relou, il me saoule.",
+        "context": "Message d'une amie française sur WhatsApp"
+      },
+      "golden": {
+        "russian": "Этот чувак жутко душный, он меня достал.",
+        "russianAlternatives": [
+          "Этот парень реально бесит — он меня задолбал.",
+          "Этот тип ужасно нудный и он меня достал.",
+          "Этот чел дико напрягает — он меня уже достал."
+        ],
+        "hint": "Se plaindre à une copine d'un gars très pénible, en langage familier.",
+        "note": "Разговорный сленг: «relou» — верлан от «lourd» (нудный, надоедливый); «grave» здесь наречие-усилитель «очень, жутко»; «saouler qqn» — «доставать, бесить» (буквально «спаивать»). «Mec» — «парень, чувак»."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Elle a marqué un but de la tête à la dernière minute.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она забила гол головой на последней минуте.",
+        "russianAlternatives": [
+          "Она забила мяч головой на последней минуте.",
+          "Она забила гол головой в последнюю минуту."
+        ],
+        "hint": "Football : une joueuse trouve le chemin des filets sans utiliser ses pieds, juste avant le coup de sifflet final.",
+        "note": "«Marquer un but» — устойчивое сочетание «забить гол» (не «faire un but»). «De la tête» — способ действия: предлог de + часть тела (ср. «du pied gauche» — левой ногой)."
+      }
+    }
+  ]
+}

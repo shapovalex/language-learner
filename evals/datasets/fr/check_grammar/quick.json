@@ -1,0 +1,130 @@
+{
+  "language": "fr",
+  "operation": "check_grammar",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:23+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "J'ai trop la flemme de bosser aujourd'hui, on se fait un ciné ?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное и звучит естественно: это разговорный французский («avoir la flemme» — лень, «bosser» — работать, «se faire un ciné» — сходить в кино)."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Il faut que tu viens à la réunion demain matin.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il faut que tu viennes à la réunion demain matin.",
+        "explanation": "После «il faut que» требуется сослагательное наклонение (subjonctif), поэтому вместо «viens» нужно «viennes»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Nous avons mangé des crêpes délicieuses au bord de la mer.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: passé composé с avoir образовано верно, прилагательное «délicieuses» согласовано с «crêpes» в женском роде множественного числа."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Elle a ouvert une nouvelle magasin de vêtements au centre-ville.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle a ouvert un nouveau magasin de vêtements au centre-ville.",
+        "explanation": "Слово «magasin» мужского рода, поэтому нужен артикль «un» и прилагательное в мужском роде «nouveau», а не «une nouvelle»."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Si j'aurais plus de temps, je ferais du sport tous les jours.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Si j'avais plus de temps, je ferais du sport tous les jours.",
+        "explanation": "После «si» в условном придаточном не употребляется conditionnel: нужно imparfait («j'avais»), а conditionnel ставится только в главной части («je ferais»)."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Ça fait trois ans que j'habite à Lyon et je ne m'en lasse pas.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «ça fait … que» с настоящим временем и оборот «ne pas s'en lasser» употреблены верно."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Les scientifiques ont découvert une nouvelle espèce de papillon dans la forêt amazonienne.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: согласование, passé composé и предлоги употреблены верно."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "tomber dans les pommes",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: «tomber dans les pommes» — разговорная идиома, означающая «упасть в обморок»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Je téléphone mon frère chaque dimanche pour prendre de ses nouvelles.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je téléphone à mon frère chaque dimanche pour prendre de ses nouvelles.",
+        "explanation": "Глагол «téléphoner» требует предлога «à» перед лицом, которому звонят: «téléphoner à quelqu'un». Без предлога дополнение употреблять нельзя."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Mes parents sont très fiers de moi, mais ils se sont inquiété beaucoup pendant mon voyage.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Mes parents sont très fiers de moi, mais ils se sont beaucoup inquiétés pendant mon voyage.",
+        "explanation": "У возвратного глагола s'inquiéter причастие согласуется с подлежащим: ils se sont inquiétés. Наречие beaucoup в passé composé естественнее ставить между вспомогательным глаголом и причастием."
+      }
+    }
+  ]
+}

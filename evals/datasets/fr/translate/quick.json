@@ -1,0 +1,100 @@
+{
+  "language": "fr",
+  "operation": "translate",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:26+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "poser un lapin"
+      },
+      "golden": {
+        "russian": "продинамить (не прийти на встречу)"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Défense de stationner"
+      },
+      "golden": {
+        "russian": "Стоянка запрещена"
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Je suis crevé, j'ai bossé toute la nuit."
+      },
+      "golden": {
+        "russian": "Я вымотался, всю ночь вкалывал."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Elle a une jolie figure."
+      },
+      "golden": {
+        "russian": "У неё красивое лицо."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Veuillez agréer, Madame, l'expression de mes salutations distinguées."
+      },
+      "golden": {
+        "russian": "Примите, мадам, уверения в моём глубоком уважении."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Mon avocat m'a conseillé de ne rien signer."
+      },
+      "golden": {
+        "russian": "Мой адвокат посоветовал мне ничего не подписывать."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Faites revenir les oignons à feu doux jusqu'à ce qu'ils soient dorés."
+      },
+      "golden": {
+        "russian": "Обжарьте лук на слабом огне до золотистого цвета."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "L'équipe a arraché le match nul dans les arrêts de jeu."
+      },
+      "golden": {
+        "russian": "Команда вырвала ничью в добавленное время."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "J'ai le cafard depuis qu'elle est partie."
+      },
+      "golden": {
+        "russian": "Мне тоскливо с тех пор, как она уехала."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "dépaysement"
+      },
+      "golden": {
+        "russian": "смена обстановки"
+      }
+    }
+  ]
+}

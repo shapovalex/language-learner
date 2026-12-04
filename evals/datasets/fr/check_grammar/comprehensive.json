@@ -1,0 +1,1210 @@
+{
+  "language": "fr",
+  "operation": "check_grammar",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:30:03+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "Il a fini par jeter l'éponge après trois tentatives infructueuses.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: конструкция «finir par + инфинитив» и идиома «jeter l'éponge» (сдаться) употреблены правильно."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Je suis sorti la poubelle avant de partir au travail.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "J'ai sorti la poubelle avant de partir au travail.",
+        "explanation": "Глагол «sortir» с прямым дополнением (la poubelle) является переходным и спрягается в passé composé с «avoir», а не с «être»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Je passerai te prendre à la gare vers dix-huit heures.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: будущее время «passerai», конструкция «passer prendre qqn» и указание времени «vers dix-huit heures» употреблены правильно."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Je n'ai pas des frères, mais j'ai deux sœurs.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je n'ai pas de frères, mais j'ai deux sœurs.",
+        "explanation": "После отрицания неопределённый артикль «des» заменяется на «de»: «je n'ai pas de frères». Остальная часть предложения верна."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "coûter les yeux de la tête",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: это устойчивый французский фразеологизм, означающий «стоить очень дорого» (букв. «стоить глаз из головы»)."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Hier, nous avons regardé un film très intéressante sur la Seconde Guerre mondiale.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Hier, nous avons regardé un film très intéressant sur la Seconde Guerre mondiale.",
+        "explanation": "Слово «film» мужского рода, поэтому прилагательное должно стоять в мужском роде: «intéressant», а не «intéressante»."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Ce mec est grave relou, il arrête pas de me couper la parole.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение корректно и естественно для разговорного французского. Пропуск «ne» в отрицании, «grave» в значении «очень» и верлан «relou» (от lourd) типичны для устной неформальной речи; в официальном стиле было бы «il n'arrête pas»."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "Il m'avait promis qu'il viendra à mon anniversaire, mais il a oublié.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il m'avait promis qu'il viendrait à mon anniversaire, mais il a oublié.",
+        "explanation": "После главного предложения в прошедшем времени (avait promis) будущее действие выражается через conditionnel présent (будущее в прошедшем), а не futur simple: «viendrait» вместо «viendra»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Veuillez agréer, Madame, l'expression de mes salutations distinguées.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильно: это стандартная формула вежливости в конце официального письма. Пуристы иногда предпочитают «l'expression de mes sentiments distingués», но данный вариант общеупотребителен."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Je cherche un appartement qui a un balcon et qui est près de le métro.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je cherche un appartement qui a un balcon et qui est près du métro.",
+        "explanation": "Предлог «de» с артиклем «le» обязательно сливается в «du»: правильно «près du métro», а не «près de le métro»."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Les glaciers fondent à un rythme que les climatologues n'avaient pas prévu.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: причастие «prévu» согласуется с предшествующим прямым дополнением «rythme» (мужской род, единственное число), а plus-que-parfait употреблён уместно."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "Elle a répondu la question du professeur sans hésiter.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle a répondu à la question du professeur sans hésiter.",
+        "explanation": "Глагол «répondre» требует предлога «à»: répondre à une question. Без предлога предложение грамматически неверно."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "un vieux ami",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "un vieil ami",
+        "explanation": "Перед существительным мужского рода в единственном числе, начинающимся с гласной или немого h, прилагательное «vieux» принимает форму «vieil»: un vieil ami."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "Ma grand-mère nous a appris à faire la pâte feuilletée quand nous étions enfants.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: «apprendre à faire» употреблено правильно, причастие «appris» не согласуется, так как «nous» здесь косвенное дополнение, а imparfait «étions» уместен для описания фона в прошлом."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Mon frère est plus grand que moi, mais je suis plus bon en maths.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Mon frère est plus grand que moi, mais je suis meilleur en maths.",
+        "explanation": "Прилагательное «bon» имеет особую форму сравнительной степени — «meilleur», поэтому «plus bon» здесь неверно. Если говорящий — женщина, нужно «meilleure»."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "Il me manque terriblement depuis qu'il est parti vivre à l'étranger.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: конструкция «il me manque» (я скучаю по нему) употреблена верно, а «depuis que» с passé composé корректно."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "Elle s'est assis à côté de la fenêtre pour lire son magazine.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle s'est assise à côté de la fenêtre pour lire son magazine.",
+        "explanation": "Причастие прошедшего времени возвратного глагола «s'asseoir» должно согласовываться с подлежащим женского рода «Elle», поэтому нужно «assise», а не «assis»."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "La grève des contrôleurs aériens a entraîné l'annulation de plusieurs centaines de vols.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: согласование, предлоги и артикли употреблены правильно."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Je l'ai parlé hier au téléphone, mais il n'a rien voulu entendre.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je lui ai parlé hier au téléphone, mais il n'a rien voulu entendre.",
+        "explanation": "Глагол parler требует косвенного дополнения (parler à quelqu'un), поэтому нужно местоимение «lui», а не прямое «l'»."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "en avoir marre de quelque chose",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: «en avoir marre de quelque chose» — разговорный оборот со значением «быть сытым по горло чем-либо, надоесть»."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "L'entraîneur a remplacé le gardien à la mi-temps, ce qui a changé le cours du match.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «ce qui» верно относится ко всей предыдущей части, а согласование времён и артикли употреблены корректно."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "Je toujours prends le bus pour aller au bureau.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je prends toujours le bus pour aller au bureau.",
+        "explanation": "Во французском наречие «toujours» ставится после спрягаемого глагола, а не между подлежащим и глаголом. Правильно: «Je prends toujours»."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Il s'est fait licencier du jour au lendemain, sans le moindre préavis.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «se faire + инфинитив» и выражение «du jour au lendemain» употреблены верно."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Personne n'a pas compris l'explication du professeur.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Personne n'a compris l'explication du professeur.",
+        "explanation": "Во французском языке слово «personne» уже несёт отрицание и сочетается только с «ne», без «pas». Поэтому «pas» нужно убрать."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Elle s'est lavé la figure à l'eau froide avant de partir.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: причастие «lavé» не согласуется с подлежащим, так как прямое дополнение «la figure» стоит после глагола."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Il me manque deux euros pour acheter ce sandwich.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: безличная конструкция «il me manque + существительное» означает «мне не хватает», а «pour + инфинитив» выражает цель."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Hier, nous avons resté à la maison à cause de la pluie.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Hier, nous sommes restés à la maison à cause de la pluie.",
+        "explanation": "Глагол «rester» в passé composé спрягается со вспомогательным глаголом «être», а не «avoir». Причастие при этом согласуется с подлежащим: «nous sommes restés»."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Passe-moi un coup de fil dès que tu seras arrivé à l'aéroport.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное и звучит естественно: после «dès que» уместно употреблено futur antérieur («tu seras arrivé»), а «passer un coup de fil» — разговорное выражение «позвонить»."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Elle a peur que son fils ne réussit pas son examen.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle a peur que son fils ne réussisse pas son examen.",
+        "explanation": "После выражения «avoir peur que» требуется сослагательное наклонение (subjonctif), поэтому вместо «réussit» нужно «réussisse»."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "Le journal que tu m'as prêté est resté sur la table de la cuisine.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: причастие «prêté» согласуется с предшествующим прямым дополнением «le journal» (м. р., ед. ч.), а «est resté» — с подлежащим."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "dépendre sur la météo",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "dépendre de la météo",
+        "explanation": "Глагол «dépendre» во французском требует предлога «de», а не «sur»: «dépendre de quelque chose». Вариант с «sur» — калька с английского «depend on»."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "Je cherche un appartement depuis deux mois, mais je n'ai trouvé rien.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je cherche un appartement depuis deux mois, mais je n'ai rien trouvé.",
+        "explanation": "В сложных временах (passé composé) слово «rien» ставится между вспомогательным глаголом и причастием: «je n'ai rien trouvé», а не «je n'ai trouvé rien»."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "Nous nous sommes perdus dans les ruelles de la vieille ville, mais ça valait le coup.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: причастие «perdus» правильно согласовано с подлежащим «nous», а выражение «ça valait le coup» употреблено корректно."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "Ce mec est grave relou, il n'arrête pas de me couper la parole.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное и звучит естественно в разговорном французском: «grave» здесь сленговое наречие («очень»), а «relou» — верлан от «lourd» («надоедливый»)."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "Mon frère est plus grand de moi et il joue au basket depuis dix ans.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Mon frère est plus grand que moi et il joue au basket depuis dix ans.",
+        "explanation": "В сравнительной конструкции во французском после «plus grand» используется «que», а не «de»: «plus grand que moi». Остальная часть предложения правильна."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "Il a participé dans une conférence sur l'intelligence artificielle à Genève.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il a participé à une conférence sur l'intelligence artificielle à Genève.",
+        "explanation": "Глагол «participer» требует предлога «à», а не «dans»: participer à quelque chose. Ошибка вызвана калькой с русского «участвовать в»."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "Plus la température augmente, plus les glaciers fondent rapidement.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: конструкция «plus… plus…» (чем… тем…) употреблена верно, глаголы согласованы с подлежащими."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "Je les ai dit de ne pas m'attendre pour le dîner.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je leur ai dit de ne pas m'attendre pour le dîner.",
+        "explanation": "Глагол «dire» требует косвенного дополнения (dire à quelqu'un), поэтому нужно местоимение «leur», а не прямое «les»."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "Le médecin m'a conseillé de boire plus de l'eau et de dormir au moins huit heures.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Le médecin m'a conseillé de boire plus d'eau et de dormir au moins huit heures.",
+        "explanation": "После выражений количества (plus de, beaucoup de и т. п.) артикль не употребляется: нужно «plus d'eau», а не «plus de l'eau»."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "Elle m'a dit qu'elle viendrait dès qu'elle aurait fini son rapport.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: в косвенной речи после «a dit» используется conditionnel présent (viendrait) как будущее в прошедшем, а после «dès que» — conditionnel passé (aurait fini) для предшествующего действия."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "une grande appartement lumineux",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "un grand appartement lumineux",
+        "explanation": "Слово «appartement» мужского рода, поэтому нужны артикль «un» и прилагательное в мужском роде «grand», а не «une grande»."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "Je n'ai jamais vu personne courir aussi vite que lui.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: во французском допустимо сочетание отрицательных слов «jamais» и «personne» при одном «ne», а после «voir» правильно употреблён инфинитив «courir»."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "Elle a descendu du métro à la mauvaise station et a dû marcher une demi-heure.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle est descendue du métro à la mauvaise station et a dû marcher une demi-heure.",
+        "explanation": "Глагол «descendre» без прямого дополнения спрягается в passé composé с «être», а не с «avoir». Причастие при этом согласуется с подлежащим женского рода: «elle est descendue»."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "La grève des contrôleurs aériens a entraîné l'annulation de centaines de vols.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: согласование, артикли и предлоги употреблены верно."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "J'ai besoin des vacances, je suis complètement crevé.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "J'ai besoin de vacances, je suis complètement crevé.",
+        "explanation": "После «avoir besoin de» неопределённый артикль «des» опускается, остаётся только «de»: «besoin de vacances». Форма «des vacances» означала бы «de + les», то есть какие-то конкретные каникулы."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "Ce sont mes amis qui m'a aidé à déménager le mois dernier.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Ce sont mes amis qui m'ont aidé à déménager le mois dernier.",
+        "explanation": "Глагол в придаточном с «qui» согласуется с антецедентом «mes amis» (множественное число), поэтому нужно «ont», а не «a»."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "Ma belle-mère nous a préparé un gratin dauphinois à tomber par terre.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: причастие «préparé» не согласуется, так как «nous» здесь косвенное дополнение, а «à tomber par terre» — естественное разговорное выражение («потрясающий, пальчики оближешь»)."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "Il est sorti la poubelle avant de partir au bureau.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il a sorti la poubelle avant de partir au bureau.",
+        "explanation": "Глагол «sortir» с прямым дополнением (la poubelle) является переходным и спрягается с «avoir», а не с «être»."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "Je me souviens très bien de notre premier voyage en Bretagne.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: глагол «se souvenir» требует предлога «de», а «en Bretagne» — верный предлог для региона женского рода."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "Elle travaille comme infirmière depuis cinq ans dans un hôpital de banlieue.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: после «comme» с названием профессии артикль не нужен, а «depuis» с настоящим временем верно выражает действие, длящееся до сих пор."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "J'attends pour le bus depuis vingt minutes.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "J'attends le bus depuis vingt minutes.",
+        "explanation": "Глагол «attendre» требует прямого дополнения без предлога: «attendre le bus». Предлог «pour» здесь — калька с английского «wait for»."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "avoir un chat dans la gorge",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: это устойчивый французский фразеологизм, означающий «першит в горле, охрип» (буквально «иметь кошку в горле»)."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "Ce mec est grave relou, il arrête pas de me spammer.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение корректно для разговорного французского: «grave» здесь значит «очень», «relou» — верлан от «lourd» (надоедливый), а пропуск «ne» в отрицании типичен для устной речи. В формальном стиле было бы «il n'arrête pas de…»."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "Les nouvelles que j'ai reçu ce matin sont très mauvaises.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Les nouvelles que j'ai reçues ce matin sont très mauvaises.",
+        "explanation": "Причастие прошедшего времени с avoir согласуется с прямым дополнением, стоящим перед глаголом: «que» заменяет «les nouvelles» (ж. р., мн. ч.), поэтому нужно «reçues»."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "Il a pris sa retraite l'année dernière et s'ennuie déjà.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: «prendre sa retraite» — устойчивое выражение, времена и согласование употреблены правильно."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "une belle homme",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "un bel homme",
+        "explanation": "Слово «homme» мужского рода, поэтому нужен артикль «un», а прилагательное «beau» перед гласной или немым h принимает форму «bel»."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "Nous avons assisté à une conférence passionnante sur les trous noirs.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное: глагол «assister à» употреблён с верным предлогом, а прилагательное «passionnante» согласовано с существительным женского рода «conférence»."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "Le magasin est fermé le dimanche, donc on doit faire les courses sur samedi.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Le magasin est fermé le dimanche, donc on doit faire les courses le samedi.",
+        "explanation": "С днями недели во французском предлог «sur» не используется: это калька с английского «on Saturday». Нужно «le samedi» (по субботам) или просто «samedi» (в эту субботу)."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "Il m'a dit qu'il viendra hier, mais il n'est pas venu.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il m'a dit qu'il viendrait hier, mais il n'est pas venu.",
+        "explanation": "После главного предложения в прошедшем времени (il m'a dit) будущее действие выражается через conditionnel présent, а не futur simple: «viendrait» вместо «viendra». Кроме того, futur simple не сочетается с «hier»."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "Je n'ai pas de l'argent sur moi, tu peux payer le café ?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je n'ai pas d'argent sur moi, tu peux payer le café ?",
+        "explanation": "После отрицания частичный артикль «de l'» заменяется на «de» (перед гласной — «d'»): «pas d'argent», а не «pas de l'argent»."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "Le directeur m'a demandé de lui rendre le rapport d'ici jeudi.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «demander à qqn de + инфинитив» и выражение «d'ici jeudi» (к четвергу) употреблены верно."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "Si tu avais écouté mes conseils, tu n'aurais pas raté ton train.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «si» используется plus-que-parfait, а в главной части — conditionnel passé, что соответствует нереальному условию в прошлом."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "C'est le livre que je t'ai parlé la semaine dernière.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "C'est le livre dont je t'ai parlé la semaine dernière.",
+        "explanation": "Глагол «parler» требует предлога «de» (parler de quelque chose), поэтому вместо «que» нужно относительное местоимение «dont»."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "Je me suis réveillé à six heures, puis j'ai pris une douche et je suis parti.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное: возвратный глагол se réveiller и глагол partir верно спрягаются с être, а prendre — с avoir в passé composé."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "Elle a mal au cœur depuis qu'elle est montée sur ce manège.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: «avoir mal au cœur» означает «тошнить», а причастие «montée» верно согласовано с подлежащим женского рода при вспомогательном глаголе être."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "Les gens est très sympathique dans ce village.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Les gens sont très sympathiques dans ce village.",
+        "explanation": "«Les gens» — существительное во множественном числе, поэтому глагол должен быть «sont», а прилагательное согласуется во множественном числе: «sympathiques»."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "Je suis intéressé dans l'histoire de l'art médiéval.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je suis intéressé par l'histoire de l'art médiéval.",
+        "explanation": "После «être intéressé» во французском используется предлог «par», а не «dans» (калька с английского «interested in»). Можно также сказать: «Je m'intéresse à l'histoire de l'art médiéval»."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "Mon frère est plus grand que moi, mais je cours plus vite que lui.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: сравнительные конструкции «plus grand que moi» и «plus vite que lui» построены правильно, после «que» употреблены ударные местоимения."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "Hier soir, nous avons regardé un film très intéressante sur la Seconde Guerre mondiale.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Hier soir, nous avons regardé un film très intéressant sur la Seconde Guerre mondiale.",
+        "explanation": "Слово «film» мужского рода, поэтому прилагательное должно стоять в мужском роде: «intéressant», а не «intéressante»."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "Je me suis souvenu de son anniversaire au dernier moment.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: глагол «se souvenir» требует предлога «de» и в passé composé спрягается с «être». Если говорит женщина, пишется «souvenue»."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "Elle est tombé amoureuse d'un collègue pendant un séminaire à Bruxelles.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle est tombée amoureuse d'un collègue pendant un séminaire à Bruxelles.",
+        "explanation": "Причастие прошедшего времени с глаголом être согласуется с подлежащим: «elle» женского рода, поэтому нужно «tombée», а не «tombé»."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "Il a descendu les valises à la réception avant de régler la note.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: глагол «descendre» с прямым дополнением (les valises) спрягается с «avoir», а конструкция «avant de + инфинитив» употреблена правильно."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Elle a sorti de la maison sans dire un mot.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle est sortie de la maison sans dire un mot.",
+        "explanation": "Глагол «sortir» в значении «выйти» (без прямого дополнения) спрягается в passé composé с «être», а не с «avoir». Причастие при этом согласуется с подлежащим: «sortie»."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "Ce film m'a tellement ému que j'en ai eu les larmes aux yeux.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: конструкция «tellement … que» и местоимение «en» употреблены правильно. Если говорящий — женщина, причастие согласуется: «émue»."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "Nous partons en vacances dans Espagne le mois prochain.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Nous partons en vacances en Espagne le mois prochain.",
+        "explanation": "Перед названиями стран женского рода (l'Espagne) используется предлог «en», а не «dans»: en Espagne."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "des chevals sauvages",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "des chevaux sauvages",
+        "explanation": "Существительное «cheval» образует множественное число неправильно: «chevaux», а не «chevals». Слова на -al обычно меняют окончание на -aux."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "Si tu m'avais prévenu plus tôt, j'aurais pu réserver une table.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «si» используется plus-que-parfait (avais prévenu), а в главной части — conditionnel passé (aurais pu), как и требуется для нереального условия в прошлом."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "Hier soir, nous avons regardé un documentaire sur les baleines et il était très intéressante.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Hier soir, nous avons regardé un documentaire sur les baleines et il était très intéressant.",
+        "explanation": "Прилагательное должно согласовываться с местоимением «il», которое заменяет «un documentaire» (мужской род). Поэтому нужно «intéressant», а не «intéressante»."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "Le médecin m'a conseillé de ne pas boire d'alcool pendant le traitement.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после «conseiller de» употреблён инфинитив, отрицание «ne pas» стоит перед инфинитивом, а после отрицания правильно используется «d'alcool»."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "Les gens qui habite dans ce quartier se plaignent du bruit.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Les gens qui habitent dans ce quartier se plaignent du bruit.",
+        "explanation": "Глагол в придаточном должен согласовываться с подлежащим «les gens» (множественное число), поэтому нужно «habitent», а не «habite»."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "Ça me saoule de devoir refaire tout le boulot à cause de lui.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно. Это разговорный стиль: «ça me saoule» значит «меня это достало», «boulot» — «работа»."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "Elle est plus bonne que moi en mathématiques.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Elle est meilleure que moi en mathématiques.",
+        "explanation": "Прилагательное «bon» имеет особую форму сравнительной степени: «meilleur(e)», а не «plus bon(ne)». Поэтому правильно: «meilleure que moi»."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "Je voudrais un kilo des tomates et une bouteille de l'eau, s'il vous plaît.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je voudrais un kilo de tomates et une bouteille d'eau, s'il vous plaît.",
+        "explanation": "После слов, обозначающих количество (un kilo, une bouteille), употребляется предлог de без артикля: «un kilo de tomates», «une bouteille d'eau», а не «des tomates» и «de l'eau»."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "Malgré la pluie, les supporters sont restés dans le stade jusqu'au coup de sifflet final.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: согласование причастия «restés» с подлежащим мужского рода множественного числа верное, предлоги и артикли употреблены правильно."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "Je lui ai vu hier à la gare, mais il ne m'a pas reconnu.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je l'ai vu hier à la gare, mais il ne m'a pas reconnu.",
+        "explanation": "Глагол «voir» требует прямого дополнения, поэтому нужно местоимение «le» (l'), а не косвенное «lui»: «je l'ai vu»."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "se faire du souci pour quelqu'un",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное и естественное: «se faire du souci pour quelqu'un» означает «беспокоиться, переживать за кого-либо»."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "Dès que j'aurai terminé ce rapport, je te rappellerai.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после «dès que» употреблено futur antérieur (j'aurai terminé) для действия, предшествующего другому будущему действию (je te rappellerai)."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "C'est le livre que j'ai besoin pour mon cours de chimie.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "C'est le livre dont j'ai besoin pour mon cours de chimie.",
+        "explanation": "Выражение «avoir besoin de» требует предлога de, поэтому вместо относительного местоимения «que» нужно использовать «dont»."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "Je suis très froid, tu peux fermer la fenêtre ?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "J'ai très froid, tu peux fermer la fenêtre ?",
+        "explanation": "Во французском ощущение холода выражается через глагол avoir: «avoir froid» (мне холодно). «Je suis froid» значит «я холодный (по характеру/на ощупь)»."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "un vieux armoire",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "une vieille armoire",
+        "explanation": "Слово «armoire» женского рода, поэтому нужен артикль «une» и форма прилагательного женского рода «vieille»."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "Elle a assisté à la réunion, mais elle n'a pas osé prendre la parole.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: «assister à» требует предлога à, а после «oser» инфинитив употребляется без предлога."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "Je pense de toi chaque fois que j'entends cette chanson.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Je pense à toi chaque fois que j'entends cette chanson.",
+        "explanation": "В значении «думать о ком-то» глагол penser требует предлога à, а не de: «penser à toi». Конструкция «penser de» используется только когда спрашивают мнение (Que penses-tu de… ?)."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "Il a rendu visite sa tante à l'hôpital dimanche dernier.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il a rendu visite à sa tante à l'hôpital dimanche dernier.",
+        "explanation": "Выражение «rendre visite» требует предлога «à» перед лицом, которое навещают: rendre visite à quelqu'un. Поэтому нужно «à sa tante»."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "Le chirurgien a dû opérer le patient en urgence, faute de quoi il aurait perdu sa jambe.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: «faute de quoi» означает «иначе», а conditionnel passé «aurait perdu» правильно выражает несостоявшееся последствие."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "Ma sœur est devenu médecin après dix ans d'études.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Ma sœur est devenue médecin après dix ans d'études.",
+        "explanation": "Причастие прошедшего времени с глаголом être согласуется с подлежащим в роде и числе: «ma sœur» — женский род, поэтому нужно «devenue»."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "avoir du pain sur la planche",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное: «avoir du pain sur la planche» — устойчивый французский оборот, означающий «иметь много работы, дел невпроворот»."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "prendre un décision",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "prendre une décision",
+        "explanation": "Слово «décision» женского рода, поэтому нужен артикль «une», а не «un»."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "Franchement, ce resto ne paie pas de mine, mais on y mange super bien.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. Разговорное выражение «ne pas payer de mine» (выглядеть невзрачно) употреблено верно."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "Il habite à Marseille pendant dix ans et il ne veut plus déménager.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Il habite à Marseille depuis dix ans et il ne veut plus déménager.",
+        "explanation": "Для действия, которое началось в прошлом и продолжается сейчас, с настоящим временем используется «depuis», а не «pendant». «Pendant» обозначает завершённый отрезок времени."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "Les résultats de l'étude seront publiés dans une revue scientifique d'ici la fin de l'année.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: причастие «publiés» согласовано с «résultats» (мужской род, множественное число), а оборот «d'ici la fin de l'année» употреблён правильно."
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "language": "en",
+  "operation": "check_grammar",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:18+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "I have been living in Lyon since three years.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I have been living in Lyon for three years.",
+        "explanation": "С указанием длительности периода (three years) используется предлог «for», а «since» употребляется только с моментом начала действия (например, since 2021)."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "The nurse was so sympathetic that my son actually stopped crying.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «so + прилагательное + that» употреблена верно. Обратите внимание, что «sympathetic» значит «сочувствующий, участливый», а не «симпатичный»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "The news are very depressing today, so I turned off the TV.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "The news is very depressing today, so I turned off the TV.",
+        "explanation": "Слово «news» в английском неисчисляемое и согласуется с глаголом в единственном числе: «the news is», а не «the news are»."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Could you tell me where is the nearest pharmacy?",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Could you tell me where the nearest pharmacy is?",
+        "explanation": "В косвенном вопросе используется прямой порядок слов: подлежащее стоит перед глаголом, поэтому «is» должно идти в конце — «where the nearest pharmacy is»."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "By the time the referee blew the whistle, our team had already scored twice.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: после «by the time» с Past Simple в главной части правильно употреблён Past Perfect («had already scored»), обозначающий действие, завершившееся раньше."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "to depend from the weather",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to depend on the weather",
+        "explanation": "Глагол «depend» требует предлога «on», а не «from»: это калька с русского «зависеть от». Правильно: to depend on the weather."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Hardly had the experiment begun when the power went out.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верно: после «Hardly» в начале предложения используется инверсия (had + подлежащее) в Past Perfect, а вторая часть вводится союзом «when» в Past Simple."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "My grandmother gave me a good advice about how to rise children.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "My grandmother gave me good advice about how to raise children.",
+        "explanation": "Слово «advice» неисчисляемое, поэтому артикль «a» перед ним не ставится. Глагол «rise» (подниматься) непереходный; в значении «растить, воспитывать детей» нужен «raise»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "He totally nailed the job interview, so fingers crossed!",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. «Nailed the job interview» и «fingers crossed» — разговорные идиомы, употреблены верно."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "to be fed up with something",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение верное: «to be fed up with something» означает «быть сытым по горло чем-либо, надоесть». Предлог «with» употреблён правильно."
+      }
+    }
+  ]
+}

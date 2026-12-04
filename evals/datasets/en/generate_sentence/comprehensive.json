@@ -1,0 +1,1655 @@
+{
+  "language": "en",
+  "operation": "generate_sentence",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:20:51+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "Eventually, we found a tiny café that was still open.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "В конце концов мы нашли крошечное кафе, которое ещё было открыто.",
+        "russianAlternatives": [
+          "В конце концов мы нашли ещё открытое крошечное кафе",
+          "В итоге мы нашли ещё работавшее маленькое кафе"
+        ],
+        "hint": "After a long search, a very small coffee place had not closed yet.",
+        "note": "«Eventually» — ложный друг переводчика: это «в конце концов», а не «возможно» (ср. французское «éventuellement» — «возможно»)."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "The central bank raised interest rates for the third time this year.",
+        "context": "Business news article about inflation"
+      },
+      "golden": {
+        "russian": "Центральный банк повысил процентные ставки в третий раз за этот год.",
+        "russianAlternatives": [
+          "Центробанк в третий раз за год поднял процентные ставки.",
+          "Центральный банк в третий раз в этом году повысил процентные ставки."
+        ],
+        "hint": "Monetary policy news: borrowing money gets more expensive again.",
+        "note": "Глагол raise (raised) переходный: «повышать что-то». Не путать с rise (rose) — «повышаться»: The bank raised rates, но Rates rose. Устойчивые сочетания: interest rates — «процентные ставки», for the third time — «в третий раз» (с предлогом for)."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "She couldn't bear the thought of moving house again.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Ей была невыносима мысль о том, чтобы снова переезжать.",
+        "russianAlternatives": [
+          "Она не могла вынести мысли о новом переезде.",
+          "Мысль о новом переезде была для неё невыносима."
+        ],
+        "hint": "Someone dreads the idea of relocating one more time.",
+        "note": "«can't bear the thought of + V-ing» — устойчивая конструкция: «не выносить мысли о чём-либо». «move house» (британский вариант) — «переезжать», без артикля."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Actually, the meeting has been moved to Thursday.",
+        "context": "Email from a colleague correcting an earlier message"
+      },
+      "golden": {
+        "russian": "На самом деле встречу перенесли на четверг.",
+        "russianAlternatives": [
+          "Вообще-то встречу перенесли на четверг.",
+          "На самом деле встреча перенесена на четверг.",
+          "Вообще-то собрание перенесли на четверг."
+        ],
+        "hint": "A colleague corrects an earlier email: the meeting is now on a different day.",
+        "note": "«Actually» — ложный друг переводчика: это «на самом деле / вообще-то», а не «актуально»; здесь оно вежливо вводит поправку. «Has been moved» — Present Perfect Passive: важен результат (новая дата), а не тот, кто перенёс. С днями недели используется предлог «to»: move to Thursday."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Don't forget to take your prescription to the chemist's.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Не забудь отнести рецепт в аптеку.",
+        "russianAlternatives": [
+          "Не забудьте отнести рецепт в аптеку.",
+          "Не забудь взять рецепт с собой в аптеку.",
+          "Не забудь занести свой рецепт в аптеку."
+        ],
+        "hint": "A reminder: the doctor gave you a paper for medicine, and you need to bring it to the pharmacy (British English).",
+        "note": "«The chemist's» = «the chemist's shop» — британский вариант; в американском английском говорят «pharmacy» или «drugstore». «Prescription» — рецепт от врача; не путать с «recipe» (кулинарный рецепт)."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "We'll cross that bridge when we come to it.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Будем решать проблемы по мере их поступления.",
+        "russianAlternatives": [
+          "Разберёмся когда придёт время.",
+          "Решим эту проблему когда она возникнет.",
+          "Поживём — увидим."
+        ],
+        "hint": "An idiom: don't worry about a possible future problem until it actually happens.",
+        "note": "Идиома. После when в придаточном времени будущее выражается через Present Simple: when we come to it, а не when we will come."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "The government has pledged to halve emissions by 2035.",
+        "context": "News report on climate policy"
+      },
+      "golden": {
+        "russian": "Правительство обязалось сократить выбросы вдвое к 2035 году.",
+        "russianAlternatives": [
+          "Правительство пообещало вдвое сократить выбросы к 2035 году.",
+          "Правительство взяло на себя обязательство уменьшить выбросы наполовину к 2035 году."
+        ],
+        "hint": "A formal climate promise made by the state, with a deadline and a 50% cut.",
+        "note": "«pledge to + инфинитив» — торжественно обещать, брать на себя обязательство. Глагол «halve» (сократить вдвое) образован от «half». «by 2035» — к 2035 году (крайний срок). Present Perfect типичен для новостей: событие произошло недавно и актуально сейчас."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "I ran into my old maths teacher at the supermarket yesterday.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Вчера в супермаркете я случайно встретил своего бывшего учителя математики.",
+        "russianAlternatives": [
+          "Вчера я столкнулся в супермаркете со своим старым учителем математики.",
+          "Я вчера наткнулся в супермаркете на своего бывшего учителя математики."
+        ],
+        "hint": "An unexpected meeting with someone from your school days while shopping for groceries.",
+        "note": "«Run into somebody» — фразовый глагол: случайно встретить кого-то, а не буквально «врезаться». «Maths» — британский вариант, в американском английском говорят «math»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "This enzyme breaks down lactose into glucose and galactose.",
+        "context": "Biology textbook chapter on digestion"
+      },
+      "golden": {
+        "russian": "Этот фермент расщепляет лактозу на глюкозу и галактозу.",
+        "russianAlternatives": [
+          "Этот энзим расщепляет лактозу на глюкозу и галактозу.",
+          "Данный фермент расщепляет лактозу до глюкозы и галактозы."
+        ],
+        "hint": "A statement about what lactase does during digestion.",
+        "note": "Фразовый глагол «break down X into Y» означает «расщеплять X на Y»; Present Simple используется для научных фактов."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Mate, that goal was absolutely sick!",
+        "context": "Comment under a football highlights video"
+      },
+      "golden": {
+        "russian": "Чувак, этот гол был просто огонь!",
+        "russianAlternatives": [
+          "Этот гол был просто бомба!",
+          "Этот гол был нереально крутой!",
+          "Этот гол был просто улётный!"
+        ],
+        "hint": "Informal British praise for a brilliant strike, using a slang word that normally means \"ill\".",
+        "note": "В сленге «sick» значит «крутой, потрясающий», а не «больной». «Mate» — неформальное дружеское обращение, типичное для британского и австралийского английского."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "Please find attached the revised agenda for Monday's meeting.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Во вложении вы найдёте обновлённую повестку дня встречи в понедельник.",
+        "russianAlternatives": [
+          "К письму приложена обновлённая повестка дня собрания в понедельник.",
+          "Прилагаю пересмотренную повестку дня совещания в понедельник.",
+          "Направляю вам во вложении исправленную повестку дня встречи в понедельник."
+        ],
+        "hint": "A formal email line used when sending an updated meeting plan as a file.",
+        "note": "«Please find attached…» — устойчивая формула делового письма; attached стоит перед дополнением (инверсия). Менее формальный вариант: «I've attached…». Слово agenda означает «повестка дня», а не «агентство».  "
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "My sister is expecting her second child in March.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя сестра ждёт второго ребёнка в марте.",
+        "russianAlternatives": [
+          "Моя сестра ожидает второго ребёнка в марте.",
+          "В марте моя сестра ждёт второго ребёнка.",
+          "У моей сестры в марте родится второй ребёнок."
+        ],
+        "hint": "Family news: a new baby is due in early spring.",
+        "note": "«To be expecting (a child/a baby)» — устойчивое выражение «ждать ребёнка», обычно в Present Continuous. Можно сказать и просто «She's expecting» — «Она беременна»."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "The measurements must be accurate to within a millimetre.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Измерения должны быть точными до миллиметра.",
+        "russianAlternatives": [
+          "Измерения должны быть выполнены с точностью до миллиметра.",
+          "Замеры должны быть точными в пределах миллиметра."
+        ],
+        "hint": "A requirement for precision: the error may be no more than 1 mm.",
+        "note": "Конструкция «accurate to within + величина» означает «с точностью до»: accurate to within a second, to within 1%. Предлог to можно опустить: accurate within a millimetre."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "Simmer the sauce over a low heat until it thickens.",
+        "context": "Recipe on a cooking blog"
+      },
+      "golden": {
+        "russian": "Томите соус на слабом огне, пока он не загустеет.",
+        "russianAlternatives": [
+          "Варите соус на медленном огне до загустения",
+          "Держите соус на слабом огне до загустения",
+          "Тушите соус на слабом огне пока он не загустеет"
+        ],
+        "hint": "A recipe step: cook the sauce gently, just below boiling, and wait for it to get thicker.",
+        "note": "«Simmer» значит готовить на слабом огне, почти не доводя до кипения. После «until» используется Present Simple (it thickens), а не will. «Over a low heat» — британский вариант; в американском чаще «over low heat» без артикля."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "I've been feeling a bit under the weather lately.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "В последнее время я неважно себя чувствую.",
+        "russianAlternatives": [
+          "В последнее время мне немного нездоровится.",
+          "Последнее время я чувствую себя не очень хорошо.",
+          "В последнее время мне что-то нездоровится."
+        ],
+        "hint": "A way to say you've been slightly ill recently, using an idiom about the climate outside.",
+        "note": "«Under the weather» — идиома: неважно себя чувствовать, слегка приболеть. Present Perfect Continuous (I've been feeling) с «lately» описывает состояние, которое началось недавно и длится до сих пор."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "The 10:15 service to Edinburgh will depart from platform nine.",
+        "context": "Announcement at a railway station"
+      },
+      "golden": {
+        "russian": "Поезд до Эдинбурга в 10:15 отправится с девятой платформы.",
+        "russianAlternatives": [
+          "Поезд на Эдинбург в 10:15 отправится с девятой платформы.",
+          "Поезд до Эдинбурга в 10:15 отправляется с девятой платформы.",
+          "Поезд в 10:15 до Эдинбурга отправится с платформы номер девять."
+        ],
+        "hint": "A station announcement telling passengers where the morning train to the Scottish capital leaves from.",
+        "note": "В британском английском «service» в объявлениях на транспорте означает рейс (поезд, автобус), а не «обслуживание». «Depart from» — формальный вариант «leave from», типичный для объявлений."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "She turned down the job offer because the commute was too long.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она отказалась от предложения о работе, потому что дорога до работы занимала слишком много времени.",
+        "russianAlternatives": [
+          "Она отклонила предложение о работе из-за слишком долгой дороги",
+          "Она отказалась от предложенной работы из-за слишком долгой дороги до офиса"
+        ],
+        "hint": "Saying no to a new position because of the daily travel to work",
+        "note": "«Turn down» — фразовый глагол со значением «отклонить, отказаться» (turn down an offer / turn an offer down; с местоимением только turn it down). «Commute» — регулярная дорога на работу и обратно; точного однословного эквивалента в русском нет."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Notwithstanding the foregoing, either party may terminate this agreement with thirty days' notice.",
+        "context": "Clause in a rental contract"
+      },
+      "golden": {
+        "russian": "Несмотря на вышеизложенное, любая из сторон может расторгнуть настоящий договор, уведомив об этом за тридцать дней.",
+        "russianAlternatives": [
+          "Независимо от вышеизложенного любая из сторон вправе расторгнуть настоящий договор с уведомлением за тридцать дней"
+        ],
+        "hint": "Legal clause: an exception to what was said above, letting each side end the contract with a month's warning.",
+        "note": "«Notwithstanding the foregoing» — устойчивая юридическая формула: «несмотря на вышеизложенное». «Either party» — любая из двух сторон. В «thirty days' notice» апостроф стоит после s, так как это притяжательная форма множественного числа."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "This fabric shrinks if you wash it in hot water.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Эта ткань садится, если стирать её в горячей воде.",
+        "russianAlternatives": [
+          "Эта ткань садится при стирке в горячей воде",
+          "Эта ткань даёт усадку при стирке в горячей воде"
+        ],
+        "hint": "A laundry warning: the material gets smaller at high temperatures.",
+        "note": "Zero conditional: if + Present Simple, Present Simple — используется для общих истин и закономерностей. «You» здесь обобщённое (не конкретный человек), на русский переводится безлично. Shrink — неправильный глагол: shrink – shrank – shrunk."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "I can't be bothered to cook, so let's just order a pizza.",
+        "context": "Text message from a flatmate"
+      },
+      "golden": {
+        "russian": "Мне лень готовить, так что давай просто закажем пиццу.",
+        "russianAlternatives": [
+          "Мне неохота готовить — давай просто закажем пиццу.",
+          "Мне влом готовить — давай просто закажем пиццу.",
+          "Не хочу заморачиваться с готовкой — давай просто закажем пиццу."
+        ],
+        "hint": "Too lazy to make dinner — suggesting a takeaway instead.",
+        "note": "«can't be bothered to + инфинитив» — разговорное (особенно британское) выражение: «лень, неохота что-то делать». Не путать с «don't bother» — «не утруждайся»."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "The set went to a tie-break after both players held serve.",
+        "context": "Live tennis commentary"
+      },
+      "golden": {
+        "russian": "Сет дошёл до тай-брейка, после того как оба игрока удержали свои подачи.",
+        "russianAlternatives": [
+          "Сет перешёл в тай-брейк после того как оба игрока взяли свои подачи",
+          "Судьба сета решалась на тай-брейке после того как оба теннисиста удержали подачу"
+        ],
+        "hint": "Tennis commentary: neither player was broken, so the set needed a deciding game.",
+        "note": "«hold serve» — устойчивое теннисное выражение без артикля: выиграть гейм на своей подаче (антоним — «break serve»). «go to a tie-break» — дойти до тай-брейка; глагол go здесь значит «перейти в стадию»."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "The novel is set in a small fishing village on the Cornish coast.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Действие романа происходит в маленькой рыбацкой деревушке на побережье Корнуолла.",
+        "russianAlternatives": [
+          "Действие романа разворачивается в небольшой рыбацкой деревне на корнуоллском побережье.",
+          "События романа происходят в маленькой рыбацкой деревне на побережье Корнуолла."
+        ],
+        "hint": "Says where a book's story takes place: a tiny seaside community in the south-west of England.",
+        "note": "«Be set in» — устойчивая пассивная конструкция: так говорят о месте или времени действия книги или фильма. «Cornish» — прилагательное от «Cornwall»."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "It suddenly hit me that I hadn't called my parents in weeks.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "До меня вдруг дошло, что я уже несколько недель не звонил родителям.",
+        "russianAlternatives": [
+          "Я вдруг осознал: я неделями не звонил родителям",
+          "Меня вдруг осенило — я уже несколько недель не звонил родителям"
+        ],
+        "hint": "A sudden realization about not staying in touch with family.",
+        "note": "«It hit me that…» — разговорная идиома: «до меня дошло», «меня осенило». Past Perfect (hadn't called) показывает, что действие относится к периоду до момента осознания. «In weeks» после отрицания значит «уже несколько недель» (= for weeks)."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Astronomers have detected water vapour in the atmosphere of a distant exoplanet.",
+        "context": "Science podcast episode about space telescopes"
+      },
+      "golden": {
+        "russian": "Астрономы обнаружили водяной пар в атмосфере далёкой экзопланеты.",
+        "russianAlternatives": [
+          "Астрономы зафиксировали водяной пар в атмосфере далёкой экзопланеты.",
+          "Астрономы обнаружили водяной пар в атмосфере удалённой экзопланеты.",
+          "Астрономы выявили водяной пар в атмосфере далёкой экзопланеты."
+        ],
+        "hint": "News about a discovery made with a space telescope: H2O as a gas on a world orbiting another star.",
+        "note": "Present Perfect (have detected) is used for recent news with a result that matters now; Russian uses the past tense. 'Vapour' is the British spelling (American: 'vapor'). 'Water vapour' is uncountable, so no article is used."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "The bill passed its second reading in Parliament last night.",
+        "context": "Newspaper article on politics"
+      },
+      "golden": {
+        "russian": "Вчера вечером законопроект прошёл второе чтение в парламенте.",
+        "russianAlternatives": [
+          "Вчера вечером законопроект был принят парламентом во втором чтении",
+          "Законопроект прошёл второе чтение в парламенте вчера вечером",
+          "Прошлым вечером законопроект прошёл второе чтение в парламенте"
+        ],
+        "hint": "Political news: a proposed law moves one stage closer to being adopted.",
+        "note": "«Bill» здесь означает «законопроект», а не «счёт». «To pass a reading» — устойчивое выражение «пройти чтение». «Last night» чаще переводится как «вчера вечером» и требует Past Simple. «Parliament» как учреждение употребляется без артикля."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "He eventually admitted that the mistake was his.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "В конце концов он признал, что ошибка была его.",
+        "russianAlternatives": [
+          "В конце концов он признал свою ошибку",
+          "В итоге он признал свою ошибку",
+          "Он в конце концов сознался в своей ошибке"
+        ],
+        "hint": "Someone finally confesses that he was the one at fault.",
+        "note": "«Eventually» значит «в конце концов», а не «возможно» — это ложный друг переводчика (ср. французское «éventuellement»). «His» здесь — самостоятельное притяжательное местоимение: the mistake was his = it was his mistake."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "The bank raised interest rates for the third time this year.",
+        "context": "Business section of an online newspaper"
+      },
+      "golden": {
+        "russian": "Банк повысил процентные ставки в третий раз за этот год.",
+        "russianAlternatives": [
+          "Банк поднял процентные ставки в третий раз в этом году.",
+          "Банк в третий раз за год повысил процентные ставки."
+        ],
+        "hint": "Business news: borrowing money becomes more expensive again.",
+        "note": "Глагол raise переходный (raise something — повышать что-то), в отличие от rise (расти самому): The bank raised rates, но Rates rose. Конструкция for the third time — «в третий раз»; interest rates — устойчивое сочетание «процентные ставки»."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "We had a picnic on the bank of the river.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мы устроили пикник на берегу реки.",
+        "russianAlternatives": [
+          "У нас был пикник на берегу реки.",
+          "Мы устроили пикник на речном берегу."
+        ],
+        "hint": "An outdoor meal by the water.",
+        "note": "Здесь «bank» означает берег реки, а не банк. Для моря используют «shore» или «coast». Устойчивое сочетание: «have a picnic» — устроить пикник."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Can you give me a lift to the station tomorrow morning?",
+        "context": "Text message from a colleague"
+      },
+      "golden": {
+        "russian": "Можешь подбросить меня до вокзала завтра утром?",
+        "russianAlternatives": [
+          "Подвезёшь меня завтра утром до вокзала?",
+          "Ты можешь подвезти меня до станции завтра утром?",
+          "Не подбросишь меня завтра утром до вокзала?"
+        ],
+        "hint": "An informal request to a colleague for a ride in their car to catch a train.",
+        "note": "«To give someone a lift» — британское разговорное выражение со значением «подвезти кого-то»; в американском английском чаще говорят «give someone a ride». Слово «lift» здесь не связано с лифтом."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "I'm afraid we'll have to call off the meeting.",
+        "context": "Email from a manager at work"
+      },
+      "golden": {
+        "russian": "Боюсь, нам придётся отменить встречу.",
+        "russianAlternatives": [
+          "Нам придётся отменить встречу",
+          "Встречу придётся отменить",
+          "Нам придётся отменить совещание"
+        ],
+        "hint": "A polite way to tell colleagues that a planned meeting will not take place.",
+        "note": "«I'm afraid» здесь не про страх: это вежливый способ смягчить плохую новость («к сожалению»). «Call off» — фразовый глагол со значением «отменить» (= cancel); он разделяемый: call the meeting off, call it off."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "It's not rocket science, just follow the instructions.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Это не так уж сложно, просто следуй инструкциям.",
+        "russianAlternatives": [
+          "Тут нет ничего сложного — просто следуй инструкциям",
+          "Это не бином Ньютона — просто следуйте инструкции",
+          "Это не высшая математика — просто следуй инструкциям"
+        ],
+        "hint": "Reassuring someone that a task is easy if they do what the manual says.",
+        "note": "«It's not rocket science» — разговорная идиома: «это совсем не сложно». Дословно («это не ракетостроение») не переводится; близкие русские аналоги — «не бином Ньютона», «не высшая математика»."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "Her translation is accurate, but it sounds a bit stiff.",
+        "context": "Teacher's written feedback on a homework assignment"
+      },
+      "golden": {
+        "russian": "Её перевод точен, но звучит немного скованно.",
+        "russianAlternatives": [],
+        "hint": "Teacher's comment: the meaning is right, but the style is not natural.",
+        "note": "«Stiff» здесь означает не «жёсткий», а «скованный, неестественный» (о стиле). После «sounds» ставится прилагательное, а не наречие: «sounds stiff», не «sounds stiffly». «A bit» смягчает критику."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "The patient made a full recovery after the surgery.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Пациент полностью выздоровел после операции.",
+        "russianAlternatives": [
+          "Пациент полностью поправился после операции.",
+          "Больной полностью выздоровел после операции.",
+          "После операции пациент полностью восстановился."
+        ],
+        "hint": "Said about someone who got completely well again after an operation.",
+        "note": "«Make a full recovery» — устойчивое сочетание: с recovery используется глагол make, а не do. Дословно «сделал полное выздоровление», по-русски — «полностью выздоровел»."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "Don't bottle up your feelings; talk to someone you trust.",
+        "context": "Advice column about mental health"
+      },
+      "golden": {
+        "russian": "Не держи чувства в себе; поговори с тем, кому доверяешь.",
+        "russianAlternatives": [
+          "Не держите чувства в себе; поговорите с человеком которому доверяете",
+          "Не копи эмоции в себе; поговори с близким человеком",
+          "Не подавляй свои чувства — поговори с кем-нибудь кому доверяешь"
+        ],
+        "hint": "Advice: don't hide your emotions inside; share them with a person you can rely on.",
+        "note": "«Bottle up» — фразовый глагол: держать в себе, подавлять эмоции (букв. «закупоривать в бутылку»). Он разделяемый: bottle your feelings up / bottle them up. В «someone you trust» опущено относительное местоимение (someone [that/whom] you trust)."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "The data suggest that sea levels are rising faster than previously thought.",
+        "context": "Popular science article about climate change"
+      },
+      "golden": {
+        "russian": "Данные свидетельствуют о том, что уровень моря повышается быстрее, чем считалось ранее.",
+        "russianAlternatives": [
+          "Согласно данным уровень моря растёт быстрее прежних оценок"
+        ],
+        "hint": "A climate research finding about the oceans: the pace is quicker than scientists believed.",
+        "note": "В научном стиле «data» часто считается множественным числом, поэтому «the data suggest», а не «suggests» (в разговорной речи допустимо и единственное). «Than previously thought» — сокращение от «than it was previously thought»."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "Please mind the gap between the train and the platform.",
+        "context": "Announcement on the London Underground"
+      },
+      "golden": {
+        "russian": "Пожалуйста, остерегайтесь зазора между поездом и платформой.",
+        "russianAlternatives": [
+          "Осторожно: зазор между поездом и платформой",
+          "Будьте осторожны: между поездом и платформой есть щель",
+          "Пожалуйста не забывайте о зазоре между поездом и платформой"
+        ],
+        "hint": "A safety warning passengers hear when stepping off a train in London.",
+        "note": "Глагол «mind» здесь значит «остерегаться, быть осторожным с чем-то» (британское употребление): mind + существительное, например «Mind the step», «Mind your head». Это не значение «возражать», как в «Do you mind?»."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "That jacket is sick, where did you get it?",
+        "context": "Comment under a friend's photo on social media"
+      },
+      "golden": {
+        "russian": "Куртка просто огонь, где ты её взял?",
+        "russianAlternatives": [
+          "Крутая куртка! Где ты её купил?",
+          "Офигенная куртка — где ты её достал?",
+          "Классная куртка! Откуда она у тебя?"
+        ],
+        "hint": "A slang compliment on a friend's outerwear, followed by a question about where it came from.",
+        "note": "В разговорном сленге «sick» значит «крутой, обалденный», а не «больной». Это неформальное слово, уместное в общении с друзьями и в соцсетях."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "My brother-in-law always picks a fight at family dinners.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мой зять всегда затевает ссору на семейных ужинах.",
+        "russianAlternatives": [
+          "Мой шурин всегда затевает ссору на семейных ужинах.",
+          "Мой деверь вечно нарывается на ссору на семейных ужинах.",
+          "Мой свояк всегда начинает ссору на семейных ужинах.",
+          "Муж моей сестры всегда лезет в ссору на семейных ужинах."
+        ],
+        "hint": "A relative by marriage who deliberately starts arguments when the family eats together.",
+        "note": "«Pick a fight» — устойчивое выражение: намеренно затевать ссору, нарываться на конфликт. «Brother-in-law» покрывает сразу несколько русских слов (зять, шурин, деверь, свояк); множественное число — brothers-in-law."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "The goalkeeper pulled off a stunning save in the second half.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Во втором тайме вратарь совершил потрясающий сейв.",
+        "russianAlternatives": [
+          "Вратарь сделал потрясающий сейв во втором тайме.",
+          "Во втором тайме голкипер блестяще отразил удар."
+        ],
+        "hint": "Football: the keeper stops a brilliant shot after the break.",
+        "note": "«pull off» — фразовый глагол: суметь сделать что-то трудное. «save» здесь существительное: сейв (отражённый удар)."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "Whisk the eggs until they are light and fluffy.",
+        "context": "Recipe on a cooking blog"
+      },
+      "golden": {
+        "russian": "Взбивайте яйца, пока они не станут лёгкими и пышными.",
+        "russianAlternatives": [
+          "Взбейте яйца до пышности",
+          "Взбивайте яйца до лёгкой пышной массы",
+          "Взбейте яйца в лёгкую пышную массу"
+        ],
+        "hint": "A recipe step: beating eggs with a wire kitchen tool until they are airy.",
+        "note": "After \"until\" English uses the present simple (\"until they are\"), not the future. \"Whisk\" means to beat with a whisk (венчик); \"light and fluffy\" is a set cooking collocation."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "I can't make it on Friday; can we take a rain check?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "В пятницу у меня не получится; может, перенесём на другой раз?",
+        "russianAlternatives": [
+          "В пятницу я не смогу; давай в другой раз?",
+          "Я не смогу прийти в пятницу; можем перенести?"
+        ],
+        "hint": "Politely declining an invitation for now and offering to do it another time",
+        "note": "«Take a rain check» — разговорная идиома (в основном американская): вежливо отказаться сейчас, пообещав принять приглашение позже. «Make it» здесь значит «суметь прийти»."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "The committee has yet to reach a decision on the matter.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Комитет ещё не принял решения по этому вопросу.",
+        "russianAlternatives": [
+          "Комитет пока не принял решение по этому вопросу.",
+          "Комиссия ещё не пришла к решению по этому вопросу.",
+          "Комитету ещё предстоит принять решение по этому вопросу."
+        ],
+        "hint": "A formal way to say that a group still hasn't decided something.",
+        "note": "Конструкция «have/has yet to + инфинитив» означает «ещё не сделал (но должен)». Она формальная и не требует отрицания: «has yet to reach» = «has not reached yet»."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "She's been feeling under the weather since Monday.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она неважно себя чувствует с понедельника.",
+        "russianAlternatives": [
+          "Ей нездоровится с понедельника.",
+          "Она плохо себя чувствует с понедельника.",
+          "Она с понедельника приболела."
+        ],
+        "hint": "Someone has been slightly ill from a certain day until now (idiom about the weather).",
+        "note": "«Under the weather» — идиома: неважно себя чувствовать, слегка болеть. Present Perfect Continuous (has been feeling) + since показывает, что состояние началось в прошлом и продолжается до сих пор."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "Copper is an excellent conductor of electricity.",
+        "context": "Physics textbook for secondary school"
+      },
+      "golden": {
+        "russian": "Медь — отличный проводник электричества.",
+        "russianAlternatives": [
+          "Медь — превосходный проводник электричества.",
+          "Медь является отличным проводником электричества.",
+          "Медь отлично проводит электричество."
+        ],
+        "hint": "A physics fact about how well a reddish metal used in wires carries electric current.",
+        "note": "Названия веществ и неисчисляемые существительные (copper, electricity) употребляются без артикля. Устойчивая модель: a conductor of + существительное (a conductor of electricity / heat). Перед excellent нужен артикль an, так как слово начинается с гласного звука."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "The novel is set in a fictional village in the north of England.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Действие романа происходит в вымышленной деревне на севере Англии.",
+        "russianAlternatives": [
+          "Действие романа разворачивается в вымышленной деревне на севере Англии.",
+          "События романа происходят в вымышленной деревне на севере Англии."
+        ],
+        "hint": "A statement about where a book's story takes place: an invented place, not a real one.",
+        "note": "«To be set in» — устойчивая пассивная конструкция: «действие происходит в…». «Fictional» значит «вымышленный», а не «художественный». Обратите внимание на артикль: «in the north of England»."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "Please keep your receipt in case you need to return the item.",
+        "context": "Sign at a shop checkout"
+      },
+      "golden": {
+        "russian": "Пожалуйста, сохраняйте чек на случай, если вам понадобится вернуть товар.",
+        "russianAlternatives": [
+          "Сохраняйте чек на случай возврата товара",
+          "Просим сохранять чек на случай возврата товара"
+        ],
+        "hint": "A checkout notice asking customers to hold on to their proof of purchase",
+        "note": "После «in case» употребляется Present Simple, а не will: «in case you need», не «in case you will need». «In case» значит «на случай, если» (предосторожность), а не просто «если»."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "I was over the moon when I got the job offer.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я был на седьмом небе от счастья, когда получил предложение о работе.",
+        "russianAlternatives": [
+          "Я был безумно рад получить предложение о работе",
+          "Я был в восторге от полученного предложения о работе"
+        ],
+        "hint": "An idiom for being extremely happy, used about good news from an employer.",
+        "note": "«To be over the moon» — разговорная идиома (чаще британская): быть вне себя от радости. Дословно не переводится; обычно употребляется после глагола to be."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "We're running low on milk, could you grab some on your way home?",
+        "context": "Message in a family group chat"
+      },
+      "golden": {
+        "russian": "У нас заканчивается молоко, можешь купить по дороге домой?",
+        "russianAlternatives": [
+          "У нас кончается молоко — захватишь по пути домой?",
+          "Молоко почти закончилось. Купишь по дороге домой?"
+        ],
+        "hint": "A casual request to someone heading home: you're almost out of something for the fridge.",
+        "note": "«to run low on something» означает «почти закончиться» (о запасах), а «to be running low» подчёркивает, что это происходит сейчас. «grab» здесь разговорное «быстро купить, захватить». «on your way home» — «по дороге домой», без предлога перед «home»."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "The lecture was so dull that I nearly dozed off.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Лекция была такой скучной, что я чуть не задремал.",
+        "russianAlternatives": [
+          "Я чуть не уснул на этой скучной лекции",
+          "Я едва не задремал от такой скучной лекции"
+        ],
+        "hint": "Almost falling asleep from boredom in class: so + adjective + that...",
+        "note": "Конструкция so + прилагательное + that выражает следствие («такой… что»). Doze off — разговорный фразовый глагол: «задремать», обычно ненамеренно. Nearly = almost («чуть не»)."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "The government has pledged to tackle the housing crisis.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Правительство пообещало справиться с жилищным кризисом.",
+        "russianAlternatives": [
+          "Правительство обязалось решить жилищный кризис.",
+          "Правительство пообещало заняться жилищным кризисом.",
+          "Правительство пообещало побороть жилищный кризис."
+        ],
+        "hint": "A formal promise by the state to deal with the shortage of affordable homes.",
+        "note": "«pledge to + инфинитив» — торжественно, официально пообещать (сильнее, чем promise). «tackle a problem/crisis» — решительно взяться за проблему. Present Perfect (has pledged) подчёркивает, что обещание актуально сейчас."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "He finally got the sack after turning up late for the third time this week.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Его наконец уволили после того, как он в третий раз за эту неделю опоздал.",
+        "russianAlternatives": [
+          "Его в итоге уволили после третьего опоздания за эту неделю",
+          "Его наконец выгнали с работы после третьего опоздания за неделю"
+        ],
+        "hint": "Someone loses his job for repeated lateness (informal British idiom with \"sack\").",
+        "note": "«get the sack» — разговорная британская идиома: «быть уволенным» (ср. «to sack someone» — уволить кого-то). «turn up» — фразовый глагол «появиться, прийти». После предлога «after» глагол стоит в форме герундия: «after turning up»."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "The central bank raised interest rates for the fifth time this year.",
+        "context": "Opening sentence of a business news article"
+      },
+      "golden": {
+        "russian": "Центральный банк повысил процентные ставки в пятый раз в этом году.",
+        "russianAlternatives": [
+          "Центробанк поднял процентные ставки в пятый раз за этот год.",
+          "Центральный банк в пятый раз за год повысил процентные ставки."
+        ],
+        "hint": "Business news: a monetary authority makes borrowing more expensive yet again.",
+        "note": "Raise — переходный глагол (the bank raised rates), rise — непереходный (rates rose). «В пятый раз» — for the fifth time, с предлогом for."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "Actually, I ordered the soup, not the salad.",
+        "context": "Said to a waiter in a restaurant"
+      },
+      "golden": {
+        "russian": "Вообще-то я заказывал суп, а не салат.",
+        "russianAlternatives": [
+          "На самом деле я заказывал суп — не салат.",
+          "Вообще-то я заказывала не салат — суп."
+        ],
+        "hint": "A polite way to tell the waiter he has brought the wrong dish.",
+        "note": "«Actually» — ложный друг переводчика: это не «актуально», а «вообще-то», «на самом деле». В начале фразы оно вежливо смягчает поправку."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "The journalist gave an accurate account of what happened that night.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Журналист точно рассказал о том, что произошло той ночью.",
+        "russianAlternatives": [
+          "Журналист точно описал события той ночи",
+          "Журналист дал точный отчёт о событиях той ночи",
+          "Журналистка точно описала события той ночи"
+        ],
+        "hint": "A reporter describes the events of one night truthfully and in detail.",
+        "note": "«Give an account of something» — устойчивое выражение: «рассказать о чём-то, описать что-то». Здесь «account» означает «рассказ, отчёт», а не «счёт». «Accurate» — «точный, достоверный» (ложный друг: не «аккуратный»)."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "We'll have to call off the meeting unless the client confirms by noon.",
+        "context": "Work email from a project manager"
+      },
+      "golden": {
+        "russian": "Нам придётся отменить встречу, если клиент не подтвердит до полудня.",
+        "russianAlternatives": [
+          "Без подтверждения клиента до полудня нам придётся отменить встречу",
+          "Нам придётся отменить совещание без подтверждения от клиента до полудня"
+        ],
+        "hint": "A manager warns that a planned meeting will be cancelled without the client's reply by midday.",
+        "note": "«call off» = «cancel» (отменить); фразовый глагол разделяемый: «call the meeting off» / «call it off». «unless» = «if not» (если не): после него стоит Present Simple, а не будущее время: «unless the client confirms», а не «will confirm»."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "That goal was pure class, mate.",
+        "context": "Comment under a football highlights video"
+      },
+      "golden": {
+        "russian": "Этот гол был просто высший класс, дружище.",
+        "russianAlternatives": [
+          "Гол был чистый класс",
+          "Вот это был шикарный гол",
+          "Это был гол высочайшего класса"
+        ],
+        "hint": "A British fan praising a superb strike in the comments.",
+        "note": "«Pure class» — разговорное британское выражение: «высший класс», о чём-то сделанном мастерски и красиво. «Mate» — дружеское обращение, типичное для британского и австралийского английского."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "The enzyme breaks down proteins into smaller molecules.",
+        "context": "Biology textbook chapter on digestion"
+      },
+      "golden": {
+        "russian": "Фермент расщепляет белки на более мелкие молекулы.",
+        "russianAlternatives": [
+          "Энзим расщепляет белки на более мелкие молекулы.",
+          "Фермент разлагает белки на более мелкие молекулы.",
+          "Фермент расщепляет белки до более мелких молекул."
+        ],
+        "hint": "Describes what a biological catalyst does to large food molecules during digestion.",
+        "note": "Фразовый глагол break down + into: «расщеплять что-то на что-то». Present Simple используется для научных фактов."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "I can't stand people who talk during films.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Терпеть не могу людей, которые разговаривают во время фильма.",
+        "russianAlternatives": [
+          "Не выношу разговаривающих во время фильма людей"
+        ],
+        "hint": "A complaint about annoying behaviour at the cinema.",
+        "note": "can't stand + существительное или глагол с -ing = «терпеть не могу», «не выношу»: I can't stand waiting. Who вводит придаточное, относящееся к людям."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "This curry is way too hot for me.",
+        "context": "Said at an Indian restaurant after the first bite"
+      },
+      "golden": {
+        "russian": "Это карри для меня чересчур острое.",
+        "russianAlternatives": [
+          "Это карри слишком острое для меня.",
+          "Для меня это карри слишком острое.",
+          "Этот карри для меня чересчур острый."
+        ],
+        "hint": "Complaining that an Indian dish is much spicier than you can handle.",
+        "note": "«Way too» — разговорный усилитель: «чересчур», «уж слишком». «Hot» здесь значит «острый» (как spicy), а не «горячий»."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "My brother-in-law is a brilliant cook, but he never tidies up afterwards.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мой зять — великолепный повар, но он никогда не убирает за собой после готовки.",
+        "russianAlternatives": [
+          "Мой шурин отлично готовит — но потом никогда за собой не убирает",
+          "Мой деверь блестящий повар — но после этого он никогда не наводит порядок"
+        ],
+        "hint": "A complaint about a relative by marriage: great in the kitchen, but leaves a mess.",
+        "note": "«Brother-in-law» по-русски может быть зять, шурин, деверь или свояк, в зависимости от родства; множественное число — brothers-in-law. «Tidy up» — фразовый глагол «наводить порядок»; «brilliant» в британском разговорном английском значит «отличный»."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "It's no use crying over spilt milk.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Слезами горю не поможешь.",
+        "russianAlternatives": [
+          "Сделанного не воротишь",
+          "Что сделано то сделано",
+          "Потерянного не вернёшь",
+          "Бесполезно плакать над пролитым молоком"
+        ],
+        "hint": "A proverb: there is no point regretting something that has already happened and cannot be undone.",
+        "note": "Конструкция «it's no use + V-ing» означает «бесполезно что-то делать». «Spilt» — британская форма; в американском английском чаще «spilled»."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "The court ruled that the company had breached its contract.",
+        "context": "News report on a legal dispute"
+      },
+      "golden": {
+        "russian": "Суд постановил, что компания нарушила договор.",
+        "russianAlternatives": [
+          "Суд признал компанию нарушившей договор",
+          "Суд установил факт нарушения договора компанией",
+          "По решению суда компания нарушила контракт"
+        ],
+        "hint": "A judge's official decision about a company that broke a business agreement",
+        "note": "«rule that…» означает «постановить, что…» (о суде). Past Perfect «had breached» показывает, что нарушение произошло до решения суда. «breach a contract» — устойчивое юридическое сочетание."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "I'm gutted we lost, but fair play to them.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я ужасно расстроен, что мы проиграли, но надо отдать им должное.",
+        "russianAlternatives": [
+          "Я страшно расстроен из-за поражения — но они молодцы",
+          "Очень обидно за наш проигрыш — но они заслужили победу"
+        ],
+        "hint": "Said after a defeat: bitter disappointment, yet respect for the winners (British informal).",
+        "note": "«Gutted» — британское разговорное «крайне расстроен, убит». «Fair play to (someone)» — британское и ирландское выражение: признание чужой заслуги, «надо отдать должное, молодцы»."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "Please keep your seat belt fastened while the sign is on.",
+        "context": "In-flight announcement"
+      },
+      "golden": {
+        "russian": "Пожалуйста, держите ремень безопасности пристёгнутым, пока горит табло.",
+        "russianAlternatives": [
+          "Просьба оставаться пристёгнутыми при включённом табло",
+          "Пожалуйста не расстёгивайте ремень безопасности при включённом табло"
+        ],
+        "hint": "A cabin crew request to stay buckled up as long as the light above you is lit.",
+        "note": "Конструкция keep + дополнение + причастие прошедшего времени (keep your seat belt fastened) означает «сохранять что-то в каком-то состоянии». «Is on» здесь значит «включено, горит»."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "She runs a small bakery on the corner of our street.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она держит небольшую пекарню на углу нашей улицы.",
+        "russianAlternatives": [
+          "Она управляет небольшой пекарней на углу нашей улицы.",
+          "У неё небольшая пекарня на углу нашей улицы.",
+          "Она владеет маленькой пекарней на углу нашей улицы."
+        ],
+        "hint": "A woman manages a little shop selling bread and pastries close to where we live.",
+        "note": "Глагол «run» здесь значит «управлять, держать (бизнес)», а не «бегать». Обратите внимание на предлог: «on the corner of the street» — на углу улицы."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "He's too proud to admit that he's lonely.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Он слишком горд, чтобы признать, что ему одиноко.",
+        "russianAlternatives": [
+          "Гордость не позволяет ему признаться в своём одиночестве",
+          "Он слишком горд для признания в своём одиночестве"
+        ],
+        "hint": "His pride stops him from saying he feels alone.",
+        "note": "Конструкция too + прилагательное + to + инфинитив = «слишком …, чтобы …». Lonely — «одинокий» (о чувстве), а alone — просто «один, без других»."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "The data suggest a strong correlation between sleep and memory.",
+        "context": "Abstract of a psychology research paper"
+      },
+      "golden": {
+        "russian": "Данные указывают на сильную корреляцию между сном и памятью.",
+        "russianAlternatives": [
+          "Данные свидетельствуют о сильной корреляции между сном и памятью.",
+          "Данные говорят о тесной связи между сном и памятью."
+        ],
+        "hint": "An academic way to report a finding that links nightly rest and the ability to remember.",
+        "note": "В академическом английском «data» часто считается множественным числом (ед. ч. — «datum»), поэтому «the data suggest», а не «suggests»; в разговорной речи допустимо и «the data suggests». Глагол «suggest» здесь значит не «предлагать», а осторожное «указывать на», «свидетельствовать о»."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "Hang on, I'll be with you in a sec.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Подожди, я сейчас подойду.",
+        "russianAlternatives": [
+          "Погоди — я буду через секунду",
+          "Подождите — я сейчас к вам подойду",
+          "Секундочку — сейчас освобожусь"
+        ],
+        "hint": "An informal way to ask someone to wait a moment before you can give them your attention.",
+        "note": "«Hang on» — разговорное «подожди» (= wait). «In a sec» — сокращение от «in a second». «I'll be with you» означает не «буду с тобой», а «сейчас подойду / уделю вам внимание»."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "I look forward to hearing from you at your earliest convenience.",
+        "context": "Closing line of a formal job application email"
+      },
+      "golden": {
+        "russian": "С нетерпением жду вашего ответа при первой удобной возможности.",
+        "russianAlternatives": [
+          "Буду рад получить ваш ответ в ближайшее удобное для вас время.",
+          "Жду вашего ответа при первой возможности.",
+          "Надеюсь на ваш скорый ответ."
+        ],
+        "hint": "A polite formal closing line for an email, asking the reader to reply as soon as they can.",
+        "note": "После «look forward to» ставится герундий (to hearing), а не инфинитив: здесь «to» — предлог. «At your earliest convenience» — формальный вежливый оборот со значением «как только вам будет удобно»."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "The fabric is soft, but it creases easily.",
+        "context": "Online review of a linen shirt"
+      },
+      "golden": {
+        "russian": "Ткань мягкая, но легко мнётся.",
+        "russianAlternatives": [
+          "Материал мягкий — но быстро мнётся",
+          "Ткань мягкая — только легко мнётся"
+        ],
+        "hint": "A linen shirt review: nice to the touch, yet it wrinkles quickly.",
+        "note": "Глагол «to crease» здесь непереходный: ткань «мнётся» сама, без возвратной формы или пассива. Синоним — «to wrinkle». Present Simple описывает постоянное свойство вещи."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "Grandpa dozed off in his armchair halfway through the match.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Дедушка задремал в кресле посреди матча.",
+        "russianAlternatives": [
+          "Дедушка уснул в своём кресле в середине матча.",
+          "Дед задремал в кресле на середине матча.",
+          "Дедушка задремал в кресле на половине матча."
+        ],
+        "hint": "An elderly relative falls asleep in his seat while the game is still on.",
+        "note": "«doze off» — фразовый глагол: задремать, незаметно уснуть (не намеренно). «halfway through + сущ.» — на середине чего-либо, не дождавшись конца."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "The government has pledged to cut carbon emissions by half by 2035.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Правительство пообещало сократить выбросы углерода вдвое к 2035 году.",
+        "russianAlternatives": [
+          "Правительство обязалось сократить выбросы углерода наполовину к 2035 году.",
+          "Правительство взяло на себя обязательство вдвое сократить выбросы углекислого газа к 2035 году."
+        ],
+        "hint": "A formal climate promise made by the state, with a deadline.",
+        "note": "«pledge to + инфинитив» — официально пообещать, взять на себя обязательство. Предлог by употреблён дважды в разных значениях: «by half» — на сколько (наполовину), «by 2035» — к какому сроку. Present Perfect (has pledged) подчёркивает, что обещание актуально сейчас."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "Excuse me, is this seat taken?",
+        "context": "Asked of a stranger on a crowded train"
+      },
+      "golden": {
+        "russian": "Извините, это место занято?",
+        "russianAlternatives": [
+          "Простите здесь занято?",
+          "Извините тут свободно?",
+          "Это место занято?"
+        ],
+        "hint": "A polite question you ask a stranger before sitting down next to them.",
+        "note": "«Excuse me» используется, чтобы вежливо привлечь внимание незнакомого человека; «sorry» — чтобы извиниться. «Is taken» — пассивный залог (take – took – taken), буквально «взято», то есть «занято»."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "Don't be so sensitive, it was only a joke.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Не будь таким обидчивым, это была всего лишь шутка.",
+        "russianAlternatives": [
+          "Не будь таким чувствительным — это была просто шутка",
+          "Не обижайся так — это была всего лишь шутка",
+          "Не будь такой обидчивой — это была только шутка"
+        ],
+        "hint": "Said to someone who took offence at a harmless remark.",
+        "note": "«Sensitive» — обидчивый, чувствительный. Не путать с «sensible» (разумный, благоразумный) — это ложный друг переводчика. Конструкция «Don't be so + прилагательное» — отрицательный императив с глаголом be."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "He eventually admitted that he had been wrong all along.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "В конце концов он признал, что был неправ с самого начала.",
+        "russianAlternatives": [
+          "В итоге он признал свою изначальную неправоту"
+        ],
+        "hint": "Someone finally confesses to a mistake that lasted the whole time.",
+        "note": "«Eventually» значит «в конце концов», а не «возможно» (ложный друг переводчика; ср. фр. éventuellement). «All along» — «с самого начала, всё это время». Past Perfect «had been» показывает, что неправота предшествовала моменту признания."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "We sat on the river bank and watched the boats go by.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мы сидели на берегу реки и смотрели, как мимо проплывают лодки.",
+        "russianAlternatives": [
+          "Мы сидели на берегу реки и наблюдали за проплывающими мимо лодками"
+        ],
+        "hint": "A quiet scene by the water: people sitting and looking at passing boats.",
+        "note": "После watch идёт дополнение и инфинитив без to: watched the boats go by (не to go). Здесь bank означает «берег реки», а не «банк». Go by значит «проходить или проплывать мимо»."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "I couldn't put up with the noise any longer, so I moved out.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я больше не мог терпеть шум, поэтому съехал.",
+        "russianAlternatives": [
+          "Я больше не мог мириться с шумом и съехал",
+          "Я не мог больше выносить этот шум и переехал"
+        ],
+        "hint": "Someone tolerates a loud place for a while, then leaves their home for good.",
+        "note": "«put up with» — неразделяемый фразовый глагол: терпеть, мириться с чем-то. «move out» — съехать (из жилья). «not ... any longer» = больше не."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "Could you sign the lease and send it back by Friday?",
+        "context": "Email from a landlord to a new tenant"
+      },
+      "golden": {
+        "russian": "Не могли бы вы подписать договор аренды и отправить его обратно до пятницы?",
+        "russianAlternatives": [
+          "Вы не могли бы подписать договор аренды и вернуть его к пятнице?",
+          "Могли бы вы подписать договор аренды и прислать его обратно до пятницы?"
+        ],
+        "hint": "A landlord's polite request about the rental contract and a deadline at the end of the week.",
+        "note": "«Could you…?» — вежливая просьба, мягче, чем «Can you…?». Предлог «by» со сроком значит «не позже»: by Friday — к пятнице, до пятницы включительно. «Lease» — договор аренды."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "The magazine published an accurate account of what happened that night.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Журнал опубликовал точный отчёт о том, что произошло той ночью.",
+        "russianAlternatives": [
+          "Журнал напечатал точное описание событий той ночи.",
+          "Журнал опубликовал достоверный рассказ о событиях той ночи."
+        ],
+        "hint": "A periodical prints a truthful description of one night's events.",
+        "note": "«Accurate» — ложный друг переводчика: это «точный, достоверный», а не «аккуратный». «An account of something» — рассказ или отчёт о чём-либо; после «of» идёт придаточное с «what» (о том, что...)."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "Add a pinch of salt and stir until the sauce thickens.",
+        "context": "Recipe on a cooking blog"
+      },
+      "golden": {
+        "russian": "Добавьте щепотку соли и мешайте, пока соус не загустеет.",
+        "russianAlternatives": [
+          "Добавь щепотку соли и мешай пока соус не загустеет",
+          "Добавьте щепотку соли и помешивайте до загустения соуса"
+        ],
+        "hint": "A recipe step: season lightly, then keep mixing while the liquid gets denser.",
+        "note": "After \"until\" English uses the Present Simple (\"thickens\"), not \"will thicken\", and no negation, unlike Russian «пока не загустеет». \"A pinch of\" = «щепотка»."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "Don't hold your breath; he never replies on time.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Даже не надейся: он никогда не отвечает вовремя.",
+        "russianAlternatives": [
+          "Особо не рассчитывай: он никогда не отвечает вовремя.",
+          "Не жди скорого ответа: он никогда не отвечает вовремя.",
+          "Не задерживай дыхание: он никогда не отвечает вовремя."
+        ],
+        "hint": "An idiom telling someone not to expect something to happen soon, said about a person who is always late with answers.",
+        "note": "«Don't hold your breath» — идиома: «не стоит ждать, это случится нескоро или не случится вовсе». Дословный перевод («не задерживай дыхание») по-русски звучит неестественно. «On time» — «вовремя, в срок» (не путать с «in time» — «успеть, не опоздать»)."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "The experiment yielded results that contradicted the original hypothesis.",
+        "context": "Abstract of a scientific paper"
+      },
+      "golden": {
+        "russian": "Эксперимент дал результаты, противоречащие исходной гипотезе.",
+        "russianAlternatives": [
+          "Результаты эксперимента противоречили исходной гипотезе",
+          "Результаты эксперимента противоречили первоначальной гипотезе"
+        ],
+        "hint": "A scientific test produced findings that went against the initial assumption.",
+        "note": "«yield results» — устойчивое сочетание научного стиля (= produce results). Глагол «contradict» употребляется без предлога: contradict the hypothesis, а не contradict to the hypothesis."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "That gig was sick, mate!",
+        "context": "Comment under a concert video"
+      },
+      "golden": {
+        "russian": "Концерт был просто огонь, чувак!",
+        "russianAlternatives": [
+          "Этот концерт был офигенный",
+          "Выступление было просто бомба",
+          "Концерт был нереально крутой"
+        ],
+        "hint": "Informal British-style praise for a live music show, addressed to a friend",
+        "note": "В сленге «sick» значит «офигенный, крутой», а не «больной». «Gig» — разговорное слово для концерта или выступления. «Mate» — дружеское обращение, типичное для британского и австралийского английского."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "Please be advised that your application is currently under review.",
+        "context": "Formal email from a visa office"
+      },
+      "golden": {
+        "russian": "Сообщаем, что ваше заявление в настоящее время находится на рассмотрении.",
+        "russianAlternatives": [
+          "Ваше заявление сейчас находится на рассмотрении",
+          "Ваша заявка в настоящее время рассматривается",
+          "Уведомляем вас о рассмотрении вашего заявления"
+        ],
+        "hint": "A formal notice from an office: your paperwork is still being processed.",
+        "note": "«Please be advised that…» — канцелярская формула официальных писем, соответствует русскому «сообщаем, что…» или «уведомляем вас, что…»; дословно не переводится. «Under review» — устойчивое сочетание «на рассмотрении» (under + существительное без артикля)."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "My brother-in-law tends to show off whenever we have guests.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мой шурин обычно выпендривается, когда у нас гости.",
+        "russianAlternatives": [
+          "Мой зять вечно рисуется при гостях",
+          "Мой деверь любит хвастаться при гостях",
+          "Мой свояк обычно выпендривается при гостях"
+        ],
+        "hint": "A relative by marriage likes to brag in front of visitors.",
+        "note": "«tend to + инфинитив» — быть склонным что-то делать; «show off» — фразовый глагол «выпендриваться, рисоваться». «Brother-in-law» в зависимости от родства переводится как шурин, деверь, зять или свояк."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "The match ended in a draw after extra time.",
+        "context": "Sports report on the radio"
+      },
+      "golden": {
+        "russian": "Матч закончился вничью после дополнительного времени.",
+        "russianAlternatives": [
+          "Матч завершился вничью после дополнительного времени.",
+          "Игра закончилась ничьей после дополнительного времени.",
+          "Матч закончился ничьей после дополнительного времени."
+        ],
+        "hint": "Neither team won, even after the added 30 minutes of play.",
+        "note": "Устойчивое сочетание «to end in a draw» — «закончиться вничью» (предлог in). «Extra time» употребляется без артикля; в американском английском чаще говорят «tie» и «overtime»."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "I'm drawing a blank; what was her name again?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Что-то вылетело из головы — как там её звали?",
+        "russianAlternatives": [
+          "Не могу вспомнить — как её звали?",
+          "В голове пусто — как её там звали?",
+          "Совсем вылетело из головы — напомни как её зовут?"
+        ],
+        "hint": "Said when a name suddenly slips your mind and you ask to be reminded.",
+        "note": "\"To draw a blank\" is an idiom meaning to fail to remember something. \"Again\" at the end of a question shows you knew the answer before and are asking to be reminded (Russian: «как там...», «напомни»)."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "She runs a small bakery on the outskirts of town.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она держит небольшую пекарню на окраине города.",
+        "russianAlternatives": [
+          "Она управляет небольшой пекарней на окраине города.",
+          "Она владеет маленькой пекарней на окраине города.",
+          "У неё небольшая пекарня на окраине города."
+        ],
+        "hint": "A woman manages a place that sells bread, far from the town centre.",
+        "note": "«run» здесь значит «управлять, держать (бизнес)», а не «бегать». «outskirts» употребляется только во множественном числе и с предлогом «on»: on the outskirts of town."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "It suddenly dawned on me that I had left my passport at the hotel.",
+        "context": "Travel blog post about a trip to Lisbon"
+      },
+      "golden": {
+        "russian": "До меня вдруг дошло, что я оставил паспорт в отеле.",
+        "russianAlternatives": [
+          "Меня вдруг осенило: я оставил паспорт в отеле",
+          "Я вдруг понял: паспорт остался в гостинице"
+        ],
+        "hint": "A sudden realization about a forgotten travel document",
+        "note": "\"It dawned on me that...\" = «до меня дошло / меня осенило»; the subject is always the impersonal \"it\". Past Perfect \"had left\" shows that the action happened before the moment of realization."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "The novel is set in a fabric mill in nineteenth-century Manchester.",
+        "context": "Book review in a newspaper"
+      },
+      "golden": {
+        "russian": "Действие романа происходит на ткацкой фабрике в Манчестере девятнадцатого века.",
+        "russianAlternatives": [
+          "Действие романа разворачивается на текстильной фабрике в Манчестере XIX века.",
+          "События романа происходят на ткацкой фабрике в Манчестере девятнадцатого века."
+        ],
+        "hint": "A reviewer tells us where and when the story of a book takes place.",
+        "note": "«to be set in» — устойчивая пассивная конструкция о месте и времени действия книги или фильма. «nineteenth-century» пишется через дефис, так как это составное прилагательное перед существительным."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "I was over the moon when I found out I'd got the job.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я был на седьмом небе от счастья, когда узнал, что получил работу.",
+        "russianAlternatives": [
+          "Меня взяли на работу — я был вне себя от радости",
+          "Я был на седьмом небе: меня взяли на работу",
+          "Новость о получении работы привела меня в полный восторг"
+        ],
+        "hint": "Someone describes being extremely happy after hearing good news about a job application.",
+        "note": "«To be over the moon» — разговорная идиома: быть на седьмом небе от счастья. «I'd got» = «I had got» (Past Perfect: получил работу раньше, чем узнал об этом); в американском английском чаще «I'd gotten»."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "Glaciers are melting at an unprecedented rate.",
+        "context": "Documentary about climate change"
+      },
+      "golden": {
+        "russian": "Ледники тают с беспрецедентной скоростью.",
+        "russianAlternatives": [
+          "Ледники тают небывалыми темпами.",
+          "Ледники тают с невиданной скоростью.",
+          "Ледники тают беспрецедентными темпами."
+        ],
+        "hint": "A statement about how fast huge masses of ice are disappearing because of global warming.",
+        "note": "Present Continuous (are melting) shows an ongoing process. The set phrase 'at a ... rate' takes the preposition 'at': at an unprecedented rate = с беспрецедентной скоростью."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "I can't be bothered to cook tonight; shall we order in?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мне сегодня лень готовить, может, закажем еду на дом?",
+        "russianAlternatives": [
+          "Мне неохота сегодня готовить — давай закажем доставку?",
+          "Сегодня нет никакого желания готовить — закажем еду?"
+        ],
+        "hint": "Said when you feel too lazy to make dinner and suggest getting food delivered instead.",
+        "note": "«can't be bothered (to do sth)» — разговорное (особенно британское) выражение: «лень, неохота что-то делать». «Shall we…?» — вежливое предложение сделать что-то вместе. «order in» — заказать еду с доставкой на дом."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "Keep the receipt in case you need to return the shoes.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Сохрани чек на случай, если придётся вернуть обувь.",
+        "russianAlternatives": [
+          "Сохраните чек на случай возврата обуви",
+          "Не выбрасывай чек — вдруг придётся вернуть туфли",
+          "Оставь чек на случай возврата обуви"
+        ],
+        "hint": "Advice given after buying footwear: hold on to the proof of purchase.",
+        "note": "После «in case» употребляется Present Simple, а не will: «in case you need», а не «in case you will need». «In case» означает предосторожность («на случай, если»), а не условие, как «if»."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "Honestly, I felt a bit left out at the party.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Честно говоря, я чувствовал себя немного лишним на вечеринке.",
+        "russianAlternatives": [
+          "Признаюсь честно: на вечеринке я чувствовал себя немного лишним.",
+          "Скажу честно: на вечеринке мне было немного одиноко."
+        ],
+        "hint": "Admitting that you weren't really included by the others at a social event.",
+        "note": "«To feel left out» — устойчивое выражение: чувствовать себя лишним, обделённым вниманием. «Left out» — причастие от фразового глагола «leave out» (не включать, пропускать). «A bit» смягчает высказывание, а «Honestly» в начале предложения отделяется запятой."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "Let's touch base next week once the figures are in.",
+        "context": "Message from a manager in a work chat"
+      },
+      "golden": {
+        "russian": "Давайте свяжемся на следующей неделе, когда будут готовы цифры.",
+        "russianAlternatives": [
+          "Давайте созвонимся на следующей неделе после получения цифр",
+          "Давайте спишемся на следующей неделе после получения данных",
+          "Давайте выйдем на связь на следующей неделе после поступления показателей"
+        ],
+        "hint": "A manager proposes a quick catch-up after the numbers arrive.",
+        "note": "«Touch base» — деловая идиома: коротко связаться, сверить информацию. После «once» в значении будущего используется Present Simple: «once the figures are in», а не «will be in». «To be in» здесь значит «поступить, быть полученным»."
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "Her pale complexion made the doctor suspect anaemia.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Её бледный цвет лица заставил врача заподозрить анемию.",
+        "russianAlternatives": [
+          "Из-за её бледности врач заподозрил анемию.",
+          "Её бледное лицо навело врача на мысль об анемии."
+        ],
+        "hint": "A doctor notices how white a patient's face looks and thinks of a blood condition.",
+        "note": "make + object + bare infinitive: \"made the doctor suspect\" (без to). Complexion — ложный друг переводчика: это «цвет лица», а не «комплекция». Anaemia — британское написание (амер. anemia)."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "I'm skint until payday, so can we do something cheap?",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я на мели до зарплаты, так что давай придумаем что-нибудь недорогое?",
+        "russianAlternatives": [
+          "Я без гроша до зарплаты — давай займёмся чем-нибудь дешёвым?",
+          "У меня нет денег до зарплаты — давай придумаем что-нибудь недорогое?"
+        ],
+        "hint": "Telling a friend you have no money left (British slang) and asking for a low-cost plan.",
+        "note": "«Skint» — британское разговорное слово, означает «без денег», «на мели»; более нейтральный и американский вариант — «broke». «Can we...?» здесь звучит как мягкое предложение, а не вопрос о возможности."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "The board decided to table the proposal until the next quarter.",
+        "context": "From an American business news article about a planned merger"
+      },
+      "golden": {
+        "russian": "Совет директоров решил отложить рассмотрение предложения до следующего квартала.",
+        "russianAlternatives": [
+          "Совет директоров решил отложить предложение до следующего квартала.",
+          "Правление решило отложить рассмотрение предложения до следующего квартала.",
+          "Совет директоров решил перенести рассмотрение предложения на следующий квартал."
+        ],
+        "hint": "Company directors postpone discussing an idea for a few months.",
+        "note": "In American English \"to table\" means to postpone discussion of something. In British English it means the opposite: to put something forward for discussion."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "She's got a real chip on her shoulder about not going to university.",
+        "context": "Line from a British TV drama, one colleague talking about another"
+      },
+      "golden": {
+        "russian": "У неё настоящий комплекс из-за того, что она не училась в университете.",
+        "russianAlternatives": [
+          "Она сильно комплексует из-за отсутствия университетского образования.",
+          "Её до сих пор задевает отсутствие университетского образования.",
+          "Она затаила обиду из-за отсутствия университетского образования."
+        ],
+        "hint": "An idiom about someone who feels resentful and touchy because of something they missed out on in education.",
+        "note": "«To have a chip on one's shoulder (about sth)» — идиома: быть обиженным, болезненно реагировать на что-то, чувствовать себя ущемлённым. «She's got» = «she has got», разговорный британский вариант «she has». После «about» идёт герундий: «about not going»."
+      }
+    }
+  ]
+}
