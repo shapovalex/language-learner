@@ -1,0 +1,280 @@
+{
+  "language": "fr",
+  "operation": "translate",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:23:41+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "avoir le coup de foudre"
+      },
+      "golden": {
+        "russian": "влюбиться с первого взгляда"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "Fermé pour cause d'inventaire"
+      },
+      "golden": {
+        "russian": "Закрыто на учёт"
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Tu me manques terriblement."
+      },
+      "golden": {
+        "russian": "Я ужасно по тебе скучаю."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Il achète son journal au kiosque tous les matins."
+      },
+      "golden": {
+        "russian": "Он каждое утро покупает газету в киоске."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Ce n'est pas la mer à boire."
+      },
+      "golden": {
+        "russian": "Это не так уж и сложно."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "La grève des contrôleurs aériens a entraîné l'annulation de centaines de vols."
+      },
+      "golden": {
+        "russian": "Забастовка авиадиспетчеров привела к отмене сотен рейсов."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "Elle s'est regardée dans la glace avant de sortir."
+      },
+      "golden": {
+        "russian": "Она посмотрелась в зеркало перед выходом."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "tomber dans les pommes"
+      },
+      "golden": {
+        "russian": "грохнуться в обморок"
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Ce mec est grave relou."
+      },
+      "golden": {
+        "russian": "Этот чувак реально душный."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Les chercheurs ont mis au point un vaccin contre le paludisme."
+      },
+      "golden": {
+        "russian": "Исследователи разработали вакцину против малярии."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "N'oubliez pas de composter votre billet avant de monter dans le train."
+      },
+      "golden": {
+        "russian": "Не забудьте прокомпостировать билет перед посадкой в поезд."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "Il a passé son examen hier, mais il ne sait pas encore s'il l'a réussi."
+      },
+      "golden": {
+        "russian": "Он вчера сдавал экзамен, но ещё не знает, сдал ли он его."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "Merci quand même !"
+      },
+      "golden": {
+        "russian": "Всё равно спасибо!"
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "Ma grand-mère nous a élevés toute seule, mon frère et moi."
+      },
+      "golden": {
+        "russian": "Бабушка вырастила нас с братом совсем одна."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "L'addition, s'il vous plaît."
+      },
+      "golden": {
+        "russian": "Счёт, пожалуйста."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "Je dois passer au magasin avant qu'il ferme."
+      },
+      "golden": {
+        "russian": "Мне нужно зайти в магазин, пока он не закрылся."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "épanouissement"
+      },
+      "golden": {
+        "russian": "расцвет"
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Il s'est fait rouler dans la farine."
+      },
+      "golden": {
+        "russian": "Его обвели вокруг пальца."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Nous vous prions de bien vouloir nous excuser pour la gêne occasionnée."
+      },
+      "golden": {
+        "russian": "Приносим извинения за доставленные неудобства."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Le coureur a franchi la ligne d'arrivée avec deux secondes d'avance."
+      },
+      "golden": {
+        "russian": "Бегун пересёк финишную черту с опережением в две секунды."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "J'en ai marre de ce boulot."
+      },
+      "golden": {
+        "russian": "Меня достала эта работа."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "se débrouiller"
+      },
+      "golden": {
+        "russian": "выкручиваться"
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Il a posé sa veste sur le dossier de la chaise."
+      },
+      "golden": {
+        "russian": "Он повесил куртку на спинку стула."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Cet avocat n'est pas assez mûr pour le guacamole."
+      },
+      "golden": {
+        "russian": "Это авокадо недостаточно спелое для гуакамоле."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Longtemps, je me suis couché de bonne heure."
+      },
+      "golden": {
+        "russian": "Долгое время я ложился спать рано."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "avoir un chat dans la gorge"
+      },
+      "golden": {
+        "russian": "першит в горле"
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "N'oublie pas ta veste, il fait frais ce soir."
+      },
+      "golden": {
+        "russian": "Не забудь куртку, сегодня вечером прохладно."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Les chercheurs ont mis au point un vaccin dont l'efficacité reste à confirmer."
+      },
+      "golden": {
+        "russian": "Исследователи разработали вакцину, эффективность которой ещё предстоит подтвердить."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "T'inquiète, je gère."
+      },
+      "golden": {
+        "russian": "Не парься, я всё разрулю."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "embouteillage"
+      },
+      "golden": {
+        "russian": "пробка"
+      }
+    }
+  ]
+}

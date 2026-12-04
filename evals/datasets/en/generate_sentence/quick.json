@@ -1,0 +1,172 @@
+{
+  "language": "en",
+  "operation": "generate_sentence",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:24+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "She's very sympathetic, but she can't actually change the policy.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она очень сочувствует, но на самом деле не может изменить правила.",
+        "russianAlternatives": [
+          "Она относится с большим пониманием — но изменить политику на самом деле не может",
+          "Она полна сочувствия — но изменить правила не в её власти"
+        ],
+        "hint": "Someone understands your problem and feels for you but has no power over the rules.",
+        "note": "«Sympathetic» — ложный друг переводчика: это «сочувствующий, понимающий», а не «симпатичный» (nice, likeable). «Actually» значит «на самом деле», а не «актуально»."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "The striker was sent off for a reckless tackle in the dying minutes.",
+        "context": "Live text commentary of a Premier League match on a sports website"
+      },
+      "golden": {
+        "russian": "Нападающего удалили с поля за грубый подкат на последних минутах матча.",
+        "russianAlternatives": [
+          "Нападающий был удалён за безрассудный подкат в концовке матча.",
+          "Форвард получил красную карточку за грубый подкат на последних минутах."
+        ],
+        "hint": "Football commentary: a forward gets a red card for a dangerous challenge late in the game.",
+        "note": "«To be sent off» — быть удалённым с поля (получить красную карточку). «In the dying minutes» — устойчивое выражение спортивных комментаторов: на последних минутах матча. «Tackle» в футболе — подкат или отбор мяча."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Could you put me through to the accounts department, please?",
+        "context": "Phone call to a supplier's office at work"
+      },
+      "golden": {
+        "russian": "Не могли бы вы соединить меня с бухгалтерией, пожалуйста?",
+        "russianAlternatives": [
+          "Не могли бы вы соединить меня с бухгалтерией?",
+          "Вы не могли бы переключить меня на бухгалтерию?",
+          "Соедините меня с бухгалтерией пожалуйста"
+        ],
+        "hint": "A polite request on the phone to be connected to the people who handle invoices and payments.",
+        "note": "«put somebody through to» — фразовый глагол: соединить кого-то по телефону с кем-то. Дополнение ставится между put и through: put me through. «Could you … , please?» — стандартная вежливая просьба в деловом общении."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "That film was a total letdown, to be honest.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Честно говоря, этот фильм был полным разочарованием.",
+        "russianAlternatives": [
+          "Скажу честно: тот фильм оказался полным разочарованием",
+          "Скажу честно: этот фильм меня совершенно разочаровал"
+        ],
+        "hint": "Frankly admitting that a movie was very disappointing.",
+        "note": "«Letdown» — разговорное существительное «разочарование», от фразового глагола «let down» (подвести). «To be honest» — вводная фраза, отделяется запятой и может стоять в начале или в конце предложения."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "The pitch went well, but the investors want to see more data.",
+        "context": "Podcast episode about startups raising money"
+      },
+      "golden": {
+        "russian": "Презентация прошла хорошо, но инвесторы хотят увидеть больше данных.",
+        "russianAlternatives": [
+          "Питч прошёл хорошо — но инвесторы хотят увидеть больше данных"
+        ],
+        "hint": "A founder reports how the meeting with potential backers ended.",
+        "note": "«Pitch» здесь — короткая презентация бизнес-идеи инвесторам (питч), а не «подача» или «высота звука». «Go well» — устойчивое сочетание «пройти хорошо»; прошедшее время — «went well»."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Leave the dough to rise in a warm place for about an hour.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Оставьте тесто подниматься в тёплом месте примерно на час.",
+        "russianAlternatives": [
+          "Оставьте тесто подходить в тёплом месте примерно на час.",
+          "Дайте тесту подняться в тёплом месте около часа.",
+          "Оставь тесто подниматься в тёплом месте примерно на час."
+        ],
+        "hint": "A recipe instruction: what to do with yeast dough after kneading.",
+        "note": "Конструкция leave + объект + to-инфинитив значит «оставить что-то, чтобы оно что-то сделало». Повелительное наклонение обычно для рецептов. Глагол rise о тесте переводится как «подниматься» или «подходить»."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "I'm absolutely knackered, so count me out tonight.",
+        "context": "WhatsApp message from a British friend"
+      },
+      "golden": {
+        "russian": "Я совершенно вымотан, так что сегодня вечером на меня не рассчитывай.",
+        "russianAlternatives": [
+          "Я ужасно устал и сегодня вечером не приду",
+          "Я без сил — сегодня вечером я пас"
+        ],
+        "hint": "An exhausted Brit informally turning down plans for the evening.",
+        "note": "«Knackered» — британское разговорное слово: «вымотанный, без сил». «Count me out» — «на меня не рассчитывай, я пас»; антоним — «count me in»."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "The findings are preliminary and should be interpreted with caution.",
+        "context": "Abstract of a medical research paper"
+      },
+      "golden": {
+        "russian": "Полученные результаты являются предварительными и должны интерпретироваться с осторожностью.",
+        "russianAlternatives": [
+          "Результаты предварительные и их следует интерпретировать с осторожностью",
+          "Эти данные носят предварительный характер и требуют осторожной интерпретации",
+          "Полученные данные являются предварительными и к ним следует относиться с осторожностью"
+        ],
+        "hint": "A standard caveat in a research abstract: the results are early and not yet conclusive.",
+        "note": "«should be interpreted» — модальный глагол + пассивный инфинитив (should + be + V3), типичная конструкция научного стиля. «Findings» в значении «результаты исследования» обычно употребляется во множественном числе. «With caution» — устойчивое сочетание: «с осторожностью»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "My grandmother keeps all her old magazines in the attic.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя бабушка хранит все свои старые журналы на чердаке.",
+        "russianAlternatives": [
+          "Моя бабушка держит все свои старые журналы на чердаке.",
+          "Бабушка хранит все свои старые журналы на чердаке."
+        ],
+        "hint": "An elderly relative stores her old reading material under the roof.",
+        "note": "Глагол keep здесь значит «хранить, держать»; Present Simple (keeps) описывает постоянное, привычное положение дел. Обратите внимание на предлог: in the attic — «на чердаке»."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "We missed our connection because the first flight was delayed by two hours.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Мы опоздали на пересадку, потому что первый рейс задержали на два часа.",
+        "russianAlternatives": [
+          "Мы не успели на стыковочный рейс из-за двухчасовой задержки первого рейса",
+          "Мы опоздали на пересадку из-за задержки первого рейса на два часа"
+        ],
+        "hint": "Air travel: the first plane was late, so the transfer failed.",
+        "note": "«miss a connection» — опоздать на пересадку (стыковочный рейс). Предлог by в «delayed by two hours» указывает, на сколько задержали рейс; пассив «was delayed» естественно переводится неопределённо-личной формой «задержали»."
+      }
+    }
+  ]
+}

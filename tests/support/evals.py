@@ -1,6 +1,6 @@
-"""The model evaluator as the tests see it: an OpenRouter stand-in that answers by request kind,
-seeded datasets, a fake judge, and the evaluator UI on a loopback port. Nothing here reaches
-the real OpenRouter.
+"""The model evaluator as the tests see it: an OpenRouter and Ollama stand-in that answers by
+request kind, seeded datasets, a fake judge, and the evaluator UI on a loopback port. Nothing
+here reaches the real OpenRouter or a real Ollama.
 """
 
 import asyncio
@@ -34,6 +34,9 @@ NO_ENDPOINTS = "No endpoints found that support the provided 'response_format' p
 REFUSAL = "I can't help with that."
 MODEL_A = "acme/alpha"
 MODEL_B = "acme/beta"
+LOCAL = "ollama/qwen3:8b"
+LOCAL_JUDGE = "ollama/gemma4:12b"
+OLLAMA_URL = "http://ollama.test:11434"
 
 # A valid answer per response_format name: what the app's schemas accept
 REPLIES: dict[str, dict[str, Any]] = {
@@ -127,6 +130,11 @@ class OpenRouterStub:
     gets `score`, or a 500 when `judge_fails`. `sent` keeps every parsed body.
     Before all that, a model in `scripted` answers its requests with its listed failures in
     order (then as above), and one in `refused` always answers with its failure.
+
+    A request to any other host than openrouter.ai is Ollama's: `GET /api/tags` lists
+    `ollama_models`, and a chat completion for `model` is answered as above for
+    `ollama/<model>`. `ollama_down` refuses every connection to it. `ollama_requests` keeps
+    each Ollama chat request (to read its URL, headers and body).
     """
 
     score: int = 4
@@ -141,6 +149,9 @@ class OpenRouterStub:
     scripted: dict[str, list[Failure]] = field(default_factory=dict)  # consumed per request
     refused: dict[str, Failure] = field(default_factory=dict)
     sent: list[dict[str, Any]] = field(default_factory=list)
+    ollama_models: list[str] = field(default_factory=list)
+    ollama_down: bool = False
+    ollama_requests: list[httpx.Request] = field(default_factory=list)
     _targets: int = 0
     _given: list[dict[str, Any]] = field(default_factory=list)
     _goldens: int = 0
@@ -153,10 +164,21 @@ class OpenRouterStub:
         return [body for body in self.sent if body_name(body) == name]
 
     def _handle(self, request: httpx.Request) -> httpx.Response:
+        local = request.url.host != "openrouter.ai"
+        if local and self.ollama_down:
+            raise httpx.ConnectError("connection refused", request=request)
+        if local and request.url.path == "/api/tags":
+            return httpx.Response(
+                200, json={"models": [{"name": n, "model": n} for n in self.ollama_models]}
+            )
         body = json.loads(request.content)
         self.sent.append(body)
         name = body_name(body)
-        model = body["models"][0]
+        if local:
+            self.ollama_requests.append(request)
+            model = f"ollama/{body['model']}"
+        else:
+            model = body["models"][0]
         if self.scripted.get(model):
             return self.scripted[model].pop(0)(request)
         if model in self.refused:
@@ -233,13 +255,19 @@ def golden_for(operation: Operation) -> dict[str, Any]:
 
 
 def make_dataset(
-    language: Language, operation: Operation, tier: Tier, size: int, *, label: str = "seed"
+    language: Language,
+    operation: Operation,
+    tier: Tier,
+    size: int,
+    *,
+    label: str = "seed",
+    reference: str = LUNA,
 ) -> Dataset:
     return Dataset(
         language=language,
         operation=operation,
         tier=tier,
-        reference=LUNA,
+        reference=reference,
         created="2026-12-04T00:00:00+00:00",
         cases=[
             Case(
@@ -274,7 +302,8 @@ class FakeGenerator:
     """Stands in for `generate_datasets` on one slot: writes a dataset of the tier's size
     labelled "generated", or reports `failed …` and writes nothing when `fails`, or raises
     when `raises` (a bug). It sets `started`, then waits for `release` (set unless `hold`).
-    Records its calls.
+    Records its calls, and in `references` the reference model of each, which it records in
+    the dataset.
     """
 
     def __init__(self, root: Path, *, fails: bool = False, hold: bool = False) -> None:
@@ -286,6 +315,7 @@ class FakeGenerator:
         if not hold:
             self.release.set()
         self.calls: list[tuple[Language, Operation, Tier, bool]] = []
+        self.references: list[str] = []
 
     async def __call__(
         self,
@@ -293,9 +323,11 @@ class FakeGenerator:
         operation: Operation,
         tier: Tier,
         force: bool,
+        reference: str,
         report: Callable[[str], None],
     ) -> bool:
         self.calls.append((language, operation, tier, force))
+        self.references.append(reference)
         self.started.set()
         await asyncio.to_thread(self.release.wait, 10)
         if self.raises:
@@ -303,24 +335,29 @@ class FakeGenerator:
         if self.fails:
             report(f"failed {language.value}/{operation.value}/{tier.value}: only 3 of 10 cases")
             return False
-        dataset = make_dataset(language, operation, tier, TIER_SIZES[tier], label="generated")
+        dataset = make_dataset(
+            language, operation, tier, TIER_SIZES[tier], label="generated", reference=reference
+        )
         report(f"wrote {save_dataset(self.root, dataset)}")
         return True
 
 
 class FakeAnswerer:
     """Stands in for the reference model: a translation naming the input's Target for
-    `translate`, else `golden_for(operation)`; `AppError(LLM_FAILED)` when `fails`.
+    `translate`, else `golden_for(operation)`; `AppError(LLM_FAILED)` when `fails`. Records
+    each input, and in `references` the reference model asked.
     """
 
     def __init__(self, *, fails: bool = False) -> None:
         self.fails = fails
         self.inputs: list[dict[str, Any]] = []
+        self.references: list[str] = []
 
     async def __call__(
-        self, language: Language, operation: Operation, raw: dict[str, Any]
+        self, language: Language, operation: Operation, reference: str, raw: dict[str, Any]
     ) -> dict[str, Any]:
         self.inputs.append(raw)
+        self.references.append(reference)
         if self.fails:
             raise AppError(ErrorCode.LLM_FAILED)
         if operation == Operation.TRANSLATE:

@@ -1,0 +1,2027 @@
+{
+  "language": "en",
+  "operation": "generate_vocabulary",
+  "tier": "comprehensive",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:17:30+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "magazine",
+        "context": "Seen on an airport newsstand sign: 'Magazines and newspapers'."
+      },
+      "golden": {
+        "russian": "журнал",
+        "russianAlternatives": [
+          "периодическое издание",
+          "иллюстрированный журнал"
+        ],
+        "hint": "A printed publication with glossy pages, articles and photos, usually issued weekly or monthly.",
+        "partOfSpeech": "noun",
+        "grammar": "Countable noun: a magazine, magazines. Common patterns: read a magazine, in a magazine, a fashion/news magazine, subscribe to a magazine.",
+        "example": "I bought a magazine at the airport to read on the plane.",
+        "exampleRussian": "Я купил журнал в аэропорту, чтобы почитать в самолёте."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "run out of",
+        "context": "We've run out of milk again, can you grab some on the way home?"
+      },
+      "golden": {
+        "russian": "закончиться (о запасах)",
+        "russianAlternatives": [
+          "кончиться",
+          "израсходовать",
+          "исчерпать запас",
+          "остаться без"
+        ],
+        "hint": "to use all of something so that none is left",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "run out of + noun (irregular: run – ran – run); often in the present perfect: we've run out of sth",
+        "example": "We've run out of coffee, so I'll buy some tomorrow.",
+        "exampleRussian": "У нас закончился кофе, так что я куплю его завтра."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "spring",
+        "context": "The mattress was so old that a spring poked through the fabric."
+      },
+      "golden": {
+        "russian": "пружина",
+        "russianAlternatives": [
+          "пружинка",
+          "рессора",
+          "весна",
+          "родник",
+          "источник"
+        ],
+        "hint": "a coiled piece of metal inside a mattress or a watch that returns to its shape after being pressed",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun; plural: springs; often used in compounds: bed springs, a coil spring",
+        "example": "The mattress was so old that a spring poked through the fabric.",
+        "exampleRussian": "Матрас был таким старым, что сквозь ткань вылезла пружина."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "under the weather",
+        "context": ""
+      },
+      "golden": {
+        "russian": "неважно себя чувствовать",
+        "russianAlternatives": [
+          "нездоровится",
+          "приболеть",
+          "плохо себя чувствовать",
+          "быть не в форме"
+        ],
+        "hint": "an idiom for feeling slightly ill",
+        "partOfSpeech": "idiom",
+        "grammar": "be / feel under the weather; used after a linking verb, often with 'a bit' or 'a little'",
+        "example": "I'm feeling a bit under the weather today, so I'll stay home.",
+        "exampleRussian": "Сегодня я неважно себя чувствую, поэтому останусь дома."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "sibling",
+        "context": ""
+      },
+      "golden": {
+        "russian": "брат или сестра",
+        "russianAlternatives": [
+          "родной брат",
+          "родная сестра",
+          "сиблинг"
+        ],
+        "hint": "A person who has the same parents as you.",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun; plural: siblings; common patterns: an older/younger sibling, to have siblings",
+        "example": "She is the youngest of four siblings.",
+        "exampleRussian": "Она младшая из четырёх братьев и сестёр."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "call off",
+        "context": "The match was called off due to heavy snow."
+      },
+      "golden": {
+        "russian": "отменить",
+        "russianAlternatives": [
+          "отменять",
+          "отозвать"
+        ],
+        "hint": "to decide that a planned event will not happen",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "call off something / call something off; often passive: be called off",
+        "example": "They had to call off the concert because the singer was ill.",
+        "exampleRussian": "Им пришлось отменить концерт, потому что певец заболел."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "sympathetic",
+        "context": "My manager was very sympathetic when I told her about my father's illness."
+      },
+      "golden": {
+        "russian": "сочувствующий",
+        "russianAlternatives": [
+          "участливый",
+          "отзывчивый",
+          "понимающий",
+          "сочувственный"
+        ],
+        "hint": "showing that you understand and care about someone's problems (not \"nice-looking\"!)",
+        "partOfSpeech": "adjective",
+        "grammar": "be sympathetic to/towards sb; be sympathetic about sth",
+        "example": "The nurse was very sympathetic and listened to all my worries.",
+        "exampleRussian": "Медсестра отнеслась ко мне с большим сочувствием и выслушала все мои тревоги."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "gobsmacked",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ошеломлённый",
+        "russianAlternatives": [
+          "потрясённый",
+          "поражённый",
+          "огорошенный",
+          "изумлённый"
+        ],
+        "hint": "British informal: so surprised that you can't say a word",
+        "partOfSpeech": "adjective",
+        "grammar": "be gobsmacked by/at sth; be gobsmacked that + clause; informal (BrE), usually after a verb, often with 'absolutely'",
+        "example": "I was absolutely gobsmacked when they told me I had won the prize.",
+        "exampleRussian": "Я был совершенно ошеломлён, когда мне сказали, что я выиграл приз."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "notwithstanding",
+        "context": "From a rental contract: 'Notwithstanding the foregoing, the tenant shall remain liable for damages.'"
+      },
+      "golden": {
+        "russian": "несмотря на",
+        "russianAlternatives": [
+          "невзирая на",
+          "вопреки",
+          "тем не менее"
+        ],
+        "hint": "A formal word, common in contracts, meaning 'in spite of'",
+        "partOfSpeech": "preposition",
+        "grammar": "notwithstanding + noun phrase (formal/legal); may also follow the noun: 'the foregoing notwithstanding'",
+        "example": "Notwithstanding the delay, the landlord agreed to renew the lease.",
+        "exampleRussian": "Несмотря на задержку, арендодатель согласился продлить договор аренды."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "layover",
+        "context": "Heard at the check-in desk about a six-hour stop in Istanbul."
+      },
+      "golden": {
+        "russian": "пересадка",
+        "russianAlternatives": [
+          "стыковка",
+          "транзитная остановка",
+          "остановка в пути"
+        ],
+        "hint": "A wait at an airport between two flights on the same journey",
+        "partOfSpeech": "noun",
+        "grammar": "countable; a layover in + place; a six-hour layover; American English (British: stopover)",
+        "example": "We have a six-hour layover in Istanbul before our flight to London.",
+        "exampleRussian": "У нас шестичасовая пересадка в Стамбуле перед рейсом в Лондон."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "hypothesis",
+        "context": ""
+      },
+      "golden": {
+        "russian": "гипотеза",
+        "russianAlternatives": [
+          "предположение",
+          "догадка"
+        ],
+        "hint": "an idea proposed as a possible explanation that still needs to be tested",
+        "partOfSpeech": "noun",
+        "grammar": "countable; irregular plural: hypotheses; common patterns: to test / confirm / reject a hypothesis, a hypothesis that + clause, a hypothesis about sth",
+        "example": "The scientists ran several experiments to test their hypothesis.",
+        "exampleRussian": "Учёные провели несколько экспериментов, чтобы проверить свою гипотезу."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "break the ice",
+        "context": "A colleague suggested a quick game to break the ice at the team kickoff."
+      },
+      "golden": {
+        "russian": "растопить лёд",
+        "russianAlternatives": [
+          "разрядить обстановку",
+          "снять напряжение",
+          "сломать лёд"
+        ],
+        "hint": "to make people feel more relaxed when they first meet",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "break the ice (with sb); irregular verb: break – broke – broken",
+        "example": "He told a funny story to break the ice at the start of the meeting.",
+        "exampleRussian": "Он рассказал забавную историю, чтобы растопить лёд в начале встречи."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "ghost",
+        "context": "She ghosted me after our third date and never replied again."
+      },
+      "golden": {
+        "russian": "внезапно перестать выходить на связь",
+        "russianAlternatives": [
+          "игнорировать",
+          "исчезнуть без объяснений",
+          "загостить"
+        ],
+        "hint": "to suddenly cut off all contact with someone without any explanation",
+        "partOfSpeech": "verb",
+        "grammar": "transitive, informal: ghost somebody; regular forms: ghosted, ghosting",
+        "example": "I thought we got along well, but he ghosted me after a week of texting.",
+        "exampleRussian": "Я думала, что мы хорошо ладим, но после недели переписки он внезапно перестал выходить на связь."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "current",
+        "context": "Swimmers were warned about a strong current near the pier."
+      },
+      "golden": {
+        "russian": "течение",
+        "russianAlternatives": [
+          "поток"
+        ],
+        "hint": "A steady flow of water moving in one direction in a river or the sea",
+        "partOfSpeech": "noun",
+        "grammar": "countable; often with an adjective or preposition: a strong current, swim against the current",
+        "example": "The strong current carried the boat away from the shore.",
+        "exampleRussian": "Сильное течение унесло лодку от берега."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "fabric",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ткань",
+        "russianAlternatives": [
+          "материя",
+          "материал",
+          "полотно",
+          "структура"
+        ],
+        "hint": "Cloth made by weaving or knitting threads, used for clothes and curtains",
+        "partOfSpeech": "noun",
+        "grammar": "countable or uncountable: a fabric / fabrics; often used as 'made of + fabric'",
+        "example": "This dress is made of a soft cotton fabric.",
+        "exampleRussian": "Это платье сшито из мягкой хлопковой ткани."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "whisk",
+        "context": "Recipe step: whisk the eggs with the sugar until pale and fluffy."
+      },
+      "golden": {
+        "russian": "взбивать",
+        "russianAlternatives": [
+          "взбить",
+          "взбивать венчиком",
+          "венчик"
+        ],
+        "hint": "to beat eggs or cream with quick, light movements to add air",
+        "partOfSpeech": "verb",
+        "grammar": "transitive: whisk sth (with sth / together / into sth); regular: whisked, whisking",
+        "example": "Whisk the egg whites until they form stiff peaks.",
+        "exampleRussian": "Взбивайте яичные белки, пока не образуются устойчивые пики."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "landslide",
+        "context": "News headline: the opposition party won by a landslide."
+      },
+      "golden": {
+        "russian": "убедительная победа",
+        "russianAlternatives": [
+          "сокрушительная победа",
+          "разгромная победа",
+          "победа с огромным перевесом",
+          "оползень"
+        ],
+        "hint": "An election result where one side gets far more votes than the other",
+        "partOfSpeech": "noun",
+        "grammar": "countable; usually singular: win by a landslide; also used before a noun: a landslide victory",
+        "example": "The opposition party won the election by a landslide.",
+        "exampleRussian": "Оппозиционная партия одержала на выборах убедительную победу."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "look forward to",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ждать с нетерпением",
+        "russianAlternatives": [
+          "с нетерпением ожидать",
+          "предвкушать"
+        ],
+        "hint": "to feel happy and excited about something that is going to happen",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "look forward to + noun / verb-ing (not the infinitive): look forward to seeing you",
+        "example": "I look forward to meeting your family next weekend.",
+        "exampleRussian": "Я с нетерпением жду встречи с твоей семьёй в следующие выходные."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "resilient",
+        "context": ""
+      },
+      "golden": {
+        "russian": "стойкий",
+        "russianAlternatives": [
+          "жизнестойкий",
+          "устойчивый",
+          "выносливый",
+          "упругий"
+        ],
+        "hint": "able to recover quickly after difficulties or shocks",
+        "partOfSpeech": "adjective",
+        "grammar": "resilient to/against sth; often used after be / remain / prove",
+        "example": "Children are often more resilient than adults think.",
+        "exampleRussian": "Дети часто более стойкие, чем думают взрослые."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "date",
+        "context": "Dates stuffed with almonds were served with the mint tea."
+      },
+      "golden": {
+        "russian": "финик",
+        "russianAlternatives": [],
+        "hint": "A sweet, sticky brown fruit that grows on a palm tree",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun; plural: dates",
+        "example": "She bought a box of fresh dates at the market.",
+        "exampleRussian": "Она купила на рынке коробку свежих фиников."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "cut corners",
+        "context": "Said in a code review about skipping tests to meet the deadline."
+      },
+      "golden": {
+        "russian": "срезать углы",
+        "russianAlternatives": [
+          "халтурить",
+          "делать кое-как",
+          "экономить на качестве",
+          "идти по лёгкому пути"
+        ],
+        "hint": "To do a job faster or cheaper by skipping important steps, usually at the cost of quality",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "cut corners (on sth); irregular verb: cut – cut – cut; often used in the negative: don't / can't cut corners",
+        "example": "We can't cut corners on testing just to meet the deadline.",
+        "exampleRussian": "Мы не можем срезать углы на тестировании только ради того, чтобы успеть к дедлайну."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "eventually",
+        "context": "Eventually the train arrived, two hours late."
+      },
+      "golden": {
+        "russian": "в конце концов",
+        "russianAlternatives": [
+          "в итоге",
+          "наконец",
+          "со временем",
+          "в конечном счёте"
+        ],
+        "hint": "in the end, after a long wait or delay",
+        "partOfSpeech": "adverb",
+        "grammar": "Usually placed at the start of a sentence or before the main verb (after an auxiliary): 'Eventually he agreed' / 'He will eventually agree'. False friend: does not mean 'возможно'.",
+        "example": "We waited for ages, but eventually the bus came.",
+        "exampleRussian": "Мы ждали целую вечность, но в конце концов автобус пришёл."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "homesick",
+        "context": ""
+      },
+      "golden": {
+        "russian": "тоскующий по дому",
+        "russianAlternatives": [
+          "скучающий по дому",
+          "тоскующий по родине"
+        ],
+        "hint": "Sad because you are far away from your family and the place you come from",
+        "partOfSpeech": "adjective",
+        "grammar": "be / feel / get homesick (for sth)",
+        "example": "She felt homesick during her first month at university abroad.",
+        "exampleRussian": "В первый месяц учёбы в университете за границей она тосковала по дому."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "bail out",
+        "context": "The article said the government bailed out two regional lenders."
+      },
+      "golden": {
+        "russian": "спасти от банкротства",
+        "russianAlternatives": [
+          "оказать финансовую помощь",
+          "выручить",
+          "вытащить из беды",
+          "спасти"
+        ],
+        "hint": "to rescue a company or bank from financial collapse by giving it money",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "bail out + object / bail + object + out (separable); past: bailed out; noun: a bailout",
+        "example": "The government bailed out two regional lenders to prevent a wider banking crisis.",
+        "exampleRussian": "Правительство спасло от банкротства два региональных банка, чтобы предотвратить более масштабный банковский кризис."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "ubiquitous",
+        "context": ""
+      },
+      "golden": {
+        "russian": "вездесущий",
+        "russianAlternatives": [
+          "повсеместный",
+          "встречающийся повсюду"
+        ],
+        "hint": "seeming to be everywhere at the same time",
+        "partOfSpeech": "adjective",
+        "grammar": "ubiquitous + noun; be ubiquitous in/among something",
+        "example": "Smartphones have become ubiquitous in modern life.",
+        "exampleRussian": "Смартфоны стали вездесущими в современной жизни."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "run into",
+        "context": "I ran into my old teacher at the airport in Lisbon."
+      },
+      "golden": {
+        "russian": "случайно встретить",
+        "russianAlternatives": [
+          "столкнуться с",
+          "наткнуться на",
+          "повстречать"
+        ],
+        "hint": "to meet someone by chance",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "run into + somebody; неразделяемый фразовый глагол; неправильный глагол: run – ran – run",
+        "example": "I ran into my old teacher at the airport in Lisbon.",
+        "exampleRussian": "Я случайно встретил своего старого учителя в аэропорту Лиссабона."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "call it a day",
+        "context": "Said by a manager at the end of a long sprint planning meeting."
+      },
+      "golden": {
+        "russian": "закончить на сегодня",
+        "russianAlternatives": [
+          "закругляться",
+          "на этом закончить",
+          "завершить работу"
+        ],
+        "hint": "to decide to stop working because you've done enough for now",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "call it a day — fixed expression; often used with \"let's\": let's call it a day; the verb \"call\" changes by tense (called it a day)",
+        "example": "We've covered everything on the agenda, so let's call it a day.",
+        "exampleRussian": "Мы обсудили всё, что было в повестке, так что давайте на сегодня закончим."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "leftovers",
+        "context": "We had leftovers from Sunday's roast for lunch."
+      },
+      "golden": {
+        "russian": "остатки еды",
+        "russianAlternatives": [
+          "остатки",
+          "объедки",
+          "недоеденная еда"
+        ],
+        "hint": "Food that remains after a meal and is eaten later",
+        "partOfSpeech": "noun (plural)",
+        "grammar": "usually plural; leftovers from sth; to have/eat leftovers",
+        "example": "We had leftovers from Sunday's roast for lunch.",
+        "exampleRussian": "На обед мы ели остатки воскресного жаркого."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "peer review",
+        "context": "The paper is still under peer review at the journal."
+      },
+      "golden": {
+        "russian": "рецензирование",
+        "russianAlternatives": [
+          "научное рецензирование",
+          "экспертная оценка",
+          "рецензирование коллегами"
+        ],
+        "hint": "Evaluation of a scientific paper by other experts in the same field before it gets published",
+        "partOfSpeech": "noun",
+        "grammar": "Usually uncountable; common patterns: under peer review, to undergo / pass peer review; verb form: to peer-review a paper",
+        "example": "Every article must pass peer review before it is published.",
+        "exampleRussian": "Каждая статья должна пройти рецензирование перед публикацией."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "take after",
+        "context": "Everyone says I take after my grandfather."
+      },
+      "golden": {
+        "russian": "быть похожим на",
+        "russianAlternatives": [
+          "походить на",
+          "пойти в",
+          "уродиться в"
+        ],
+        "hint": "to resemble an older member of your family in looks or character",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "take after + somebody (inseparable; not used in continuous tenses): took after, taken after",
+        "example": "Everyone says I take after my grandfather.",
+        "exampleRussian": "Все говорят, что я похож на своего дедушку."
+      }
+    },
+    {
+      "id": "c031",
+      "input": {
+        "target": "seasoned",
+        "context": "A seasoned diplomat was sent to negotiate the ceasefire."
+      },
+      "golden": {
+        "russian": "опытный",
+        "russianAlternatives": [
+          "бывалый",
+          "закалённый",
+          "искушённый",
+          "матёрый"
+        ],
+        "hint": "having a lot of experience in a particular job or activity",
+        "partOfSpeech": "adjective",
+        "grammar": "seasoned + noun; usually used before a noun: a seasoned traveller / professional / politician",
+        "example": "Even seasoned travellers can get lost in this city.",
+        "exampleRussian": "Даже опытные путешественники могут заблудиться в этом городе."
+      }
+    },
+    {
+      "id": "c032",
+      "input": {
+        "target": "hat-trick",
+        "context": "Seen in the headline of a football match report."
+      },
+      "golden": {
+        "russian": "хет-трик",
+        "russianAlternatives": [
+          "три гола в одном матче",
+          "тройной успех"
+        ],
+        "hint": "Three goals scored by the same player in one match.",
+        "partOfSpeech": "noun",
+        "grammar": "countable; usually: to score / complete a hat-trick",
+        "example": "The young striker scored a hat-trick in the second half.",
+        "exampleRussian": "Молодой нападающий оформил хет-трик во втором тайме."
+      }
+    },
+    {
+      "id": "c033",
+      "input": {
+        "target": "on the fence",
+        "context": ""
+      },
+      "golden": {
+        "russian": "в нерешительности",
+        "russianAlternatives": [
+          "не определился",
+          "колеблющийся",
+          "сохраняющий нейтралитет",
+          "не принявший решения"
+        ],
+        "hint": "Unable to choose between two options or sides",
+        "partOfSpeech": "idiom",
+        "grammar": "be / sit on the fence (about something)",
+        "example": "I'm still on the fence about accepting the job offer.",
+        "exampleRussian": "Я всё ещё в нерешительности, принимать ли это предложение о работе."
+      }
+    },
+    {
+      "id": "c034",
+      "input": {
+        "target": "actual",
+        "context": "The actual cost turned out to be twice the estimate."
+      },
+      "golden": {
+        "russian": "фактический",
+        "russianAlternatives": [
+          "реальный",
+          "действительный",
+          "настоящий"
+        ],
+        "hint": "real and existing in fact, as opposed to what was planned, estimated or imagined",
+        "partOfSpeech": "adjective",
+        "grammar": "actual + noun (only before a noun); false friend: it does not mean «актуальный» (= relevant, topical)",
+        "example": "The actual number of visitors was much higher than we had expected.",
+        "exampleRussian": "Фактическое число посетителей оказалось намного выше, чем мы ожидали."
+      }
+    },
+    {
+      "id": "c035",
+      "input": {
+        "target": "wistful",
+        "context": "She gave a wistful smile while looking through the old photographs."
+      },
+      "golden": {
+        "russian": "задумчиво-грустный",
+        "russianAlternatives": [
+          "тоскливый",
+          "мечтательный",
+          "задумчивый",
+          "печальный",
+          "ностальгический"
+        ],
+        "hint": "Full of gentle sadness and quiet longing, often for something from the past",
+        "partOfSpeech": "adjective",
+        "grammar": "wistful + noun (a wistful smile / look / sigh); be / feel / sound wistful about sth; adverb: wistfully",
+        "example": "She gave a wistful smile while looking through the old photographs.",
+        "exampleRussian": "На её лице появилась задумчиво-грустная улыбка, когда она рассматривала старые фотографии."
+      }
+    },
+    {
+      "id": "c036",
+      "input": {
+        "target": "crack down on",
+        "context": "News headline: Government to crack down on tax evasion."
+      },
+      "golden": {
+        "russian": "ужесточить борьбу с",
+        "russianAlternatives": [
+          "принять жёсткие меры против",
+          "жёстко пресекать",
+          "закручивать гайки"
+        ],
+        "hint": "to start dealing with illegal or unwanted behaviour much more strictly",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "crack down on + noun / -ing form (sth or sb); past: cracked down on; related noun: a crackdown on sth",
+        "example": "The police are starting to crack down on drunk driving.",
+        "exampleRussian": "Полиция начинает ужесточать борьбу с вождением в нетрезвом виде."
+      }
+    },
+    {
+      "id": "c037",
+      "input": {
+        "target": "low-key",
+        "context": "I'm low-key excited about the trip, to be honest."
+      },
+      "golden": {
+        "russian": "втайне",
+        "russianAlternatives": [
+          "слегка",
+          "немного",
+          "в глубине души",
+          "по-тихому"
+        ],
+        "hint": "Informal: feeling something a little or secretly, without making a big deal of it",
+        "partOfSpeech": "adverb (informal, slang)",
+        "grammar": "low-key + adjective / verb: low-key excited, I low-key want to...; opposite: high-key",
+        "example": "I low-key want to stay home tonight instead of going to the party.",
+        "exampleRussian": "Мне втайне хочется остаться сегодня дома, а не идти на вечеринку."
+      }
+    },
+    {
+      "id": "c038",
+      "input": {
+        "target": "touch base",
+        "context": "Let's touch base on Thursday about the budget."
+      },
+      "golden": {
+        "russian": "связаться",
+        "russianAlternatives": [
+          "созвониться",
+          "выйти на связь",
+          "коротко переговорить",
+          "сверить часы"
+        ],
+        "hint": "to briefly contact someone to exchange updates (informal business idiom)",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "touch base with sb (on/about sth); informal, common in business English",
+        "example": "I'll touch base with you next week to see how the project is going.",
+        "exampleRussian": "Я свяжусь с тобой на следующей неделе, чтобы узнать, как продвигается проект."
+      }
+    },
+    {
+      "id": "c039",
+      "input": {
+        "target": "a blessing in disguise",
+        "context": ""
+      },
+      "golden": {
+        "russian": "скрытое благо",
+        "russianAlternatives": [
+          "нет худа без добра",
+          "не было бы счастья да несчастье помогло",
+          "неприятность обернувшаяся благом"
+        ],
+        "hint": "something that seems bad at first but turns out to be good",
+        "partOfSpeech": "idiom (noun phrase)",
+        "grammar": "to be / prove / turn out to be a blessing in disguise; plural: blessings in disguise",
+        "example": "Losing that job was a blessing in disguise: it pushed me to start my own business.",
+        "exampleRussian": "Потеря той работы оказалась скрытым благом: она подтолкнула меня открыть собственное дело."
+      }
+    },
+    {
+      "id": "c040",
+      "input": {
+        "target": "draw",
+        "context": "The match ended in a goalless draw."
+      },
+      "golden": {
+        "russian": "ничья",
+        "russianAlternatives": [
+          "ничейный результат",
+          "игра вничью"
+        ],
+        "hint": "a result in which neither team wins",
+        "partOfSpeech": "noun",
+        "grammar": "countable; to end in a draw; a draw with/against sb",
+        "example": "Both teams played well, but the game ended in a draw.",
+        "exampleRussian": "Обе команды играли хорошо, но игра закончилась вничью."
+      }
+    },
+    {
+      "id": "c041",
+      "input": {
+        "target": "overwhelmed",
+        "context": ""
+      },
+      "golden": {
+        "russian": "перегруженный",
+        "russianAlternatives": [
+          "ошеломлённый",
+          "подавленный",
+          "потрясённый",
+          "заваленный делами"
+        ],
+        "hint": "feeling that you have too much to deal with",
+        "partOfSpeech": "adjective",
+        "grammar": "be / feel overwhelmed by / with something",
+        "example": "I felt overwhelmed by all the work I had to finish before Friday.",
+        "exampleRussian": "Я чувствовал себя перегруженным из-за всей работы, которую нужно было закончить до пятницы."
+      }
+    },
+    {
+      "id": "c042",
+      "input": {
+        "target": "a piece of cake",
+        "context": ""
+      },
+      "golden": {
+        "russian": "пара пустяков",
+        "russianAlternatives": [
+          "проще простого",
+          "раз плюнуть",
+          "плёвое дело",
+          "легкотня"
+        ],
+        "hint": "An idiom for something very easy to do",
+        "partOfSpeech": "idiom",
+        "grammar": "to be a piece of cake (for sb); informal, usually after the verb 'be'",
+        "example": "Don't worry about the driving test — it'll be a piece of cake.",
+        "exampleRussian": "Не переживай насчёт экзамена по вождению — это будет пара пустяков."
+      }
+    },
+    {
+      "id": "c043",
+      "input": {
+        "target": "crane",
+        "context": "A crane lifted the steel beams onto the roof of the new stadium."
+      },
+      "golden": {
+        "russian": "подъёмный кран",
+        "russianAlternatives": [
+          "кран",
+          "журавль"
+        ],
+        "hint": "A tall machine on a building site that lifts and moves heavy loads",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun; plural: cranes; often used with verbs like lift / hoist / operate (a crane lifts sth onto sth)",
+        "example": "The workers used a crane to move the heavy containers off the ship.",
+        "exampleRussian": "Рабочие использовали подъёмный кран, чтобы снять тяжёлые контейнеры с корабля."
+      }
+    },
+    {
+      "id": "c044",
+      "input": {
+        "target": "in-laws",
+        "context": "Heard in a sitcom: a character dreading a weekend with the in-laws."
+      },
+      "golden": {
+        "russian": "родственники мужа или жены",
+        "russianAlternatives": [
+          "родня супруга",
+          "родители мужа",
+          "родители жены",
+          "свёкор и свекровь",
+          "тесть и тёща"
+        ],
+        "hint": "Your spouse's family, especially their parents",
+        "partOfSpeech": "noun (plural)",
+        "grammar": "Plural noun, usually with 'the' or a possessive: the in-laws, my in-laws. Informal. Related singular forms: mother-in-law, father-in-law.",
+        "example": "We're spending the whole weekend with the in-laws, and I'm already dreading it.",
+        "exampleRussian": "Мы проводим все выходные с родственниками жены, и я уже заранее в ужасе."
+      }
+    },
+    {
+      "id": "c045",
+      "input": {
+        "target": "petrichor",
+        "context": ""
+      },
+      "golden": {
+        "russian": "запах земли после дождя",
+        "russianAlternatives": [
+          "петрикор",
+          "запах дождя",
+          "запах мокрой земли"
+        ],
+        "hint": "The pleasant earthy smell in the air when rain falls on dry ground",
+        "partOfSpeech": "noun",
+        "grammar": "uncountable noun; often used as 'the scent/smell of petrichor'",
+        "example": "After weeks of drought, the first rain filled the air with petrichor.",
+        "exampleRussian": "После нескольких недель засухи первый дождь наполнил воздух запахом земли после дождя."
+      }
+    },
+    {
+      "id": "c046",
+      "input": {
+        "target": "decade",
+        "context": ""
+      },
+      "golden": {
+        "russian": "десятилетие",
+        "russianAlternatives": [
+          "десять лет"
+        ],
+        "hint": "a period of ten years",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: decades; often used in phrases like \"for decades\", \"over the past decade\", \"a decade ago\"",
+        "example": "The city has changed a lot over the past decade.",
+        "exampleRussian": "Город сильно изменился за последнее десятилетие."
+      }
+    },
+    {
+      "id": "c047",
+      "input": {
+        "target": "bittersweet",
+        "context": "Used in a novel to describe the narrator's graduation day."
+      },
+      "golden": {
+        "russian": "горько-сладкий",
+        "russianAlternatives": [
+          "радостный и грустный одновременно",
+          "с привкусом грусти",
+          "сладко-горький"
+        ],
+        "hint": "Happy and sad at the same time",
+        "partOfSpeech": "adjective",
+        "grammar": "Used before a noun (a bittersweet moment / memory / feeling) or after a linking verb (it was / felt bittersweet).",
+        "example": "Graduation day was bittersweet: we were proud of ourselves but sad to say goodbye.",
+        "exampleRussian": "День выпускного был горько-сладким: мы гордились собой, но нам было грустно прощаться."
+      }
+    },
+    {
+      "id": "c048",
+      "input": {
+        "target": "tackle",
+        "context": "The defender got a yellow card for a late tackle."
+      },
+      "golden": {
+        "russian": "подкат",
+        "russianAlternatives": [
+          "отбор мяча",
+          "захват"
+        ],
+        "hint": "In football: an attempt to take the ball away from an opponent",
+        "partOfSpeech": "noun",
+        "grammar": "countable; make a tackle (on sb); often with adjectives: a late / sliding / hard tackle",
+        "example": "The referee stopped the game after a dangerous tackle from behind.",
+        "exampleRussian": "Судья остановил игру после опасного подката сзади."
+      }
+    },
+    {
+      "id": "c049",
+      "input": {
+        "target": "the elephant in the room",
+        "context": ""
+      },
+      "golden": {
+        "russian": "очевидная проблема, о которой все молчат",
+        "russianAlternatives": [
+          "слон в комнате",
+          "проблема которую все игнорируют",
+          "неудобная тема которую все обходят"
+        ],
+        "hint": "An obvious problem that everyone notices but nobody wants to talk about",
+        "partOfSpeech": "idiom (noun phrase)",
+        "grammar": "to address / ignore / mention the elephant in the room; usually with the definite article",
+        "example": "Nobody mentioned the budget cuts, but they were the elephant in the room throughout the meeting.",
+        "exampleRussian": "Никто не упомянул о сокращении бюджета, но на протяжении всего совещания это была очевидная проблема, о которой все молчали."
+      }
+    },
+    {
+      "id": "c050",
+      "input": {
+        "target": "come down with",
+        "context": "I think I'm coming down with something, my throat is killing me."
+      },
+      "golden": {
+        "russian": "заболеть",
+        "russianAlternatives": [
+          "слечь с",
+          "подхватить",
+          "подцепить",
+          "простудиться"
+        ],
+        "hint": "to start showing the first signs of an illness",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "come down with + noun (illness); inseparable; often in the continuous: be coming down with something; came – come",
+        "example": "She came down with the flu right before her holiday.",
+        "exampleRussian": "Она слегла с гриппом прямо перед отпуском."
+      }
+    },
+    {
+      "id": "c051",
+      "input": {
+        "target": "break even",
+        "context": "The startup founder said they expect to break even next year."
+      },
+      "golden": {
+        "russian": "выйти на безубыточность",
+        "russianAlternatives": [
+          "выйти в ноль",
+          "окупиться",
+          "покрыть расходы",
+          "остаться при своих"
+        ],
+        "hint": "to make neither a profit nor a loss",
+        "partOfSpeech": "verb phrase (idiom)",
+        "grammar": "intransitive; break even (on sth); irregular: break – broke – broken even",
+        "example": "The company hopes to break even by the end of the year.",
+        "exampleRussian": "Компания надеется выйти на безубыточность к концу года."
+      }
+    },
+    {
+      "id": "c052",
+      "input": {
+        "target": "charge",
+        "context": "He was released without charge after questioning."
+      },
+      "golden": {
+        "russian": "обвинение",
+        "russianAlternatives": [
+          "предъявление обвинения",
+          "официальное обвинение"
+        ],
+        "hint": "a formal statement by the police that someone is accused of a crime",
+        "partOfSpeech": "noun",
+        "grammar": "countable/uncountable; a charge of sth; bring/press charges against sb; release sb without charge",
+        "example": "The police dropped the charge because there was not enough evidence.",
+        "exampleRussian": "Полиция сняла обвинение, потому что доказательств было недостаточно."
+      }
+    },
+    {
+      "id": "c053",
+      "input": {
+        "target": "hit the road",
+        "context": ""
+      },
+      "golden": {
+        "russian": "отправиться в путь",
+        "russianAlternatives": [
+          "тронуться в путь",
+          "отправиться в дорогу",
+          "выехать",
+          "уехать",
+          "уйти"
+        ],
+        "hint": "An informal idiom: to leave a place or begin a journey",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "hit the road — informal; the verb is irregular: hit – hit – hit; often used as \"It's time to hit the road\" or \"Let's hit the road\"",
+        "example": "We should hit the road early if we want to avoid the traffic.",
+        "exampleRussian": "Нам стоит отправиться в путь пораньше, если мы хотим избежать пробок."
+      }
+    },
+    {
+      "id": "c054",
+      "input": {
+        "target": "prospect",
+        "context": "Our sales team called every prospect on the list before the quarter ended."
+      },
+      "golden": {
+        "russian": "потенциальный клиент",
+        "russianAlternatives": [
+          "потенциальный покупатель",
+          "возможный клиент",
+          "перспектива"
+        ],
+        "hint": "A person or company that might become a customer",
+        "partOfSpeech": "noun",
+        "grammar": "countable noun: a prospect / prospects; common collocations: sales prospect, to call a prospect, to turn a prospect into a customer",
+        "example": "The new prospect asked for a product demo before signing anything.",
+        "exampleRussian": "Новый потенциальный клиент попросил показать продукт, прежде чем что-либо подписывать."
+      }
+    },
+    {
+      "id": "c055",
+      "input": {
+        "target": "complexion",
+        "context": ""
+      },
+      "golden": {
+        "russian": "цвет лица",
+        "russianAlternatives": [
+          "тон кожи",
+          "оттенок кожи"
+        ],
+        "hint": "the natural colour and look of the skin on a person's face",
+        "partOfSpeech": "noun",
+        "grammar": "countable; usually with an adjective: a fair / pale / dark / clear complexion",
+        "example": "She has a fair complexion and burns easily in the sun.",
+        "exampleRussian": "У неё светлый цвет лица, и она легко обгорает на солнце."
+      }
+    },
+    {
+      "id": "c056",
+      "input": {
+        "target": "cabinet",
+        "context": "News headline: the prime minister reshuffled her cabinet after the scandal."
+      },
+      "golden": {
+        "russian": "кабинет министров",
+        "russianAlternatives": [
+          "правительство",
+          "кабинет"
+        ],
+        "hint": "The group of senior ministers chosen by a prime minister to run the government",
+        "partOfSpeech": "noun",
+        "grammar": "Countable noun, often used with \"the\" and sometimes capitalised: the Cabinet. Common collocations: to reshuffle the cabinet; a cabinet minister; a cabinet meeting.",
+        "example": "The prime minister reshuffled her cabinet after the scandal.",
+        "exampleRussian": "Премьер-министр произвела перестановки в кабинете министров после скандала."
+      }
+    },
+    {
+      "id": "c057",
+      "input": {
+        "target": "scale",
+        "context": "The recipe said to scale and gut the fish before grilling it."
+      },
+      "golden": {
+        "russian": "чистить от чешуи",
+        "russianAlternatives": [
+          "очищать от чешуи",
+          "снимать чешую",
+          "счищать чешую",
+          "чистить рыбу"
+        ],
+        "hint": "to remove the small thin plates that cover a fish's skin",
+        "partOfSpeech": "verb",
+        "grammar": "transitive verb: scale + object (scale a fish); regular: scaled, scaling",
+        "example": "He scaled the fish with the back of a knife before cooking it.",
+        "exampleRussian": "Он очистил рыбу от чешуи тыльной стороной ножа перед приготовлением."
+      }
+    },
+    {
+      "id": "c058",
+      "input": {
+        "target": "ephemeral",
+        "context": ""
+      },
+      "golden": {
+        "russian": "мимолётный",
+        "russianAlternatives": [
+          "недолговечный",
+          "эфемерный",
+          "скоротечный",
+          "преходящий"
+        ],
+        "hint": "lasting for only a very short time",
+        "partOfSpeech": "adjective",
+        "grammar": "ephemeral + noun; be ephemeral (formal/literary)",
+        "example": "Fame in the world of social media is often ephemeral.",
+        "exampleRussian": "Слава в мире социальных сетей часто мимолётна."
+      }
+    },
+    {
+      "id": "c059",
+      "input": {
+        "target": "spell",
+        "context": "Weather forecast: a cold spell is expected across the north next week."
+      },
+      "golden": {
+        "russian": "период",
+        "russianAlternatives": [
+          "промежуток времени",
+          "полоса",
+          "отрезок времени"
+        ],
+        "hint": "a short period of time during which a particular kind of weather lasts",
+        "partOfSpeech": "noun",
+        "grammar": "countable; a cold/dry/warm spell; a spell of + noun (a spell of bad weather)",
+        "example": "After a long dry spell, the farmers were glad to see some rain.",
+        "exampleRussian": "После долгого засушливого периода фермеры были рады дождю."
+      }
+    },
+    {
+      "id": "c060",
+      "input": {
+        "target": "spill the beans",
+        "context": ""
+      },
+      "golden": {
+        "russian": "проболтаться",
+        "russianAlternatives": [
+          "выдать секрет",
+          "разболтать тайну",
+          "проговориться",
+          "раскрыть секрет"
+        ],
+        "hint": "to reveal secret information, often by accident (idiom)",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "spill the beans (about sth) (to sb); informal; spill – spilled/spilt",
+        "example": "We were planning a surprise party for Anna, but my little brother spilled the beans.",
+        "exampleRussian": "Мы готовили для Анны вечеринку-сюрприз, но мой младший брат проболтался."
+      }
+    },
+    {
+      "id": "c061",
+      "input": {
+        "target": "once in a blue moon",
+        "context": "My sister only calls me once in a blue moon."
+      },
+      "golden": {
+        "russian": "крайне редко",
+        "russianAlternatives": [
+          "очень редко",
+          "раз в сто лет",
+          "раз в год по обещанию",
+          "изредка",
+          "в кои-то веки"
+        ],
+        "hint": "an idiom meaning that something happens very rarely",
+        "partOfSpeech": "idiom (adverbial phrase)",
+        "grammar": "Usually placed at the end of a clause: do something once in a blue moon; often used with 'only' for emphasis.",
+        "example": "My sister only calls me once in a blue moon.",
+        "exampleRussian": "Моя сестра звонит мне крайне редко."
+      }
+    },
+    {
+      "id": "c062",
+      "input": {
+        "target": "throw in the towel",
+        "context": "Said by a commentator about a tennis player who was two sets down."
+      },
+      "golden": {
+        "russian": "сдаться",
+        "russianAlternatives": [
+          "признать поражение",
+          "опустить руки",
+          "выбросить полотенце"
+        ],
+        "hint": "To stop trying because you believe you can't win (an idiom from boxing)",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "throw in the towel (throw – threw – thrown); intransitive, takes no object; informal",
+        "example": "He's two sets down, but he's not ready to throw in the towel yet.",
+        "exampleRussian": "Он проигрывает два сета, но пока не готов сдаться."
+      }
+    },
+    {
+      "id": "c063",
+      "input": {
+        "target": "get cold feet",
+        "context": ""
+      },
+      "golden": {
+        "russian": "струсить в последний момент",
+        "russianAlternatives": [
+          "струсить",
+          "испугаться",
+          "пойти на попятную",
+          "оробеть",
+          "передумать из страха"
+        ],
+        "hint": "To suddenly become too nervous to go through with something you had planned",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "get cold feet (about sth / about doing sth); informal; get – got – got",
+        "example": "He was going to ask for a raise, but he got cold feet at the last minute.",
+        "exampleRussian": "Он собирался попросить прибавку, но в последний момент струсил."
+      }
+    },
+    {
+      "id": "c064",
+      "input": {
+        "target": "turn down",
+        "context": "She turned down the job offer from the Berlin office."
+      },
+      "golden": {
+        "russian": "отклонить",
+        "russianAlternatives": [
+          "отказаться от",
+          "отвергнуть",
+          "отказать"
+        ],
+        "hint": "to say no to an offer, request or invitation",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "turn down sth / turn sth down (separable); turn sb down",
+        "example": "He turned down the invitation because he was too busy.",
+        "exampleRussian": "Он отклонил приглашение, потому что был слишком занят."
+      }
+    },
+    {
+      "id": "c065",
+      "input": {
+        "target": "pick up",
+        "context": "I picked up a few useful phrases while travelling around Scotland."
+      },
+      "golden": {
+        "russian": "выучить (между делом)",
+        "russianAlternatives": [
+          "усвоить",
+          "подхватить",
+          "нахвататься",
+          "научиться"
+        ],
+        "hint": "to learn something informally, without really trying or taking lessons",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "pick up sth / pick sth up (separable); with a pronoun: pick it up; past: picked up",
+        "example": "She picked up some Spanish while working in Madrid.",
+        "exampleRussian": "Она немного выучила испанский, пока работала в Мадриде."
+      }
+    },
+    {
+      "id": "c066",
+      "input": {
+        "target": "put off",
+        "context": ""
+      },
+      "golden": {
+        "russian": "откладывать",
+        "russianAlternatives": [
+          "отложить",
+          "переносить",
+          "отсрочить",
+          "отталкивать",
+          "отбивать охоту"
+        ],
+        "hint": "to decide to do something later than planned",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "put sth off / put off doing sth; separable; irregular: put – put – put",
+        "example": "We had to put off the meeting until next week.",
+        "exampleRussian": "Нам пришлось отложить встречу до следующей недели."
+      }
+    },
+    {
+      "id": "c067",
+      "input": {
+        "target": "bring up",
+        "context": "He was brought up by his grandparents in a small village."
+      },
+      "golden": {
+        "russian": "воспитывать",
+        "russianAlternatives": [
+          "растить",
+          "вырастить",
+          "воспитать"
+        ],
+        "hint": "to care for a child and teach them until they are an adult",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "bring sb up (separable); often passive: be brought up by sb / in a place; irregular: bring – brought – brought",
+        "example": "It is not easy to bring up three children on your own.",
+        "exampleRussian": "Нелегко воспитывать троих детей в одиночку."
+      }
+    },
+    {
+      "id": "c068",
+      "input": {
+        "target": "henceforth",
+        "context": "Met in a clause of an employment agreement."
+      },
+      "golden": {
+        "russian": "впредь",
+        "russianAlternatives": [
+          "отныне",
+          "в дальнейшем",
+          "с этого момента",
+          "далее"
+        ],
+        "hint": "A formal adverb meaning 'from this point in time onward'",
+        "partOfSpeech": "adverb",
+        "grammar": "Formal/legal register; usually placed at the start of a clause or after the subject/auxiliary: 'shall henceforth be...', 'Henceforth, ...'. In contracts often used in 'henceforth referred to as...'",
+        "example": "The Employee shall henceforth report directly to the Chief Financial Officer.",
+        "exampleRussian": "Работник впредь подчиняется непосредственно финансовому директору."
+      }
+    },
+    {
+      "id": "c069",
+      "input": {
+        "target": "albeit",
+        "context": ""
+      },
+      "golden": {
+        "russian": "хотя и",
+        "russianAlternatives": [
+          "хотя",
+          "пусть и",
+          "даже если"
+        ],
+        "hint": "A formal conjunction meaning 'although', often used before an adjective or adverb",
+        "partOfSpeech": "conjunction",
+        "grammar": "albeit + adjective / adverb / phrase (formal; not usually followed by a full clause)",
+        "example": "The project was a success, albeit a costly one.",
+        "exampleRussian": "Проект оказался успешным, хотя и дорогостоящим."
+      }
+    },
+    {
+      "id": "c070",
+      "input": {
+        "target": "dodgy",
+        "context": "A British colleague said the Wi-Fi in the hostel was a bit dodgy."
+      },
+      "golden": {
+        "russian": "ненадёжный",
+        "russianAlternatives": [
+          "сомнительный",
+          "подозрительный",
+          "глючный",
+          "плохо работающий"
+        ],
+        "hint": "British informal word for something unreliable or not working properly",
+        "partOfSpeech": "adjective",
+        "grammar": "informal, British English; used before a noun (a dodgy connection) or after 'be' (be a bit dodgy); comparative: dodgier, superlative: dodgiest",
+        "example": "The Wi-Fi in our hostel was a bit dodgy, so I couldn't send the files.",
+        "exampleRussian": "Wi-Fi в нашем хостеле был ненадёжным, поэтому я не смог отправить файлы."
+      }
+    },
+    {
+      "id": "c071",
+      "input": {
+        "target": "salty",
+        "context": "Seen in a gaming chat: \"He's still salty about losing the match.\""
+      },
+      "golden": {
+        "russian": "обиженный",
+        "russianAlternatives": [
+          "раздражённый",
+          "злой",
+          "раздосадованный",
+          "уязвлённый"
+        ],
+        "hint": "Slang: bitter and upset, especially after losing or being embarrassed",
+        "partOfSpeech": "adjective",
+        "grammar": "informal slang; be/get salty about something",
+        "example": "Don't be so salty just because your team lost.",
+        "exampleRussian": "Не будь таким обиженным только из-за того, что твоя команда проиграла."
+      }
+    },
+    {
+      "id": "c072",
+      "input": {
+        "target": "binge-watch",
+        "context": ""
+      },
+      "golden": {
+        "russian": "смотреть запоем",
+        "russianAlternatives": [
+          "смотреть сериал запоем",
+          "смотреть серию за серией",
+          "смотреть без остановки"
+        ],
+        "hint": "to view many episodes of a show one after another in a single sitting",
+        "partOfSpeech": "verb",
+        "grammar": "binge-watch + something (transitive); regular verb: binge-watched, binge-watching",
+        "example": "We binge-watched the whole season in one weekend.",
+        "exampleRussian": "Мы посмотрели запоем весь сезон за одни выходные."
+      }
+    },
+    {
+      "id": "c073",
+      "input": {
+        "target": "make redundant",
+        "context": "Half the department was made redundant after the merger."
+      },
+      "golden": {
+        "russian": "сократить (уволить по сокращению штатов)",
+        "russianAlternatives": [
+          "уволить по сокращению",
+          "уволить по сокращению штатов",
+          "уволить",
+          "сократить"
+        ],
+        "hint": "to dismiss an employee because their job is no longer needed (British English)",
+        "partOfSpeech": "verb phrase",
+        "grammar": "make sb redundant; often passive: be made redundant; irregular verb: make – made – made",
+        "example": "The factory made two hundred workers redundant last year.",
+        "exampleRussian": "В прошлом году завод сократил двести работников."
+      }
+    },
+    {
+      "id": "c074",
+      "input": {
+        "target": "jet lag",
+        "context": "After the flight from Vladivostok to London I had terrible jet lag for three days."
+      },
+      "golden": {
+        "russian": "джетлаг",
+        "russianAlternatives": [
+          "синдром смены часовых поясов",
+          "десинхроноз",
+          "сбой биоритмов"
+        ],
+        "hint": "Tiredness and sleep problems after a long flight across several time zones",
+        "partOfSpeech": "noun",
+        "grammar": "uncountable: to have / suffer from jet lag; to get over jet lag; adjective: jet-lagged",
+        "example": "It took me almost a week to get over my jet lag after flying to Tokyo.",
+        "exampleRussian": "Мне потребовалась почти неделя, чтобы справиться с джетлагом после перелёта в Токио."
+      }
+    },
+    {
+      "id": "c075",
+      "input": {
+        "target": "ceasefire",
+        "context": "Heard in a radio news report about peace talks."
+      },
+      "golden": {
+        "russian": "прекращение огня",
+        "russianAlternatives": [
+          "перемирие",
+          "режим прекращения огня"
+        ],
+        "hint": "an agreement between two sides in a war to stop fighting for a time",
+        "partOfSpeech": "noun",
+        "grammar": "countable; common collocations: to agree to / declare / call / break / violate a ceasefire",
+        "example": "Both sides agreed to a ceasefire while the peace talks continued.",
+        "exampleRussian": "Обе стороны договорились о прекращении огня на время мирных переговоров."
+      }
+    },
+    {
+      "id": "c076",
+      "input": {
+        "target": "half-life",
+        "context": "From a physics podcast episode about radioactive decay."
+      },
+      "golden": {
+        "russian": "период полураспада",
+        "russianAlternatives": [
+          "время полураспада",
+          "период полувыведения"
+        ],
+        "hint": "The time it takes for one half of a radioactive substance to decay.",
+        "partOfSpeech": "noun",
+        "grammar": "Countable; plural: half-lives. Pattern: the half-life of sth; to have a half-life of + time period.",
+        "example": "Carbon-14 has a half-life of about 5,730 years.",
+        "exampleRussian": "Период полураспада углерода-14 составляет около 5730 лет."
+      }
+    },
+    {
+      "id": "c077",
+      "input": {
+        "target": "braise",
+        "context": "Cooking show: \"Braise the short ribs in red wine for three hours.\""
+      },
+      "golden": {
+        "russian": "тушить",
+        "russianAlternatives": [
+          "томить",
+          "припускать"
+        ],
+        "hint": "to cook meat slowly in a small amount of liquid in a covered pot",
+        "partOfSpeech": "verb",
+        "grammar": "transitive: braise sth (in sth)",
+        "example": "Braise the short ribs in red wine for three hours.",
+        "exampleRussian": "Тушите говяжьи рёбрышки в красном вине три часа."
+      }
+    },
+    {
+      "id": "c078",
+      "input": {
+        "target": "resentment",
+        "context": ""
+      },
+      "golden": {
+        "russian": "обида",
+        "russianAlternatives": [
+          "негодование",
+          "возмущение",
+          "злоба",
+          "неприязнь"
+        ],
+        "hint": "a bitter feeling of anger about being treated unfairly",
+        "partOfSpeech": "noun",
+        "grammar": "uncountable (sometimes countable); resentment at/about/over something; resentment towards/against somebody; to feel/harbour resentment",
+        "example": "She felt deep resentment towards her boss after he took credit for her work.",
+        "exampleRussian": "Она испытывала глубокую обиду на своего начальника после того, как он присвоил себе заслуги за её работу."
+      }
+    },
+    {
+      "id": "c079",
+      "input": {
+        "target": "pathetic",
+        "context": "Heard in a sitcom: \"That's a pathetic excuse, even for you.\""
+      },
+      "golden": {
+        "russian": "жалкий",
+        "russianAlternatives": [
+          "ничтожный",
+          "убогий",
+          "никчёмный"
+        ],
+        "hint": "So weak or useless that it deserves contempt rather than respect (informal, disapproving)",
+        "partOfSpeech": "adjective",
+        "grammar": "pathetic + noun (a pathetic excuse/attempt); be pathetic; comparative: more pathetic",
+        "example": "He made a pathetic attempt to hide the broken vase behind the sofa.",
+        "exampleRussian": "Он предпринял жалкую попытку спрятать разбитую вазу за диваном."
+      }
+    },
+    {
+      "id": "c080",
+      "input": {
+        "target": "velvet",
+        "context": ""
+      },
+      "golden": {
+        "russian": "бархат",
+        "russianAlternatives": [
+          "бархатный"
+        ],
+        "hint": "A soft, smooth fabric with a short thick pile, often used for elegant dresses and curtains",
+        "partOfSpeech": "noun",
+        "grammar": "Uncountable noun; often used attributively before another noun: a velvet dress, velvet curtains",
+        "example": "She wore a dark blue velvet dress to the party.",
+        "exampleRussian": "Она надела на вечеринку тёмно-синее бархатное платье."
+      }
+    },
+    {
+      "id": "c081",
+      "input": {
+        "target": "novel",
+        "context": "A novel approach to protein folding was published last week."
+      },
+      "golden": {
+        "russian": "новаторский",
+        "russianAlternatives": [
+          "новый",
+          "оригинальный",
+          "необычный",
+          "принципиально новый"
+        ],
+        "hint": "Adjective: new and different from anything seen or done before (not the book).",
+        "partOfSpeech": "adjective",
+        "grammar": "novel + noun, usually before the noun: a novel approach / idea / method / solution",
+        "example": "The team proposed a novel method for recycling plastic.",
+        "exampleRussian": "Команда предложила новаторский метод переработки пластика."
+      }
+    },
+    {
+      "id": "c082",
+      "input": {
+        "target": "strike",
+        "context": "News headline: \"Rail workers vote to strike over pay.\""
+      },
+      "golden": {
+        "russian": "бастовать",
+        "russianAlternatives": [
+          "объявлять забастовку",
+          "устраивать забастовку",
+          "забастовать"
+        ],
+        "hint": "to stop working as a form of protest against an employer",
+        "partOfSpeech": "verb",
+        "grammar": "strike over / for sth; irregular: strike – struck – struck",
+        "example": "The nurses decided to strike for better working conditions.",
+        "exampleRussian": "Медсёстры решили бастовать, требуя лучших условий труда."
+      }
+    },
+    {
+      "id": "c083",
+      "input": {
+        "target": "stock",
+        "context": "Recipe step: add a litre of chicken stock and bring to the boil."
+      },
+      "golden": {
+        "russian": "бульон",
+        "russianAlternatives": [
+          "отвар",
+          "навар"
+        ],
+        "hint": "A liquid made by simmering bones, meat or vegetables in water; used as a base for soups and sauces.",
+        "partOfSpeech": "noun",
+        "grammar": "Usually uncountable; often used with the ingredient before it: chicken / beef / vegetable stock.",
+        "example": "She made a rich stock from the leftover chicken bones.",
+        "exampleRussian": "Она сварила насыщенный бульон из оставшихся куриных костей."
+      }
+    },
+    {
+      "id": "c084",
+      "input": {
+        "target": "apprehensive",
+        "context": "I felt apprehensive before meeting his parents for the first time."
+      },
+      "golden": {
+        "russian": "встревоженный",
+        "russianAlternatives": [
+          "обеспокоенный",
+          "полный опасений",
+          "опасающийся",
+          "испытывающий тревогу"
+        ],
+        "hint": "feeling worried or nervous about something that is going to happen",
+        "partOfSpeech": "adjective",
+        "grammar": "be/feel apprehensive about/of sth; apprehensive that + clause",
+        "example": "She was apprehensive about starting her new job.",
+        "exampleRussian": "Она с тревогой думала о выходе на новую работу."
+      }
+    },
+    {
+      "id": "c085",
+      "input": {
+        "target": "move the goalposts",
+        "context": "A colleague complaining that the client keeps changing the requirements."
+      },
+      "golden": {
+        "russian": "менять правила по ходу игры",
+        "russianAlternatives": [
+          "менять условия на ходу",
+          "менять требования задним числом",
+          "менять правила во время игры"
+        ],
+        "hint": "To unfairly change the rules or demands while something is already in progress",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "move the goalposts (on sb); often used in the continuous: keep moving the goalposts",
+        "example": "We can't finish the project because the client keeps moving the goalposts.",
+        "exampleRussian": "Мы не можем закончить проект, потому что клиент постоянно меняет правила по ходу игры."
+      }
+    },
+    {
+      "id": "c086",
+      "input": {
+        "target": "brush up on",
+        "context": ""
+      },
+      "golden": {
+        "russian": "освежить знания",
+        "russianAlternatives": [
+          "подтянуть",
+          "освежить в памяти",
+          "повторить",
+          "подучить"
+        ],
+        "hint": "to improve a skill or knowledge you once had but have partly forgotten",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "brush up on + noun (brush up on something); informal; also possible without 'on': brush up your English",
+        "example": "I need to brush up on my French before the trip to Paris.",
+        "exampleRussian": "Мне нужно освежить свой французский перед поездкой в Париж."
+      }
+    },
+    {
+      "id": "c087",
+      "input": {
+        "target": "chip in",
+        "context": "My aunts and uncles all chipped in for Grandma's 80th birthday trip."
+      },
+      "golden": {
+        "russian": "скинуться",
+        "russianAlternatives": [
+          "сброситься",
+          "внести свою долю",
+          "вложиться"
+        ],
+        "hint": "to give some money together with others to pay for something",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "chip in (for sth) / chip in + amount: chip in $20; inseparable, informal",
+        "example": "We all chipped in to buy our teacher a farewell gift.",
+        "exampleRussian": "Мы все скинулись, чтобы купить нашему учителю прощальный подарок."
+      }
+    },
+    {
+      "id": "c088",
+      "input": {
+        "target": "gutted",
+        "context": ""
+      },
+      "golden": {
+        "russian": "ужасно расстроенный",
+        "russianAlternatives": [
+          "крайне разочарованный",
+          "убитый",
+          "подавленный",
+          "выпотрошенный"
+        ],
+        "hint": "British informal: how you feel when your team loses the final in the last minute",
+        "partOfSpeech": "adjective",
+        "grammar": "be gutted about sth / be gutted (that) + clause; informal British English, used after a verb (not before a noun); often with 'absolutely'",
+        "example": "I was absolutely gutted when I didn't get the job.",
+        "exampleRussian": "Я был страшно расстроен, когда не получил эту работу."
+      }
+    },
+    {
+      "id": "c089",
+      "input": {
+        "target": "redundant",
+        "context": "Half the department was made redundant after the merger."
+      },
+      "golden": {
+        "russian": "уволенный по сокращению штатов",
+        "russianAlternatives": [
+          "сокращённый",
+          "попавший под сокращение",
+          "излишний",
+          "избыточный"
+        ],
+        "hint": "Dismissed from a job because the employer no longer needs the position (British English).",
+        "partOfSpeech": "adjective",
+        "grammar": "to be made redundant; to make sb redundant (BrE)",
+        "example": "She was made redundant when the factory closed last year.",
+        "exampleRussian": "Её уволили по сокращению штатов, когда в прошлом году закрылся завод."
+      }
+    },
+    {
+      "id": "c090",
+      "input": {
+        "target": "carry-on",
+        "context": "Airline email: one carry-on and one personal item are included in your fare."
+      },
+      "golden": {
+        "russian": "ручная кладь",
+        "russianAlternatives": [
+          "сумка в салон",
+          "багаж в салон"
+        ],
+        "hint": "A small bag you take into the plane cabin instead of checking it in.",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: carry-ons; also used as an adjective: carry-on bag / carry-on luggage",
+        "example": "I only packed a carry-on, so I didn't have to wait at baggage claim.",
+        "exampleRussian": "Я взял только ручную кладь, поэтому мне не пришлось ждать у выдачи багажа."
+      }
+    },
+    {
+      "id": "c091",
+      "input": {
+        "target": "control group",
+        "context": "From a paper on a clinical trial of a new vaccine."
+      },
+      "golden": {
+        "russian": "контрольная группа",
+        "russianAlternatives": [
+          "группа контроля",
+          "группа сравнения"
+        ],
+        "hint": "In a trial, the participants who do not receive the treatment being tested and serve as a baseline for comparison.",
+        "partOfSpeech": "noun phrase",
+        "grammar": "Countable noun; plural: control groups. Often used with 'in': in the control group; compared with the control group.",
+        "example": "Participants in the control group received a placebo instead of the new vaccine.",
+        "exampleRussian": "Участники контрольной группы получили плацебо вместо новой вакцины."
+      }
+    },
+    {
+      "id": "c092",
+      "input": {
+        "target": "personal best",
+        "context": "A commentator after the 400 m final: \"That's a new personal best for her!\""
+      },
+      "golden": {
+        "russian": "личный рекорд",
+        "russianAlternatives": [
+          "лучший личный результат",
+          "персональный рекорд"
+        ],
+        "hint": "An athlete's own top result so far, not a world or national record",
+        "partOfSpeech": "noun phrase",
+        "grammar": "countable: a personal best; set / run / beat a personal best (of + result); often abbreviated to PB",
+        "example": "He ran a personal best of 44.9 seconds in the semi-final.",
+        "exampleRussian": "В полуфинале он установил личный рекорд — 44,9 секунды."
+      }
+    },
+    {
+      "id": "c093",
+      "input": {
+        "target": "preservative",
+        "context": "Read on a jar of jam: \"No artificial preservatives.\""
+      },
+      "golden": {
+        "russian": "консервант",
+        "russianAlternatives": [
+          "консервирующее вещество"
+        ],
+        "hint": "A substance added to food to stop it from going bad",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: preservatives; often used in the plural: artificial/natural preservatives, free from preservatives",
+        "example": "This jam contains no artificial preservatives, so keep it in the fridge after opening.",
+        "exampleRussian": "В этом джеме нет искусственных консервантов, поэтому после вскрытия храните его в холодильнике."
+      }
+    },
+    {
+      "id": "c094",
+      "input": {
+        "target": "bear",
+        "context": "I can't bear the noise from the building site next door."
+      },
+      "golden": {
+        "russian": "выносить",
+        "russianAlternatives": [
+          "терпеть",
+          "переносить",
+          "вытерпеть"
+        ],
+        "hint": "to tolerate something unpleasant; often used after \"can't\"",
+        "partOfSpeech": "verb",
+        "grammar": "can't bear + noun / doing / to do; irregular: bear – bore – borne",
+        "example": "I can't bear the smell of cigarette smoke.",
+        "exampleRussian": "Я не выношу запаха сигаретного дыма."
+      }
+    },
+    {
+      "id": "c095",
+      "input": {
+        "target": "let the cat out of the bag",
+        "context": ""
+      },
+      "golden": {
+        "russian": "проболтаться",
+        "russianAlternatives": [
+          "выдать секрет",
+          "разболтать тайну",
+          "проговориться",
+          "раскрыть секрет"
+        ],
+        "hint": "to reveal a secret by mistake",
+        "partOfSpeech": "idiom (verb phrase)",
+        "grammar": "let the cat out of the bag (about sth); let is irregular: let – let – let",
+        "example": "We wanted the party to be a surprise, but my little brother let the cat out of the bag.",
+        "exampleRussian": "Мы хотели, чтобы вечеринка была сюрпризом, но мой младший брат проболтался."
+      }
+    },
+    {
+      "id": "c096",
+      "input": {
+        "target": "quid",
+        "context": "A London cabbie said: \"That'll be twenty quid, mate.\""
+      },
+      "golden": {
+        "russian": "фунт",
+        "russianAlternatives": [
+          "фунт стерлингов",
+          "фунты"
+        ],
+        "hint": "Informal British word for one pound sterling",
+        "partOfSpeech": "noun",
+        "grammar": "Informal, British. Plural is unchanged: one quid, twenty quid (not \"quids\").",
+        "example": "Can you lend me ten quid until Friday?",
+        "exampleRussian": "Можешь одолжить мне десять фунтов до пятницы?"
+      }
+    },
+    {
+      "id": "c097",
+      "input": {
+        "target": "pursuant to",
+        "context": "From a clause in an employment contract."
+      },
+      "golden": {
+        "russian": "в соответствии с",
+        "russianAlternatives": [
+          "согласно",
+          "на основании",
+          "во исполнение"
+        ],
+        "hint": "A formal legal phrase meaning \"in accordance with\" a rule or agreement",
+        "partOfSpeech": "preposition (compound)",
+        "grammar": "pursuant to + noun (a clause, law, agreement); formal, used in legal and official documents",
+        "example": "The Employee is entitled to twenty days of paid leave pursuant to Clause 7 of this Agreement.",
+        "exampleRussian": "Работник имеет право на двадцать дней оплачиваемого отпуска в соответствии с пунктом 7 настоящего Договора."
+      }
+    },
+    {
+      "id": "c098",
+      "input": {
+        "target": "outlier",
+        "context": ""
+      },
+      "golden": {
+        "russian": "выброс",
+        "russianAlternatives": [
+          "аномалия",
+          "исключение",
+          "аномальное значение",
+          "отклонение"
+        ],
+        "hint": "a value or person that is very different from all the others in a group",
+        "partOfSpeech": "noun",
+        "grammar": "countable; plural: outliers; an outlier in/among sth",
+        "example": "One outlier in the data skewed the average.",
+        "exampleRussian": "Один выброс в данных исказил среднее значение."
+      }
+    },
+    {
+      "id": "c099",
+      "input": {
+        "target": "nail-biter",
+        "context": "A sports commentator describing a match decided in the final seconds."
+      },
+      "golden": {
+        "russian": "напряжённый матч",
+        "russianAlternatives": [
+          "напряжённая игра",
+          "триллер",
+          "валидольный матч",
+          "захватывающее зрелище"
+        ],
+        "hint": "A game so tense and close that you can't relax until the final whistle.",
+        "partOfSpeech": "noun",
+        "grammar": "countable, informal; often used as 'a (real) nail-biter'; plural: nail-biters",
+        "example": "The final was a real nail-biter, decided by a goal in the last seconds.",
+        "exampleRussian": "Финал выдался по-настоящему напряжённым: всё решил гол на последних секундах."
+      }
+    },
+    {
+      "id": "c100",
+      "input": {
+        "target": "figure out",
+        "context": ""
+      },
+      "golden": {
+        "russian": "разобраться",
+        "russianAlternatives": [
+          "понять",
+          "выяснить",
+          "сообразить",
+          "вычислить"
+        ],
+        "hint": "to understand or solve something after thinking about it",
+        "partOfSpeech": "phrasal verb",
+        "grammar": "figure out + noun / figure something out / figure out + wh-clause (how, what, why); separable: figure it out",
+        "example": "I can't figure out how to turn this machine on.",
+        "exampleRussian": "Я не могу разобраться, как включить эту машину."
+      }
+    }
+  ]
+}

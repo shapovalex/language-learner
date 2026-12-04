@@ -1,0 +1,530 @@
+{
+  "language": "en",
+  "operation": "example_choices",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:31+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "accurate",
+        "context": "",
+        "meaning": "точный"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The weather forecast was surprisingly accurate today.",
+            "russian": "Прогноз погоды сегодня оказался на удивление точным."
+          },
+          {
+            "sentence": "Is this map accurate enough for hiking in the mountains?",
+            "russian": "Достаточно ли точна эта карта для похода в горы?"
+          },
+          {
+            "sentence": "She gave the police an accurate description of the thief.",
+            "russian": "Она дала полиции точное описание вора."
+          },
+          {
+            "sentence": "My old watch is no longer accurate, so I always check the time on my phone.",
+            "russian": "Мои старые часы уже не точные, поэтому я всегда проверяю время по телефону."
+          },
+          {
+            "sentence": "We need accurate data before we can make a decision.",
+            "russian": "Нам нужны точные данные, прежде чем мы сможем принять решение."
+          },
+          {
+            "sentence": "To be accurate, the meeting lasted two hours and ten minutes.",
+            "russian": "Если быть точным, встреча длилась два часа и десять минут."
+          },
+          {
+            "sentence": "The translation isn't completely accurate, but you can understand the main idea.",
+            "russian": "Перевод не совсем точный, но основную мысль понять можно."
+          },
+          {
+            "sentence": "How accurate are these blood tests?",
+            "russian": "Насколько точны эти анализы крови?"
+          },
+          {
+            "sentence": "The film gives a historically accurate picture of life in the nineteenth century.",
+            "russian": "Фильм даёт исторически точную картину жизни в девятнадцатом веке."
+          },
+          {
+            "sentence": "Make sure all the figures in the report are accurate before you send it.",
+            "russian": "Убедись, что все цифры в отчёте точные, прежде чем отправлять его."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "run out of",
+        "context": "cooking dinner at home",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "We've run out of olive oil, so I'll fry the onions in butter.",
+            "russian": "У нас закончилось оливковое масло, так что я обжарю лук на сливочном."
+          },
+          {
+            "sentence": "I ran out of salt halfway through making the soup.",
+            "russian": "Посреди приготовления супа у меня закончилась соль."
+          },
+          {
+            "sentence": "Did we run out of garlic, or is it hiding somewhere in the fridge?",
+            "russian": "У нас закончился чеснок или он прячется где-то в холодильнике?"
+          },
+          {
+            "sentence": "If we run out of pasta, I can cook some rice instead.",
+            "russian": "Если у нас закончатся макароны, я могу вместо них сварить рис."
+          },
+          {
+            "sentence": "Mom never runs out of ideas for a quick weeknight dinner.",
+            "russian": "У мамы никогда не заканчиваются идеи для быстрого ужина в будний день."
+          },
+          {
+            "sentence": "We're running out of tomatoes, so use only two for the sauce.",
+            "russian": "У нас заканчиваются помидоры, так что возьми для соуса только два."
+          },
+          {
+            "sentence": "Don't worry, we won't run out of potatoes: I bought a whole bag yesterday.",
+            "russian": "Не волнуйся, картошка у нас не закончится: я вчера купил целый мешок."
+          },
+          {
+            "sentence": "He had run out of flour before he realized the dough was still too sticky.",
+            "russian": "Мука у него закончилась раньше, чем он понял, что тесто всё ещё слишком липкое."
+          },
+          {
+            "sentence": "Check the cupboard before you start the curry so you don't run out of spices.",
+            "russian": "Загляни в шкаф, прежде чем начнёшь готовить карри, чтобы не остаться без специй."
+          },
+          {
+            "sentence": "I hate running out of eggs right when I'm about to make an omelette for dinner.",
+            "russian": "Терпеть не могу, когда яйца заканчиваются именно тогда, когда я собираюсь сделать омлет на ужин."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "pitch",
+        "context": "a startup meeting with investors",
+        "meaning": "презентация идеи"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Our pitch to the investors starts at ten sharp, so don't be late.",
+            "russian": "Наша презентация перед инвесторами начинается ровно в десять, так что не опаздывай."
+          },
+          {
+            "sentence": "She rehearsed her pitch all night before meeting the venture capitalists.",
+            "russian": "Она всю ночь репетировала свою презентацию перед встречей с венчурными инвесторами."
+          },
+          {
+            "sentence": "How long should a pitch be if the investors only have fifteen minutes?",
+            "russian": "Какой длины должна быть презентация, если у инвесторов всего пятнадцать минут?"
+          },
+          {
+            "sentence": "The investors loved the pitch but asked tough questions about our revenue.",
+            "russian": "Инвесторам понравилась презентация, но они задали жёсткие вопросы о нашей выручке."
+          },
+          {
+            "sentence": "If the pitch goes well, we could close the funding round by the end of the month.",
+            "russian": "Если презентация пройдёт хорошо, мы сможем закрыть раунд финансирования к концу месяца."
+          },
+          {
+            "sentence": "Keep your pitch simple: explain the problem, your solution, and how much money you need.",
+            "russian": "Делай презентацию простой: объясни проблему, своё решение и сколько денег тебе нужно."
+          },
+          {
+            "sentence": "Halfway through his pitch, one of the investors interrupted him to ask about competitors.",
+            "russian": "Посреди его презентации один из инвесторов перебил его, чтобы спросить о конкурентах."
+          },
+          {
+            "sentence": "We didn't get the money, but the feedback on our pitch was really useful.",
+            "russian": "Денег мы не получили, но отзывы о нашей презентации оказались очень полезными."
+          },
+          {
+            "sentence": "The founder opened her pitch with a story about the startup's very first customer.",
+            "russian": "Основательница начала свою презентацию с истории о самом первом клиенте стартапа."
+          },
+          {
+            "sentence": "I have never seen a pitch that convinced investors so quickly.",
+            "russian": "Я никогда не видел презентации, которая так быстро убедила бы инвесторов."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "under the weather",
+        "context": "",
+        "meaning": "неважно себя чувствовать"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "I'm feeling a bit under the weather today, so I'll stay home.",
+            "russian": "Сегодня я неважно себя чувствую, поэтому останусь дома."
+          },
+          {
+            "sentence": "Are you feeling under the weather? You look pale.",
+            "russian": "Ты неважно себя чувствуешь? Ты выглядишь бледным."
+          },
+          {
+            "sentence": "She didn't come to the party because she was under the weather.",
+            "russian": "Она не пришла на вечеринку, потому что неважно себя чувствовала."
+          },
+          {
+            "sentence": "My boss has been under the weather all week.",
+            "russian": "Мой начальник всю неделю неважно себя чувствует."
+          },
+          {
+            "sentence": "If you're still under the weather tomorrow, call the doctor.",
+            "russian": "Если завтра ты всё ещё будешь неважно себя чувствовать, позвони врачу."
+          },
+          {
+            "sentence": "Tom sounded a little under the weather on the phone last night.",
+            "russian": "Вчера вечером по телефону казалось, что Том неважно себя чувствует."
+          },
+          {
+            "sentence": "Sorry for the late reply, I was under the weather over the weekend.",
+            "russian": "Извини за поздний ответ, на выходных я неважно себя чувствовал."
+          },
+          {
+            "sentence": "Grandma is under the weather, so we're bringing her some hot soup.",
+            "russian": "Бабушка неважно себя чувствует, поэтому мы несём ей горячий суп."
+          },
+          {
+            "sentence": "Whenever I feel under the weather, I drink tea with honey and lemon.",
+            "russian": "Всякий раз, когда я неважно себя чувствую, я пью чай с мёдом и лимоном."
+          },
+          {
+            "sentence": "Despite being under the weather, he finished the report on time.",
+            "russian": "Несмотря на то что он неважно себя чувствовал, он закончил отчёт вовремя."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "magazine",
+        "context": "",
+        "meaning": "журнал"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "She bought a fashion magazine at the airport to read during the flight.",
+            "russian": "Она купила в аэропорту модный журнал, чтобы почитать во время полёта."
+          },
+          {
+            "sentence": "Have you seen the latest issue of that science magazine?",
+            "russian": "Ты видел последний номер того научного журнала?"
+          },
+          {
+            "sentence": "My grandfather has been subscribing to the same fishing magazine for thirty years.",
+            "russian": "Мой дедушка уже тридцать лет подписан на один и тот же журнал о рыбалке."
+          },
+          {
+            "sentence": "While waiting for the dentist, I flipped through an old magazine.",
+            "russian": "Ожидая приёма у стоматолога, я листал старый журнал."
+          },
+          {
+            "sentence": "Her photo appeared on the cover of a popular magazine last month.",
+            "russian": "В прошлом месяце её фотография появилась на обложке популярного журнала."
+          },
+          {
+            "sentence": "He writes articles about travel for an online magazine.",
+            "russian": "Он пишет статьи о путешествиях для онлайн-журнала."
+          },
+          {
+            "sentence": "Don't throw that magazine away, I haven't finished the crossword yet!",
+            "russian": "Не выбрасывай этот журнал, я ещё не разгадал кроссворд!"
+          },
+          {
+            "sentence": "The magazine that you lent me had a great recipe for apple pie.",
+            "russian": "В журнале, который ты мне одолжил, был отличный рецепт яблочного пирога."
+          },
+          {
+            "sentence": "If I had more free time, I would read a magazine every weekend.",
+            "russian": "Если бы у меня было больше свободного времени, я бы читал журнал каждые выходные."
+          },
+          {
+            "sentence": "There was a pile of magazines on the coffee table in the living room.",
+            "russian": "На журнальном столике в гостиной лежала стопка журналов."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "draw",
+        "context": "футбольный матч",
+        "meaning": "ничья"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "The match ended in a 1–1 draw.",
+            "russian": "Матч закончился ничьей со счётом 1:1."
+          },
+          {
+            "sentence": "A draw would be enough for our team to reach the final.",
+            "russian": "Нашей команде хватило бы ничьей, чтобы выйти в финал."
+          },
+          {
+            "sentence": "After a goalless draw, both coaches looked disappointed.",
+            "russian": "После нулевой ничьей оба тренера выглядели разочарованными."
+          },
+          {
+            "sentence": "Did you expect a draw against such a strong opponent?",
+            "russian": "Ты ожидал ничьей с таким сильным соперником?"
+          },
+          {
+            "sentence": "They scored in the last minute and saved a draw.",
+            "russian": "Они забили на последней минуте и спасли ничью."
+          },
+          {
+            "sentence": "It was the third draw in a row for the home side.",
+            "russian": "Это была третья ничья подряд для хозяев поля."
+          },
+          {
+            "sentence": "If the game ends in a draw, there will be extra time.",
+            "russian": "Если игра закончится ничьей, будет назначено дополнительное время."
+          },
+          {
+            "sentence": "The fans were not happy with a draw at home.",
+            "russian": "Болельщики были недовольны ничьей на своём поле."
+          },
+          {
+            "sentence": "Honestly, a draw was a fair result for this match.",
+            "russian": "Честно говоря, ничья была справедливым результатом этого матча."
+          },
+          {
+            "sentence": "The goalkeeper's mistake turned a win into a draw.",
+            "russian": "Ошибка вратаря превратила победу в ничью."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "ubiquitous",
+        "context": "",
+        "meaning": ""
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Smartphones have become ubiquitous in modern life.",
+            "russian": "Смартфоны стали повсеместными в современной жизни."
+          },
+          {
+            "sentence": "In Tokyo, vending machines are so ubiquitous that you rarely walk a block without seeing one.",
+            "russian": "В Токио торговые автоматы настолько вездесущи, что редко пройдёшь квартал, не увидев хотя бы один."
+          },
+          {
+            "sentence": "Why has plastic packaging become so ubiquitous?",
+            "russian": "Почему пластиковая упаковка стала такой повсеместной?"
+          },
+          {
+            "sentence": "The ubiquitous yellow taxis are one of the first things tourists notice in New York.",
+            "russian": "Вездесущие жёлтые такси — одно из первого, что замечают туристы в Нью-Йорке."
+          },
+          {
+            "sentence": "Twenty years ago, Wi-Fi was not nearly as ubiquitous as it is today.",
+            "russian": "Двадцать лет назад Wi-Fi был далеко не так распространён, как сегодня."
+          },
+          {
+            "sentence": "She was tired of the ubiquitous advertisements that followed her across every website.",
+            "russian": "Она устала от вездесущей рекламы, которая преследовала её на каждом сайте."
+          },
+          {
+            "sentence": "Coffee shops are ubiquitous here, yet finding a good cup of tea is surprisingly hard.",
+            "russian": "Кофейни здесь на каждом шагу, однако найти чашку хорошего чая на удивление трудно."
+          },
+          {
+            "sentence": "If electric cars become ubiquitous, cities will be much quieter.",
+            "russian": "Если электромобили станут повсеместными, в городах будет намного тише."
+          },
+          {
+            "sentence": "The author criticizes the ubiquitous use of surveillance cameras in public spaces.",
+            "russian": "Автор критикует повсеместное использование камер наблюдения в общественных местах."
+          },
+          {
+            "sentence": "Despite being ubiquitous in the countryside, this bird is rarely seen in cities.",
+            "russian": "Хотя эта птица встречается в сельской местности повсюду, в городах её видят редко."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "ghost",
+        "context": "dating and texting",
+        "meaning": "внезапно перестать отвечать на сообщения"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "He ghosted me after our third date.",
+            "russian": "После третьего свидания он внезапно перестал отвечать на мои сообщения."
+          },
+          {
+            "sentence": "Why do people ghost instead of just saying they're not interested?",
+            "russian": "Почему люди просто перестают отвечать, вместо того чтобы сказать, что им неинтересно?"
+          },
+          {
+            "sentence": "I can't believe she ghosted you after texting you every day for a month.",
+            "russian": "Не могу поверить, что она внезапно перестала тебе отвечать, хотя целый месяц писала каждый день."
+          },
+          {
+            "sentence": "If you don't want to see him again, tell him honestly — don't just ghost him.",
+            "russian": "Если не хочешь больше с ним встречаться, скажи ему честно — не надо просто переставать отвечать на его сообщения."
+          },
+          {
+            "sentence": "I've been ghosted so many times on dating apps that I no longer take it personally.",
+            "russian": "В приложениях для знакомств мне столько раз внезапно переставали отвечать, что я больше не принимаю это на свой счёт."
+          },
+          {
+            "sentence": "Did he ghost you, or is he just busy at work this week?",
+            "russian": "Он перестал тебе отвечать насовсем или просто занят на работе на этой неделе?"
+          },
+          {
+            "sentence": "She promised herself she would never ghost anyone, because she knows how much it hurts.",
+            "russian": "Она пообещала себе, что никогда не будет молча пропадать и игнорировать чьи-то сообщения, потому что знает, как это больно."
+          },
+          {
+            "sentence": "We were texting all night, and then he suddenly ghosted me.",
+            "russian": "Мы переписывались всю ночь, а потом он внезапно перестал мне отвечать."
+          },
+          {
+            "sentence": "I'm thinking about ghosting him, but I feel guilty about it.",
+            "russian": "Я подумываю просто перестать отвечать на его сообщения, но чувствую себя виноватой."
+          },
+          {
+            "sentence": "Getting ghosted after a great first date is the worst feeling.",
+            "russian": "Когда после отличного первого свидания тебе внезапно перестают отвечать — это худшее чувство."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "put up with",
+        "context": "",
+        "meaning": "мириться, терпеть"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "I can't put up with this noise any longer.",
+            "russian": "Я больше не могу терпеть этот шум."
+          },
+          {
+            "sentence": "How do you put up with his constant complaining?",
+            "russian": "Как ты терпишь его постоянные жалобы?"
+          },
+          {
+            "sentence": "She put up with her rude boss for three years before she finally quit.",
+            "russian": "Она три года терпела своего грубого начальника, прежде чем наконец уволилась."
+          },
+          {
+            "sentence": "If you want to live in the city centre, you'll have to put up with the traffic.",
+            "russian": "Если хочешь жить в центре города, придётся мириться с пробками."
+          },
+          {
+            "sentence": "Our teacher won't put up with students being late.",
+            "russian": "Наш учитель не станет мириться с опозданиями учеников."
+          },
+          {
+            "sentence": "Why should we put up with such poor service?",
+            "russian": "Почему мы должны мириться с таким плохим обслуживанием?"
+          },
+          {
+            "sentence": "He's been putting up with back pain for months instead of seeing a doctor.",
+            "russian": "Он уже несколько месяцев терпит боль в спине, вместо того чтобы сходить к врачу."
+          },
+          {
+            "sentence": "I don't know how the neighbours put up with our dog barking all night.",
+            "russian": "Не знаю, как соседи терпят лай нашей собаки по ночам."
+          },
+          {
+            "sentence": "There are some things a person should never put up with, and lying is one of them.",
+            "russian": "Есть вещи, с которыми человек никогда не должен мириться, и ложь — одна из них."
+          },
+          {
+            "sentence": "Thank you for putting up with me while I was so stressed about the exams.",
+            "russian": "Спасибо, что терпел меня, пока я так нервничала из-за экзаменов."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "yield",
+        "context": "news about agriculture",
+        "meaning": "урожай"
+      },
+      "golden": {
+        "sentences": [
+          {
+            "sentence": "Farmers in the region are expecting a record wheat yield this year.",
+            "russian": "Фермеры региона ожидают в этом году рекордный урожай пшеницы."
+          },
+          {
+            "sentence": "The drought has cut the corn yield by almost a third, officials said on Monday.",
+            "russian": "Засуха сократила урожай кукурузы почти на треть, сообщили в понедельник официальные лица."
+          },
+          {
+            "sentence": "Why was the rice yield so low despite the heavy investment in irrigation?",
+            "russian": "Почему урожай риса оказался таким низким, несмотря на крупные вложения в орошение?"
+          },
+          {
+            "sentence": "If the rains arrive on time, the soybean yield could double compared with last season.",
+            "russian": "Если дожди придут вовремя, урожай сои может удвоиться по сравнению с прошлым сезоном."
+          },
+          {
+            "sentence": "A new variety of barley promises a higher yield with less fertilizer.",
+            "russian": "Новый сорт ячменя обещает более высокий урожай при меньшем количестве удобрений."
+          },
+          {
+            "sentence": "According to the ministry's report, this summer's potato yield was the worst in a decade.",
+            "russian": "Согласно отчёту министерства, урожай картофеля этим летом оказался худшим за десятилетие."
+          },
+          {
+            "sentence": "Experts warn that rising temperatures will reduce the average grain yield across southern Europe.",
+            "russian": "Эксперты предупреждают, что повышение температур снизит средний урожай зерновых на юге Европы."
+          },
+          {
+            "sentence": "The cooperative sold its entire sunflower yield before the harvest had even ended.",
+            "russian": "Кооператив продал весь свой урожай подсолнечника ещё до окончания уборки."
+          },
+          {
+            "sentence": "Having lost half of their apple yield to late frosts, growers are asking the government for compensation.",
+            "russian": "Потеряв половину урожая яблок из-за поздних заморозков, садоводы просят у правительства компенсацию."
+          },
+          {
+            "sentence": "Scientists are testing drones that help farmers predict the yield of each field.",
+            "russian": "Учёные испытывают дроны, которые помогают фермерам прогнозировать урожай с каждого поля."
+          }
+        ]
+      }
+    }
+  ]
+}

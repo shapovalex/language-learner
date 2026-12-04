@@ -1,0 +1,100 @@
+{
+  "language": "en",
+  "operation": "translate",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:18:18+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "accurate"
+      },
+      "golden": {
+        "russian": "точный"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "to call it a day"
+      },
+      "golden": {
+        "russian": "закончить на сегодня"
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Mind the gap between the train and the platform."
+      },
+      "golden": {
+        "russian": "Будьте осторожны: между поездом и платформой есть зазор."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "The nurse was very sympathetic when I told her about my mother."
+      },
+      "golden": {
+        "russian": "Медсестра отнеслась ко мне с большим сочувствием, когда я рассказал ей о своей матери."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "He put me up for the night, but I couldn't put up with his snoring."
+      },
+      "golden": {
+        "russian": "Он пустил меня переночевать, но терпеть его храп я не смог."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Please find attached the revised invoice for your records."
+      },
+      "golden": {
+        "russian": "Во вложении направляем исправленный счёт для вашего архива."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "The goalkeeper kept a clean sheet for the third match in a row."
+      },
+      "golden": {
+        "russian": "Вратарь отыграл на ноль третий матч подряд."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "Bring the sauce to a boil, then let it simmer for twenty minutes."
+      },
+      "golden": {
+        "russian": "Доведите соус до кипения, затем оставьте его томиться на медленном огне двадцать минут."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "The findings suggest that sleep deprivation impairs short-term memory."
+      },
+      "golden": {
+        "russian": "Результаты исследования свидетельствуют о том, что недостаток сна ухудшает кратковременную память."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "I'm knackered. Can we take a rain check on tonight?"
+      },
+      "golden": {
+        "russian": "Я с ног валюсь. Давай перенесём сегодняшний вечер на другой раз?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "language": "en",
+  "operation": "check_grammar",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:23:44+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "The actual cost of the renovation turned out to be twice the original estimate.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: конструкция «turned out to be twice the original estimate» употреблена верно."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "She don't have enough money for buy a new laptop.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She doesn't have enough money to buy a new laptop.",
+        "explanation": "С подлежащим в 3-м лице единственного числа (she) нужно «doesn't», а не «don't». После «enough money» цель выражается инфинитивом с «to» (to buy), а не «for buy»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "There is too much people on the beach in August.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "There are too many people on the beach in August.",
+        "explanation": "Слово «people» — исчисляемое существительное во множественном числе, поэтому нужно «many», а не «much», и глагол «are», а не «is»."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "She tends to bottle up her feelings instead of talking them through.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верное и звучит естественно: фразовые глаголы «bottle up» и «talk through» употреблены правильно, после «instead of» стоит герундий."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "Were it not for the tailwind, the cyclists would never have caught the breakaway.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: инверсия «Were it not for…» (= «If it were not for…») корректно сочетается с «would never have caught». Вариант «Had it not been for…» тоже возможен, но исправление не требуется."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "The informations you sent me was very useful for my presentation.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "The information you sent me was very useful for my presentation.",
+        "explanation": "Слово «information» в английском языке неисчисляемое и не имеет формы множественного числа, поэтому «informations» — ошибка. Глагол «was» в единственном числе при этом верен."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "to be responsible of the project",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to be responsible for the project",
+        "explanation": "После «responsible» в английском используется предлог «for», а не «of»: «responsible for something» — отвечать за что-либо."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "to come down with the flu",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение правильное и естественное: «to come down with the flu» означает «заболеть гриппом, слечь с гриппом»."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "I enjoy to cook Italian food when my parents come over.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "I enjoy cooking Italian food when my parents come over.",
+        "explanation": "После глагола «enjoy» употребляется герундий (форма на -ing), а не инфинитив с «to»: правильно «enjoy cooking»."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Despite of the heavy rain, we decided to go hiking in the mountains.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Despite the heavy rain, we decided to go hiking in the mountains.",
+        "explanation": "После «despite» предлог «of» не употребляется: правильно «despite the rain» либо «in spite of the rain»."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "It's high time the government did something about housing prices.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после конструкции «It's high time» употребляется Past Simple («did»), хотя речь идёт о настоящем или будущем."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "My brother is more taller than me, but I am more strong.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "My brother is taller than me, but I am stronger.",
+        "explanation": "У односложных прилагательных сравнительная степень образуется с помощью суффикса -er: taller, stronger. «More taller» — двойное сравнение, а «more strong» следует заменить на «stronger»."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "When I will retire, I am going to travel around the world.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "When I retire, I am going to travel around the world.",
+        "explanation": "В придаточных времени после «when» будущее время не используется — вместо «will retire» нужно Present Simple: «When I retire»."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "One spring in my mattress has snapped, so I barely slept last night.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно: Present Perfect «has snapped» показывает, что пружина сломана до сих пор, а Past Simple «slept» относится к законченному моменту «last night»."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Dude, this burger is insanely good, no cap.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. Это разговорный сленг: «no cap» означает «без преувеличения, честно», уместно только в неформальной речи."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "The lecture was so bored that half of the students fell asleep.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "The lecture was so boring that half of the students fell asleep.",
+        "explanation": "Причастие «bored» описывает того, кто испытывает скуку, а «boring» — то, что её вызывает. Лекция вызывает скуку, поэтому нужно «boring»."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "to pay attention on details",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "to pay attention to details",
+        "explanation": "После выражения «pay attention» используется предлог «to», а не «on»: pay attention to something."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "to beat around the bush",
+        "category": "vocabulary"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Выражение написано верно: это устойчивая идиома, означающая «ходить вокруг да около». Вариант «beat about the bush» также встречается в британском английском."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "Its a pity that the old café has lost it's charm.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "It's a pity that the old café has lost its charm.",
+        "explanation": "Перепутаны формы: «It's» (с апострофом) — это сокращение от «it is», а «its» (без апострофа) — притяжательное местоимение. В начале нужно «It's a pity», а в конце — «its charm»."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Please find attached the minutes of yesterday's board meeting.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно: «Please find attached…» — устойчивая формула делового письма, а «minutes» в значении «протокол» употребляется во множественном числе."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "I'd rather you didn't mention this to my mother-in-law.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение правильное: после «would rather» с другим подлежащим употребляется прошедшее время (didn't mention) для выражения пожелания о настоящем или будущем."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "She plays the tennis very good, but she has never won a tournament.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She plays tennis very well, but she has never won a tournament.",
+        "explanation": "Перед названиями видов спорта артикль не ставится: «plays tennis», а не «plays the tennis». Глагол нужно описывать наречием «well», а не прилагательным «good»."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "Little did we know that the restaurant had closed down the week before.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: после отрицательного наречия «Little» в начале используется инверсия (did we know), а Past Perfect «had closed down» правильно обозначает более раннее действие."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "Do you mind to open the window? It's very hot in here.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Do you mind opening the window? It's very hot in here.",
+        "explanation": "После глагола «mind» используется герундий (форма на -ing), а не инфинитив с «to»: «Do you mind opening…»."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "The researchers ran the simulation three times to rule out a fluke.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически правильное и звучит естественно. Выражение «rule out a fluke» означает «исключить случайность»."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "The actor's performance left me cold, although the critics raved about it.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение грамматически верно и звучит естественно: идиома «leave someone cold» (не произвести впечатления) и «rave about» (восторженно отзываться) употреблены правильно."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Actually, petrol prices are much more higher than last year.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Actually, petrol prices are much higher than last year.",
+        "explanation": "Двойная сравнительная степень: «higher» уже является сравнительной формой, поэтому «more» лишнее. Правильно: «much higher»."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Stop beating around the bush and tell me what's eating you.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": true,
+        "corrected": null,
+        "explanation": "Предложение верное: идиомы «beat around the bush» (ходить вокруг да около) и «what's eating you» (что тебя гложет) употреблены правильно и естественно."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "The water boils at 100 degrees Celsius on sea level.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "Water boils at 100 degrees Celsius at sea level.",
+        "explanation": "Когда речь идёт о воде вообще (общеизвестный факт), артикль «the» не нужен. Кроме того, устойчивое выражение — «at sea level», а не «on sea level»."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "She asked me where did I buy such a comfortable shoes.",
+        "category": "sentence"
+      },
+      "golden": {
+        "correct": false,
+        "corrected": "She asked me where I bought such comfortable shoes.",
+        "explanation": "В косвенном вопросе нужен прямой порядок слов без вспомогательного did: «where I bought» (возможно также «where I had bought»). Артикль «a» не употребляется с существительным во множественном числе: «such comfortable shoes»."
+      }
+    }
+  ]
+}

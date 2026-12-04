@@ -11,7 +11,11 @@ spent waiting out OpenRouter's "try later" refusals (see `counted_sleep`).
 
 A model's mean, per Language × Operation cell and overall, is over its scored cases, failures
 included as 0 (infra and judge failures are not scored). Models are ranked by mean in each
-cell and overall, ties sharing a rank.
+cell and overall, ties sharing a rank. Next to the mean are its `total` (the sum of the scored
+cases' scores) and `max_total` (5 × scored), so runs with different failure counts still
+compare, and `latency_ms_mean` over every case but infra failures. A run's `leaderboard` is the
+overall ranking in short, for the runs list. A done run's summary is recomputed from its
+results whenever it is loaded, so older files show the newer aggregates too.
 
 Runs are saved to `<dir>/runs/{run_id}.json`. Progress and every failure's reason go to the
 evaluator's console log (`language_lab.evals.log`), never into the run file.
@@ -34,7 +38,7 @@ from language_lab.adapters.openrouter import LlmUnavailable
 from language_lab.domain.catalog import Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.evals.datasets import Dataset, Operation, Tier, now
-from language_lab.evals.judge import Judge
+from language_lab.evals.judge import MAX_SCORE, Judge
 from language_lab.evals.log import context, logger
 from language_lab.evals.operations import spec
 from language_lab.ports.llm import Llm
@@ -87,6 +91,9 @@ class _Stats(_Record):
     infra_failures: int = 0  # OpenRouter refused the call: not scored (older runs have none)
     mean: float | None
     rank: int | None
+    total: int = 0  # sum of the scored cases' scores (older files: recomputed on load)
+    max_total: int = 0  # MAX_SCORE × scored
+    latency_ms_mean: float | None = None  # over every case but infra failures
 
 
 class Cell(_Stats):
@@ -103,6 +110,16 @@ class Summary(_Record):
     cells: list[Cell]  # Language, Operation, then rank order
 
 
+class Standing(_Record):
+    """One model's overall place in a run, for the runs list."""
+
+    model: str
+    rank: int | None
+    mean: float | None
+    total: int
+    max_total: int
+
+
 class RunInfo(_Record):
     id: str
     created: str
@@ -115,6 +132,7 @@ class RunInfo(_Record):
     judge: str
     total: int
     completed: int
+    leaderboard: list[Standing] = []  # in rank order, once the run is done
 
 
 class Run(RunInfo):
@@ -174,6 +192,9 @@ def _mean(scores: list[int]) -> float | None:
 
 def _stats(results: list[CaseResult]) -> dict[str, Any]:
     scores = [r.score for r in results if r.score is not None]
+    latencies = [
+        r.latency_ms for r in results if r.latency_ms is not None and r.error != INFRA_FAILED
+    ]
     return {
         "cases": len(results),
         "scored": len(scores),
@@ -181,6 +202,9 @@ def _stats(results: list[CaseResult]) -> dict[str, Any]:
         "judge_failures": sum(1 for r in results if r.error == JUDGE_FAILED),
         "infra_failures": sum(1 for r in results if r.error == INFRA_FAILED),
         "mean": _mean(scores),
+        "total": sum(scores),
+        "max_total": MAX_SCORE * len(scores),
+        "latency_ms_mean": round(sum(latencies) / len(latencies), 1) if latencies else None,
     }
 
 
@@ -231,6 +255,21 @@ def summarize(
     ]
     overall = _ranked(ModelSummary(model=m, rank=None, **_stats(of(m))) for m in models)
     return Summary(models=overall, cells=cells)
+
+
+def leaderboard(summary: Summary) -> list[Standing]:
+    return [
+        Standing(model=m.model, rank=m.rank, mean=m.mean, total=m.total, max_total=m.max_total)
+        for m in summary.models
+    ]
+
+
+def resummarize(run: Run) -> Run:
+    """`run` with its summary and leaderboard computed from its results, when it is done."""
+    if run.status == RunStatus.DONE:
+        run.summary = summarize(run.results, run.models, run.languages, run.operations)
+        run.leaderboard = leaderboard(run.summary)
+    return run
 
 
 def _order(result: CaseResult, run: Run) -> tuple[int, int, int, str]:
@@ -391,13 +430,17 @@ async def _execute(
         )
         run.results.sort(key=lambda r: _order(r, run))
         run.summary = summarize(run.results, run.models, run.languages, run.operations)
+        run.leaderboard = leaderboard(run.summary)
         run.status = RunStatus.DONE
         for m in run.summary.models:
             logger.info(
-                "done: #%s %s mean %s, %d scored, %d failed, %d judge failures, %d infra",
+                "done: #%s %s mean %s, total %d/%d, %d scored, %d failed, %d judge failures, "
+                "%d infra",
                 "-" if m.rank is None else m.rank,
                 m.model,
                 "-" if m.mean is None else f"{m.mean:.2f}",
+                m.total,
+                m.max_total,
                 m.scored,
                 m.failures,
                 m.judge_failures,
@@ -438,7 +481,7 @@ def load_run(root: Path, run_id: str) -> Run | None:
     path = runs_dir(root) / f"{run_id}.json"
     if not path.is_file():
         return None
-    return Run.model_validate_json(path.read_text(encoding="utf-8"))
+    return resummarize(Run.model_validate_json(path.read_text(encoding="utf-8")))
 
 
 def list_runs(root: Path) -> list[RunInfo]:
@@ -449,7 +492,7 @@ def list_runs(root: Path) -> list[RunInfo]:
         if not is_run_id(path.stem):
             continue
         try:
-            run = Run.model_validate_json(path.read_text(encoding="utf-8"))
+            run = resummarize(Run.model_validate_json(path.read_text(encoding="utf-8")))
         except OSError, ValueError:  # unreadable or not a run: skipped, never a crash
             continue
         infos.append(run.info())

@@ -179,8 +179,9 @@ async def generate_datasets(
     operations: list[Operation],
     tiers: list[Tier],
     *,
-    api_key: str,
     reference: str,
+    llm: OpenRouterLlm | None = None,
+    api_key: str = "",
     force: bool = False,
     concurrency: int = 8,
     report: Callable[[str], None] = lambda line: None,
@@ -188,12 +189,21 @@ async def generate_datasets(
     busy_retries: int = 0,
 ) -> bool:
     """Generate each Language × Operation × Tier dataset under `root`, keeping an existing file
-    unless `force`. `report` gets one line per dataset. True when none failed. `busy_retries` is
-    how often the reference model's calls wait out OpenRouter's "try later" refusals.
+    unless `force`. `report` gets one line per dataset. True when none failed.
+
+    `llm` is the reference model's client (an `OllamaLlm` for a local one), closed at the end;
+    without one, an OpenRouter client of `reference` with `api_key`, `transport` and
+    `busy_retries` (how often its calls wait out OpenRouter's "try later" refusals). `reference`
+    is the name recorded in each dataset.
     """
-    llm = OpenRouterLlm(
-        api_key, [reference], transport=transport, diagnostics=logger, busy_retries=busy_retries
-    )
+    if llm is None:
+        llm = OpenRouterLlm(
+            api_key,
+            [reference],
+            transport=transport,
+            diagnostics=logger,
+            busy_retries=busy_retries,
+        )
     generator = _Generator(llm, asyncio.Semaphore(concurrency))
     ok = True
 

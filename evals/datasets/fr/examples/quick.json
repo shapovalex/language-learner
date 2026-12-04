@@ -1,0 +1,1620 @@
+{
+  "language": "fr",
+  "operation": "examples",
+  "tier": "quick",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:19:23+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "louer",
+        "context": "Nous avons loué une voiture à l'aéroport pour faire le tour de la Corse."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Je loue un appartement à Paris.",
+                "russian": "Я снимаю квартиру в Париже."
+              },
+              {
+                "sentence": "Nous louons une voiture.",
+                "russian": "Мы берём машину напрокат."
+              },
+              {
+                "sentence": "Il loue un vélo pour la journée.",
+                "russian": "Он берёт велосипед напрокат на день."
+              },
+              {
+                "sentence": "Tu loues une maison ?",
+                "russian": "Ты снимаешь дом?"
+              },
+              {
+                "sentence": "Elle veut louer une chambre.",
+                "russian": "Она хочет снять комнату."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Nous avons loué une voiture à l'aéroport.",
+                "russian": "Мы взяли машину напрокат в аэропорту."
+              },
+              {
+                "sentence": "Cet été, nous allons louer une maison au bord de la mer.",
+                "russian": "Этим летом мы снимем дом у моря."
+              },
+              {
+                "sentence": "On peut louer des skis à la station.",
+                "russian": "На курорте можно взять лыжи напрокат."
+              },
+              {
+                "sentence": "Mon oncle loue son appartement à des étudiants.",
+                "russian": "Мой дядя сдаёт свою квартиру студентам."
+              },
+              {
+                "sentence": "Combien ça coûte de louer un bateau pour une heure ?",
+                "russian": "Сколько стоит взять лодку напрокат на час?"
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Si nous louions une voiture, nous pourrions visiter toute l'île.",
+                "russian": "Если бы мы взяли машину напрокат, мы могли бы объехать весь остров."
+              },
+              {
+                "sentence": "J'ai loué cet appartement parce qu'il est près de mon travail.",
+                "russian": "Я снял эту квартиру, потому что она рядом с моей работой."
+              },
+              {
+                "sentence": "La voiture que nous avons louée était trop petite pour nos bagages.",
+                "russian": "Машина, которую мы взяли напрокат, была слишком мала для нашего багажа."
+              },
+              {
+                "sentence": "Il vaut mieux louer le matériel sur place que de l'acheter.",
+                "russian": "Лучше взять снаряжение напрокат на месте, чем покупать его."
+              },
+              {
+                "sentence": "Pendant leurs vacances, ils louent leur maison à des touristes.",
+                "russian": "Во время отпуска они сдают свой дом туристам."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Bien qu'il ait les moyens d'acheter, il préfère louer pour rester libre de déménager.",
+                "russian": "Хотя он может позволить себе купить жильё, он предпочитает снимать, чтобы иметь свободу переезда."
+              },
+              {
+                "sentence": "Nous aurions dû louer un véhicule plus puissant pour les routes de montagne.",
+                "russian": "Нам следовало взять напрокат более мощный автомобиль для горных дорог."
+              },
+              {
+                "sentence": "Avant de louer un logement, lisez attentivement le contrat de bail.",
+                "russian": "Прежде чем снимать жильё, внимательно прочитайте договор аренды."
+              },
+              {
+                "sentence": "L'agence nous a loué une voiture dont le réservoir était presque vide.",
+                "russian": "Агентство сдало нам напрокат машину с почти пустым баком."
+              },
+              {
+                "sentence": "De plus en plus de propriétaires louent leur bien à la semaine via des plateformes en ligne.",
+                "russian": "Всё больше владельцев сдают свою недвижимость понедельно через онлайн-платформы."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Faute de pouvoir obtenir un prêt, bon nombre de jeunes ménages se résignent à louer indéfiniment.",
+                "russian": "Не имея возможности получить кредит, многие молодые семьи смиряются с тем, что им придётся снимать жильё бессрочно."
+              },
+              {
+                "sentence": "La salle se loue à prix d'or pendant le festival, si bien que les petites compagnies y renoncent.",
+                "russian": "Во время фестиваля зал сдаётся за баснословные деньги, так что небольшие труппы от него отказываются."
+              },
+              {
+                "sentence": "Plutôt que d'immobiliser des capitaux, l'entreprise a choisi de louer l'ensemble de son parc automobile.",
+                "russian": "Вместо того чтобы замораживать капитал, компания решила арендовать весь свой автопарк."
+              },
+              {
+                "sentence": "Quiconque loue un véhicule sans souscrire d'assurance complémentaire s'expose à de mauvaises surprises.",
+                "russian": "Всякий, кто берёт автомобиль напрокат, не оформив дополнительную страховку, рискует столкнуться с неприятными сюрпризами."
+              },
+              {
+                "sentence": "Ils avaient loué pour une bouchée de pain une bergerie perdue dans le maquis corse.",
+                "russian": "Они за бесценок сняли овчарню, затерянную в корсиканских зарослях."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "À force de louer des meublés au mois, il avait fini par ne plus se sentir chez lui nulle part.",
+                "russian": "Снимая меблированные квартиры помесячно, он в конце концов перестал где-либо чувствовать себя дома."
+              },
+              {
+                "sentence": "Le propriétaire, peu scrupuleux, louait à des prix prohibitifs des taudis qu'il n'aurait jamais dû être autorisé à mettre sur le marché.",
+                "russian": "Недобросовестный владелец сдавал по заоблачным ценам трущобы, которые ему вообще нельзя было позволять выставлять на рынок."
+              },
+              {
+                "sentence": "Eût-il loué le château tout entier, il n'aurait pas impressionné davantage ses invités.",
+                "russian": "Сними он хоть весь замок целиком, он и тогда не произвёл бы на гостей большего впечатления."
+              },
+              {
+                "sentence": "Qu'on loue ou qu'on achète, on n'habite jamais vraiment un lieu tant qu'on n'y a pas laissé un peu de soi.",
+                "russian": "Снимаешь ли жильё или покупаешь, по-настоящему не живёшь в нём, пока не оставишь там частицу себя."
+              },
+              {
+                "sentence": "Il s'était mis en tête de louer un voilier sans équipage, lui qui n'avait jamais tenu une barre de sa vie.",
+                "russian": "Он вбил себе в голову арендовать парусник без экипажа — он, ни разу в жизни не державший румпель."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "poser un lapin",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Il m'a posé un lapin.",
+                "russian": "Он не пришёл ко мне на встречу."
+              },
+              {
+                "sentence": "Elle pose un lapin à Paul.",
+                "russian": "Она не приходит на встречу с Полем."
+              },
+              {
+                "sentence": "Tu me poses un lapin ?",
+                "russian": "Ты что, не придёшь на нашу встречу?"
+              },
+              {
+                "sentence": "Mon ami m'a posé un lapin hier.",
+                "russian": "Вчера мой друг не пришёл на встречу со мной."
+              },
+              {
+                "sentence": "Je ne pose pas de lapin à mes amis.",
+                "russian": "Я не подвожу друзей и всегда прихожу на встречу."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Hier soir, Marie m'a posé un lapin au restaurant.",
+                "russian": "Вчера вечером Мари не пришла ко мне на встречу в ресторан."
+              },
+              {
+                "sentence": "Je l'ai attendu une heure, mais il m'a posé un lapin.",
+                "russian": "Я ждала его целый час, но он так и не пришёл."
+              },
+              {
+                "sentence": "Ne me pose pas de lapin demain, s'il te plaît !",
+                "russian": "Пожалуйста, не подведи меня завтра, приходи на встречу!"
+              },
+              {
+                "sentence": "Elle est triste parce que son copain lui a posé un lapin.",
+                "russian": "Она грустит, потому что её парень не пришёл на свидание."
+              },
+              {
+                "sentence": "Il va encore nous poser un lapin, j'en suis sûr.",
+                "russian": "Он опять нас продинамит, я уверен."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Si tu me poses encore un lapin, je ne t'inviterai plus.",
+                "russian": "Если ты ещё раз не придёшь на встречу, я тебя больше не приглашу."
+              },
+              {
+                "sentence": "Je n'aurais jamais pensé qu'elle me poserait un lapin le jour de mon anniversaire.",
+                "russian": "Я бы никогда не подумал, что она не придёт на встречу со мной в мой день рождения."
+              },
+              {
+                "sentence": "Il s'est excusé de m'avoir posé un lapin la semaine dernière.",
+                "russian": "Он извинился за то, что на прошлой неделе не пришёл на встречу со мной."
+              },
+              {
+                "sentence": "Je déteste qu'on me pose un lapin sans même envoyer un message.",
+                "russian": "Терпеть не могу, когда ко мне не приходят на встречу и даже не пишут сообщение."
+              },
+              {
+                "sentence": "Le plombier nous a posé un lapin : on l'a attendu toute la matinée.",
+                "russian": "Сантехник так и не явился: мы прождали его всё утро."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Après m'avoir posé un lapin deux fois de suite, il a osé me demander un service.",
+                "russian": "После того как он дважды подряд не явился на встречу со мной, он ещё посмел просить меня об одолжении."
+              },
+              {
+                "sentence": "Elle craignait qu'il lui pose un lapin, alors elle a confirmé le rendez-vous la veille.",
+                "russian": "Она боялась, что он не придёт, поэтому накануне подтвердила встречу."
+              },
+              {
+                "sentence": "Bien qu'il m'ait posé un lapin, je lui ai laissé une seconde chance.",
+                "russian": "Хотя он и не пришёл на свидание, я дала ему второй шанс."
+              },
+              {
+                "sentence": "Le client nous a posé un lapin, ce qui nous a fait perdre tout l'après-midi.",
+                "russian": "Клиент не явился на встречу, из-за чего мы потеряли всю вторую половину дня."
+              },
+              {
+                "sentence": "Si j'avais su qu'elle allait me poser un lapin, je serais resté chez moi.",
+                "russian": "Знай я, что она меня продинамит, я бы остался дома."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "À force de poser des lapins à tout le monde, il a fini par se retrouver sans amis.",
+                "russian": "Он так часто не являлся на встречи, что в конце концов остался без друзей."
+              },
+              {
+                "sentence": "Il n'y a rien de plus vexant que de se faire poser un lapin par quelqu'un qui avait lui-même insisté pour fixer le rendez-vous.",
+                "russian": "Нет ничего обиднее, чем когда на встречу не приходит тот, кто сам настаивал на том, чтобы её назначить."
+              },
+              {
+                "sentence": "Le ministre, attendu par les syndicats, leur a tout bonnement posé un lapin, prétextant un imprévu.",
+                "russian": "Министр, которого ждали профсоюзы, попросту не явился на встречу, сославшись на непредвиденные обстоятельства."
+              },
+              {
+                "sentence": "Quitte à me poser un lapin, il aurait au moins pu avoir la décence de me prévenir.",
+                "russian": "Раз уж он решил не приходить, мог бы хотя бы из приличия меня предупредить."
+              },
+              {
+                "sentence": "Elle a la fâcheuse habitude de poser un lapin dès qu'une proposition plus alléchante se présente.",
+                "russian": "У неё есть скверная привычка не являться на встречу, как только подворачивается более заманчивое предложение."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Qu'il m'ait posé un lapin, passe encore ; mais qu'il s'en soit vanté auprès de nos collègues, voilà qui est impardonnable.",
+                "russian": "То, что он не пришёл на встречу, ещё куда ни шло; но то, что он хвастался этим перед нашими коллегами, — вот это непростительно."
+              },
+              {
+                "sentence": "Échaudée d'avoir vu tant de prétendants lui poser un lapin, elle ne se déplaçait plus sans une confirmation en bonne et due forme.",
+                "russian": "Наученная горьким опытом — слишком много поклонников не являлось к ней на свидания, — она больше никуда не выходила без подтверждения по всей форме."
+              },
+              {
+                "sentence": "Loin de s'offusquer qu'on lui eût posé un lapin, il en profita pour savourer seul un dîner qu'il n'aurait cédé pour rien au monde.",
+                "russian": "Ничуть не обидевшись на то, что к нему не пришли, он воспользовался случаем и в одиночестве насладился ужином, который не уступил бы ни за что на свете."
+              },
+              {
+                "sentence": "L'investisseur providentiel, dont on vantait tant le sérieux, n'a rien trouvé de mieux que de poser un lapin à toute l'équipe le jour de la signature.",
+                "russian": "Инвестор-спаситель, чью надёжность так расхваливали, не нашёл ничего лучше, чем не явиться на встречу со всей командой в день подписания."
+              },
+              {
+                "sentence": "Sous ses dehors de gentleman, il n'hésitait pas à poser un lapin à quiconque ne servait plus ses intérêts.",
+                "russian": "Под личиной джентльмена он без колебаний не являлся на встречу с любым, кто больше не служил его интересам."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "la figure",
+        "context": "Il s'est lavé la figure à l'eau froide avant de partir au travail."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Je me lave la figure le matin.",
+                "russian": "Утром я умываю лицо."
+              },
+              {
+                "sentence": "Elle a la figure rouge.",
+                "russian": "У неё красное лицо."
+              },
+              {
+                "sentence": "Le bébé a la figure toute ronde.",
+                "russian": "У малыша совсем круглое лицо."
+              },
+              {
+                "sentence": "Lave-toi la figure !",
+                "russian": "Умой лицо!"
+              },
+              {
+                "sentence": "Il a de l'eau sur la figure.",
+                "russian": "У него вода на лице."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Il s'est lavé la figure à l'eau froide ce matin.",
+                "russian": "Сегодня утром он умыл лицо холодной водой."
+              },
+              {
+                "sentence": "L'enfant a du chocolat sur toute la figure.",
+                "russian": "У ребёнка всё лицо в шоколаде."
+              },
+              {
+                "sentence": "Elle s'essuie la figure avec une serviette propre.",
+                "russian": "Она вытирает лицо чистым полотенцем."
+              },
+              {
+                "sentence": "Le vent froid me pique la figure.",
+                "russian": "Холодный ветер щиплет мне лицо."
+              },
+              {
+                "sentence": "Il a reçu le ballon dans la figure.",
+                "russian": "Мяч попал ему в лицо."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Quand je suis fatigué, je me passe de l'eau sur la figure pour me réveiller.",
+                "russian": "Когда я устаю, я ополаскиваю лицо водой, чтобы проснуться."
+              },
+              {
+                "sentence": "Elle s'est caché la figure dans les mains pour qu'on ne la voie pas pleurer.",
+                "russian": "Она закрыла лицо руками, чтобы никто не видел, как она плачет."
+              },
+              {
+                "sentence": "Il a ouvert la porte trop vite et je l'ai prise en pleine figure.",
+                "russian": "Он слишком быстро открыл дверь, и я получил ею прямо в лицо."
+              },
+              {
+                "sentence": "Après la randonnée, nous avions la figure brûlée par le soleil.",
+                "russian": "После похода у нас обгорели на солнце лица."
+              },
+              {
+                "sentence": "Le petit garçon est rentré avec la figure couverte de boue.",
+                "russian": "Мальчик вернулся домой с лицом, покрытым грязью."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Il m'a claqué la porte à la figure sans même écouter mes explications.",
+                "russian": "Он захлопнул дверь у меня перед носом, даже не выслушав моих объяснений."
+              },
+              {
+                "sentence": "Elle lui a jeté la vérité à la figure, et il est resté sans voix.",
+                "russian": "Она бросила ему правду в лицо, и он лишился дара речи."
+              },
+              {
+                "sentence": "Rien qu'à voir la figure qu'il faisait, j'ai compris que l'entretien s'était mal passé.",
+                "russian": "По одному выражению его лица я понял, что собеседование прошло плохо."
+              },
+              {
+                "sentence": "Si tu continues à le provoquer, il finira par te casser la figure.",
+                "russian": "Если будешь и дальше его провоцировать, он в конце концов набьёт тебе морду."
+              },
+              {
+                "sentence": "À peine réveillée, elle s'est aspergé la figure d'eau glacée pour chasser le sommeil.",
+                "russian": "Едва проснувшись, она плеснула себе в лицо ледяной водой, чтобы прогнать сон."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Il a eu le culot de me rire à la figure alors que je lui exposais mes difficultés.",
+                "russian": "У него хватило наглости рассмеяться мне в лицо, когда я рассказывал ему о своих трудностях."
+              },
+              {
+                "sentence": "À force de rouler sans casque, il a fini par se casser la figure dans un virage.",
+                "russian": "Он так долго ездил без шлема, что в конце концов грохнулся на повороте."
+              },
+              {
+                "sentence": "Toutes ses promesses non tenues lui sont revenues en pleine figure au moment des élections.",
+                "russian": "Все его невыполненные обещания ударили по нему самому во время выборов."
+              },
+              {
+                "sentence": "Elle avait la figure défaite de quelqu'un qui n'a pas fermé l'œil de la nuit.",
+                "russian": "У неё было осунувшееся лицо человека, который всю ночь не сомкнул глаз."
+              },
+              {
+                "sentence": "Le gamin, la figure barbouillée de confiture, jurait qu'il n'avait touché à rien.",
+                "russian": "Мальчишка с перемазанным вареньем лицом клялся, что ничего не трогал."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Il avait la figure chiffonnée des lendemains de fête et une humeur à l'avenant.",
+                "russian": "У него было помятое лицо, какое бывает наутро после праздника, и настроение под стать."
+              },
+              {
+                "sentence": "Qu'on lui jette ses contradictions à la figure ne l'a jamais empêché de pérorer avec le même aplomb.",
+                "russian": "То, что ему бросают в лицо его же противоречия, никогда не мешало ему разглагольствовать с прежним апломбом."
+              },
+              {
+                "sentence": "Le projet, monté à la hâte et sans financement solide, ne pouvait que se casser la figure à la première difficulté.",
+                "russian": "Проект, сколоченный наспех и без надёжного финансирования, не мог не рухнуть при первой же трудности."
+              },
+              {
+                "sentence": "La bise lui cinglait la figure, mais pour rien au monde il n'aurait rebroussé chemin.",
+                "russian": "Ледяной ветер хлестал его по лицу, но он ни за что на свете не повернул бы назад."
+              },
+              {
+                "sentence": "Sous la figure poupine et l'air bonhomme se cachait un négociateur d'une redoutable âpreté.",
+                "russian": "За пухлым, кукольным лицом и добродушным видом скрывался на редкость жёсткий переговорщик."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "en vertu de",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "En vertu de la loi, l'école est gratuite.",
+                "russian": "По закону школа бесплатная."
+              },
+              {
+                "sentence": "En vertu de la règle, on ne fume pas ici.",
+                "russian": "Согласно правилу, здесь не курят."
+              },
+              {
+                "sentence": "En vertu de la loi, les enfants vont à l'école.",
+                "russian": "По закону дети ходят в школу."
+              },
+              {
+                "sentence": "En vertu du contrat, je travaille le lundi.",
+                "russian": "По договору я работаю по понедельникам."
+              },
+              {
+                "sentence": "En vertu de la loi, le magasin est fermé le dimanche.",
+                "russian": "По закону магазин закрыт по воскресеньям."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "En vertu de la loi, tu dois porter un casque à moto.",
+                "russian": "По закону ты должен носить шлем на мотоцикле."
+              },
+              {
+                "sentence": "En vertu du règlement, les chiens ne peuvent pas entrer dans le parc.",
+                "russian": "Согласно правилам, собакам нельзя входить в парк."
+              },
+              {
+                "sentence": "En vertu de notre contrat, il a payé le loyer hier.",
+                "russian": "Согласно нашему договору, он вчера заплатил за аренду."
+              },
+              {
+                "sentence": "Elle a reçu de l'argent en vertu de la nouvelle loi.",
+                "russian": "Она получила деньги на основании нового закона."
+              },
+              {
+                "sentence": "En vertu de cet accord, les deux pays vont travailler ensemble.",
+                "russian": "В соответствии с этим соглашением две страны будут работать вместе."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "En vertu de la loi, chaque salarié a droit à cinq semaines de congés payés.",
+                "russian": "По закону каждый работник имеет право на пять недель оплачиваемого отпуска."
+              },
+              {
+                "sentence": "Le locataire doit prévenir le propriétaire trois mois à l'avance, en vertu du bail.",
+                "russian": "Согласно договору аренды, жилец должен предупредить владельца за три месяца."
+              },
+              {
+                "sentence": "En vertu de cet accord, les étudiants pourront étudier à l'étranger sans payer de frais supplémentaires.",
+                "russian": "Согласно этому соглашению, студенты смогут учиться за границей без дополнительной платы."
+              },
+              {
+                "sentence": "La police peut contrôler votre identité en vertu d'une loi votée l'année dernière.",
+                "russian": "Полиция может проверить ваши документы на основании закона, принятого в прошлом году."
+              },
+              {
+                "sentence": "En vertu du règlement intérieur, il est interdit d'utiliser son téléphone pendant les cours.",
+                "russian": "Согласно внутреннему распорядку, пользоваться телефоном во время занятий запрещено."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "En vertu de l'article 5 du contrat, l'entreprise se réserve le droit de modifier ses tarifs.",
+                "russian": "В соответствии со статьёй 5 договора компания оставляет за собой право изменять тарифы."
+              },
+              {
+                "sentence": "Le maire a interdit la manifestation en vertu des pouvoirs qui lui sont conférés.",
+                "russian": "Мэр запретил демонстрацию в силу предоставленных ему полномочий."
+              },
+              {
+                "sentence": "En vertu du principe de précaution, ce produit a été retiré du marché.",
+                "russian": "В силу принципа предосторожности этот продукт был изъят из продажи."
+              },
+              {
+                "sentence": "Les réfugiés bénéficient d'une protection en vertu de la Convention de Genève.",
+                "russian": "Беженцы пользуются защитой на основании Женевской конвенции."
+              },
+              {
+                "sentence": "Bien qu'il ait contesté la décision, il a été licencié en vertu d'une clause de son contrat.",
+                "russian": "Хотя он и оспорил это решение, его уволили на основании одного из пунктов его договора."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "En vertu des dispositions en vigueur, tout manquement à cette obligation est passible d'une amende.",
+                "russian": "В соответствии с действующими положениями любое нарушение этой обязанности наказывается штрафом."
+              },
+              {
+                "sentence": "Le tribunal s'est déclaré incompétent en vertu du principe de séparation des pouvoirs.",
+                "russian": "Суд признал дело неподсудным ему в силу принципа разделения властей."
+              },
+              {
+                "sentence": "En vertu de quel droit vous permettez-vous de remettre en cause ma décision ?",
+                "russian": "По какому праву вы позволяете себе ставить под сомнение моё решение?"
+              },
+              {
+                "sentence": "Les données personnelles ne sauraient être transmises à des tiers qu'en vertu d'un consentement explicite.",
+                "russian": "Персональные данные могут передаваться третьим лицам не иначе как на основании явно выраженного согласия."
+              },
+              {
+                "sentence": "C'est en vertu d'un accord tacite que les deux partis se sont abstenus de s'attaquer pendant la campagne.",
+                "russian": "Именно в силу негласной договорённости обе партии воздерживались от взаимных нападок во время кампании."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "En vertu d'une jurisprudence constante, la charge de la preuve incombe à celui qui se prévaut de l'obligation.",
+                "russian": "В силу устоявшейся судебной практики бремя доказывания лежит на том, кто ссылается на обязательство."
+              },
+              {
+                "sentence": "C'est en vertu d'on ne sait quel privilège tombé en désuétude qu'il s'arrogeait le droit de siéger au conseil.",
+                "russian": "Он присваивал себе право заседать в совете в силу бог весть какой давно отжившей привилегии."
+              },
+              {
+                "sentence": "Le préfet, agissant en vertu d'une délégation de pouvoir, a ordonné la réquisition des locaux laissés vacants.",
+                "russian": "Префект, действуя на основании делегированных ему полномочий, распорядился реквизировать пустующие помещения."
+              },
+              {
+                "sentence": "En vertu de l'adage selon lequel nul n'est censé ignorer la loi, le prévenu ne pouvait exciper de sa bonne foi.",
+                "russian": "В силу максимы, согласно которой незнание закона не освобождает от ответственности, подсудимый не мог ссылаться на свою добросовестность."
+              },
+              {
+                "sentence": "Ce n'est qu'en vertu d'une fiction juridique que l'enfant à naître est réputé né chaque fois qu'il y va de son intérêt.",
+                "russian": "Лишь в силу юридической фикции ещё не родившийся ребёнок считается родившимся всякий раз, когда этого требуют его интересы."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "grève",
+        "context": "À cause de la grève des cheminots, aucun train ne circule aujourd'hui."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Il y a une grève aujourd'hui.",
+                "russian": "Сегодня забастовка."
+              },
+              {
+                "sentence": "Le bus ne vient pas, c'est la grève.",
+                "russian": "Автобус не приходит, это забастовка."
+              },
+              {
+                "sentence": "Les professeurs sont en grève.",
+                "russian": "Учителя бастуют."
+              },
+              {
+                "sentence": "Pas de train : il y a une grève.",
+                "russian": "Поездов нет: забастовка."
+              },
+              {
+                "sentence": "La grève finit demain.",
+                "russian": "Забастовка заканчивается завтра."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Je suis arrivé en retard à cause de la grève des bus.",
+                "russian": "Я опоздал из-за забастовки водителей автобусов."
+              },
+              {
+                "sentence": "Demain, il y aura une grève dans les transports.",
+                "russian": "Завтра будет забастовка на транспорте."
+              },
+              {
+                "sentence": "Les employés de l'usine ont fait grève pendant trois jours.",
+                "russian": "Работники завода бастовали три дня."
+              },
+              {
+                "sentence": "Pendant la grève, j'ai pris mon vélo pour aller au travail.",
+                "russian": "Во время забастовки я ездил на работу на велосипеде."
+              },
+              {
+                "sentence": "L'école est fermée parce que les enseignants sont en grève.",
+                "russian": "Школа закрыта, потому что учителя бастуют."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Les syndicats ont annoncé une grève pour la semaine prochaine.",
+                "russian": "Профсоюзы объявили забастовку на следующую неделю."
+              },
+              {
+                "sentence": "Si la grève continue, nous devrons annuler notre voyage.",
+                "russian": "Если забастовка продолжится, нам придётся отменить поездку."
+              },
+              {
+                "sentence": "Les cheminots se sont mis en grève pour demander une augmentation de salaire.",
+                "russian": "Железнодорожники начали забастовку, чтобы потребовать повышения зарплаты."
+              },
+              {
+                "sentence": "Je ne savais pas qu'il y avait une grève, alors j'ai attendu le train pendant une heure.",
+                "russian": "Я не знал, что идёт забастовка, поэтому целый час ждал поезд."
+              },
+              {
+                "sentence": "La grève des pilotes a perturbé les vols dans tout le pays.",
+                "russian": "Забастовка пилотов нарушила авиасообщение по всей стране."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Bien que la grève ait été annoncée à l'avance, de nombreux voyageurs se sont retrouvés bloqués à la gare.",
+                "russian": "Хотя о забастовке объявили заранее, многие пассажиры застряли на вокзале."
+              },
+              {
+                "sentence": "Les salariés ont voté la reconduction de la grève jusqu'à ce que la direction accepte de négocier.",
+                "russian": "Работники проголосовали за продление забастовки до тех пор, пока руководство не согласится на переговоры."
+              },
+              {
+                "sentence": "Le droit de grève est garanti par la Constitution française.",
+                "russian": "Право на забастовку гарантировано Конституцией Франции."
+              },
+              {
+                "sentence": "Un préavis de grève a été déposé par les contrôleurs aériens pour le week-end.",
+                "russian": "Авиадиспетчеры подали уведомление о забастовке на выходные."
+              },
+              {
+                "sentence": "La grève générale a paralysé le pays pendant plusieurs jours.",
+                "russian": "Всеобщая забастовка парализовала страну на несколько дней."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Faute d'accord avec la direction, les syndicats ont lancé un appel à la grève illimitée.",
+                "russian": "Не достигнув соглашения с руководством, профсоюзы призвали к бессрочной забастовке."
+              },
+              {
+                "sentence": "Le gouvernement redoute que la grève ne fasse tache d'huile et ne s'étende à d'autres secteurs.",
+                "russian": "Правительство опасается, что забастовка начнёт расползаться и перекинется на другие отрасли."
+              },
+              {
+                "sentence": "À force de grèves à répétition, l'opinion publique a fini par se lasser du mouvement.",
+                "russian": "Из-за бесконечно повторяющихся забастовок общественность в конце концов устала от этого движения."
+              },
+              {
+                "sentence": "Les douaniers ont opté pour une grève du zèle, provoquant des files interminables à la frontière.",
+                "russian": "Таможенники выбрали итальянскую забастовку, вызвав бесконечные очереди на границе."
+              },
+              {
+                "sentence": "Le service minimum imposé en cas de grève reste un sujet de discorde entre syndicats et patronat.",
+                "russian": "Обязательный минимум обслуживания во время забастовки остаётся предметом разногласий между профсоюзами и работодателями."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Loin de s'essouffler, la grève s'est durcie au fil des semaines, au point de contraindre l'exécutif à revoir sa copie.",
+                "russian": "Забастовка не только не выдохлась, но с каждой неделей ужесточалась — настолько, что вынудила исполнительную власть пересмотреть свой проект."
+              },
+              {
+                "sentence": "D'aucuns voient dans la grève un archaïsme, d'autres le dernier rempart contre le démantèlement des acquis sociaux.",
+                "russian": "Одни видят в забастовке пережиток прошлого, другие — последний оплот против демонтажа социальных завоеваний."
+              },
+              {
+                "sentence": "Quand bien même la grève serait suivie massivement, rien ne garantit que le patronat cède sur l'essentiel.",
+                "russian": "Даже если забастовку поддержат массово, ничто не гарантирует, что работодатели уступят в главном."
+              },
+              {
+                "sentence": "Les briseurs de grève dépêchés par la direction n'ont fait qu'attiser la colère des piquets installés devant l'usine.",
+                "russian": "Штрейкбрехеры, присланные руководством, лишь разожгли гнев пикетчиков, стоявших перед заводом."
+              },
+              {
+                "sentence": "La grève perlée, qui consiste à ralentir délibérément les cadences, se situe aux marges de la légalité.",
+                "russian": "Скрытая забастовка, при которой темп работы намеренно замедляют, находится на грани законности."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "s'en sortir",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Je m'en sors bien.",
+                "russian": "Я хорошо справляюсь."
+              },
+              {
+                "sentence": "Tu t'en sors ?",
+                "russian": "Ты справляешься?"
+              },
+              {
+                "sentence": "Il s'en sort très bien à l'école.",
+                "russian": "Он очень хорошо справляется в школе."
+              },
+              {
+                "sentence": "Nous nous en sortons bien.",
+                "russian": "Мы хорошо справляемся."
+              },
+              {
+                "sentence": "Ça va, je m'en sors.",
+                "russian": "Всё нормально, я справляюсь."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Ne t'inquiète pas, je vais m'en sortir.",
+                "russian": "Не волнуйся, я справлюсь."
+              },
+              {
+                "sentence": "Elle s'en sort bien avec les enfants.",
+                "russian": "Она хорошо справляется с детьми."
+              },
+              {
+                "sentence": "Avec ton aide, on va s'en sortir.",
+                "russian": "С твоей помощью мы справимся."
+              },
+              {
+                "sentence": "Il a eu un accident, mais il s'en est sorti.",
+                "russian": "Он попал в аварию, но выкарабкался."
+              },
+              {
+                "sentence": "Comment tu t'en sors avec ton nouveau travail ?",
+                "russian": "Как ты справляешься с новой работой?"
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Sans l'aide de ses parents, il ne pourrait pas s'en sortir.",
+                "russian": "Без помощи родителей он бы не справился."
+              },
+              {
+                "sentence": "Avec un seul salaire, c'est difficile de s'en sortir.",
+                "russian": "На одну зарплату трудно сводить концы с концами."
+              },
+              {
+                "sentence": "Je ne sais pas comment elle s'en sort avec trois enfants et un travail à plein temps.",
+                "russian": "Не знаю, как она справляется с тремя детьми и работой на полный день."
+              },
+              {
+                "sentence": "Le médecin pense qu'il va s'en sortir.",
+                "russian": "Врач считает, что он выкарабкается."
+              },
+              {
+                "sentence": "Si tu travailles régulièrement, tu t'en sortiras à l'examen.",
+                "russian": "Если будешь регулярно заниматься, ты справишься на экзамене."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Bien qu'elle ait perdu son emploi, elle a réussi à s'en sortir grâce à ses économies.",
+                "russian": "Хотя она потеряла работу, ей удалось выкрутиться благодаря сбережениям."
+              },
+              {
+                "sentence": "Il s'en est sorti avec quelques égratignures seulement.",
+                "russian": "Он отделался лишь несколькими царапинами."
+              },
+              {
+                "sentence": "Si nous ne réduisons pas nos dépenses, nous ne nous en sortirons jamais.",
+                "russian": "Если мы не сократим расходы, мы никогда не выберемся из этого положения."
+              },
+              {
+                "sentence": "Je ne m'en serais jamais sorti sans tes conseils.",
+                "russian": "Я бы ни за что не справился без твоих советов."
+              },
+              {
+                "sentence": "Beaucoup de familles ont du mal à s'en sortir depuis que les prix ont augmenté.",
+                "russian": "Многим семьям трудно сводить концы с концами с тех пор, как выросли цены."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Malgré un départ chaotique, l'entreprise s'en est sortie haut la main.",
+                "russian": "Несмотря на сумбурный старт, компания блестяще справилась."
+              },
+              {
+                "sentence": "Il croyait pouvoir s'en sortir par une pirouette, mais les journalistes ne l'ont pas lâché.",
+                "russian": "Он думал, что сможет выкрутиться, отшутившись, но журналисты от него не отстали."
+              },
+              {
+                "sentence": "Quelles que soient les difficultés, elle finit toujours par s'en sortir.",
+                "russian": "Какими бы ни были трудности, она в итоге всегда находит выход из положения."
+              },
+              {
+                "sentence": "À force de cumuler les petits boulots, il parvient tout juste à s'en sortir.",
+                "russian": "Перебиваясь случайными заработками, он едва сводит концы с концами."
+              },
+              {
+                "sentence": "On ne s'en sortira pas tant que chacun campera sur ses positions.",
+                "russian": "Мы не выберемся из этой ситуации, пока каждый будет упрямо стоять на своём."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Pour peu qu'on lui tende la main, il s'en sortirait sans doute mieux qu'on ne le croit.",
+                "russian": "Стоит только протянуть ему руку, и он, пожалуй, справится лучше, чем принято думать."
+              },
+              {
+                "sentence": "Acculé par ses créanciers, il ne s'en est sorti qu'au prix d'un compromis humiliant.",
+                "russian": "Загнанный в угол кредиторами, он выкрутился лишь ценой унизительного компромисса."
+              },
+              {
+                "sentence": "Le ministre, pris en flagrant délit de contradiction, a tenté de s'en sortir par une de ces formules creuses dont il a le secret.",
+                "russian": "Министр, пойманный на явном противоречии, попытался выкрутиться с помощью одной из тех пустых формулировок, на которые он мастер."
+              },
+              {
+                "sentence": "Qu'il s'en soit sorti indemne tient du miracle, tant le choc fut violent.",
+                "russian": "То, что он остался цел и невредим, сродни чуду — настолько сильным был удар."
+              },
+              {
+                "sentence": "Nul ne s'en sortira à bon compte si l'on persiste à éluder les réformes de fond.",
+                "russian": "Никто не отделается малой кровью, если мы и дальше будем уклоняться от глубоких реформ."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "le dépaysement",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "J'aime le dépaysement.",
+                "russian": "Я люблю смену обстановки."
+              },
+              {
+                "sentence": "Je cherche le dépaysement en vacances.",
+                "russian": "В отпуске я ищу смену обстановки."
+              },
+              {
+                "sentence": "Le dépaysement, c'est bien !",
+                "russian": "Смена обстановки — это хорошо!"
+              },
+              {
+                "sentence": "Au Japon, le dépaysement est grand.",
+                "russian": "В Японии всё очень непривычно."
+              },
+              {
+                "sentence": "Ici, le dépaysement est total.",
+                "russian": "Здесь всё совсем по-другому."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Nous sommes partis au Maroc pour le dépaysement.",
+                "russian": "Мы поехали в Марокко ради смены обстановки."
+              },
+              {
+                "sentence": "Le dépaysement m'a fait du bien.",
+                "russian": "Смена обстановки пошла мне на пользу."
+              },
+              {
+                "sentence": "Si tu aimes le dépaysement, va en Asie.",
+                "russian": "Если ты любишь смену обстановки, поезжай в Азию."
+              },
+              {
+                "sentence": "Pendant ce voyage, le dépaysement a été complet.",
+                "russian": "Во время этой поездки всё было совершенно непривычным."
+              },
+              {
+                "sentence": "Elle n'aime pas trop le dépaysement, elle préfère rester chez elle.",
+                "russian": "Она не очень любит смену обстановки, она предпочитает оставаться дома."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Ce que j'ai préféré en Inde, c'est le dépaysement total dès l'arrivée.",
+                "russian": "Больше всего в Индии мне понравилось то, что с первой минуты всё было совершенно другим."
+              },
+              {
+                "sentence": "Le dépaysement est garanti quand on visite ce petit village de montagne.",
+                "russian": "Когда приезжаешь в эту маленькую горную деревню, смена обстановки гарантирована."
+              },
+              {
+                "sentence": "Au début, le dépaysement lui faisait un peu peur, mais elle s'est vite habituée.",
+                "russian": "Сначала непривычная обстановка её немного пугала, но она быстро привыкла."
+              },
+              {
+                "sentence": "On n'a pas besoin d'aller loin pour trouver le dépaysement.",
+                "russian": "Не нужно ехать далеко, чтобы сменить обстановку."
+              },
+              {
+                "sentence": "Le dépaysement dont j'avais besoin, je l'ai trouvé en Islande.",
+                "russian": "Смену обстановки, которая была мне нужна, я нашёл в Исландии."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Malgré le dépaysement, il s'est rapidement intégré à sa nouvelle équipe à Montréal.",
+                "russian": "Несмотря на непривычную обстановку, он быстро влился в новую команду в Монреале."
+              },
+              {
+                "sentence": "Le dépaysement que procure un voyage en train à travers la Sibérie est incomparable.",
+                "russian": "Ощущение новизны, которое дарит путешествие на поезде через Сибирь, ни с чем не сравнимо."
+              },
+              {
+                "sentence": "Bien qu'elle parle la langue, le dépaysement culturel l'a déstabilisée pendant les premières semaines.",
+                "russian": "Хотя она говорит на этом языке, чужая культурная среда выбила её из колеи в первые недели."
+              },
+              {
+                "sentence": "Les agences de voyage misent sur le dépaysement pour attirer les citadins épuisés.",
+                "russian": "Турагентства делают ставку на смену обстановки, чтобы привлечь измученных горожан."
+              },
+              {
+                "sentence": "Plus que les paysages, c'est le dépaysement linguistique qui m'a marqué lors de mon séjour en Hongrie.",
+                "russian": "Во время пребывания в Венгрии меня поразили не столько пейзажи, сколько совершенно чужая языковая среда."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Le dépaysement ne tient pas tant à la distance parcourue qu'au regard neuf que l'on porte sur les choses.",
+                "russian": "Ощущение новизны зависит не столько от пройденного расстояния, сколько от свежего взгляда на вещи."
+              },
+              {
+                "sentence": "Passé le dépaysement des premiers jours, il a fini par éprouver une sourde nostalgie de son pays.",
+                "russian": "Когда прошло ощущение новизны первых дней, он в конце концов почувствовал глухую тоску по родине."
+              },
+              {
+                "sentence": "L'auteur parvient à restituer le dépaysement de l'exilé sans jamais tomber dans le pathos.",
+                "russian": "Автору удаётся передать чувство потерянности изгнанника на чужбине, ни разу не впадая в пафос."
+              },
+              {
+                "sentence": "À force de vendre le dépaysement comme un produit, l'industrie touristique a fini par le vider de sa substance.",
+                "russian": "Продавая смену обстановки как товар, туристическая индустрия в итоге лишила её всякого содержания."
+              },
+              {
+                "sentence": "Le dépaysement qu'elle a ressenti en revenant dans sa ville natale l'a surprise bien davantage que celui de son départ.",
+                "russian": "Чувство отчуждённости, которое она испытала, вернувшись в родной город, удивило её гораздо больше, чем то, что она ощутила при отъезде."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Le dépaysement, loin de se réduire à un simple exotisme de carte postale, suppose un ébranlement intime de nos certitudes.",
+                "russian": "Подлинная встреча с чужим отнюдь не сводится к открыточной экзотике: она предполагает глубокое внутреннее потрясение наших убеждений."
+              },
+              {
+                "sentence": "Il y a, dans le dépaysement que suscite cette prose, quelque chose qui relève moins de l'étrangeté que d'une familiarité déplacée.",
+                "russian": "В том ощущении непривычности, которое вызывает эта проза, есть нечто, идущее не столько от чуждости, сколько от смещённой узнаваемости."
+              },
+              {
+                "sentence": "Quiconque a connu le dépaysement véritable sait qu'on n'en revient jamais tout à fait indemne.",
+                "russian": "Всякий, кто по-настоящему оказывался в совершенно чужом мире, знает, что оттуда никогда не возвращаешься прежним."
+              },
+              {
+                "sentence": "Le dépaysement tant vanté par les brochures n'est bien souvent qu'un décor aseptisé où le voyageur retrouve ses propres habitudes.",
+                "russian": "Столь расхваленная в буклетах смена обстановки зачастую оказывается лишь стерильной декорацией, где путешественник находит свои собственные привычки."
+              },
+              {
+                "sentence": "C'est précisément le dépaysement, avec ce qu'il comporte de vertige et de dessaisissement, que recherchaient les écrivains voyageurs du XIXe siècle.",
+                "russian": "Именно погружения в чужое, со всем присущим ему головокружением и утратой опоры, и искали писатели-путешественники XIX века."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "la pêche",
+        "context": "Depuis qu'elle a repris le sport, elle a une pêche d'enfer."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "J'ai la pêche aujourd'hui !",
+                "russian": "Сегодня я полон сил!"
+              },
+              {
+                "sentence": "Tu as la pêche ce matin ?",
+                "russian": "Ты бодр сегодня утром?"
+              },
+              {
+                "sentence": "Mon père a toujours la pêche.",
+                "russian": "Мой папа всегда полон энергии."
+              },
+              {
+                "sentence": "Je n'ai pas la pêche ce soir.",
+                "russian": "Сегодня вечером у меня нет сил."
+              },
+              {
+                "sentence": "Les enfants ont la pêche !",
+                "russian": "Дети полны энергии!"
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Après une bonne nuit, j'ai la pêche.",
+                "russian": "После хорошего сна я полон сил."
+              },
+              {
+                "sentence": "Le café du matin me donne la pêche.",
+                "russian": "Утренний кофе заряжает меня энергией."
+              },
+              {
+                "sentence": "Elle a la pêche parce qu'elle est en vacances.",
+                "russian": "Она полна энергии, потому что она в отпуске."
+              },
+              {
+                "sentence": "Hier, je n'avais pas la pêche, alors je suis resté à la maison.",
+                "russian": "Вчера у меня не было сил, поэтому я остался дома."
+              },
+              {
+                "sentence": "Tu as l'air d'avoir la pêche aujourd'hui !",
+                "russian": "Похоже, ты сегодня в отличной форме!"
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Depuis que je fais du sport, j'ai vraiment la pêche.",
+                "russian": "С тех пор как я занимаюсь спортом, я действительно полон энергии."
+              },
+              {
+                "sentence": "Cette chanson me donne la pêche quand je suis fatigué.",
+                "russian": "Эта песня заряжает меня бодростью, когда я устал."
+              },
+              {
+                "sentence": "Si tu veux garder la pêche, il faut dormir suffisamment.",
+                "russian": "Если хочешь оставаться бодрым, нужно достаточно спать."
+              },
+              {
+                "sentence": "Je ne sais pas comment elle fait pour avoir la pêche tous les jours.",
+                "russian": "Не знаю, как ей удаётся быть полной энергии каждый день."
+              },
+              {
+                "sentence": "Après ses vacances à la mer, il est revenu avec une pêche d'enfer.",
+                "russian": "После отпуска на море он вернулся с бешеной энергией."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Bien qu'il ait travaillé toute la nuit, il avait encore la pêche ce matin.",
+                "russian": "Хотя он проработал всю ночь, сегодня утром он всё ещё был полон сил."
+              },
+              {
+                "sentence": "Un petit-déjeuner équilibré vous donnera la pêche pour toute la journée.",
+                "russian": "Сбалансированный завтрак зарядит вас энергией на весь день."
+              },
+              {
+                "sentence": "J'ai retrouvé la pêche dès que j'ai arrêté de me coucher si tard.",
+                "russian": "Ко мне вернулась бодрость, как только я перестал ложиться так поздно."
+              },
+              {
+                "sentence": "Malgré ses quatre-vingts ans, ma grand-mère a une pêche que beaucoup de jeunes lui envieraient.",
+                "russian": "Несмотря на свои восемьдесят лет, у моей бабушки столько энергии, что ей позавидовали бы многие молодые."
+              },
+              {
+                "sentence": "Il faudrait que tu prennes quelques jours de repos pour retrouver la pêche.",
+                "russian": "Тебе стоило бы взять несколько дней отдыха, чтобы восстановить силы."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "À force d'enchaîner les réunions, j'ai fini par perdre la pêche qui me caractérisait en début d'année.",
+                "russian": "Из-за бесконечной череды совещаний я в конце концов растерял тот задор, который был мне свойствен в начале года."
+              },
+              {
+                "sentence": "Quoi qu'on en dise, rien ne vaut une balade en forêt pour retrouver la pêche.",
+                "russian": "Что бы ни говорили, ничто не сравнится с прогулкой по лесу, чтобы вернуть себе бодрость."
+              },
+              {
+                "sentence": "Elle affiche une pêche d'enfer, alors même qu'elle sort à peine d'une période éprouvante.",
+                "russian": "Она излучает бешеную энергию, хотя только-только вышла из тяжёлого периода."
+              },
+              {
+                "sentence": "Son enthousiasme est contagieux : il suffit qu'il entre dans la pièce pour que tout le monde ait la pêche.",
+                "russian": "Его энтузиазм заразителен: стоит ему войти в комнату, как все заряжаются энергией."
+              },
+              {
+                "sentence": "On aurait pu croire que ce déménagement l'épuiserait, or il n'a jamais eu autant la pêche.",
+                "russian": "Можно было подумать, что этот переезд его вымотает, однако он ещё никогда не был так полон сил."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Pour peu qu'on lui accorde une grasse matinée, il retrouve une pêche insolente qui laisse ses collègues pantois.",
+                "russian": "Стоит лишь дать ему поспать подольше, как к нему возвращается вызывающая бодрость, от которой коллеги просто теряют дар речи."
+              },
+              {
+                "sentence": "Sous ses dehors de boute-en-train qui a toujours la pêche, il dissimulait une lassitude dont nul ne se doutait.",
+                "russian": "Под маской вечно бодрого заводилы он скрывал усталость, о которой никто не догадывался."
+              },
+              {
+                "sentence": "Eût-elle dormi trois heures à peine, elle aurait tout de même eu la pêche, tant ce projet la galvanisait.",
+                "russian": "Проспи она хоть каких-то три часа, она всё равно была бы полна энергии — настолько этот проект её воодушевлял."
+              },
+              {
+                "sentence": "Loin de s'étioler avec l'âge, sa pêche légendaire semble puiser dans chaque épreuve un regain de vigueur.",
+                "russian": "Его легендарная энергия отнюдь не угасает с возрастом, а, кажется, черпает в каждом испытании новые силы."
+              },
+              {
+                "sentence": "Ce n'est pas tant la pêche qui lui manque que l'envie de la mettre au service d'une cause qui en vaille la peine.",
+                "russian": "Ему не хватает не столько энергии, сколько желания направить её на дело, которое того стоило бы."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "relou",
+        "context": ""
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Mon frère est relou.",
+                "russian": "Мой брат надоедливый."
+              },
+              {
+                "sentence": "Ce film est relou.",
+                "russian": "Этот фильм нудный."
+              },
+              {
+                "sentence": "Tu es relou !",
+                "russian": "Ты достал!"
+              },
+              {
+                "sentence": "C'est relou, il pleut.",
+                "russian": "Вот отстой, идёт дождь."
+              },
+              {
+                "sentence": "Le chien du voisin est très relou.",
+                "russian": "Собака соседа очень надоедливая."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Mon petit frère est relou, il entre toujours dans ma chambre.",
+                "russian": "Мой младший брат достал, он всё время заходит в мою комнату."
+              },
+              {
+                "sentence": "C'est relou de se lever à six heures tous les jours.",
+                "russian": "Напряжно вставать в шесть часов каждый день."
+              },
+              {
+                "sentence": "Arrête de poser cette question, tu es vraiment relou !",
+                "russian": "Перестань задавать этот вопрос, ты реально достал!"
+              },
+              {
+                "sentence": "Le prof de maths est un peu relou, mais il explique bien.",
+                "russian": "Учитель математики немного занудный, но объясняет хорошо."
+              },
+              {
+                "sentence": "J'ai encore raté le bus, c'est trop relou.",
+                "russian": "Я опять опоздал на автобус, как же это бесит."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "C'est relou qu'il faille tout recommencer à cause d'une petite erreur.",
+                "russian": "Бесит, что из-за маленькой ошибки приходится всё начинать заново."
+              },
+              {
+                "sentence": "Hier soir, il y avait un mec relou au bar qui ne voulait pas nous laisser tranquilles.",
+                "russian": "Вчера вечером в баре был какой-то навязчивый тип, который не хотел оставить нас в покое."
+              },
+              {
+                "sentence": "Je sais que je suis relou avec mes questions, mais j'ai vraiment besoin de comprendre.",
+                "russian": "Я знаю, что достаю своими вопросами, но мне правда нужно понять."
+              },
+              {
+                "sentence": "Mes voisins sont devenus relous depuis qu'ils ont acheté une batterie.",
+                "russian": "Мои соседи стали невыносимыми с тех пор, как купили барабанную установку."
+              },
+              {
+                "sentence": "Si tu continues à être aussi relou, je ne t'inviterai plus.",
+                "russian": "Если ты и дальше будешь таким занудой, я тебя больше не приглашу."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Ce qui est relou avec cette appli, c'est qu'elle te demande de te reconnecter toutes les cinq minutes.",
+                "russian": "В этом приложении бесит то, что оно каждые пять минут просит войти заново."
+              },
+              {
+                "sentence": "Bien qu'il soit parfois relou, je dois admettre qu'il a souvent raison.",
+                "russian": "Хотя он иногда бывает занудным, должен признать, что он часто прав."
+              },
+              {
+                "sentence": "Elle m'a dit que j'étais relou alors que j'essayais simplement de l'aider.",
+                "russian": "Она сказала, что я её достал, хотя я просто пытался ей помочь."
+              },
+              {
+                "sentence": "Franchement, les démarches administratives pour le visa sont tellement relous que j'ai failli abandonner.",
+                "russian": "Честно говоря, бумажная волокита с визой настолько муторная, что я чуть не бросил эту затею."
+              },
+              {
+                "sentence": "J'aurais préféré qu'on me prévienne plus tôt, parce que changer tous mes plans à la dernière minute, c'est relou.",
+                "russian": "Я бы предпочёл, чтобы меня предупредили раньше, потому что менять все планы в последнюю минуту — это напряжно."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "Sans vouloir être relou, je te rappelle que tu me dois encore de l'argent depuis l'été dernier.",
+                "russian": "Не хочу показаться занудой, но напоминаю, что ты всё ещё должен мне деньги с прошлого лета."
+              },
+              {
+                "sentence": "Il a beau être brillant, son besoin de ramener chaque conversation à lui-même le rend franchement relou.",
+                "russian": "Каким бы блестящим он ни был, его привычка сводить любой разговор к себе делает его откровенно невыносимым."
+              },
+              {
+                "sentence": "Rien de plus relou que ces collègues qui répondent à tous dans un mail qui ne concernait que deux personnes.",
+                "russian": "Нет ничего более раздражающего, чем коллеги, которые отвечают всем на письмо, касавшееся только двоих."
+              },
+              {
+                "sentence": "Au début, ses blagues me faisaient rire, mais à force de les entendre, elles sont devenues carrément relous.",
+                "russian": "Поначалу его шутки меня смешили, но, когда слышишь их постоянно, они начинают откровенно бесить."
+              },
+              {
+                "sentence": "Quitte à passer pour la relou de service, j'ai insisté pour que tout le monde relise le contrat avant de signer.",
+                "russian": "Рискуя прослыть главной занудой, я настояла, чтобы все перечитали договор перед подписанием."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Le mot « relou », verlan de « lourd », s'est si bien installé dans la langue courante que bien des locuteurs en ont oublié l'origine.",
+                "russian": "Слово «relou», верлан от «lourd», настолько прочно вошло в разговорный язык, что многие носители уже забыли о его происхождении."
+              },
+              {
+                "sentence": "Qu'on le trouve relou ou attachant, force est de constater que ce personnage ne laisse aucun spectateur indifférent.",
+                "russian": "Считать ли его несносным или обаятельным, нельзя не признать, что этот персонаж не оставляет равнодушным ни одного зрителя."
+              },
+              {
+                "sentence": "Il y a quelque chose de profondément relou dans cette manie qu'ont certains de vous expliquer ce que vous venez précisément de leur dire.",
+                "russian": "Есть что-то глубоко раздражающее в манере некоторых людей объяснять вам то, что вы сами только что им сказали."
+              },
+              {
+                "sentence": "Pour peu qu'on ose lui faire remarquer qu'il est relou, il se drape dans sa dignité et boude pendant trois jours.",
+                "russian": "Стоит только осмелиться намекнуть ему, что он всех достал, как он принимает вид оскорблённого достоинства и дуется три дня."
+              },
+              {
+                "sentence": "Elle a ce talent rare de dire à quelqu'un qu'il est relou sans que l'intéressé songe un instant à s'en offusquer.",
+                "russian": "У неё есть редкий талант сказать человеку, что он зануда, так, что тому и в голову не придёт обидеться."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "noyau",
+        "context": "Le noyau d'un atome est composé de protons et de neutrons."
+      },
+      "golden": {
+        "levels": [
+          {
+            "level": "A1",
+            "sentences": [
+              {
+                "sentence": "Un atome a un noyau.",
+                "russian": "У атома есть ядро."
+              },
+              {
+                "sentence": "Le noyau est au centre de l'atome.",
+                "russian": "Ядро находится в центре атома."
+              },
+              {
+                "sentence": "Le noyau de l'atome est très petit.",
+                "russian": "Ядро атома очень маленькое."
+              },
+              {
+                "sentence": "Regarde le dessin : voici le noyau.",
+                "russian": "Посмотри на рисунок: вот ядро."
+              },
+              {
+                "sentence": "Le professeur parle du noyau de l'atome.",
+                "russian": "Учитель говорит о ядре атома."
+              }
+            ]
+          },
+          {
+            "level": "A2",
+            "sentences": [
+              {
+                "sentence": "Dans le noyau, il y a des protons et des neutrons.",
+                "russian": "В ядре есть протоны и нейтроны."
+              },
+              {
+                "sentence": "Les électrons tournent autour du noyau.",
+                "russian": "Электроны вращаются вокруг ядра."
+              },
+              {
+                "sentence": "Hier, nous avons étudié le noyau de l'atome en classe.",
+                "russian": "Вчера мы изучали ядро атома на уроке."
+              },
+              {
+                "sentence": "Le noyau est plus lourd que les électrons.",
+                "russian": "Ядро тяжелее электронов."
+              },
+              {
+                "sentence": "Je vais dessiner un atome avec son noyau.",
+                "russian": "Я нарисую атом с его ядром."
+              }
+            ]
+          },
+          {
+            "level": "B1",
+            "sentences": [
+              {
+                "sentence": "Le noyau contient presque toute la masse de l'atome.",
+                "russian": "Ядро содержит почти всю массу атома."
+              },
+              {
+                "sentence": "Si on casse le noyau d'un atome, on libère beaucoup d'énergie.",
+                "russian": "Если расщепить ядро атома, высвобождается много энергии."
+              },
+              {
+                "sentence": "Le noyau de l'hydrogène ne possède qu'un seul proton.",
+                "russian": "Ядро водорода имеет всего один протон."
+              },
+              {
+                "sentence": "Les scientifiques ont découvert que le noyau a une charge positive.",
+                "russian": "Учёные обнаружили, что ядро имеет положительный заряд."
+              },
+              {
+                "sentence": "Notre professeur nous a expliqué comment le noyau a été découvert.",
+                "russian": "Наш преподаватель объяснил нам, как было открыто ядро."
+              }
+            ]
+          },
+          {
+            "level": "B2",
+            "sentences": [
+              {
+                "sentence": "Bien que le noyau soit minuscule, il concentre la quasi-totalité de la masse de l'atome.",
+                "russian": "Хотя ядро крошечное, в нём сосредоточена почти вся масса атома."
+              },
+              {
+                "sentence": "L'énergie nucléaire est produite lorsque le noyau d'un atome lourd se divise en deux.",
+                "russian": "Ядерная энергия вырабатывается, когда ядро тяжёлого атома делится надвое."
+              },
+              {
+                "sentence": "Le nombre de protons présents dans le noyau détermine l'élément chimique.",
+                "russian": "Число протонов в ядре определяет химический элемент."
+              },
+              {
+                "sentence": "Rutherford a démontré l'existence du noyau en bombardant une feuille d'or avec des particules.",
+                "russian": "Резерфорд доказал существование ядра, бомбардируя золотую фольгу частицами."
+              },
+              {
+                "sentence": "Certains noyaux sont instables et se désintègrent en émettant des rayonnements.",
+                "russian": "Некоторые ядра нестабильны и распадаются, испуская излучение."
+              }
+            ]
+          },
+          {
+            "level": "C1",
+            "sentences": [
+              {
+                "sentence": "La cohésion du noyau est assurée par l'interaction forte, qui l'emporte sur la répulsion électrique entre les protons.",
+                "russian": "Целостность ядра обеспечивается сильным взаимодействием, которое преобладает над электрическим отталкиванием между протонами."
+              },
+              {
+                "sentence": "Lors de la fusion, deux noyaux légers s'assemblent pour en former un plus lourd, ce qui dégage une énergie considérable.",
+                "russian": "При синтезе два лёгких ядра соединяются, образуя более тяжёлое, что высвобождает значительную энергию."
+              },
+              {
+                "sentence": "Un noyau comportant un excès de neutrons tend à se transformer par désintégration bêta.",
+                "russian": "Ядро с избытком нейтронов склонно превращаться путём бета-распада."
+              },
+              {
+                "sentence": "C'est en étudiant la diffusion des particules alpha que l'on a pu estimer la taille du noyau.",
+                "russian": "Именно изучая рассеяние альфа-частиц, удалось оценить размер ядра."
+              },
+              {
+                "sentence": "Les isotopes d'un même élément ne diffèrent que par le nombre de neutrons que renferme leur noyau.",
+                "russian": "Изотопы одного и того же элемента различаются лишь числом нейтронов, содержащихся в их ядре."
+              }
+            ]
+          },
+          {
+            "level": "C2",
+            "sentences": [
+              {
+                "sentence": "Loin d'être une bille compacte et inerte, le noyau se révèle un système quantique d'une complexité déconcertante.",
+                "russian": "Ядро вовсе не плотный инертный шарик: оно оказывается квантовой системой обескураживающей сложности."
+              },
+              {
+                "sentence": "À supposer que le noyau fût de la taille d'une tête d'épingle, l'atome tout entier aurait l'étendue d'une cathédrale.",
+                "russian": "Если предположить, что ядро размером с булавочную головку, то весь атом был бы величиной с собор."
+              },
+              {
+                "sentence": "Le modèle en couches rend compte de la stabilité exceptionnelle des noyaux dits magiques, dont les nucléons saturent les niveaux d'énergie.",
+                "russian": "Оболочечная модель объясняет исключительную устойчивость так называемых магических ядер, нуклоны которых полностью заполняют энергетические уровни."
+              },
+              {
+                "sentence": "Quiconque sonde le noyau à très haute énergie voit s'estomper l'image de protons et de neutrons au profit d'un fourmillement de quarks et de gluons.",
+                "russian": "Всякий, кто зондирует ядро при очень высоких энергиях, видит, как образ протонов и нейтронов расплывается, уступая место кишению кварков и глюонов."
+              },
+              {
+                "sentence": "Le défaut de masse, ce léger écart entre la masse du noyau et celle de ses constituants pris isolément, trahit l'énergie de liaison qui le soude.",
+                "russian": "Дефект массы — это небольшое расхождение между массой ядра и массой его составляющих, взятых по отдельности, — выдаёт энергию связи, которая его скрепляет."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

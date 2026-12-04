@@ -12,6 +12,21 @@ function mean(value) {
   return value === null || value === undefined ? "–" : value.toFixed(2);
 }
 
+// "42/50": the total of the scored cases out of the most they could have scored
+function total(stats) {
+  return `${stats.total ?? 0}/${stats.max_total ?? 0}`;
+}
+
+function latency(stats) {
+  const ms = stats.latency_ms_mean;
+  return ms === null || ms === undefined ? "– ms" : `${Math.round(ms)} ms`;
+}
+
+// "#1 4.20 · 42/50 · 830 ms": the figures that compare models within and across runs
+function figures(stats) {
+  return `#${stats.rank ?? "–"} ${mean(stats.mean)} · ${total(stats)} · ${latency(stats)}`;
+}
+
 function renderChosen() {
   const list = $("#chosen-models");
   list.replaceChildren(
@@ -40,7 +55,7 @@ function addModel() {
 
 async function loadModels() {
   try {
-    const models = await getJson("/api/models");
+    const models = await getJson("/api/models"); // OpenRouter's, then Ollama's installed
     $("#model-options").replaceChildren(
       ...models.map((m) => el("option", null, { value: m.id, label: m.name })),
     );
@@ -65,11 +80,21 @@ async function loadRuns() {
         el("td", run.tier),
         el("td", `${run.completed}/${run.total}`),
         el("td", run.models.join(", ")),
+        scores(run),
       );
       return row;
     }),
   );
   return runs;
+}
+
+// One line per model, best first: "#1 acme/alpha 4.20 (42/50)"
+function scores(run) {
+  const cell = el("td", null, { class: "scores" });
+  for (const s of run.leaderboard ?? []) {
+    cell.append(el("div", `#${s.rank ?? "–"} ${s.model} ${mean(s.mean)} (${total(s)})`));
+  }
+  return cell;
 }
 
 function counts(stats) {
@@ -92,7 +117,7 @@ function summaryTable(run) {
     const row = el("tr");
     row.append(
       el("th", m.model, { scope: "row" }),
-      el("td", `#${m.rank ?? "–"} ${mean(m.mean)} · ${counts(m)}`),
+      el("td", `${figures(m)} · ${counts(m)}`),
     );
     for (const c of columns) {
       const cell = run.summary.cells.find(
@@ -101,7 +126,7 @@ function summaryTable(run) {
       const td = el("td");
       const button = el(
         "button",
-        `#${cell.rank ?? "–"} ${mean(cell.mean)} · ${counts(cell)}`,
+        `${figures(cell)} · ${counts(cell)}`,
         { type: "button", class: "cell", "aria-label": `${m.model} ${c.language} ${c.operation}` },
       );
       button.addEventListener("click", () => showCases(run, m.model, c.language, c.operation));

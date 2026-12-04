@@ -4,9 +4,14 @@
 - `GET /api/datasets/{lang}/{op}/{tier}`: one dataset with its cases; 404 when there is none.
 - `PUT …/cases/{id}`, `POST …/cases`, `DELETE …/cases/{id}`: edit a case, validated against the
   Operation (422 naming the field, nothing saved); 409 while the slot is generating.
-- `POST …/answer`: the reference model's answer to `{input}`, not saved.
-- `POST …/generate`: `{force}`, generate the slot with the reference model in the background.
-- `GET /api/models`: OpenRouter's structured-output models, for the candidate picker.
+- `DELETE /api/datasets/{lang}/{op}/{tier}`: remove the slot's file; 404 when there is none,
+  409 while the slot is generating. Past runs keep their own copies.
+- `POST …/answer`: `{input, reference}`, the reference model's answer to `input`, not saved.
+- `POST …/generate`: `{force, reference}`, generate the slot with the reference model in the
+  background. `reference` defaults to `openai/gpt-6-luna` in both; any model id works,
+  `ollama/<name>` too.
+- `GET /api/models`: OpenRouter's structured-output models, then Ollama's installed ones (as
+  `ollama/<name>`), for the model pickers; either alone when the other can't be read.
 - `POST /api/runs`: start a run in the background; 422 naming any missing dataset.
 - `GET /api/runs`: every run, newest first, live progress for running ones.
 - `GET /api/runs/{id}`: one run with its results and summary; 404 when unknown.
@@ -23,13 +28,13 @@ from collections.abc import Awaitable, Callable
 from enum import StrEnum
 from importlib.resources import files
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 from urllib.parse import urlsplit
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
 from language_lab.domain.catalog import Language
 from language_lab.domain.errors import AppError
@@ -46,6 +51,7 @@ from language_lab.evals.datasets import (
     add_case,
     dataset_path,
     delete_case,
+    delete_dataset,
     list_slots,
     load_dataset,
     load_datasets,
@@ -74,12 +80,14 @@ INTERRUPTED = "interrupted"
 
 type JudgeFactory = Callable[[str], Judge]
 type ModelLister = Callable[[], Awaitable[list[ModelInfo]]]
-# Generate one slot: (language, operation, tier, force, report) -> True when it succeeded
+# Generate one slot: (language, operation, tier, force, reference, report) -> True when it
+# succeeded
 type DatasetGenerator = Callable[
-    [Language, Operation, Tier, bool, Callable[[str], None]], Awaitable[bool]
+    [Language, Operation, Tier, bool, str, Callable[[str], None]], Awaitable[bool]
 ]
-# The reference model's answer to one input, on the wire; raises AppError when it fails
-type Answerer = Callable[[Language, Operation, dict[str, Any]], Awaitable[dict[str, Any]]]
+# The reference model's answer to one input, on the wire: (language, operation, reference,
+# input); raises AppError when it fails
+type Answerer = Callable[[Language, Operation, str, dict[str, Any]], Awaitable[dict[str, Any]]]
 type Slot = tuple[Language, Operation, Tier]
 
 GENERATION_FAILED = "generation failed"
@@ -93,6 +101,20 @@ async def _no_answerer(*_: object) -> dict[str, Any]:
     raise RuntimeError("the reference model isn't available")
 
 
+async def _no_local_models() -> list[ModelInfo]:
+    return []
+
+
+def _model_id(value: str) -> str:
+    value = value.strip()
+    if not value:
+        raise ValueError("a model id, not blank")
+    return value
+
+
+type ModelId = Annotated[str, AfterValidator(_model_id)]
+
+
 class CaseBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -104,12 +126,14 @@ class AnswerBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     input: Any
+    reference: ModelId = REFERENCE_MODEL
 
 
 class GenerateBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     force: bool = False
+    reference: ModelId = REFERENCE_MODEL
 
 
 class RunRequest(BaseModel):
@@ -156,13 +180,15 @@ def create_eval_app(
     candidate: CandidateFactory,
     judge: JudgeFactory,
     list_models: ModelLister,
+    list_local_models: ModelLister = _no_local_models,
     generate: DatasetGenerator = _no_generator,
     answer: Answerer = _no_answerer,
     concurrency: int = DEFAULT_CONCURRENCY,
 ) -> FastAPI:
     """The UI over the data under `root`. `candidate(model)` and `judge(model)` build what a run
-    calls; `list_models()` feeds the picker; `generate` writes one dataset slot and `answer`
-    asks the reference model, both for the dataset editor.
+    calls; `list_models()` (OpenRouter's) and `list_local_models()` (Ollama's) feed the pickers;
+    `generate` writes one dataset slot and `answer` asks a reference model, both for the
+    dataset editor.
     """
     app = FastAPI(title="LanguageLab evaluator", docs_url=None, redoc_url=None, openapi_url=None)
     active: dict[str, Run] = {}
@@ -268,6 +294,18 @@ def create_eval_app(
         editable(slot)
         return edited(slot, lambda: delete_case(root, *slot, case_id))
 
+    @app.delete("/api/datasets/{language}/{operation}/{tier}")
+    async def remove_dataset(language: str, operation: str, tier: str) -> DatasetSlot:
+        slot = slot_of(language, operation, tier)
+        editable(slot)
+        try:
+            path = delete_dataset(root, *slot)
+        except DatasetMissing:
+            raise HTTPException(404, "no such dataset") from None
+        failed.pop(slot, None)
+        logger.info("deleted %s", path)
+        return next(s for s in list_slots(root) if (s.language, s.operation, s.tier) == slot)
+
     @app.post("/api/datasets/{language}/{operation}/{tier}/answer")
     async def ask_reference(
         language: str, operation: str, tier: str, body: AnswerBody
@@ -279,12 +317,12 @@ def create_eval_app(
             raise HTTPException(422, str(exc)) from None
         with context(f"ask {lang.value}/{op.value}"):
             try:
-                golden = await answer(lang, op, raw)
+                golden = await answer(lang, op, body.reference, raw)
             except AppError as exc:
-                logger.warning("reference answer failed: %s", exc.code.value)
+                logger.warning("reference answer of %s failed: %s", body.reference, exc.code.value)
                 raise HTTPException(502, exc.code.value) from None
             except Exception:  # noqa: BLE001 -- shown as a code, never as upstream text
-                logger.exception("reference answer failed: unexpected error")
+                logger.exception("reference answer of %s failed: unexpected error", body.reference)
                 raise HTTPException(502, "reference_failed") from None
         return {"golden": golden}
 
@@ -309,9 +347,13 @@ def create_eval_app(
                     failures.append(line.removeprefix("failed "))
 
             with context(f"gen {name}"):
-                logger.info("background generation started%s", " (force)" if body.force else "")
+                logger.info(
+                    "background generation started with %s%s",
+                    body.reference,
+                    " (force)" if body.force else "",
+                )
                 try:
-                    ok = await generate(*slot, body.force, report)
+                    ok = await generate(*slot, body.force, body.reference, report)
                 except Exception:  # noqa: BLE001 -- kept as a state; the traceback is logged
                     logger.exception("background generation failed: unexpected error")
                     ok = False
@@ -332,15 +374,29 @@ def create_eval_app(
 
     @app.get("/api/models")
     async def models() -> list[ModelInfo]:
-        if not models_cache:
+        # OpenRouter's list is cached once read; Ollama's is read each time (local, cheap,
+        # and a model pulled meanwhile shows up)
+        hosted_ok = bool(models_cache)
+        if not hosted_ok:
             try:
                 models_cache.extend(await list_models())
+                hosted_ok = True
             except Exception as exc:  # noqa: BLE001 -- the picker still takes typed model ids
                 logger.warning(
                     "OpenRouter's model list can't be read: %s: %s", type(exc).__name__, exc
                 )
-                raise HTTPException(502, "OpenRouter's model list can't be read") from None
-        return models_cache
+        try:
+            local = await list_local_models()
+        except Exception as exc:  # noqa: BLE001 -- most setups have no Ollama
+            logger.info(
+                "Ollama's model list can't be read (is Ollama running?): %s: %s",
+                type(exc).__name__,
+                exc,
+            )
+            if not hosted_ok:
+                raise HTTPException(502, "no model list can be read") from None
+            local = []
+        return [*models_cache, *local]
 
     @app.post("/api/runs", status_code=202)
     async def start(body: RunRequest, background: BackgroundTasks) -> RunInfo:

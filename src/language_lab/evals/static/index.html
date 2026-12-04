@@ -28,7 +28,7 @@
             <label>
               Add model
               <input id="model-input" list="model-options" autocomplete="off"
-                placeholder="provider/model, structured outputs" />
+                placeholder="provider/model or ollama/name" />
             </label>
             <button type="button" id="add-model">Add</button>
             <datalist id="model-options"></datalist>
@@ -53,7 +53,8 @@
 
           <label>
             Judge model
-            <input id="judge" name="judge" value="openai/gpt-6-luna" />
+            <input id="judge" name="judge" list="model-options" autocomplete="off"
+              value="openai/gpt-6-luna" />
           </label>
 
           <button type="submit" id="start">Start</button>
@@ -64,8 +65,14 @@
       <section aria-labelledby="datasets-heading" class="panel" id="datasets">
         <h2 id="datasets-heading">Datasets</h2>
         <p class="hint">Each Language × Operation × Tier is one golden dataset: cases / tier size.
-          Generate and Regenerate call the reference model (paid). Edits are validated and
-          saved at once; past runs keep their own copies.</p>
+          Generate, Regenerate and Ask reference call the reference model below (paid on
+          OpenRouter; an <code>ollama/</code> model runs locally). Edits are validated and
+          saved at once; Delete removes a dataset's file. Past runs keep their own copies.</p>
+        <label>
+          Reference model
+          <input id="reference" list="model-options" autocomplete="off"
+            value="openai/gpt-6-luna" />
+        </label>
         <p id="datasets-error" role="alert" class="error"></p>
         <div class="scroll"><table id="dataset-grid"></table></div>
         <section id="dataset-editor" hidden aria-labelledby="dataset-heading">
@@ -80,7 +87,7 @@
         <h2 id="runs-heading">Runs</h2>
         <table id="runs">
           <thead>
-            <tr><th>Run</th><th>Status</th><th>Tier</th><th>Progress</th><th>Models</th></tr>
+            <tr><th>Run</th><th>Status</th><th>Tier</th><th>Progress</th><th>Models</th><th>Scores</th></tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -89,7 +96,8 @@
       <section aria-labelledby="report-heading" class="panel" id="report" hidden>
         <h2 id="report-heading">Report</h2>
         <p id="report-meta" role="status"></p>
-        <p class="hint">Mean score 1–5 over scored cases (failures count as 0); fail = candidate
+        <p class="hint">Each cell: rank, mean score 1–5 over scored cases (failures count as 0),
+          total / maximum (5 × scored), mean latency of the candidate's calls; fail = candidate
           failures, judge = cases the judge couldn't grade, infra = calls OpenRouter refused
           (rate limit, in-flight budget, credits) even after waiting, not counted against the
           model. Pick a cell for its cases.</p>

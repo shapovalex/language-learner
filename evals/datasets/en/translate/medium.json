@@ -1,0 +1,280 @@
+{
+  "language": "en",
+  "operation": "translate",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:23:36+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "eventually"
+      },
+      "golden": {
+        "russian": "в конце концов"
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "to bite the bullet"
+      },
+      "golden": {
+        "russian": "стиснуть зубы"
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "The central bank is expected to raise interest rates again next quarter."
+      },
+      "golden": {
+        "russian": "Ожидается, что центральный банк снова повысит процентные ставки в следующем квартале."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "Keep off the grass."
+      },
+      "golden": {
+        "russian": "По газонам не ходить."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "I can't bear the noise any longer."
+      },
+      "golden": {
+        "russian": "Я больше не могу выносить этот шум."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "magazine"
+      },
+      "golden": {
+        "russian": "журнал"
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "We ran out of milk, so I popped out to the shop."
+      },
+      "golden": {
+        "russian": "У нас закончилось молоко, так что я сбегал в магазин."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "That gig was sick, mate!"
+      },
+      "golden": {
+        "russian": "Концерт был просто огонь, чувак!"
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Could you give me a lift to the airport tomorrow morning?"
+      },
+      "golden": {
+        "russian": "Не мог бы ты подбросить меня завтра утром в аэропорт?"
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "Applicants must provide proof of residence no later than thirty days prior to the hearing."
+      },
+      "golden": {
+        "russian": "Заявители обязаны представить подтверждение места жительства не позднее чем за тридцать дней до слушания."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "over the moon"
+      },
+      "golden": {
+        "russian": "на седьмом небе от счастья"
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "My grandmother brought up five children on her own."
+      },
+      "golden": {
+        "russian": "Моя бабушка одна вырастила пятерых детей."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "We had a picnic on the bank of the river."
+      },
+      "golden": {
+        "russian": "Мы устроили пикник на берегу реки."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "He's been feeling under the weather since Monday."
+      },
+      "golden": {
+        "russian": "Ему нездоровится с понедельника."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "serendipity"
+      },
+      "golden": {
+        "russian": "счастливая случайность"
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "Whisk the egg whites until stiff peaks form."
+      },
+      "golden": {
+        "russian": "Взбейте яичные белки до устойчивых пиков."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "The referee sent him off for a reckless tackle."
+      },
+      "golden": {
+        "russian": "Судья удалил его с поля за грубый подкат."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Let's touch base next week and iron out the details."
+      },
+      "golden": {
+        "russian": "Давайте созвонимся на следующей неделе и утрясём детали."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "I'm fed up with being taken for granted."
+      },
+      "golden": {
+        "russian": "Я сыт по горло тем, что меня принимают как должное."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "Boarding closes twenty minutes before departure. Please have your passport ready."
+      },
+      "golden": {
+        "russian": "Посадка заканчивается за двадцать минут до вылета. Пожалуйста, приготовьте паспорт."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "This fabric shrinks if you wash it in hot water."
+      },
+      "golden": {
+        "russian": "Эта ткань садится, если стирать её в горячей воде."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "A black hole's gravity is so strong that not even light can escape it."
+      },
+      "golden": {
+        "russian": "Гравитация чёрной дыры настолько сильна, что даже свет не может её покинуть."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "No way! You're pulling my leg."
+      },
+      "golden": {
+        "russian": "Да ладно! Ты меня разыгрываешь."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "It suddenly dawned on me that I had left the keys in the door."
+      },
+      "golden": {
+        "russian": "До меня вдруг дошло, что я оставил ключи в двери."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "She turned down the job offer because the salary was too low."
+      },
+      "golden": {
+        "russian": "Она отказалась от предложения о работе, потому что зарплата была слишком низкой."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Private property. Trespassers will be prosecuted."
+      },
+      "golden": {
+        "russian": "Частная собственность. Нарушители будут привлечены к ответственности."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "The interest on the loan is too high, and frankly I've lost interest in the whole deal."
+      },
+      "golden": {
+        "russian": "Проценты по кредиту слишком высокие, и, честно говоря, я потерял интерес ко всей этой сделке."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "Our flight got delayed again, so we ended up crashing at my cousin's place."
+      },
+      "golden": {
+        "russian": "Наш рейс опять задержали, так что в итоге мы перекантовались у моего двоюродного брата."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "This jam contains no artificial preservatives."
+      },
+      "golden": {
+        "russian": "Этот джем не содержит искусственных консервантов."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "The minister stepped down amid allegations of bribery."
+      },
+      "golden": {
+        "russian": "Министр ушёл в отставку на фоне обвинений во взяточничестве."
+      }
+    }
+  ]
+}

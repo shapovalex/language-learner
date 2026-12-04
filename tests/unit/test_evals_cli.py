@@ -1,6 +1,7 @@
 """Plan translation-model-evaluator: `language-lab-eval` end to end over the OpenRouter stub."""
 
 import json
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -8,10 +9,22 @@ from typing import Any
 import httpx
 import pytest
 
+from language_lab.domain.catalog import Language
 from language_lab.evals.cli import main as cli_main
+from language_lab.evals.datasets import Operation, Tier, load_dataset
 from language_lab.evals.runner import load_run
 from tests.support.app_env import config_values
-from tests.support.evals import MODEL_A, MODEL_B, OpenRouterStub, busy, models_body
+from tests.support.evals import (
+    LOCAL,
+    LOCAL_JUDGE,
+    MODEL_A,
+    MODEL_B,
+    OLLAMA_URL,
+    OpenRouterStub,
+    busy,
+    models_body,
+    seed_datasets,
+)
 from tests.support.fixtures.settings import ConfigFiles
 
 pytestmark = pytest.mark.p1
@@ -212,3 +225,191 @@ def test_busy_retries_below_0_is_a_usage_error(
 
         assert caught.value.code == 2
         assert "--busy-retries" in capsys.readouterr().err
+
+
+# --- Plan evaluator-ollama-totals-delete-reference
+
+LOCAL_SCOPE = ["--tier", "quick", "--language", "en", "--operation", "translate"]
+
+
+def _run_id(out: str) -> str:
+    return out.strip().rsplit("/", 1)[1].removesuffix(".json")
+
+
+def test_an_ollama_candidate_is_scored_and_ranked_with_openrouter_ones(
+    keyed: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Matrix: Ollama candidate. Both scored, ranked together."""
+    seed_datasets(tmp_path, Tier.QUICK, languages=[Language.EN], operations=[Operation.TRANSLATE])
+    stub = OpenRouterStub(invalid_models={MODEL_A})
+
+    code = main(
+        ["run", "--dir", str(tmp_path), *LOCAL_SCOPE, "--models", f"{LOCAL},{MODEL_A}",
+         "--ollama-url", OLLAMA_URL],
+        transport=stub.transport,
+    )  # fmt: skip
+
+    assert code == 0
+    out = capsys.readouterr().out
+    lines = out.splitlines()
+    assert lines[1].split()[:3] == ["1", LOCAL, "4.00"]
+    assert lines[2].split()[:3] == ["2", MODEL_A, "0.00"]
+    assert len(stub.ollama_requests) == 2  # one per case; the judge is OpenRouter's
+    run = load_run(tmp_path, _run_id(out))
+    assert run is not None and [s.model for s in run.leaderboard] == [LOCAL, MODEL_A]
+
+
+def test_ollama_down_fails_its_cases_with_the_reason_logged(
+    keyed: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Matrix: Ollama candidate, Ollama down: its cases llm_failed, scored 0, reason logged."""
+    seed_datasets(tmp_path, Tier.QUICK, languages=[Language.EN], operations=[Operation.TRANSLATE])
+    stub = OpenRouterStub(ollama_down=True)
+
+    code = main(
+        ["run", "--dir", str(tmp_path), *LOCAL_SCOPE, "--models", f"{LOCAL},{MODEL_A}",
+         "--ollama-url", OLLAMA_URL],
+        transport=stub.transport,
+    )  # fmt: skip
+
+    assert code == 0
+    captured = capsys.readouterr()
+    run = load_run(tmp_path, _run_id(captured.out))
+    assert run is not None
+    local = [r for r in run.results if r.model == LOCAL]
+    assert {(r.error, r.score) for r in local} == {("llm_failed", 0)}
+    assert f"{LOCAL}: failed: ConnectError" in captured.err
+
+
+def test_an_ollama_only_run_needs_no_key(
+    config_files: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Matrix: Ollama only, no key. The run completes."""
+    config_files.write_home(config_values(OPENROUTER_API_KEY=""))
+    seed_datasets(tmp_path, Tier.QUICK, languages=[Language.EN], operations=[Operation.TRANSLATE])
+    stub = OpenRouterStub(score=5)
+
+    code = main(
+        ["run", "--dir", str(tmp_path), *LOCAL_SCOPE, "--models", LOCAL, "--judge", LOCAL_JUDGE,
+         "--ollama-url", OLLAMA_URL],
+        transport=stub.transport,
+    )  # fmt: skip
+
+    assert code == 0
+    assert capsys.readouterr().out.splitlines()[1].split()[:3] == ["1", LOCAL, "5.00"]
+    assert all("model" in body for body in stub.sent)  # nothing went to OpenRouter
+    judged = [json.loads(r.content)["model"] for r in stub.ollama_requests]
+    assert judged.count("gemma4:12b") == 2
+
+
+def test_an_openrouter_model_without_a_key_exits_1_naming_it(
+    config_files: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Matrix: OpenRouter, no key."""
+    config_files.write_home(config_values(OPENROUTER_API_KEY=""))
+    seed_datasets(tmp_path, Tier.QUICK, languages=[Language.EN], operations=[Operation.TRANSLATE])
+    stub = OpenRouterStub()
+
+    for models in (MODEL_A, LOCAL):  # the default judge is OpenRouter's too
+        with pytest.raises(SystemExit) as caught:
+            main(
+                ["run", "--dir", str(tmp_path), *LOCAL_SCOPE, "--models", models],
+                transport=stub.transport,
+            )
+
+        assert caught.value.code == 1
+        assert "OPENROUTER_API_KEY" in capsys.readouterr().err
+    assert stub.sent == []
+
+
+def test_datasets_with_an_ollama_reference_need_no_key_and_record_it(
+    config_files: ConfigFiles, tmp_path: Path
+) -> None:
+    """Matrix: Other reference, from the command line."""
+    config_files.write_home(config_values(OPENROUTER_API_KEY=""))
+    stub = OpenRouterStub()
+
+    code = main(
+        ["datasets", "--dir", str(tmp_path), *LOCAL_SCOPE, "--reference", LOCAL,
+         "--ollama-url", OLLAMA_URL],
+        transport=stub.transport,
+    )  # fmt: skip
+
+    assert code == 0
+    dataset = load_dataset(tmp_path, Language.EN, Operation.TRANSLATE, Tier.QUICK)
+    assert dataset.reference == LOCAL and len(dataset.cases) == 10
+    assert stub.sent and all(body["model"] == "qwen3:8b" for body in stub.sent)
+
+
+def _models_transport(stub: OpenRouterStub) -> httpx.MockTransport:
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "openrouter.ai":
+            return httpx.Response(200, json=models_body())
+        return stub._handle(request)
+
+    return httpx.MockTransport(handle)
+
+
+def test_models_lists_openrouter_then_ollama(capsys: pytest.CaptureFixture[str]) -> None:
+    stub = OpenRouterStub(ollama_models=["qwen3:8b"])
+
+    code = main(["models", "--ollama-url", OLLAMA_URL], transport=_models_transport(stub))
+
+    assert code == 0
+    ids = [line.split()[0] for line in capsys.readouterr().out.splitlines()]
+    assert ids == [MODEL_A, MODEL_B, LOCAL]
+
+
+def test_models_without_ollama_lists_openrouters_and_the_reverse(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    down = OpenRouterStub(ollama_down=True)
+    assert main(["models", "--ollama-url", OLLAMA_URL], transport=_models_transport(down)) == 0
+    assert [ln.split()[0] for ln in capsys.readouterr().out.splitlines()] == [MODEL_A, MODEL_B]
+
+    def no_openrouter(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "openrouter.ai":
+            raise httpx.ConnectError("offline", request=request)
+        return OpenRouterStub(ollama_models=["qwen3:8b"])._handle(request)
+
+    transport = httpx.MockTransport(no_openrouter)
+    assert main(["models", "--ollama-url", OLLAMA_URL], transport=transport) == 0
+    assert [ln.split()[0] for ln in capsys.readouterr().out.splitlines()] == [LOCAL]
+
+
+def test_models_exits_1_when_neither_list_can_be_read(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def offline(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("offline", request=request)
+
+    with pytest.raises(SystemExit) as caught:
+        main(["models", "--ollama-url", OLLAMA_URL], transport=httpx.MockTransport(offline))
+
+    assert caught.value.code == 1
+    assert "model list" in capsys.readouterr().err
+
+
+def test_under_serve_an_openrouter_model_without_a_key_fails_saying_why(
+    config_files: ConfigFiles, caplog: pytest.LogCaptureFixture
+) -> None:
+    """`serve` starts without the key; an OpenRouter call then fails with a clear message, and
+    the model never saw it (infra), while an Ollama model is built as usual.
+    """
+    from language_lab.adapters.openrouter import LlmUnavailable
+    from language_lab.evals import log
+    from language_lab.evals.cli import _llm
+    from language_lab.evals.ollama import OllamaLlm
+    from tests.support.aio import run as run_async
+
+    caplog.set_level(logging.INFO, logger=log.LOGGER_NAME)
+    config_files.write_home(config_values(OPENROUTER_API_KEY=""))
+    stub = OpenRouterStub()
+    llm = _llm("", MODEL_A, stub.transport, 0)
+
+    with pytest.raises(LlmUnavailable):
+        run_async(llm.translate(Language.EN, "hello"))
+
+    assert stub.sent == []
+    assert f"{MODEL_A}: not called: OPENROUTER_API_KEY was not set when" in caplog.text
+    assert isinstance(_llm("", LOCAL, stub.transport, 0, ollama=OLLAMA_URL), OllamaLlm)

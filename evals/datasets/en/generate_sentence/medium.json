@@ -1,0 +1,500 @@
+{
+  "language": "en",
+  "operation": "generate_sentence",
+  "tier": "medium",
+  "reference": "anthropic/claude-fable-5.2",
+  "created": "2026-12-04T23:23:56+00:00",
+  "updated": null,
+  "cases": [
+    {
+      "id": "c001",
+      "input": {
+        "target": "This jam contains no artificial preservatives or colourings.",
+        "context": "Label on a jar in a British supermarket"
+      },
+      "golden": {
+        "russian": "Этот джем не содержит искусственных консервантов и красителей.",
+        "russianAlternatives": [
+          "В этом джеме нет искусственных консервантов и красителей.",
+          "Это варенье не содержит искусственных консервантов и красителей.",
+          "Этот джем не содержит ни искусственных консервантов ни красителей."
+        ],
+        "hint": "A food label statement saying a fruit spread is free from man-made additives.",
+        "note": "«contains no + существительное» — более формальный вариант «doesn't contain any», типичный для этикеток. После отрицания «no» однородные члены соединяются через «or», а не «and». «Colourings» — британское написание (в американском варианте «colorings»)."
+      }
+    },
+    {
+      "id": "c002",
+      "input": {
+        "target": "It took him nearly a decade to finish his thesis.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Ему потребовалось почти десять лет, чтобы закончить диссертацию.",
+        "russianAlternatives": [
+          "У него ушло почти десять лет на завершение диссертации",
+          "На завершение диссертации ему понадобилось почти десятилетие",
+          "Он почти десять лет дописывал диссертацию"
+        ],
+        "hint": "Says how long someone spent completing a long piece of academic writing.",
+        "note": "Конструкция «It takes/took + кто + время + to + инфинитив» выражает, сколько времени у кого-то ушло на действие. «Decade» — десятилетие; «nearly» = «almost»."
+      }
+    },
+    {
+      "id": "c003",
+      "input": {
+        "target": "Stop pretending you didn't hear me.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Хватит притворяться, что ты меня не слышал.",
+        "russianAlternatives": [
+          "Хватит притворяться глухим",
+          "Перестань прикидываться глухим"
+        ],
+        "hint": "Said to someone who is deliberately ignoring what you just told them.",
+        "note": "После stop в значении «перестать» идёт герундий: stop pretending. Stop to pretend значило бы «остановиться, чтобы притвориться». После pretend союз that часто опускается: pretending (that) you didn't hear me."
+      }
+    },
+    {
+      "id": "c004",
+      "input": {
+        "target": "His excuse was so pathetic that nobody bought it.",
+        "context": "Overheard in the office kitchen"
+      },
+      "golden": {
+        "russian": "Его отговорка была настолько жалкой, что никто на неё не купился.",
+        "russianAlternatives": [
+          "Никто не поверил его жалкой отговорке",
+          "Никто не купился на его жалкое оправдание"
+        ],
+        "hint": "Said about a weak explanation that failed to convince anyone.",
+        "note": "«Buy» в разговорной речи значит «поверить, купиться» (I don't buy it — «я в это не верю»). «Pathetic» — ложный друг переводчика: не «патетический», а «жалкий, никудышный». Конструкция so + прилагательное + that выражает следствие: «настолько…, что…»."
+      }
+    },
+    {
+      "id": "c005",
+      "input": {
+        "target": "The Prime Minister reshuffled the cabinet in the wake of the scandal.",
+        "context": "Front-page article in The Guardian"
+      },
+      "golden": {
+        "russian": "Премьер-министр произвёл перестановки в кабинете министров после скандала.",
+        "russianAlternatives": [
+          "Премьер-министр перетасовал кабинет министров вслед за скандалом.",
+          "После скандала премьер-министр провёл кадровые перестановки в правительстве."
+        ],
+        "hint": "Political news: a head of government changes who holds the ministerial posts following a controversy.",
+        "note": "«In the wake of» — устойчивое выражение: «вслед за», «в результате» (буквально «в кильватере»). «To reshuffle the cabinet» — типичное газетное сочетание о кадровых перестановках в правительстве."
+      }
+    },
+    {
+      "id": "c006",
+      "input": {
+        "target": "Road closed ahead: please follow the diversion signs.",
+        "context": "Road sign seen while driving through Kent"
+      },
+      "golden": {
+        "russian": "Дорога впереди закрыта: пожалуйста, следуйте указателям объезда.",
+        "russianAlternatives": [
+          "Впереди дорога перекрыта: пожалуйста следуйте знакам объезда.",
+          "Дорога впереди закрыта: просим следовать по указателям объезда."
+        ],
+        "hint": "A British traffic notice telling drivers to take another route.",
+        "note": "«Diversion» — британский вариант; в американском английском объезд называется «detour». «Road closed ahead» — телеграфный стиль дорожных знаков: артикль и глагол «is» опущены (полная форма: The road is closed ahead)."
+      }
+    },
+    {
+      "id": "c007",
+      "input": {
+        "target": "I'm still on the fence about accepting the transfer to Lyon.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я всё ещё не решил, соглашаться ли на перевод в Лион.",
+        "russianAlternatives": [
+          "Я всё ещё колеблюсь по поводу перевода в Лион",
+          "Я до сих пор сомневаюсь насчёт перевода в Лион"
+        ],
+        "hint": "An idiom for being undecided, here about a job relocation to a French city.",
+        "note": "Идиома «to be on the fence (about something)» означает «колебаться, не определиться». После предлога about глагол ставится в форме герундия: about accepting."
+      }
+    },
+    {
+      "id": "c008",
+      "input": {
+        "target": "He's been ruled out for the rest of the season with a torn ligament.",
+        "context": "Football podcast"
+      },
+      "golden": {
+        "russian": "Он выбыл до конца сезона из-за разрыва связки.",
+        "russianAlternatives": [
+          "Он пропустит остаток сезона из-за разрыва связки",
+          "Он больше не сыграет в этом сезоне из-за разрыва связок"
+        ],
+        "hint": "Injury news: a player won't appear again before the summer because of serious knee or ankle damage.",
+        "note": "«To be ruled out» — спортивное клише: игрок не сможет играть (буквально «исключён»). Схема: be ruled out + for (срок) + with (травма). Предлог with здесь указывает на причину — травму. Present Perfect Passive (has been ruled out) подчёркивает свежую новость."
+      }
+    },
+    {
+      "id": "c009",
+      "input": {
+        "target": "Let the steak rest for five minutes before you carve it.",
+        "context": "Cooking video on YouTube"
+      },
+      "golden": {
+        "russian": "Дайте стейку отдохнуть пять минут, прежде чем нарезать его.",
+        "russianAlternatives": [
+          "Дайте стейку отдохнуть пять минут перед нарезкой",
+          "Пусть стейк отдохнёт пять минут перед нарезкой",
+          "Оставьте стейк на пять минут перед тем как его резать"
+        ],
+        "hint": "Cooking advice: what to do with meat right after it comes off the heat and before slicing.",
+        "note": "Конструкция let + дополнение + инфинитив без to: let the steak rest. В кулинарии rest означает «отдохнуть», то есть полежать после жарки, а carve означает «нарезать мясо ломтиками»."
+      }
+    },
+    {
+      "id": "c010",
+      "input": {
+        "target": "The vaccine triggers an immune response without causing the disease.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Вакцина вызывает иммунный ответ, не вызывая заболевания.",
+        "russianAlternatives": [
+          "Вакцина запускает иммунный ответ без развития болезни",
+          "Вакцина вызывает иммунную реакцию без самого заболевания"
+        ],
+        "hint": "How immunization works: the body learns to defend itself, yet you don't get sick.",
+        "note": "«without + V-ing» (without causing) переводится как «не делая чего-либо». Глагол «trigger» значит «запускать, вызывать» (реакцию, процесс)."
+      }
+    },
+    {
+      "id": "c011",
+      "input": {
+        "target": "I owe you one for covering my shift on Saturday.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Я твой должник за то, что ты подменил меня в субботу.",
+        "russianAlternatives": [
+          "Я в долгу перед тобой за подмену в субботу",
+          "С меня причитается за субботнюю смену"
+        ],
+        "hint": "Thanking a coworker who worked in your place at the weekend.",
+        "note": "«I owe you one» — разговорная идиома благодарности: «я твой должник», «с меня причитается». «Cover someone's shift» — подменить кого-то на смене. После «for» глагол стоит в форме -ing: for covering."
+      }
+    },
+    {
+      "id": "c012",
+      "input": {
+        "target": "That's a bit rich coming from you.",
+        "context": "Argument between two characters in a British sitcom"
+      },
+      "golden": {
+        "russian": "Кто бы говорил!",
+        "russianAlternatives": [
+          "Чья бы корова мычала",
+          "Уж кто бы говорил",
+          "И это говоришь ты?",
+          "От тебя это слышать смешно"
+        ],
+        "hint": "A British reply to someone who criticises you for a fault they have themselves.",
+        "note": "Разговорная британская идиома: «rich» здесь значит не «богатый», а «нелепый, возмутительный» — так упрекают в лицемерии. «A bit» иронично смягчает упрёк, а «coming from you» значит «слышать это именно от тебя»."
+      }
+    },
+    {
+      "id": "c013",
+      "input": {
+        "target": "My nan still refuses to use a smartphone.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Моя бабушка до сих пор отказывается пользоваться смартфоном.",
+        "russianAlternatives": [
+          "Моя бабуля всё ещё отказывается пользоваться смартфоном.",
+          "Моя бабушка по-прежнему отказывается пользоваться смартфоном."
+        ],
+        "hint": "An elderly family member who won't touch modern mobile technology.",
+        "note": "«Nan» — разговорное британское слово для «бабушка» (как «бабуля»). После «refuse» употребляется инфинитив с «to»: refuse to do something."
+      }
+    },
+    {
+      "id": "c014",
+      "input": {
+        "target": "No cap, that was the best burger I've ever had.",
+        "context": "Comment under a TikTok food review"
+      },
+      "golden": {
+        "russian": "Без шуток, это был лучший бургер в моей жизни.",
+        "russianAlternatives": [
+          "Это реально был лучший бургер в моей жизни",
+          "Я не вру — это был лучший бургер в моей жизни",
+          "Отвечаю — лучше бургера я ещё не ел"
+        ],
+        "hint": "Gen Z slang for \"I'm not lying\", followed by high praise for a fast-food meal.",
+        "note": "\"No cap\" is informal internet slang (from AAVE) meaning \"no lie, for real\"; \"cap\" = a lie, \"to cap\" = to lie. After a superlative, English uses the Present Perfect with \"ever\": \"the best burger I've ever had\"."
+      }
+    },
+    {
+      "id": "c015",
+      "input": {
+        "target": "Tenants are required to give one month's written notice before vacating the property.",
+        "context": "Clause in a rental agreement"
+      },
+      "golden": {
+        "russian": "Арендаторы обязаны письменно уведомить за один месяц до освобождения помещения.",
+        "russianAlternatives": [
+          "Жильцы должны за месяц письменно предупредить о выезде из помещения.",
+          "Арендаторы обязаны направить письменное уведомление за один месяц до выезда из жилья."
+        ],
+        "hint": "A lease clause about how far in advance renters must announce in writing that they are moving out.",
+        "note": "«be required to» — формальное «быть обязанным»; «give notice» — официально уведомить. В «one month's notice» нужен апостроф притяжательного падежа (ср. two months' notice). «vacate» — официальный синоним «move out»."
+      }
+    },
+    {
+      "id": "c016",
+      "input": {
+        "target": "I felt a lump in my throat as the train pulled away.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "У меня ком подступил к горлу, когда поезд тронулся.",
+        "russianAlternatives": [
+          "При отходе поезда у меня к горлу подступил ком",
+          "В момент отправления поезда я почувствовал ком в горле"
+        ],
+        "hint": "Being close to tears during a farewell at the railway station.",
+        "note": "«A lump in one's throat» — идиома: ком в горле от сильных эмоций. «Pull away» о транспорте — трогаться, отъезжать."
+      }
+    },
+    {
+      "id": "c017",
+      "input": {
+        "target": "The trial was suspended after two participants reported severe side effects.",
+        "context": "News article about a new migraine drug"
+      },
+      "golden": {
+        "russian": "Испытание было приостановлено после того, как два участника сообщили о тяжёлых побочных эффектах.",
+        "russianAlternatives": [
+          "Испытания приостановили после сообщений двух участников о серьёзных побочных эффектах.",
+          "Исследование приостановили после жалоб двух участников на тяжёлые побочные эффекты."
+        ],
+        "hint": "A clinical study of a drug is put on hold because some volunteers had bad reactions.",
+        "note": "Здесь «trial» означает клиническое испытание (clinical trial), а не судебный процесс. «Suspended» значит «временно приостановлено», а не отменено окончательно. «Was suspended» — пассив в Past Simple; «report» употребляется без предлога: report side effects."
+      }
+    },
+    {
+      "id": "c018",
+      "input": {
+        "target": "Mind you, the tickets weren't exactly cheap either.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Заметь, билеты тоже были не то чтобы дешёвыми.",
+        "russianAlternatives": [
+          "Да и билеты тоже были не из дешёвых",
+          "Да и билеты были не особо дешёвыми"
+        ],
+        "hint": "An afterthought: the price of getting in was also rather high.",
+        "note": "«Mind you» — разговорная вводная фраза, добавляющая оговорку или уточнение к сказанному. «Not exactly cheap» — ироничное преуменьшение (на деле = довольно дорогие). «Either» в отрицательном предложении значит «тоже»."
+      }
+    },
+    {
+      "id": "c019",
+      "input": {
+        "target": "The seal on the jar was broken, so I took it back to the shop.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Защитная пломба на банке была повреждена, поэтому я отнёс её обратно в магазин.",
+        "russianAlternatives": [
+          "Я вернул банку в магазин из-за повреждённой пломбы",
+          "Я отнёс банку обратно в магазин из-за нарушенной герметичности"
+        ],
+        "hint": "Returning a product because its packaging had been opened or damaged",
+        "note": "Здесь seal — это герметичная укупорка или защитная пломба, а не «тюлень». Фразовый глагол take something back означает «вернуть товар в магазин»."
+      }
+    },
+    {
+      "id": "c020",
+      "input": {
+        "target": "It's my round, what are you having?",
+        "context": "Heard in a pub in Manchester"
+      },
+      "golden": {
+        "russian": "Моя очередь угощать, что будешь?",
+        "russianAlternatives": [
+          "Сейчас я угощаю — что будешь пить?",
+          "Моя очередь платить — что тебе взять?",
+          "Теперь плачу я — что вам взять?"
+        ],
+        "hint": "Said in a pub when it is your turn to buy drinks for everyone in your group.",
+        "note": "\"Round\" here means a set of drinks bought for the whole group; in British pubs friends take turns buying rounds. \"What are you having?\" uses the present continuous to ask about an immediate choice and is the standard way to offer someone a drink."
+      }
+    },
+    {
+      "id": "c021",
+      "input": {
+        "target": "The firm will fold unless it finds a buyer by the end of the month.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Фирма закроется, если не найдёт покупателя до конца месяца.",
+        "russianAlternatives": [
+          "Без покупателя до конца месяца фирма закроется",
+          "Без покупателя к концу месяца компания обанкротится"
+        ],
+        "hint": "A warning that a business will shut down if nobody purchases it soon.",
+        "note": "«fold» здесь — «закрыться, прогореть» (о бизнесе). После «unless» (= if not) употребляется Present Simple, а не will: unless it finds."
+      }
+    },
+    {
+      "id": "c022",
+      "input": {
+        "target": "The crane swung the steel beam over the roof of the building site.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Кран пронёс стальную балку над крышей на стройплощадке.",
+        "russianAlternatives": [
+          "Подъёмный кран перенёс стальную балку над крышей на стройке.",
+          "Кран развернул стальную балку над крышей стройплощадки."
+        ],
+        "hint": "A construction machine moves a heavy metal bar high above a structure.",
+        "note": "«swung» — Past Simple неправильного глагола swing (swing – swung – swung). Здесь «crane» — подъёмный кран, а не журавль."
+      }
+    },
+    {
+      "id": "c023",
+      "input": {
+        "target": "We regret to inform you that this flight is overbooked and we are looking for volunteers to travel later.",
+        "context": "Announcement at an airport gate"
+      },
+      "golden": {
+        "russian": "С сожалением сообщаем, что на этот рейс продано больше билетов, чем мест, и мы ищем добровольцев, готовых вылететь позже.",
+        "russianAlternatives": [
+          "Вынуждены сообщить о перебронировании рейса: мы ищем добровольцев для вылета более поздним рейсом."
+        ],
+        "hint": "A formal gate announcement: more tickets sold than seats, so passengers are asked to take a later plane.",
+        "note": "«We regret to inform you that…» — формальная формула для плохих новостей: после regret идёт инфинитив с to (regret to inform / to say / to announce). «Regret doing» значит другое — сожалеть о уже сделанном. «Overbooked» — продано больше билетов, чем есть мест."
+      }
+    },
+    {
+      "id": "c024",
+      "input": {
+        "target": "She has a real knack for calming toddlers down.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "У неё настоящий талант успокаивать малышей.",
+        "russianAlternatives": [
+          "У неё настоящий дар успокаивать малышей.",
+          "Она здорово умеет успокаивать малышей.",
+          "У неё отлично получается успокаивать маленьких детей."
+        ],
+        "hint": "Praise for someone who is naturally good at soothing very young children.",
+        "note": "«have a knack for + V-ing» — иметь природную способность к чему-либо. «calm down» — разделяемый фразовый глагол: дополнение может стоять между глаголом и частицей (calm toddlers down)."
+      }
+    },
+    {
+      "id": "c025",
+      "input": {
+        "target": "Talks between the union and the airline are due to resume on Monday.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Переговоры между профсоюзом и авиакомпанией должны возобновиться в понедельник.",
+        "russianAlternatives": [
+          "Переговоры между профсоюзом и авиакомпанией планируется возобновить в понедельник.",
+          "Возобновление переговоров между профсоюзом и авиакомпанией намечено на понедельник.",
+          "Переговоры профсоюза с авиакомпанией должны возобновиться в понедельник."
+        ],
+        "hint": "A news line about a labour dispute: negotiations are scheduled to start again after the weekend.",
+        "note": "Конструкция «be due to + инфинитив» означает, что событие запланировано или ожидается к определённому сроку. «Talks» во множественном числе — «переговоры»."
+      }
+    },
+    {
+      "id": "c026",
+      "input": {
+        "target": "Over the past decade, the city's population has almost doubled.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "За последнее десятилетие население города почти удвоилось.",
+        "russianAlternatives": [
+          "За последние десять лет население города почти удвоилось.",
+          "За прошедшее десятилетие население города выросло почти вдвое.",
+          "За последние десять лет население города увеличилось почти в два раза."
+        ],
+        "hint": "A statement about how much a city has grown in the last ten years.",
+        "note": "Выражение «over the past decade» обозначает период, длящийся до настоящего момента, поэтому используется Present Perfect (has doubled), а не Past Simple."
+      }
+    },
+    {
+      "id": "c027",
+      "input": {
+        "target": "Stop winding me up, I know you didn't really lose the tickets.",
+        "context": "Text message from a friend just before a concert"
+      },
+      "golden": {
+        "russian": "Хватит меня разыгрывать, я знаю, что на самом деле ты не терял билеты.",
+        "russianAlternatives": [
+          "Перестань меня подкалывать — я же знаю: билеты ты на самом деле не терял",
+          "Хватит надо мной прикалываться — я знаю: билеты ты не потерял"
+        ],
+        "hint": "Said to a friend who is teasing you with a fake story; uses a British informal phrasal verb for \"tease\".",
+        "note": "«wind someone up» (брит., разг.) — разыгрывать, дразнить, выводить из себя; wind читается /waɪnd/, прошедшее время — wound up. После stop идёт герундий: stop doing = перестать что-то делать."
+      }
+    },
+    {
+      "id": "c028",
+      "input": {
+        "target": "The seal slipped off the rock and vanished beneath the waves.",
+        "context": "Narration in a nature documentary about the Scottish coast"
+      },
+      "golden": {
+        "russian": "Тюлень соскользнул со скалы и исчез под волнами.",
+        "russianAlternatives": [
+          "Тюлень соскользнул с камня и скрылся под волнами.",
+          "Тюлень соскользнул со скалы и скрылся в волнах."
+        ],
+        "hint": "A marine animal leaves its resting place on the shore and disappears into the sea.",
+        "note": "Здесь «seal» значит «тюлень», а не «печать». «Slip off» — фразовый глагол «соскользнуть с чего-либо». «Beneath» — более книжный синоним «under», типичный для повествования."
+      }
+    },
+    {
+      "id": "c029",
+      "input": {
+        "target": "Tenants are liable for any damage beyond normal wear and tear.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Арендаторы несут ответственность за любой ущерб, выходящий за рамки естественного износа.",
+        "russianAlternatives": [
+          "Жильцы отвечают за любые повреждения сверх нормального износа.",
+          "Арендаторы отвечают за любой ущерб сверх естественного износа."
+        ],
+        "hint": "A clause in a rental agreement about who pays when something gets broken.",
+        "note": "«be liable for» — нести юридическую ответственность за что-либо; «wear and tear» — устойчивое выражение (естественный износ), порядок слов в нём не меняется."
+      }
+    },
+    {
+      "id": "c030",
+      "input": {
+        "target": "She smashed her personal best by nearly four seconds.",
+        "context": ""
+      },
+      "golden": {
+        "russian": "Она побила свой личный рекорд почти на четыре секунды.",
+        "russianAlternatives": [
+          "Она улучшила свой личный рекорд почти на четыре секунды.",
+          "Она превзошла свой личный рекорд почти на четыре секунды.",
+          "Она побила свой лучший результат почти на четыре секунды."
+        ],
+        "hint": "An athlete beats her own top result by a wide margin.",
+        "note": "«Smash» здесь разговорное и означает «побить с большим отрывом». «Personal best» (сокращённо PB) — личный рекорд. Предлог «by» указывает на величину разницы: by four seconds — на четыре секунды."
+      }
+    }
+  ]
+}

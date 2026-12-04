@@ -19,6 +19,7 @@ from language_lab.evals.datasets import (
     add_case,
     dataset_path,
     delete_case,
+    delete_dataset,
     list_datasets,
     list_slots,
     load_dataset,
@@ -207,3 +208,36 @@ def test_an_unknown_case_or_dataset_is_reported(tmp_path: Path) -> None:
         delete_case(tmp_path, Language.EN, Operation.TRANSLATE, Tier.QUICK, "c999")
     with pytest.raises(DatasetMissing):
         add_case(tmp_path, Language.FR, Operation.TRANSLATE, Tier.QUICK, {"target": "x"}, {})
+
+
+# --- Plan evaluator-ollama-totals-delete-reference: deleting a dataset
+
+
+def test_delete_dataset_removes_the_file_and_the_slot_is_missing(tmp_path: Path) -> None:
+    seed_datasets(tmp_path, Tier.QUICK, languages=[Language.FR], operations=[Operation.TRANSLATE])
+    path = dataset_path(tmp_path, Language.FR, Operation.TRANSLATE, Tier.QUICK)
+
+    assert delete_dataset(tmp_path, Language.FR, Operation.TRANSLATE, Tier.QUICK) == path
+
+    assert not path.exists()
+    [slot] = [
+        s
+        for s in list_slots(tmp_path)
+        if (s.language, s.operation, s.tier) == (Language.FR, Operation.TRANSLATE, Tier.QUICK)
+    ]
+    assert slot.state == SlotState.MISSING
+
+
+def test_an_unreadable_dataset_can_be_deleted(tmp_path: Path) -> None:
+    path = dataset_path(tmp_path, Language.EN, Operation.EXAMPLES, Tier.MEDIUM)
+    path.parent.mkdir(parents=True)
+    path.write_text("{}", encoding="utf-8")
+
+    delete_dataset(tmp_path, Language.EN, Operation.EXAMPLES, Tier.MEDIUM)
+
+    assert not path.exists()
+
+
+def test_deleting_a_missing_dataset_is_dataset_missing(tmp_path: Path) -> None:
+    with pytest.raises(DatasetMissing):
+        delete_dataset(tmp_path, Language.EN, Operation.TRANSLATE, Tier.QUICK)
