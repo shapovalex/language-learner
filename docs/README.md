@@ -10,6 +10,7 @@ First-time installation and configuration, in the order you need them.
 | [Anki](anki.md) | The keyless-AnkiConnect warning, the Prefix, which deck to study, the French reading rules deck, backups. |
 | [Setup](setup.md) | Running Setup, upgrading and migrating, never downgrading, the full-sync upload. |
 | [Development](development.md) | Running from a clone in dev mode, tests and lint, regenerating the reading rules audio. |
+| [Model evaluator](evaluator.md) | Golden datasets, running candidate OpenRouter models against them, the web report, cost. |
 
 ## Setup documentation checklist
 

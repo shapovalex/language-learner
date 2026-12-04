@@ -161,13 +161,14 @@ def create_config(path: Path, text: str) -> None:
         raise ConfigError(f"cannot create config at {path}: {exc.strerror}") from exc
 
 
-def load_settings() -> Settings:
-    """Settings from the current mode's `.env`; the process env overrides the file.
+def load_settings(path: Path | None = None) -> Settings:
+    """Settings from `path`, by default the current mode's `.env`; the process env overrides
+    the file.
 
     Raises `ConfigError` if that file is missing or unreadable, and `ValidationError` if a
     value is invalid.
     """
-    path = active_config_path()
+    path = path or active_config_path()
     if not path.is_file():
         raise ConfigError(f"no config at {path}: not a regular file")
     try:

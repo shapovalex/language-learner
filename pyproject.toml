@@ -12,11 +12,14 @@ dependencies = [
     "python-multipart==0.0.32",
     "httpx==0.28.1",
     "av==19.0.1",
+    # FastAPI 0.143 telemetry calls get_logger() with the 1.45 signature; 1.46 breaks every request
+    "opentelemetry-api==1.45.1",
 ]
 
 [project.scripts]
 language-lab = "language_lab.app:main"
 language-lab-record-fixtures = "language_lab.tools.record_tailscale_fixtures:main"
+language-lab-eval = "language_lab.evals.cli:entry"
 
 [dependency-groups]
 dev = [
