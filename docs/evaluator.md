@@ -77,6 +77,35 @@ with its progress; when it is done the report shows a table of models × (langua
 Pick a cell to see its cases: the input, the golden answer, the model's answer, the score, the
 judge's rationale and the latency. The page only answers on loopback.
 
+## Managing datasets in the UI
+
+The page's **Datasets** section shows all 36 datasets, one row per Language × Operation and one
+column per tier. Each shows its state:
+
+- **missing**: no file yet. **Generate** writes it with the reference model in the background,
+  following the same rules as `language-lab-eval datasets` (no Target shared with the other
+  tiers, nothing written if it fails). The cell shows `generating…` until it is done.
+- **ready**: `cases / size`, for example `9 / 10`, with the reference model and when it was
+  created and last edited. A tier's size is nominal once you edit it: a run uses whatever cases
+  the file has. **Regenerate** replaces the file with a fresh generation, after you confirm.
+- **failed**: the last generation failed, with its message; no file was written.
+- **invalid**: the file exists but isn't a readable dataset. Regenerate it.
+
+**Open** shows a dataset's cases, each with its input and golden answer as JSON you can edit:
+
+- **Save** checks the input against the Operation's input and the golden answer against the
+  app's answer schema. If either is wrong the field is named under the case and nothing is
+  saved. A saved edit stamps the dataset's `updated` time.
+- **Ask reference** sends the case's (edited) input to the reference model and puts its answer
+  in the golden field. Nothing is saved until you press Save. A failure shows its error code.
+- **Delete** removes a case after you confirm. A dataset keeps at least one case.
+- **Add a case** at the end appends a case with the next `c###` id.
+
+A dataset can't be edited while it is being generated. Saved runs keep their own copies of each
+case's input and golden answer, so editing a dataset never changes a past report; the next run
+of that tier uses the edited cases. Generate, Regenerate and Ask reference are paid OpenRouter
+calls.
+
 ## Read a report
 
 - **Score.** 5: as good as or better than the golden answer. 4: correct, with a minor weakness.

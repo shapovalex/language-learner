@@ -3,6 +3,7 @@ seeded datasets, a fake judge, and the evaluator UI on a loopback port. Nothing 
 the real OpenRouter.
 """
 
+import asyncio
 import json
 import re
 import socket
@@ -19,8 +20,9 @@ import uvicorn
 from fastapi import FastAPI
 
 from language_lab.domain.catalog import Language
+from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.domain.helpers import CefrLevel
-from language_lab.evals.datasets import Case, Dataset, Operation, Tier, save_dataset
+from language_lab.evals.datasets import TIER_SIZES, Case, Dataset, Operation, Tier, save_dataset
 from language_lab.evals.judge import Verdict
 from language_lab.evals.operations import spec
 from tests.support.live_server import bind_free_port
@@ -165,6 +167,41 @@ def models_body() -> dict[str, Any]:
     }
 
 
+REPLY_NAMES: dict[Operation, str] = {
+    Operation.GENERATE_VOCABULARY: "vocabulary_draft",
+    Operation.GENERATE_SENTENCE: "sentence_draft",
+    Operation.CHECK_GRAMMAR: "grammar_check",
+    Operation.EXAMPLES: "example_sentences",
+    Operation.EXAMPLE_CHOICES: "example_choices",
+    Operation.TRANSLATE: "translation",
+}
+
+
+def golden_for(operation: Operation) -> dict[str, Any]:
+    """A valid golden answer of `operation`."""
+    return REPLIES[REPLY_NAMES[operation]]
+
+
+def make_dataset(
+    language: Language, operation: Operation, tier: Tier, size: int, *, label: str = "seed"
+) -> Dataset:
+    return Dataset(
+        language=language,
+        operation=operation,
+        tier=tier,
+        reference=LUNA,
+        created="2026-12-04T00:00:00+00:00",
+        cases=[
+            Case(
+                id=f"c{i + 1:03d}",
+                input=input_for(operation, f"{language.value} {label} {i + 1}"),
+                golden=golden_for(operation),
+            )
+            for i in range(size)
+        ],
+    )
+
+
 def seed_datasets(
     root: Path,
     tier: Tier,
@@ -177,32 +214,64 @@ def seed_datasets(
     saved = []
     for language in languages or list(Language):
         for operation in operations or list(Operation):
-            name = {
-                Operation.GENERATE_VOCABULARY: "vocabulary_draft",
-                Operation.GENERATE_SENTENCE: "sentence_draft",
-                Operation.CHECK_GRAMMAR: "grammar_check",
-                Operation.EXAMPLES: "example_sentences",
-                Operation.EXAMPLE_CHOICES: "example_choices",
-                Operation.TRANSLATE: "translation",
-            }[operation]
-            dataset = Dataset(
-                language=language,
-                operation=operation,
-                tier=tier,
-                reference=LUNA,
-                created="2026-12-04T00:00:00+00:00",
-                cases=[
-                    Case(
-                        id=f"c{i + 1:03d}",
-                        input=input_for(operation, f"{language.value} seed {i + 1}"),
-                        golden=REPLIES[name],
-                    )
-                    for i in range(size)
-                ],
-            )
+            dataset = make_dataset(language, operation, tier, size)
             save_dataset(root, dataset)
             saved.append(dataset)
     return saved
+
+
+class FakeGenerator:
+    """Stands in for `generate_datasets` on one slot: writes a dataset of the tier's size
+    labelled "generated", or reports `failed …` and writes nothing when `fails`. It sets
+    `started`, then waits for `release` (set unless `hold`). Records its calls.
+    """
+
+    def __init__(self, root: Path, *, fails: bool = False, hold: bool = False) -> None:
+        self.root = root
+        self.fails = fails
+        self.started = threading.Event()
+        self.release = threading.Event()
+        if not hold:
+            self.release.set()
+        self.calls: list[tuple[Language, Operation, Tier, bool]] = []
+
+    async def __call__(
+        self,
+        language: Language,
+        operation: Operation,
+        tier: Tier,
+        force: bool,
+        report: Callable[[str], None],
+    ) -> bool:
+        self.calls.append((language, operation, tier, force))
+        self.started.set()
+        await asyncio.to_thread(self.release.wait, 10)
+        if self.fails:
+            report(f"failed {language.value}/{operation.value}/{tier.value}: only 3 of 10 cases")
+            return False
+        dataset = make_dataset(language, operation, tier, TIER_SIZES[tier], label="generated")
+        report(f"wrote {save_dataset(self.root, dataset)}")
+        return True
+
+
+class FakeAnswerer:
+    """Stands in for the reference model: a translation naming the input's Target for
+    `translate`, else `golden_for(operation)`; `AppError(LLM_FAILED)` when `fails`.
+    """
+
+    def __init__(self, *, fails: bool = False) -> None:
+        self.fails = fails
+        self.inputs: list[dict[str, Any]] = []
+
+    async def __call__(
+        self, language: Language, operation: Operation, raw: dict[str, Any]
+    ) -> dict[str, Any]:
+        self.inputs.append(raw)
+        if self.fails:
+            raise AppError(ErrorCode.LLM_FAILED)
+        if operation == Operation.TRANSLATE:
+            return {"russian": f"ответ на {raw['target']}"}
+        return golden_for(operation)
 
 
 class FakeJudge:

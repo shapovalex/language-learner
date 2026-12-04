@@ -1,18 +1,34 @@
 """Plan translation-model-evaluator: the evaluator's JSON API over TestClient, with fake
 candidates and a fake judge. A background run finishes before TestClient returns.
+Plan evaluator-dataset-management: the dataset slots, the case editor and generation, with a
+fake generator and a fake reference model. A generation, like a run, finishes before
+TestClient returns; one held open is started from another thread.
 """
 
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
-from language_lab.evals.datasets import Operation, Tier
+from language_lab.domain.catalog import Language
+from language_lab.evals.datasets import Operation, Tier, dataset_path, load_dataset
 from language_lab.evals.models import ModelInfo, parse_models
 from language_lab.evals.runner import RunStatus, load_run, new_run, save_run
 from language_lab.evals.web import create_eval_app
 from tests.fakes.llm import FakeLlm
-from tests.support.evals import LUNA, MODEL_A, MODEL_B, FakeJudge, models_body, seed_datasets
+from tests.support.evals import (
+    LUNA,
+    MODEL_A,
+    MODEL_B,
+    FakeAnswerer,
+    FakeGenerator,
+    FakeJudge,
+    models_body,
+    seed_datasets,
+)
 
 pytestmark = pytest.mark.p1
 
@@ -31,21 +47,37 @@ def root(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def client(root: Path) -> TestClient:
+def generator(root: Path) -> FakeGenerator:
+    return FakeGenerator(root)
+
+
+@pytest.fixture
+def answerer() -> FakeAnswerer:
+    return FakeAnswerer()
+
+
+@pytest.fixture
+def client(root: Path, generator: FakeGenerator, answerer: FakeAnswerer) -> Iterator[TestClient]:
     app = create_eval_app(
         root,
         candidate=lambda model: FakeLlm(),
         judge=lambda model: FakeJudge(4),
         list_models=_models,
+        generate=generator,
+        answer=answerer,
     )
-    return TestClient(app, base_url=BASE)
+    with TestClient(app, base_url=BASE) as client:  # one loop, shared by concurrent requests
+        yield client
 
 
 def test_datasets_and_models(client: TestClient) -> None:
     datasets = client.get("/api/datasets").json()
     models = client.get("/api/models").json()
 
-    assert len(datasets) == 12 and {d["tier"] for d in datasets} == {"quick"}
+    assert len(datasets) == 36
+    ready = [d for d in datasets if d["state"] == "ready"]
+    assert len(ready) == 12 and {d["tier"] for d in ready} == {"quick"}
+    assert {(d["cases"], d["size"]) for d in ready} == {(2, 10)}
     assert [m["id"] for m in models] == [MODEL_A, MODEL_B]
 
 
@@ -103,7 +135,10 @@ def test_unreadable_files_do_not_break_the_lists(client: TestClient, root: Path)
     datasets = client.get("/api/datasets")
 
     assert runs.status_code == 200 and runs.json() == []
-    assert datasets.status_code == 200 and len(datasets.json()) == 11
+    assert datasets.status_code == 200 and len(datasets.json()) == 36
+    states = {(d["language"], d["operation"], d["tier"]): d["state"] for d in datasets.json()}
+    assert states[("en", "translate", "quick")] == "invalid"
+    assert list(states.values()).count("ready") == 11
 
 
 @pytest.mark.parametrize("models", [[], ["", "  "]])
@@ -146,3 +181,298 @@ def test_the_page_and_its_assets_are_served(client: TestClient) -> None:
     assert page.status_code == 200 and "LanguageLab evaluator" in page.text
     assert client.get("/static/eval.js").status_code == 200
     assert client.get("/static/eval.css").status_code == 200
+
+
+# Plan evaluator-dataset-management
+
+EN_TRANSLATE = "/api/datasets/en/translate/quick"
+
+
+def _slot(client: TestClient, lang: str, op: str, tier: str) -> dict[str, Any]:
+    return next(
+        d
+        for d in client.get("/api/datasets").json()
+        if (d["language"], d["operation"], d["tier"]) == (lang, op, tier)
+    )
+
+
+def test_a_dataset_reads_back_with_its_cases(client: TestClient) -> None:
+    """Matrix: Examine."""
+    dataset = client.get(EN_TRANSLATE).json()
+
+    assert (dataset["language"], dataset["operation"], dataset["tier"]) == (
+        "en",
+        "translate",
+        "quick",
+    )
+    assert [c["id"] for c in dataset["cases"]] == ["c001", "c002"]
+    assert dataset["cases"][0]["input"] == {"target": "en seed 1"}
+    assert dataset["cases"][0]["golden"] == {"russian": "перевод"}
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/api/datasets/de/translate/quick",
+        "/api/datasets/en/nope/quick",
+        "/api/datasets/en/translate/huge",
+        "/api/datasets/en/translate/medium",  # a slot with no file
+    ],
+)
+def test_an_unknown_slot_or_missing_file_is_404(client: TestClient, url: str) -> None:
+    assert client.get(url).status_code == 404
+
+
+def test_a_corrected_case_is_saved_and_stamped(client: TestClient, root: Path) -> None:
+    """Matrix: Correct."""
+    body = {"input": {"target": "Break a leg!"}, "golden": {"russian": "Ни пуха ни пера!"}}
+
+    response = client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN)
+
+    assert response.status_code == 200
+    saved = response.json()
+    assert saved["updated"] is not None
+    assert saved["cases"][0] == {"id": "c001", **body}
+    on_disk = load_dataset(root, Language.EN, Operation.TRANSLATE, Tier.QUICK)
+    assert on_disk.cases[0].golden == {"russian": "Ни пуха ни пера!"}
+    assert _slot(client, "en", "translate", "quick")["updated"] == saved["updated"]
+
+
+@pytest.mark.parametrize(
+    ("body", "field"),
+    [
+        ({"input": {"target": "x"}, "golden": {"russian": ""}}, "golden.russian"),
+        ({"input": {"target": "x"}, "golden": {"nope": 1}}, "golden.russian"),
+        ({"input": {"tgt": "x"}, "golden": {"russian": "да"}}, "input.t"),
+        ({"input": "x", "golden": {"russian": "да"}}, "input"),
+    ],
+)
+def test_an_invalid_case_is_422_naming_the_field_and_nothing_is_saved(
+    client: TestClient, root: Path, body: dict, field: str
+) -> None:
+    path = dataset_path(root, Language.EN, Operation.TRANSLATE, Tier.QUICK)
+    before = path.read_bytes()
+
+    response = client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN)
+
+    assert response.status_code == 422
+    assert response.json()["detail"].startswith(field)
+    assert path.read_bytes() == before
+
+
+def test_a_case_body_that_is_not_json_is_422(client: TestClient) -> None:
+    response = client.put(
+        f"{EN_TRANSLATE}/cases/c001",
+        content=b"{not json",
+        headers={**ORIGIN, "Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_an_unknown_case_is_404(client: TestClient) -> None:
+    body = {"input": {"target": "x"}, "golden": {"russian": "да"}}
+
+    assert client.put(f"{EN_TRANSLATE}/cases/c099", json=body, headers=ORIGIN).status_code == 404
+    assert client.delete(f"{EN_TRANSLATE}/cases/c099", headers=ORIGIN).status_code == 404
+
+
+def test_cases_are_added_and_deleted_but_never_the_last(client: TestClient) -> None:
+    """Matrix: Add / delete case."""
+    body = {"input": {"target": "new one"}, "golden": {"russian": "новый"}}
+
+    added = client.post(f"{EN_TRANSLATE}/cases", json=body, headers=ORIGIN)
+    assert added.status_code == 201
+    assert [c["id"] for c in added.json()["cases"]] == ["c001", "c002", "c003"]
+
+    for case_id in ("c001", "c003"):
+        assert client.delete(f"{EN_TRANSLATE}/cases/{case_id}", headers=ORIGIN).status_code == 200
+    last = client.delete(f"{EN_TRANSLATE}/cases/c002", headers=ORIGIN)
+
+    assert last.status_code == 422 and "at least one case" in last.json()["detail"]
+    assert [c["id"] for c in client.get(EN_TRANSLATE).json()["cases"]] == ["c002"]
+
+
+def test_ask_reference_answers_an_input_without_saving(
+    client: TestClient, root: Path, answerer: FakeAnswerer
+) -> None:
+    """Matrix: Re-answer."""
+    path = dataset_path(root, Language.EN, Operation.TRANSLATE, Tier.QUICK)
+    before = path.read_bytes()
+
+    response = client.post(
+        f"{EN_TRANSLATE}/answer", json={"input": {"target": "hi"}}, headers=ORIGIN
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"golden": {"russian": "ответ на hi"}}
+    assert answerer.inputs == [{"target": "hi"}]
+    assert path.read_bytes() == before
+
+
+def test_ask_reference_validates_the_input(client: TestClient, answerer: FakeAnswerer) -> None:
+    response = client.post(f"{EN_TRANSLATE}/answer", json={"input": {}}, headers=ORIGIN)
+
+    assert response.status_code == 422 and response.json()["detail"].startswith("input.target")
+    assert answerer.inputs == []
+
+
+def test_a_reference_failure_is_its_error_code(client: TestClient, answerer: FakeAnswerer) -> None:
+    answerer.fails = True
+
+    response = client.post(
+        f"{EN_TRANSLATE}/answer", json={"input": {"target": "hi"}}, headers=ORIGIN
+    )
+
+    assert response.status_code == 502 and response.json()["detail"] == "llm_failed"
+
+
+def test_generating_a_missing_slot_makes_it_ready(
+    client: TestClient, generator: FakeGenerator
+) -> None:
+    """Matrix: Create."""
+    response = client.post(
+        "/api/datasets/fr/examples/medium/generate", json={"force": False}, headers=ORIGIN
+    )
+
+    assert response.status_code == 202 and response.json()["state"] == "generating"
+    slot = _slot(client, "fr", "examples", "medium")
+    assert (slot["state"], slot["cases"], slot["size"]) == ("ready", 30, 30)
+    assert generator.calls == [(Language.FR, Operation.EXAMPLES, Tier.MEDIUM, False)]
+
+
+def test_a_failed_generation_is_shown_and_writes_nothing(
+    client: TestClient, root: Path, generator: FakeGenerator
+) -> None:
+    generator.fails = True
+
+    client.post("/api/datasets/fr/translate/medium/generate", json={}, headers=ORIGIN)
+
+    slot = _slot(client, "fr", "translate", "medium")
+    assert slot["state"] == "failed" and "only 3 of 10 cases" in slot["error"]
+    assert not dataset_path(root, Language.FR, Operation.TRANSLATE, Tier.MEDIUM).exists()
+
+
+def test_regenerating_needs_force_and_replaces_the_file(
+    client: TestClient, generator: FakeGenerator
+) -> None:
+    """Matrix: Regenerate."""
+    url = f"{EN_TRANSLATE}/generate"
+
+    assert client.post(url, json={"force": False}, headers=ORIGIN).status_code == 409
+    assert client.post(url, json={"force": True}, headers=ORIGIN).status_code == 202
+
+    slot = _slot(client, "en", "translate", "quick")
+    assert (slot["state"], slot["cases"]) == ("ready", 10)
+    assert client.get(EN_TRANSLATE).json()["cases"][0]["input"] == {"target": "en generated 1"}
+
+
+def test_a_generating_slot_cannot_be_edited_or_started_again(
+    client: TestClient, generator: FakeGenerator
+) -> None:
+    generator.release.clear()
+    body = {"input": {"target": "x"}, "golden": {"russian": "да"}}
+    url = f"{EN_TRANSLATE}/generate"
+
+    with ThreadPoolExecutor(1) as pool:
+        first = pool.submit(client.post, url, json={"force": True}, headers=ORIGIN)
+        assert generator.started.wait(10)
+        try:
+            assert _slot(client, "en", "translate", "quick")["state"] == "generating"
+            assert client.post(url, json={"force": True}, headers=ORIGIN).status_code == 409
+            put = client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN)
+            assert put.status_code == 409
+            assert (
+                client.post(f"{EN_TRANSLATE}/cases", json=body, headers=ORIGIN).status_code == 409
+            )
+            assert client.delete(f"{EN_TRANSLATE}/cases/c001", headers=ORIGIN).status_code == 409
+        finally:
+            generator.release.set()
+        assert first.result(10).status_code == 202
+
+    assert _slot(client, "en", "translate", "quick")["state"] == "ready"
+    assert client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN).status_code == 200
+    assert len(generator.calls) == 1
+
+
+def test_the_dataset_routes_are_behind_the_origin_guard(client: TestClient) -> None:
+    body = {"input": {"target": "x"}, "golden": {"russian": "да"}}
+    foreign = {"Origin": "http://evil.example"}
+
+    assert client.put(f"{EN_TRANSLATE}/cases/c001", json=body).status_code == 403
+    assert client.post(f"{EN_TRANSLATE}/cases", json=body, headers=foreign).status_code == 403
+    assert client.delete(f"{EN_TRANSLATE}/cases/c001", headers=foreign).status_code == 403
+    assert client.post(f"{EN_TRANSLATE}/answer", json={"input": body["input"]}).status_code == 403
+    assert client.post(f"{EN_TRANSLATE}/generate", json={}, headers=foreign).status_code == 403
+    assert client.get(EN_TRANSLATE, headers={"Host": "evil.example"}).status_code == 403
+
+
+def test_a_run_uses_the_edited_case_and_a_past_run_keeps_its_copy(client: TestClient) -> None:
+    """Acceptance: a run carries the edited input and golden; a saved report doesn't change."""
+    run_body = {
+        "tier": "quick",
+        "models": [MODEL_A],
+        "languages": ["en"],
+        "operations": ["translate"],
+    }
+    before_id = client.post("/api/runs", json=run_body, headers=ORIGIN).json()["id"]
+    edit = {"input": {"target": "Break a leg!"}, "golden": {"russian": "Ни пуха ни пера!"}}
+    client.put(f"{EN_TRANSLATE}/cases/c001", json=edit, headers=ORIGIN)
+
+    after_id = client.post("/api/runs", json=run_body, headers=ORIGIN).json()["id"]
+
+    after = client.get(f"/api/runs/{after_id}").json()
+    [edited] = [r for r in after["results"] if r["case_id"] == "c001"]
+    assert (edited["input"], edited["golden"]) == (edit["input"], edit["golden"])
+    before = client.get(f"/api/runs/{before_id}").json()
+    [kept] = [r for r in before["results"] if r["case_id"] == "c001"]
+    assert kept["input"] == {"target": "en seed 1"} and kept["golden"] == {"russian": "перевод"}
+
+
+def test_a_sibling_tier_cannot_be_edited_or_generated_while_one_generates(
+    client: TestClient, generator: FakeGenerator
+) -> None:
+    """Tiers of one Language × Operation share no Target, so one generates at a time."""
+    generator.release.clear()
+    body = {"input": {"target": "x"}, "golden": {"russian": "да"}}
+
+    with ThreadPoolExecutor(1) as pool:
+        first = pool.submit(
+            client.post, "/api/datasets/en/translate/medium/generate", json={}, headers=ORIGIN
+        )
+        assert generator.started.wait(10)
+        try:
+            sibling = client.post(
+                "/api/datasets/en/translate/comprehensive/generate", json={}, headers=ORIGIN
+            )
+            assert sibling.status_code == 409
+            put = client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN)
+            assert put.status_code == 409
+            other = client.put(
+                "/api/datasets/fr/translate/quick/cases/c001", json=body, headers=ORIGIN
+            )
+            assert other.status_code == 200  # another language is independent
+        finally:
+            generator.release.set()
+        assert first.result(10).status_code == 202
+
+    assert client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN).status_code == 200
+    assert len(generator.calls) == 1
+
+
+def test_a_failed_regeneration_keeps_the_file_and_an_edit_clears_the_failure(
+    client: TestClient, generator: FakeGenerator
+) -> None:
+    generator.fails = True
+    client.post(f"{EN_TRANSLATE}/generate", json={"force": True}, headers=ORIGIN)
+
+    slot = _slot(client, "en", "translate", "quick")
+    assert (slot["state"], slot["cases"], slot["size"]) == ("failed", 2, 10)
+    assert "only 3 of 10 cases" in slot["error"]
+    assert client.get(EN_TRANSLATE).status_code == 200  # still open-able
+
+    body = {"input": {"target": "x"}, "golden": {"russian": "да"}}
+    assert client.put(f"{EN_TRANSLATE}/cases/c001", json=body, headers=ORIGIN).status_code == 200
+
+    slot = _slot(client, "en", "translate", "quick")
+    assert (slot["state"], slot["error"]) == ("ready", None)

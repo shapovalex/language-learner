@@ -1,6 +1,11 @@
 """The evaluator's web UI: one page and a small JSON API, served on loopback by `serve`.
 
-- `GET /api/datasets`: the datasets under `--dir`.
+- `GET /api/datasets`: all 36 dataset slots: missing, ready, invalid, generating or failed.
+- `GET /api/datasets/{lang}/{op}/{tier}`: one dataset with its cases; 404 when there is none.
+- `PUT …/cases/{id}`, `POST …/cases`, `DELETE …/cases/{id}`: edit a case, validated against the
+  Operation (422 naming the field, nothing saved); 409 while the slot is generating.
+- `POST …/answer`: the reference model's answer to `{input}`, not saved.
+- `POST …/generate`: `{force}`, generate the slot with the reference model in the background.
 - `GET /api/models`: OpenRouter's structured-output models, for the candidate picker.
 - `POST /api/runs`: start a run in the background; 422 naming any missing dataset.
 - `GET /api/runs`: every run, newest first, live progress for running ones.
@@ -14,6 +19,7 @@ from collections.abc import Awaitable, Callable
 from enum import StrEnum
 from importlib.resources import files
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
@@ -22,14 +28,25 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from language_lab.domain.catalog import Language
+from language_lab.domain.errors import AppError
 from language_lab.evals.datasets import (
     REFERENCE_MODEL,
-    DatasetInfo,
+    CaseInvalid,
+    Dataset,
     DatasetMissing,
+    DatasetSlot,
     Operation,
+    SlotState,
     Tier,
-    list_datasets,
+    UnknownCase,
+    add_case,
+    dataset_path,
+    delete_case,
+    list_slots,
+    load_dataset,
     load_datasets,
+    replace_case,
+    validate_input,
 )
 from language_lab.evals.judge import Judge
 from language_lab.evals.models import ModelInfo
@@ -52,6 +69,42 @@ INTERRUPTED = "interrupted"
 
 type JudgeFactory = Callable[[str], Judge]
 type ModelLister = Callable[[], Awaitable[list[ModelInfo]]]
+# Generate one slot: (language, operation, tier, force, report) -> True when it succeeded
+type DatasetGenerator = Callable[
+    [Language, Operation, Tier, bool, Callable[[str], None]], Awaitable[bool]
+]
+# The reference model's answer to one input, on the wire; raises AppError when it fails
+type Answerer = Callable[[Language, Operation, dict[str, Any]], Awaitable[dict[str, Any]]]
+type Slot = tuple[Language, Operation, Tier]
+
+GENERATION_FAILED = "generation failed"
+
+
+async def _no_generator(*_: object) -> bool:
+    raise RuntimeError("dataset generation isn't available")
+
+
+async def _no_answerer(*_: object) -> dict[str, Any]:
+    raise RuntimeError("the reference model isn't available")
+
+
+class CaseBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    input: Any
+    golden: Any
+
+
+class AnswerBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    input: Any
+
+
+class GenerateBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    force: bool = False
 
 
 class RunRequest(BaseModel):
@@ -98,14 +151,20 @@ def create_eval_app(
     candidate: CandidateFactory,
     judge: JudgeFactory,
     list_models: ModelLister,
+    generate: DatasetGenerator = _no_generator,
+    answer: Answerer = _no_answerer,
     concurrency: int = DEFAULT_CONCURRENCY,
 ) -> FastAPI:
     """The UI over the data under `root`. `candidate(model)` and `judge(model)` build what a run
-    calls; `list_models()` feeds the picker.
+    calls; `list_models()` feeds the picker; `generate` writes one dataset slot and `answer`
+    asks the reference model, both for the dataset editor.
     """
     app = FastAPI(title="LanguageLab evaluator", docs_url=None, redoc_url=None, openapi_url=None)
     active: dict[str, Run] = {}
     models_cache: list[ModelInfo] = []
+    # Generation state lives here only: after a restart a slot is missing or ready, never stuck
+    generating: set[Slot] = set()
+    failed: dict[Slot, str] = {}
 
     @app.middleware("http")
     async def loopback_only(request: Request, call_next: Callable) -> Response:
@@ -123,9 +182,121 @@ def create_eval_app(
             return info.model_copy(update={"status": RunStatus.FAILED})
         return info
 
+    def slot_of(language: str, operation: str, tier: str) -> Slot:
+        try:
+            return Language(language), Operation(operation), Tier(tier)
+        except ValueError:
+            raise HTTPException(404, "unknown dataset") from None
+
+    def editable(slot: Slot) -> None:
+        # Any tier of the Language × Operation: a generation excludes its siblings' Targets
+        language, operation, _ = slot
+        if any((language, operation, tier) in generating for tier in Tier):
+            raise HTTPException(409, "a dataset of this language and operation is being generated")
+
+    def edited(slot: Slot, change: Callable[[], Dataset]) -> Dataset:
+        dataset = edit(change)
+        failed.pop(slot, None)  # the file is good again: a stale failure no longer applies
+        return dataset
+
+    def edit(change: Callable[[], Dataset]) -> Dataset:
+        try:
+            return change()
+        except DatasetMissing:
+            raise HTTPException(404, "no such dataset") from None
+        except UnknownCase:
+            raise HTTPException(404, "no such case") from None
+        except CaseInvalid as exc:
+            raise HTTPException(422, str(exc)) from None
+        except OSError, ValueError:
+            raise HTTPException(409, "the dataset file can't be read; regenerate it") from None
+
     @app.get("/api/datasets")
-    async def datasets() -> list[DatasetInfo]:
-        return list_datasets(root)
+    async def datasets() -> list[DatasetSlot]:
+        slots = list_slots(root)
+        for slot in slots:
+            key = (slot.language, slot.operation, slot.tier)
+            if key in generating:
+                slot.state = SlotState.GENERATING
+            elif key in failed:
+                slot.state = SlotState.FAILED
+                slot.error = failed[key]
+        return slots
+
+    @app.get("/api/datasets/{language}/{operation}/{tier}")
+    async def dataset(language: str, operation: str, tier: str) -> Dataset:
+        return edit(lambda: load_dataset(root, *slot_of(language, operation, tier)))
+
+    @app.put("/api/datasets/{language}/{operation}/{tier}/cases/{case_id}")
+    async def put_case(
+        language: str, operation: str, tier: str, case_id: str, body: CaseBody
+    ) -> Dataset:
+        slot = slot_of(language, operation, tier)
+        editable(slot)
+        return edited(slot, lambda: replace_case(root, *slot, case_id, body.input, body.golden))
+
+    @app.post("/api/datasets/{language}/{operation}/{tier}/cases", status_code=201)
+    async def post_case(language: str, operation: str, tier: str, body: CaseBody) -> Dataset:
+        slot = slot_of(language, operation, tier)
+        editable(slot)
+        return edited(slot, lambda: add_case(root, *slot, body.input, body.golden))
+
+    @app.delete("/api/datasets/{language}/{operation}/{tier}/cases/{case_id}")
+    async def remove_case(language: str, operation: str, tier: str, case_id: str) -> Dataset:
+        slot = slot_of(language, operation, tier)
+        editable(slot)
+        return edited(slot, lambda: delete_case(root, *slot, case_id))
+
+    @app.post("/api/datasets/{language}/{operation}/{tier}/answer")
+    async def ask_reference(
+        language: str, operation: str, tier: str, body: AnswerBody
+    ) -> dict[str, Any]:
+        lang, op, _ = slot_of(language, operation, tier)
+        try:
+            raw = validate_input(op, body.input)
+        except CaseInvalid as exc:
+            raise HTTPException(422, str(exc)) from None
+        try:
+            golden = await answer(lang, op, raw)
+        except AppError as exc:
+            raise HTTPException(502, exc.code.value) from None
+        except Exception:  # noqa: BLE001 -- shown as a code, never as upstream text
+            raise HTTPException(502, "reference_failed") from None
+        return {"golden": golden}
+
+    @app.post("/api/datasets/{language}/{operation}/{tier}/generate", status_code=202)
+    async def start_generation(
+        language: str, operation: str, tier: str, body: GenerateBody, background: BackgroundTasks
+    ) -> DatasetSlot:
+        slot = slot_of(language, operation, tier)
+        editable(slot)
+        if not body.force and dataset_path(root, *slot).exists():
+            raise HTTPException(409, "the dataset exists; regenerate it to replace it")
+        generating.add(slot)
+        failed.pop(slot, None)
+
+        async def go() -> None:
+            failures: list[str] = []
+
+            def report(line: str) -> None:
+                if line.startswith("failed "):
+                    failures.append(line.removeprefix("failed "))
+
+            try:
+                ok = await generate(*slot, body.force, report)
+            except Exception:  # noqa: BLE001 -- kept as a state, never logged (AD-15)
+                ok = False
+            finally:
+                generating.discard(slot)
+            if not ok:
+                failed[slot] = "; ".join(failures) or GENERATION_FAILED
+
+        background.add_task(go)
+        return next(
+            s.model_copy(update={"state": SlotState.GENERATING})
+            for s in list_slots(root)
+            if (s.language, s.operation, s.tier) == slot
+        )
 
     @app.get("/api/models")
     async def models() -> list[ModelInfo]:

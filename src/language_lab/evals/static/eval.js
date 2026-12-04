@@ -1,26 +1,12 @@
 // The evaluator page: start a run, follow its progress, read its report and drill into cases.
 // Every value from the server is set as text, never as HTML.
 
-const POLL_MS = 1000;
+import { $, POLL_MS, el, getJson } from "./dom.js";
+import { loadDatasets } from "./datasets.js";
+
 const chosen = [];
 let current = null; // the run id shown in the report
 let timer = null;
-
-const $ = (selector) => document.querySelector(selector);
-
-function el(tag, text, attrs = {}) {
-  const node = document.createElement(tag);
-  if (text !== undefined && text !== null) node.textContent = String(text);
-  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
-  return node;
-}
-
-async function getJson(url, options) {
-  const response = await fetch(url, options);
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.detail ? String(body.detail) : `HTTP ${response.status}`);
-  return body;
-}
 
 function mean(value) {
   return value === null || value === undefined ? "–" : value.toFixed(2);
@@ -61,18 +47,6 @@ async function loadModels() {
   } catch {
     // The picker is a convenience: typed model ids still work
   }
-}
-
-async function loadDatasets() {
-  const datasets = await getJson("/api/datasets");
-  const list = $("#datasets");
-  if (datasets.length === 0) {
-    list.replaceChildren(el("li", "No datasets yet: run `language-lab-eval datasets`."));
-    return;
-  }
-  list.replaceChildren(
-    ...datasets.map((d) => el("li", `${d.language} / ${d.operation} / ${d.tier}: ${d.cases} cases`)),
-  );
 }
 
 async function loadRuns() {

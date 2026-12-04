@@ -59,10 +59,21 @@
           <button type="submit" id="start">Start</button>
           <p id="start-error" role="alert" class="error"></p>
         </form>
-        <details>
-          <summary>Datasets</summary>
-          <ul id="datasets"></ul>
-        </details>
+      </section>
+
+      <section aria-labelledby="datasets-heading" class="panel" id="datasets">
+        <h2 id="datasets-heading">Datasets</h2>
+        <p class="hint">Each Language × Operation × Tier is one golden dataset: cases / tier size.
+          Generate and Regenerate call the reference model (paid). Edits are validated and
+          saved at once; past runs keep their own copies.</p>
+        <p id="datasets-error" role="alert" class="error"></p>
+        <div class="scroll"><table id="dataset-grid"></table></div>
+        <section id="dataset-editor" hidden aria-labelledby="dataset-heading">
+          <h3 id="dataset-heading">Dataset</h3>
+          <p id="dataset-meta" class="hint"></p>
+          <button type="button" id="close-dataset">Close</button>
+          <div id="dataset-cases"></div>
+        </section>
       </section>
 
       <section aria-labelledby="runs-heading" class="panel">

@@ -125,3 +125,48 @@ pre {
   word-break: break-word;
   font-size: 12px;
 }
+
+#dataset-grid td .state {
+  display: block;
+}
+
+#dataset-grid td[data-state="failed"] .state,
+#dataset-grid td[data-state="invalid"] .state {
+  color: var(--poor);
+}
+
+#dataset-grid .meta {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.case {
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+
+.case h4 {
+  margin: 0;
+}
+
+label.field {
+  display: grid;
+  gap: 2px;
+}
+
+textarea {
+  font: 12px ui-monospace, monospace;
+  width: 100%;
+  padding: 4px 6px;
+}

@@ -14,9 +14,9 @@ Output is counts, model ids and scores only: never a prompt or an answer (AD-15)
 import argparse
 import asyncio
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import NoReturn
+from typing import Any, NoReturn
 
 import httpx
 import uvicorn
@@ -35,6 +35,7 @@ from language_lab.evals.datasets import (
 from language_lab.evals.generate import generate_datasets
 from language_lab.evals.judge import OpenRouterJudge
 from language_lab.evals.models import ModelInfo, fetch_models
+from language_lab.evals.operations import spec
 from language_lab.evals.runner import (
     DEFAULT_CONCURRENCY,
     Run,
@@ -275,11 +276,43 @@ def _list_models(args: argparse.Namespace, transport: httpx.AsyncBaseTransport |
 
 def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
     key = api_key()
+
+    async def generate(
+        language: Language,
+        operation: Operation,
+        tier: Tier,
+        force: bool,
+        report: Callable[[str], None],
+    ) -> bool:
+        return await generate_datasets(
+            args.dir,
+            [language],
+            [operation],
+            [tier],
+            api_key=key,
+            reference=REFERENCE_MODEL,
+            force=force,
+            concurrency=args.concurrency,
+            report=report,
+            transport=transport,
+        )
+
+    async def answer(
+        language: Language, operation: Operation, raw: dict[str, Any]
+    ) -> dict[str, Any]:
+        llm = OpenRouterLlm(key, [REFERENCE_MODEL], transport=transport)
+        try:
+            return await spec(operation).answer(llm, language, raw)
+        finally:
+            await llm.aclose()
+
     app = create_eval_app(
         args.dir,
         candidate=lambda model: OpenRouterLlm(key, [model], transport=transport),
         judge=lambda model: OpenRouterJudge(OpenRouterLlm(key, [model], transport=transport)),
         list_models=lambda: fetch_models(transport),
+        generate=generate,
+        answer=answer,
         concurrency=args.concurrency,
     )
     print(f"LanguageLab evaluator at http://{args.host}:{args.port}/", flush=True)
