@@ -1,7 +1,10 @@
 """Plan translation-model-evaluator: runs, scoring and the summary math."""
 
 import asyncio
+import json
+import logging
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -11,11 +14,14 @@ from language_lab.domain.catalog import Language
 from language_lab.domain.errors import ErrorCode
 from language_lab.evals.datasets import Operation, Tier
 from language_lab.evals.judge import OpenRouterJudge
+from language_lab.evals.log import LOGGER_NAME
 from language_lab.evals.runner import (
+    INFRA_FAILED,
     JUDGE_FAILED,
     CaseResult,
     Run,
     RunStatus,
+    counted_sleep,
     execute,
     list_runs,
     load_run,
@@ -24,7 +30,16 @@ from language_lab.evals.runner import (
 )
 from tests.fakes.llm import FakeLlm
 from tests.support.aio import run as run_async
-from tests.support.evals import LUNA, MODEL_A, MODEL_B, FakeJudge, OpenRouterStub, seed_datasets
+from tests.support.evals import (
+    LUNA,
+    MODEL_A,
+    MODEL_B,
+    FakeJudge,
+    OpenRouterStub,
+    busy,
+    in_flight,
+    seed_datasets,
+)
 
 pytestmark = pytest.mark.p1
 
@@ -220,3 +235,165 @@ def test_a_file_that_is_not_a_run_is_skipped_when_listing(tmp_path: Path) -> Non
     (tmp_path / "runs" / "20000101-000001-abcdef.json").write_text("not json", encoding="utf-8")
 
     assert [info.id for info in list_runs(tmp_path)] == [run.id]
+
+
+async def _no_wait(seconds: float) -> None:
+    return None
+
+
+def run_over_stub(
+    tmp_path: Path, stub: OpenRouterStub, busy_retries: int = 2, concurrency: int = 8
+) -> Run:
+    """Models A and B on the quick EN translate dataset (2 cases) over `stub`, as the evaluator
+    builds its clients (busy retries on), never sleeping.
+    """
+    datasets = seed_datasets(tmp_path, Tier.QUICK, languages=[EN], operations=[TR])
+    run = new_run(Tier.QUICK, [MODEL_A, MODEL_B], datasets, LUNA)
+
+    def llm(model: str) -> OpenRouterLlm:
+        return OpenRouterLlm(
+            "k", [model], transport=stub.transport, busy_retries=busy_retries, sleep=_no_wait
+        )
+
+    return run_async(
+        execute(
+            tmp_path,
+            run,
+            datasets,
+            candidate=llm,
+            judge=OpenRouterJudge(llm(LUNA)),
+            concurrency=concurrency,
+        )
+    )
+
+
+def test_infra_failures_are_null_counted_apart_and_out_of_the_mean() -> None:
+    results = [
+        result(MODEL_A, 4),
+        result(MODEL_A, None, error=INFRA_FAILED),
+        result(MODEL_A, 0, error=ErrorCode.LLM_FAILED.value),
+    ]
+
+    [overall] = summarize(results, [MODEL_A], [EN], [TR]).models
+
+    assert (overall.mean, overall.scored, overall.failures) == (2.0, 2, 1)
+    assert (overall.infra_failures, overall.judge_failures) == (1, 0)
+
+
+def test_in_flight_budget_refusals_that_clear_are_scored_normally(tmp_path: Path) -> None:
+    """AC: the retries succeed, so those cases are scored normally."""
+    stub = OpenRouterStub(score=5, scripted={MODEL_A: [in_flight("120"), busy()]})
+
+    run = run_over_stub(tmp_path, stub)
+
+    by_model = {m.model: m for m in run.summary.models}
+    assert (by_model[MODEL_A].mean, by_model[MODEL_A].infra_failures) == (5.0, 0)
+    assert {r.error for r in run.results} == {None}
+
+
+def test_refusals_that_never_clear_are_infra_failed_not_scored(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Matrix: retries exhausted. 3 requests per case, `infra_failed`, null, out of the mean."""
+    caplog.set_level(logging.INFO, logger=LOGGER_NAME)
+    stub = OpenRouterStub(
+        score=5,
+        refused={MODEL_A: busy()},
+        scripted={MODEL_B: [busy(), busy(), busy()]},  # B's first case: refused 3 times
+    )
+
+    # one case at a time: a waiting case keeps its slot, so B's scripted refusals are one case's
+    run = run_over_stub(tmp_path, stub, busy_retries=2, concurrency=1)
+
+    a_results = [r for r in run.results if r.model == MODEL_A]
+    assert {(r.score, r.error, r.answer) for r in a_results} == {(None, INFRA_FAILED, None)}
+    assert [body["models"] for body in stub.sent].count([MODEL_A]) == 6
+    by_model = {m.model: m for m in run.summary.models}
+    a, b = by_model[MODEL_A], by_model[MODEL_B]
+    assert (a.mean, a.scored, a.failures, a.infra_failures, a.rank) == (None, 0, 0, 2, None)
+    # B answered one case (5) and was refused on the other: its mean is over the one it answered
+    assert (b.mean, b.scored, b.failures, b.infra_failures) == (5.0, 1, 0, 1)
+    assert len(stub.named("eval_verdict")) == 1
+    infra_lines = [
+        r.getMessage() for r in caplog.records if "not counted against the model" in r.getMessage()
+    ]
+    assert len(infra_lines) == 3
+    assert all(
+        r.levelno == logging.WARNING for r in caplog.records if "infra_failed" in r.getMessage()
+    )
+
+
+def test_a_402_out_of_credits_is_infra_failed_without_retry(tmp_path: Path) -> None:
+    """Matrix: other 402."""
+    stub = OpenRouterStub(refused={MODEL_A: busy(402, reason="insufficient_credits")})
+
+    run = run_over_stub(tmp_path, stub)
+
+    assert {r.error for r in run.results if r.model == MODEL_A} == {INFRA_FAILED}
+    assert [body["models"] for body in stub.sent].count([MODEL_A]) == 2  # once per case
+
+
+def test_other_upstream_failures_still_score_zero(tmp_path: Path) -> None:
+    """Matrix: not busy. A 404 is the model's failure: `llm_failed`, 0, no retry."""
+    stub = OpenRouterStub(unservable_models={MODEL_A})
+
+    run = run_over_stub(tmp_path, stub)
+
+    assert {(r.score, r.error) for r in run.results if r.model == MODEL_A} == {(0, "llm_failed")}
+    assert [body["models"] for body in stub.sent].count([MODEL_A]) == 2
+
+
+def test_a_judge_refused_by_openrouter_is_judge_failed(tmp_path: Path) -> None:
+    stub = OpenRouterStub(refused={LUNA: busy()})
+
+    run = run_over_stub(tmp_path, stub)
+
+    assert {(r.score, r.error) for r in run.results} == {(None, JUDGE_FAILED)}
+    assert all(m.infra_failures == 0 for m in run.summary.models)
+
+
+def test_an_old_run_file_without_infra_failures_loads_with_0(tmp_path: Path) -> None:
+    """Matrix: old run file."""
+    run = run_fakes(tmp_path, {MODEL_A: FakeLlm()}, FakeJudge())
+    path = tmp_path / "runs" / f"{run.id}.json"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    for stats in [*body["summary"]["models"], *body["summary"]["cells"]]:
+        del stats["infra_failures"]
+    path.write_text(json.dumps(body), encoding="utf-8")
+
+    loaded = load_run(tmp_path, run.id)
+
+    assert loaded is not None
+    assert all(m.infra_failures == 0 for m in loaded.summary.models)
+    assert all(c.infra_failures == 0 for c in loaded.summary.cells)
+
+
+def test_latency_leaves_out_the_time_spent_waiting_out_refusals(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A case answered after one 120 s wait reports the model's time, not the account's wait."""
+    now = [1000.0]
+
+    async def clock_sleep(seconds: float) -> None:  # advances a fake clock, never waits
+        now[0] += seconds
+
+    # the runner's clock only: the event loop keeps the real one
+    monkeypatch.setattr("language_lab.evals.runner.time", SimpleNamespace(monotonic=lambda: now[0]))
+    stub = OpenRouterStub(scripted={MODEL_A: [busy(retry_after="120")]})
+    datasets = seed_datasets(tmp_path, Tier.QUICK, languages=[EN], operations=[TR], size=1)
+    run = new_run(Tier.QUICK, [MODEL_A], datasets, LUNA)
+
+    def llm(model: str) -> OpenRouterLlm:
+        return OpenRouterLlm(
+            "k",
+            [model],
+            transport=stub.transport,
+            busy_retries=2,
+            sleep=counted_sleep(clock_sleep),
+        )
+
+    run_async(execute(tmp_path, run, datasets, candidate=llm, judge=FakeJudge()))
+
+    [case] = run.results
+    assert now[0] >= 1120.0  # the wait happened, on the fake clock
+    assert (case.score, case.latency_ms) == (4, 0.0)

@@ -2,12 +2,16 @@
 
 A candidate is the app's `Llm` port over that one model (no fallback list), so a run measures the
 production prompts and schemas. A candidate's failure (`llm_failed`, `llm_invalid_output`, ...)
-scores 0 with its error code and never reaches the judge. A judge failure leaves the score null
+scores 0 with its error code and never reaches the judge. A call OpenRouter refused for account
+reasons even after waiting (`LlmUnavailable`) is `infra_failed`: the model never saw it, so it
+is not scored, left out of means and counted apart. A judge failure leaves the score null
 (`judge_failed`): it is left out of means and counted apart. At most `concurrency` cases are in
-flight, each one call at a time. Latency is the candidate call's wall time.
+flight, each one call at a time. Latency is the candidate call's wall time, less the time it
+spent waiting out OpenRouter's "try later" refusals (see `counted_sleep`).
 
 A model's mean, per Language × Operation cell and overall, is over its scored cases, failures
-included as 0. Models are ranked by mean in each cell and overall, ties sharing a rank.
+included as 0 (infra and judge failures are not scored). Models are ranked by mean in each
+cell and overall, ties sharing a rank.
 
 Runs are saved to `<dir>/runs/{run_id}.json`. Progress and every failure's reason go to the
 evaluator's console log (`language_lab.evals.log`), never into the run file.
@@ -17,7 +21,8 @@ import asyncio
 import re
 import secrets
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Awaitable, Callable, Iterable
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
@@ -25,6 +30,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from language_lab.adapters.openrouter import LlmUnavailable
 from language_lab.domain.catalog import Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.evals.datasets import Dataset, Operation, Tier, now
@@ -35,10 +41,15 @@ from language_lab.ports.llm import Llm
 
 DEFAULT_CONCURRENCY = 8
 JUDGE_FAILED = "judge_failed"
+INFRA_FAILED = "infra_failed"
 FAILED_SCORE = 0
 
 _RUN_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}$")
 
+# Seconds the current case spent waiting out "try later" refusals; each case is its own task
+_slept: ContextVar[float] = ContextVar("slept", default=0.0)
+
+type Sleep = Callable[[float], Awaitable[None]]
 type CandidateFactory = Callable[[str], Llm]
 type Progress = Callable[[Run], None]
 
@@ -73,6 +84,7 @@ class _Stats(_Record):
     scored: int
     failures: int  # candidate failures, scored 0
     judge_failures: int  # not scored
+    infra_failures: int = 0  # OpenRouter refused the call: not scored (older runs have none)
     mean: float | None
     rank: int | None
 
@@ -112,6 +124,18 @@ class Run(RunInfo):
 
     def info(self) -> RunInfo:
         return RunInfo.model_validate(self.model_dump(include=set(RunInfo.model_fields)))
+
+
+def counted_sleep(sleep: Sleep = asyncio.sleep) -> Sleep:
+    """A `sleep` for a candidate's `OpenRouterLlm` that adds each wait to the current case's
+    count, so the runner leaves account waits out of the model's latency.
+    """
+
+    async def wrapped(seconds: float) -> None:
+        _slept.set(_slept.get() + seconds)
+        await sleep(seconds)
+
+    return wrapped
 
 
 def new_run_id() -> str:
@@ -155,6 +179,7 @@ def _stats(results: list[CaseResult]) -> dict[str, Any]:
         "scored": len(scores),
         "failures": sum(1 for r in results if r.score == FAILED_SCORE and r.error),
         "judge_failures": sum(1 for r in results if r.error == JUDGE_FAILED),
+        "infra_failures": sum(1 for r in results if r.error == INFRA_FAILED),
         "mean": _mean(scores),
     }
 
@@ -295,9 +320,12 @@ async def _execute(
             "latency_ms": None,
         }
         async with limit:
+            _slept.set(0.0)
             started = time.monotonic()
             try:
                 answer = await op.answer(candidates[model], dataset.language, case.input)
+            except LlmUnavailable:
+                result.update(error=INFRA_FAILED)  # not the model's doing: not scored
             except AppError as exc:
                 result.update(score=FAILED_SCORE, error=exc.code.value)
             except Exception:  # noqa: BLE001 -- any candidate failure is a 0, never a crash
@@ -305,7 +333,8 @@ async def _execute(
                 result.update(score=FAILED_SCORE, error=ErrorCode.INTERNAL_ERROR.value)
             else:
                 result["answer"] = answer
-            result["latency_ms"] = round((time.monotonic() - started) * 1000, 1)
+            elapsed = time.monotonic() - started - _slept.get()  # the model's time, not waits
+            result["latency_ms"] = round(max(elapsed, 0.0) * 1000, 1)
             if result["answer"] is not None:
                 with context(f"run {run.id} judge {run.judge} {cell} (of {model})"):
                     try:
@@ -325,7 +354,15 @@ async def _execute(
         run.results.append(CaseResult.model_validate(result))
         run.completed += 1
         progress = f"[{run.completed}/{run.total}]"
-        if result["answer"] is None:
+        if result["error"] == INFRA_FAILED:
+            logger.warning(
+                "%s %s: infra_failed: OpenRouter refused the call, not counted against the model "
+                "(%s ms)",
+                progress,
+                model,
+                result["latency_ms"],
+            )
+        elif result["answer"] is None:
             logger.warning(
                 "%s %s: failed: %s, score %s (%s ms)",
                 progress,
@@ -357,13 +394,14 @@ async def _execute(
         run.status = RunStatus.DONE
         for m in run.summary.models:
             logger.info(
-                "done: #%s %s mean %s, %d scored, %d failed, %d judge failures",
+                "done: #%s %s mean %s, %d scored, %d failed, %d judge failures, %d infra",
                 "-" if m.rank is None else m.rank,
                 m.model,
                 "-" if m.mean is None else f"{m.mean:.2f}",
                 m.scored,
                 m.failures,
                 m.judge_failures,
+                m.infra_failures,
             )
     except Exception:  # noqa: BLE001 -- a bug fails the run, recorded in the file as a code
         logger.exception("run failed: unexpected error")

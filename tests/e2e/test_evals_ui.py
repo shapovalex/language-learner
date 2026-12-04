@@ -95,9 +95,9 @@ def test_start_a_run_read_the_report_and_drill_into_a_cell(page: Page, eval_url:
     expect(summary.locator("tbody th")).to_have_text([MODEL_A, MODEL_B])
     expect(summary.locator("thead th")).to_have_text(["Model", "Overall", "en / translate"])
     translate_a = page.get_by_role("button", name=f"{MODEL_A} en translate")
-    expect(translate_a).to_have_text("#1 5.00 · 0 fail · 0 judge")
+    expect(translate_a).to_have_text("#1 5.00 · 0 fail · 0 judge · 0 infra")
     expect(page.get_by_role("button", name=f"{MODEL_B} en translate")).to_have_text(
-        "#2 3.00 · 0 fail · 0 judge"
+        "#2 3.00 · 0 fail · 0 judge · 0 infra"
     )
     expect(page.locator("#runs tbody tr")).to_have_count(1)
 
@@ -114,7 +114,7 @@ def test_start_a_run_read_the_report_and_drill_into_a_cell(page: Page, eval_url:
 
     expect(page.locator("#report-meta")).to_contain_text("done")
     expect(page.get_by_role("button", name=f"{MODEL_A} en translate")).to_have_text(
-        "#1 5.00 · 0 fail · 0 judge"
+        "#1 5.00 · 0 fail · 0 judge · 0 infra"
     )
 
 

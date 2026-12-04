@@ -18,11 +18,20 @@ Generation context, the examples context and the answer are content (AD-15). Onl
 evaluator passes a `diagnostics` logger, which then gets each failure's exact reason (status and
 OpenRouter's error message, timeout, refusal, validation errors with an excerpt of the answer)
 and, at DEBUG, each request's prompts and each answer. The key and headers are never logged.
+
+Only the model evaluator also passes `busy_retries`: then a "try later" refusal (HTTP 429, or
+HTTP 402 `in_flight_budget_exhausted`) is waited out and re-sent up to that many times. One that
+still fails, or any other 402, is `LlmUnavailable`, still `llm_failed` on the wire, so a run can
+tell OpenRouter's account limits from the model's own failures. The app passes none and sends
+each request once.
 """
 
+import asyncio
 import json
 import logging
-from collections.abc import Sequence
+import math
+import random
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 import httpx
@@ -47,6 +56,12 @@ CHAT_COMPLETIONS = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_S = 60.0
 # How much of an upstream body or an answer a diagnostics line quotes
 EXCERPT_CHARS = 2000
+# Waiting out a "try later" refusal (evaluator only): backoff without Retry-After, and caps
+BUSY_BACKOFF_S = 5.0
+BUSY_BACKOFF_CAP_S = 120.0
+BUSY_WAIT_CAP_S = 300.0
+BUSY_JITTER = 0.1  # up to 10 % on top of each wait
+IN_FLIGHT_BUDGET_EXHAUSTED = "in_flight_budget_exhausted"
 
 _LANGUAGES = {Language.EN: "English", Language.FR: "French"}
 _CATEGORIES = {Category.VOCABULARY: "Vocabulary", Category.SENTENCE: "Sentence"}
@@ -169,6 +184,50 @@ def _validation_errors(exc: ValidationError) -> str:
     )
 
 
+def _error_metadata(body: object) -> dict[str, Any]:
+    if isinstance(body, dict) and isinstance(body.get("error"), dict):
+        meta = body["error"].get("metadata")
+        if isinstance(meta, dict):
+            return meta
+    return {}
+
+
+def _seconds(value: object) -> float | None:
+    """A `Retry-After` value in seconds, or None when it isn't a non-negative number."""
+    try:
+        seconds = float(str(value).strip())
+    except ValueError:
+        return None
+    return seconds if math.isfinite(seconds) and seconds >= 0 else None
+
+
+def _retry_after(response: httpx.Response, body: object) -> float | None:
+    """The `Retry-After` header, or else OpenRouter's `error.metadata.headers["Retry-After"]`."""
+    header = response.headers.get("retry-after")
+    if header is not None and (seconds := _seconds(header)) is not None:
+        return seconds
+    headers = _error_metadata(body).get("headers")
+    if isinstance(headers, dict):
+        for name, value in headers.items():
+            if str(name).lower() == "retry-after":
+                return _seconds(value)
+    return None
+
+
+async def _pause(seconds: float) -> None:
+    await asyncio.sleep(seconds)
+
+
+class LlmUnavailable(AppError):
+    """OpenRouter would not take the request for account reasons (rate limit, in-flight budget,
+    credits), so the model never saw it. Still `llm_failed` on the wire, so the app treats it
+    like any failed request; the evaluator counts it apart from the model's failures.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(ErrorCode.LLM_FAILED)
+
+
 class _InvalidOutput(Exception):
     """The model answered, but not with the generated fields. `reason` says how."""
 
@@ -186,12 +245,18 @@ class OpenRouterLlm:
         *,
         transport: httpx.AsyncBaseTransport | None = None,
         diagnostics: logging.Logger | None = None,
+        busy_retries: int = 0,
+        sleep: Callable[[float], Awaitable[None]] | None = None,
     ) -> None:
         """`diagnostics`, when given, gets why each call failed and, at DEBUG, its content;
-        the app passes none, so nothing is logged (AD-15).
+        the app passes none, so nothing is logged (AD-15). `busy_retries` > 0 (the evaluator
+        only) waits out and re-sends a "try later" refusal that many times, sleeping with
+        `sleep` (asyncio's by default; tests pass their own).
         """
         self._models = list(models)
         self._log = diagnostics
+        self._busy_retries = max(0, busy_retries)
+        self._sleep = sleep
         self._http = httpx.AsyncClient(
             transport=transport,
             timeout=TIMEOUT_S,
@@ -326,8 +391,68 @@ class OpenRouterLlm:
 
     async def _post(self, body: dict[str, Any]) -> dict[str, Any]:
         """The reply body. Raises `AppError(LLM_FAILED)`, carrying no upstream text (AD-15);
-        the reason goes only to the diagnostics logger, when there is one.
+        the reason goes only to the diagnostics logger, when there is one. A "try later" refusal
+        is re-sent up to `busy_retries` times; one still refused, or any 402, raises
+        `LlmUnavailable`.
         """
+        retry = 0
+        while True:
+            response, parsed = await self._send(body)
+            busy = None if response.is_success else self._busy(response, parsed)
+            if busy is None or retry >= self._busy_retries:
+                break
+            retry += 1
+            wait = self._busy_wait(response, parsed, retry)
+            self._warn(
+                f"busy: HTTP {response.status_code} {busy}: "
+                f"retry {retry}/{self._busy_retries} in {wait:.0f}s"
+            )
+            await (self._sleep or _pause)(wait)
+        if not response.is_success:
+            if self._log is not None:
+                detail = _error_message(parsed) or _excerpt(response.text) or "(empty body)"
+                gave_up = f" (still refused after {retry} retries)" if retry else ""
+                self._warn(f"failed: HTTP {response.status_code}: {detail}{gave_up}")
+            if busy is not None or response.status_code == 402:
+                raise LlmUnavailable  # OpenRouter's account limits, not the model
+            raise AppError(ErrorCode.LLM_FAILED)
+        if parsed is None and self._log is not None:
+            self._warn(
+                f"failed: HTTP {response.status_code} body is not JSON: "
+                f"{_excerpt(response.text) or '(empty body)'}"
+            )
+        if not isinstance(parsed, dict):
+            if parsed is not None:
+                self._warn(f"failed: reply is not a JSON object: {_excerpt(parsed)}")
+            raise AppError(ErrorCode.LLM_FAILED)
+        return parsed
+
+    @staticmethod
+    def _busy(response: httpx.Response, parsed: object) -> str | None:
+        """Why `response` is a "try later" refusal worth waiting out, or None when it isn't."""
+        if response.status_code == 429:
+            reason = _error_metadata(parsed).get("reason")
+            return str(reason) if reason else "rate limited"
+        if (
+            response.status_code == 402
+            and _error_metadata(parsed).get("reason") == IN_FLIGHT_BUDGET_EXHAUSTED
+        ):
+            return IN_FLIGHT_BUDGET_EXHAUSTED
+        return None
+
+    @staticmethod
+    def _busy_wait(response: httpx.Response, parsed: object, retry: int) -> float:
+        """Seconds before retry number `retry` (from 1): Retry-After, else 5 s doubling up to
+        120 s; at most 300 s, plus up to 10 % jitter.
+        """
+        given = _retry_after(response, parsed)
+        if given is None:
+            given = min(BUSY_BACKOFF_S * 2 ** (retry - 1), BUSY_BACKOFF_CAP_S)
+        wait = min(given, BUSY_WAIT_CAP_S)
+        return wait * (1 + random.uniform(0, BUSY_JITTER))  # noqa: S311 -- jitter, not security
+
+    async def _send(self, body: dict[str, Any]) -> tuple[httpx.Response, object]:
+        """One POST: the response and its parsed JSON body (None when it isn't JSON)."""
         try:
             response = await self._http.post(CHAT_COMPLETIONS, json=body)
         except httpx.TimeoutException as exc:
@@ -340,21 +465,7 @@ class OpenRouterLlm:
             parsed: object = response.json()
         except ValueError:
             parsed = None
-        if not response.is_success:
-            if self._log is not None:
-                detail = _error_message(parsed) or _excerpt(response.text) or "(empty body)"
-                self._warn(f"failed: HTTP {response.status_code}: {detail}")
-            raise AppError(ErrorCode.LLM_FAILED)
-        if parsed is None and self._log is not None:
-            self._warn(
-                f"failed: HTTP {response.status_code} body is not JSON: "
-                f"{_excerpt(response.text) or '(empty body)'}"
-            )
-        if not isinstance(parsed, dict):
-            if parsed is not None:
-                self._warn(f"failed: reply is not a JSON object: {_excerpt(parsed)}")
-            raise AppError(ErrorCode.LLM_FAILED)
-        return parsed
+        return response, parsed
 
     @staticmethod
     def _validate[M: BaseModel](model: type[M], reply: dict[str, Any]) -> M:

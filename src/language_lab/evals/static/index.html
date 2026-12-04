@@ -90,7 +90,9 @@
         <h2 id="report-heading">Report</h2>
         <p id="report-meta" role="status"></p>
         <p class="hint">Mean score 1–5 over scored cases (failures count as 0); fail = candidate
-          failures, judge = cases the judge couldn't grade. Pick a cell for its cases.</p>
+          failures, judge = cases the judge couldn't grade, infra = calls OpenRouter refused
+          (rate limit, in-flight budget, credits) even after waiting, not counted against the
+          model. Pick a cell for its cases.</p>
         <div class="scroll"><table id="summary"></table></div>
         <section id="cases" hidden aria-labelledby="cases-heading">
           <h3 id="cases-heading">Cases</h3>

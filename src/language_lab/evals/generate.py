@@ -185,11 +185,15 @@ async def generate_datasets(
     concurrency: int = 8,
     report: Callable[[str], None] = lambda line: None,
     transport: httpx.AsyncBaseTransport | None = None,
+    busy_retries: int = 0,
 ) -> bool:
     """Generate each Language × Operation × Tier dataset under `root`, keeping an existing file
-    unless `force`. `report` gets one line per dataset. True when none failed.
+    unless `force`. `report` gets one line per dataset. True when none failed. `busy_retries` is
+    how often the reference model's calls wait out OpenRouter's "try later" refusals.
     """
-    llm = OpenRouterLlm(api_key, [reference], transport=transport, diagnostics=logger)
+    llm = OpenRouterLlm(
+        api_key, [reference], transport=transport, diagnostics=logger, busy_retries=busy_retries
+    )
     generator = _Generator(llm, asyncio.Semaphore(concurrency))
     ok = True
 

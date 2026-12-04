@@ -63,6 +63,24 @@ ones the app can use. `run` evaluates the comma-separated `--models` on every da
 A missing dataset stops it before any call, naming the file. `--judge` picks another judge, and
 `--concurrency` the number of cases in flight (8 by default).
 
+### When OpenRouter says "try later"
+
+OpenRouter refuses requests for account reasons: HTTP 429 (rate limited) or HTTP 402
+`in_flight_budget_exhausted` (too many requests in flight for the account's credit). The
+evaluator waits these out and sends the request again, up to `--busy-retries` times (5 by
+default, on `run`, `datasets` and `serve`; `0` never retries). It waits the `Retry-After` OpenRouter
+gives, or else 5 s, 10 s, 20 s … up to 120 s, never more than 300 s, plus up to 10 % jitter. Each
+wait is a WARNING line such as `busy: HTTP 402 in_flight_budget_exhausted: retry 1/5 in 125s`. A
+waiting case keeps its concurrency slot, so fewer requests are in flight while OpenRouter is
+saturated. Other failures (5xx, timeouts, 404) are never retried this way.
+
+A candidate call still refused after the retries, or refused with any other 402 such as running
+out of credits, is `infra_failed`: the model never saw it, so it is not scored, left out of the
+mean and counted in the **infra** column, not against the model. Many infra cases mean the run
+asked too much at once: lower `--concurrency` (for example to 2) or add credit, then run again.
+A judge call refused this way is `judge_failed`; a refused golden-answer call during `datasets`
+fails like any other.
+
 `uv run language-lab-eval runs` lists saved runs.
 
 ## Use the web page
@@ -149,9 +167,13 @@ usage. The API key and the `Authorization` header are never logged.
   twice (`llm_invalid_output`). It scores 0 and is never sent to the judge.
 - **judge.** The judge could not grade the answer (`judge_failed`). Not scored, left out of the
   mean, and counted here.
+- **infra.** OpenRouter refused the candidate call for account reasons (rate limit, in-flight
+  budget, credits) even after waiting (`infra_failed`). Not scored, left out of the mean, and
+  counted here, not against the model. Older run files show 0.
 - **Mean.** Over a model's scored cases, failures included as 0. `#1` is the best mean in its
   column; equal means share a rank.
-- **Latency.** Wall time of the candidate's call, in milliseconds.
+- **Latency.** Wall time of the candidate's call, in milliseconds, less any time spent waiting out
+  OpenRouter's "try later" refusals.
 
 A model worth adding has a mean close to the reference's in every column you care about and no
 failures. Before putting it in `OPENROUTER_MODELS`, still go through

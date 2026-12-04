@@ -26,7 +26,7 @@ from language_lab.evals.datasets import TIER_SIZES, Case, Dataset, Operation, Ti
 from language_lab.evals.judge import Verdict
 from language_lab.evals.operations import spec
 from tests.support.live_server import bind_free_port
-from tests.support.openrouter import answer, completion
+from tests.support.openrouter import Failure, answer, completion
 
 LUNA = "openai/gpt-6-luna"
 # OpenRouter's own error when no provider of a model honours `response_format`
@@ -76,6 +76,37 @@ _OPERATION = re.compile(r"^Operation: (\w+)$", re.M)
 _LANGUAGE = re.compile(r"^Language: (\w+)$", re.M)
 
 
+def busy(
+    status: int = 429,
+    *,
+    reason: str | None = None,
+    retry_after: str | None = None,
+    retry_after_in_body: str | None = None,
+) -> Failure:
+    """OpenRouter refusing for account reasons: `status` with `error.metadata.reason`, a
+    `Retry-After` header, and/or a Retry-After in `error.metadata.headers`, when given.
+    """
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        metadata: dict[str, Any] = {}
+        if reason is not None:
+            metadata["reason"] = reason
+        if retry_after_in_body is not None:
+            metadata["headers"] = {"Retry-After": retry_after_in_body}
+        error: dict[str, Any] = {"code": status, "message": "try later"}
+        if metadata:
+            error["metadata"] = metadata
+        headers = {} if retry_after is None else {"Retry-After": retry_after}
+        return httpx.Response(status, json={"error": error}, headers=headers)
+
+    return reply
+
+
+def in_flight(retry_after: str | None = None) -> Failure:
+    """OpenRouter's 402 `in_flight_budget_exhausted`: too many requests in flight."""
+    return busy(402, reason="in_flight_budget_exhausted", retry_after=retry_after)
+
+
 def input_for(operation: Operation, target: str) -> dict[str, Any]:
     """A valid input of `operation` with `target`."""
     fields = {"target": target, "context": "", "meaning": "", "category": "sentence"}
@@ -94,6 +125,8 @@ class OpenRouterStub:
     extra copies of the first, after `extra_inputs` and the first `repeat_previous` inputs it
     gave before), an app schema gets its `REPLIES` answer, and `eval_verdict`
     gets `score`, or a 500 when `judge_fails`. `sent` keeps every parsed body.
+    Before all that, a model in `scripted` answers its requests with its listed failures in
+    order (then as above), and one in `refused` always answers with its failure.
     """
 
     score: int = 4
@@ -105,6 +138,8 @@ class OpenRouterStub:
     repeat_previous: int = 0  # how many earlier inputs each batch repeats, ignoring the prompt
     extra_inputs: list[dict[str, Any]] = field(default_factory=list)  # prepended to each batch
     golden_fails_every: int = 0  # every n-th golden answer is not JSON
+    scripted: dict[str, list[Failure]] = field(default_factory=dict)  # consumed per request
+    refused: dict[str, Failure] = field(default_factory=dict)
     sent: list[dict[str, Any]] = field(default_factory=list)
     _targets: int = 0
     _given: list[dict[str, Any]] = field(default_factory=list)
@@ -122,6 +157,10 @@ class OpenRouterStub:
         self.sent.append(body)
         name = body_name(body)
         model = body["models"][0]
+        if self.scripted.get(model):
+            return self.scripted[model].pop(0)(request)
+        if model in self.refused:
+            return self.refused[model](request)
         if model in self.invalid_models and name != "eval_verdict":
             return httpx.Response(200, json=completion("not json"))
         if model in self.unservable_models:

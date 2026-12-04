@@ -7,7 +7,9 @@ serve the evaluator's UI.
     language-lab-eval models [--search TEXT]
     language-lab-eval serve [--port 8788]
 
-Every command takes `-v/--verbose`. The OpenRouter key is `OPENROUTER_API_KEY`, read through the
+Every command takes `-v/--verbose`; `datasets`, `run` and `serve` take `--concurrency N` and
+`--busy-retries N` (how often a call refused by OpenRouter's rate limit or in-flight budget is
+waited out and retried; 0 never). The OpenRouter key is `OPENROUTER_API_KEY`, read through the
 app's own config (`load_settings`). Stdout is counts, model ids and scores only: never a prompt or
 an answer (AD-15). Stderr is the console log (`language_lab.evals.log`): what the command is
 doing and exactly why something failed; with `--verbose`, each request's prompts and each answer.
@@ -43,6 +45,7 @@ from language_lab.evals.runner import (
     DEFAULT_CONCURRENCY,
     Run,
     RunStatus,
+    counted_sleep,
     execute,
     list_runs,
     new_run,
@@ -58,6 +61,8 @@ from language_lab.settings import (
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8788
+# How often a call waits out OpenRouter's rate limit or in-flight budget refusal and retries
+DEFAULT_BUSY_RETRIES = 5
 
 
 def _fail(message: str) -> NoReturn:
@@ -107,6 +112,17 @@ def _positive(value: str) -> int:
     return number
 
 
+def _not_negative(value: str) -> int:
+    """An argparse type: an integer of at least 0."""
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {value!r}") from None
+    if number < 0:
+        raise argparse.ArgumentTypeError(f"must be at least 0, not {number}")
+    return number
+
+
 def _models(value: str) -> list[str]:
     return list(dict.fromkeys(part.strip() for part in value.split(",") if part.strip()))
 
@@ -142,6 +158,13 @@ def _parser() -> argparse.ArgumentParser:
     def with_concurrency(sub: argparse.ArgumentParser) -> None:
         sub.add_argument(
             "--concurrency", type=_positive, default=DEFAULT_CONCURRENCY, help="calls in flight"
+        )
+        sub.add_argument(
+            "--busy-retries",
+            type=_not_negative,
+            default=DEFAULT_BUSY_RETRIES,
+            help="times to wait out and retry OpenRouter's rate limit or in-flight budget "
+            f"refusal (default {DEFAULT_BUSY_RETRIES}; 0: no retry)",
         )
 
     datasets = commands.add_parser("datasets", help="generate golden datasets", parents=[common])
@@ -188,12 +211,15 @@ def print_summary(run: Run) -> None:
     """The summary table: one row per model, overall then per Language × Operation."""
     if run.summary is None:
         return
-    print(f"{'rank':>4}  {'model':<40} {'mean':>5} {'scored':>7} {'fail':>5} {'judge':>6}")
+    print(
+        f"{'rank':>4}  {'model':<40} {'mean':>5} {'scored':>7} {'fail':>5} {'judge':>6} "
+        f"{'infra':>6}"
+    )
     for m in run.summary.models:
         rank = "-" if m.rank is None else str(m.rank)
         print(
             f"{rank:>4}  {m.model:<40} {_mean(m.mean):>5} {m.scored:>7} "
-            f"{m.failures:>5} {m.judge_failures:>6}"
+            f"{m.failures:>5} {m.judge_failures:>6} {m.infra_failures:>6}"
         )
     for language in run.languages:
         for operation in run.operations:
@@ -203,13 +229,30 @@ def print_summary(run: Run) -> None:
                     rank = "-" if c.rank is None else str(c.rank)
                     print(
                         f"{rank:>4}  {c.model:<40} {_mean(c.mean):>5} {c.scored:>7} "
-                        f"{c.failures:>5} {c.judge_failures:>6}"
+                        f"{c.failures:>5} {c.judge_failures:>6} {c.infra_failures:>6}"
                     )
 
 
-def _llm(key: str, model: str, transport: httpx.AsyncBaseTransport | None) -> OpenRouterLlm:
-    """`model` alone, its failures' reasons logged to the console."""
-    return OpenRouterLlm(key, [model], transport=transport, diagnostics=logger)
+def _llm(
+    key: str,
+    model: str,
+    transport: httpx.AsyncBaseTransport | None,
+    busy_retries: int,
+    *,
+    candidate: bool = False,
+) -> OpenRouterLlm:
+    """`model` alone, its failures' reasons logged to the console, waiting out OpenRouter's
+    "try later" refusals `busy_retries` times. A `candidate`'s waits are counted, so the runner
+    leaves them out of its latency.
+    """
+    return OpenRouterLlm(
+        key,
+        [model],
+        transport=transport,
+        diagnostics=logger,
+        busy_retries=busy_retries,
+        sleep=counted_sleep() if candidate else None,
+    )
 
 
 def _datasets(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -> int:
@@ -226,6 +269,7 @@ def _datasets(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | No
             concurrency=args.concurrency,
             report=print,
             transport=transport,
+            busy_retries=args.busy_retries,
         )
     )
     return 0 if ok else 1
@@ -251,8 +295,8 @@ def _run(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None) -
             args.dir,
             run,
             loaded,
-            candidate=lambda model: _llm(key, model, transport),
-            judge=OpenRouterJudge(_llm(key, args.judge, transport)),
+            candidate=lambda model: _llm(key, model, transport, args.busy_retries, candidate=True),
+            judge=OpenRouterJudge(_llm(key, args.judge, transport, args.busy_retries)),
             concurrency=args.concurrency,
         )
     )
@@ -308,12 +352,13 @@ def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None)
             concurrency=args.concurrency,
             report=report,
             transport=transport,
+            busy_retries=args.busy_retries,
         )
 
     async def answer(
         language: Language, operation: Operation, raw: dict[str, Any]
     ) -> dict[str, Any]:
-        llm = _llm(key, REFERENCE_MODEL, transport)
+        llm = _llm(key, REFERENCE_MODEL, transport, args.busy_retries)
         try:
             return await spec(operation).answer(llm, language, raw)
         finally:
@@ -321,8 +366,8 @@ def _serve(args: argparse.Namespace, transport: httpx.AsyncBaseTransport | None)
 
     app = create_eval_app(
         args.dir,
-        candidate=lambda model: _llm(key, model, transport),
-        judge=lambda model: OpenRouterJudge(_llm(key, model, transport)),
+        candidate=lambda model: _llm(key, model, transport, args.busy_retries, candidate=True),
+        judge=lambda model: OpenRouterJudge(_llm(key, model, transport, args.busy_retries)),
         list_models=lambda: fetch_models(transport),
         generate=generate,
         answer=answer,

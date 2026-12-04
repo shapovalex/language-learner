@@ -11,7 +11,7 @@ import pytest
 from language_lab.evals.cli import main as cli_main
 from language_lab.evals.runner import load_run
 from tests.support.app_env import config_values
-from tests.support.evals import MODEL_A, MODEL_B, OpenRouterStub, models_body
+from tests.support.evals import MODEL_A, MODEL_B, OpenRouterStub, busy, models_body
 from tests.support.fixtures.settings import ConfigFiles
 
 pytestmark = pytest.mark.p1
@@ -143,3 +143,72 @@ def test_concurrency_below_1_is_a_usage_error(
 
         assert caught.value.code == 2
         assert "--concurrency" in capsys.readouterr().err
+
+
+def _seeded(stub: OpenRouterStub, root: Path) -> list[str]:
+    scope = ["--language", "fr", "--operation", "translate", "--tier", "quick"]
+    assert main(["datasets", "--dir", str(root), *scope], transport=stub.transport) == 0
+    return scope
+
+
+def test_busy_retries_0_sends_once_and_the_summary_counts_infra(
+    keyed: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Matrix: no retry. One request per case, `infra_failed`, in the summary's infra column."""
+    stub = OpenRouterStub()
+    root = tmp_path / "evals"
+    scope = _seeded(stub, root)
+    stub.refused[MODEL_A] = busy(retry_after="1")
+    capsys.readouterr()
+
+    code = main(
+        ["run", "--dir", str(root), *scope, "--models", MODEL_A, "--busy-retries", "0"],
+        transport=stub.transport,
+    )
+
+    assert code == 0
+    assert [body["models"] for body in stub.sent].count([MODEL_A]) == 10
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].split()[-1] == "infra"
+    # rank, model, mean, scored, fail, judge, infra
+    assert lines[1].split() == ["-", MODEL_A, "-", "0", "0", "0", "10"]
+
+
+def test_busy_retries_reaches_the_candidate_clients(
+    keyed: ConfigFiles, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """`--busy-retries 1`: a refusal with `Retry-After: 0` is waited out (no real wait) once."""
+    stub = OpenRouterStub(score=5)
+    root = tmp_path / "evals"
+    scope = _seeded(stub, root)
+    stub.scripted[MODEL_A] = [busy(retry_after="0")]
+    capsys.readouterr()
+
+    code = main(
+        ["run", "--dir", str(root), *scope, "--models", MODEL_A, "--busy-retries", "1"],
+        transport=stub.transport,
+    )
+
+    assert code == 0
+    assert [body["models"] for body in stub.sent].count([MODEL_A]) == 11
+    assert capsys.readouterr().out.splitlines()[1].split() == [
+        "1",
+        MODEL_A,
+        "5.00",
+        "10",
+        "0",
+        "0",
+        "0",
+    ]
+
+
+@pytest.mark.parametrize("value", ["-1", "x"])
+def test_busy_retries_below_0_is_a_usage_error(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], value: str
+) -> None:
+    for command in (["datasets"], ["run", "--tier", "quick", "--models", MODEL_A], ["serve"]):
+        with pytest.raises(SystemExit) as caught:
+            main([*command, "--dir", str(tmp_path), "--busy-retries", value])
+
+        assert caught.value.code == 2
+        assert "--busy-retries" in capsys.readouterr().err

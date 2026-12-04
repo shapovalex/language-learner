@@ -72,6 +72,10 @@ async function loadRuns() {
   return runs;
 }
 
+function counts(stats) {
+  return `${stats.failures} fail · ${stats.judge_failures} judge · ${stats.infra_failures ?? 0} infra`;
+}
+
 function summaryTable(run) {
   const table = $("#summary");
   const columns = [];
@@ -88,7 +92,7 @@ function summaryTable(run) {
     const row = el("tr");
     row.append(
       el("th", m.model, { scope: "row" }),
-      el("td", `#${m.rank ?? "–"} ${mean(m.mean)} · ${m.failures} fail · ${m.judge_failures} judge`),
+      el("td", `#${m.rank ?? "–"} ${mean(m.mean)} · ${counts(m)}`),
     );
     for (const c of columns) {
       const cell = run.summary.cells.find(
@@ -97,7 +101,7 @@ function summaryTable(run) {
       const td = el("td");
       const button = el(
         "button",
-        `#${cell.rank ?? "–"} ${mean(cell.mean)} · ${cell.failures} fail · ${cell.judge_failures} judge`,
+        `#${cell.rank ?? "–"} ${mean(cell.mean)} · ${counts(cell)}`,
         { type: "button", class: "cell", "aria-label": `${m.model} ${c.language} ${c.operation}` },
       );
       button.addEventListener("click", () => showCases(run, m.model, c.language, c.operation));
