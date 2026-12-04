@@ -88,3 +88,6 @@ without saving.
 Every Russian meaning must be Russian, and every hint and example in the Target's Language. The
 model never writes the Target: the Draft keeps the text you chose. A model that fails any row,
 or answers "Couldn't generate a Draft" for one, stays out of the list.
+
+To compare models on every LLM task the app has, with scores you can rank, run the
+[model evaluator](evaluator.md) first and use these rows as the last check.

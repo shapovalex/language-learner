@@ -1,0 +1,102 @@
+# Model evaluator
+
+`language-lab-eval` compares OpenRouter models on the app's own LLM work, so you can choose what
+goes in `OPENROUTER_MODELS` from numbers instead of a handful of manual Drafts. It is a separate
+command with its own web page; it never changes the app, its settings or Anki.
+
+It works in three steps:
+
+1. **Datasets.** A reference model (`openai/gpt-6-luna` by default) writes varied inputs for each
+   Language × Operation, then answers each one through the app's real prompts and schemas. That
+   answer is the golden one.
+2. **Runs.** Each candidate model answers every case of a dataset tier through the same prompts
+   and schemas, alone (no fallback list). A judge model (`openai/gpt-6-luna` by default) grades
+   each answer from 1 to 5 against the golden one.
+3. **Reports.** Each run is saved as one file, shown as a table of mean scores per model and per
+   Language × Operation, with every case one click away.
+
+Operations: `generate_vocabulary`, `generate_sentence` (Generate Draft), `check_grammar`,
+`examples` (CEFR example sentences), `example_choices` (an Item's ten example choices),
+`translate`. Languages: `en`, `fr`.
+
+## Before you start
+
+The evaluator reads `OPENROUTER_API_KEY` from the app's configuration, the same `.env` the app
+uses (see [Configuration](configuration.md)). With no key it exits with a message. Run it from a
+clone with `uv run language-lab-eval`, or from the release wheel with `uvx --from <wheel URL>`
+as in [Install](install.md), naming `language-lab-eval` instead of `language-lab`.
+
+Everything is written under a data directory, `./evals` by default (`--dir` to change it):
+
+| Path | What it holds |
+| --- | --- |
+| `datasets/{lang}/{operation}/{tier}.json` | One golden dataset: each case's `input` and `golden` answer. |
+| `runs/{run_id}.json` | One run: every case's answer, score, rationale, error and latency, and the summary. |
+
+## Generate datasets
+
+```sh
+uv run language-lab-eval datasets --language en --operation translate
+```
+
+This writes the three tiers of that Language × Operation: `quick` (10 cases), `medium` (30) and
+`comprehensive` (100). The tiers are independent datasets, each generated on its own. Leave out
+`--language`, `--operation` or `--tier` for all of them; each flag can be repeated. An existing
+dataset is kept unless you pass `--force`. `--reference` picks another reference model.
+
+The inputs vary on purpose: polysemous words with a context that picks the meaning, idioms,
+register, false friends, and for `check_grammar` about half carry a learner's mistake. Read a
+dataset before trusting it: the golden answers are only as good as the reference model.
+
+## Run candidate models
+
+```sh
+uv run language-lab-eval models --search gemini
+uv run language-lab-eval run --tier quick --models google/gemini-3.5-flash-lite,openai/gpt-5.6-luna
+```
+
+`models` lists OpenRouter's models that support structured outputs (strict JSON Schema), the only
+ones the app can use. `run` evaluates the comma-separated `--models` on every dataset of the tier
+(narrow it with `--language` and `--operation`), then prints the summary and the run file's path.
+A missing dataset stops it before any call, naming the file. `--judge` picks another judge, and
+`--concurrency` the number of cases in flight (8 by default).
+
+`uv run language-lab-eval runs` lists saved runs.
+
+## Use the web page
+
+```sh
+uv run language-lab-eval serve
+```
+
+Open <http://127.0.0.1:8788/>. Pick a tier, add models (the field suggests OpenRouter's
+structured-output models), choose languages and operations, and press Start. The run appears
+with its progress; when it is done the report shows a table of models × (language, operation).
+Pick a cell to see its cases: the input, the golden answer, the model's answer, the score, the
+judge's rationale and the latency. The page only answers on loopback.
+
+## Read a report
+
+- **Score.** 5: as good as or better than the golden answer. 4: correct, with a minor weakness.
+  3: usable with clear flaws. 2: mostly wrong. 1: wrong.
+- **fail.** The candidate failed: no answer (`llm_failed`) or an answer that broke the schema
+  twice (`llm_invalid_output`). It scores 0 and is never sent to the judge.
+- **judge.** The judge could not grade the answer (`judge_failed`). Not scored, left out of the
+  mean, and counted here.
+- **Mean.** Over a model's scored cases, failures included as 0. `#1` is the best mean in its
+  column; equal means share a rank.
+- **Latency.** Wall time of the candidate's call, in milliseconds.
+
+A model worth adding has a mean close to the reference's in every column you care about and no
+failures. Before putting it in `OPENROUTER_MODELS`, still go through
+[Evaluating a model](configuration.md#evaluating-a-model) in the app.
+
+## Cost
+
+Every call is a paid OpenRouter request. Generating all datasets makes about 1,700 reference-model
+answers plus their input batches; `examples` answers are the longest (30 sentences each). A run
+makes one candidate call per case and model (two when the first answer is invalid) and one judge
+call per answered case: 120 cases per model for the whole `quick` tier, 1,200 for
+`comprehensive`. Start with `quick` and a narrow scope, and check OpenRouter's prices for the
+reference and judge models. Prompts and answers are never logged; they are only in the files
+under the data directory.

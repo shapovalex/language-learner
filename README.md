@@ -48,6 +48,8 @@ Everything else is in [`docs/`](docs/README.md):
 - [Anki](docs/anki.md): the AnkiConnect warning, which deck to study, backups.
 - [Setup](docs/setup.md): running Setup, upgrades and migrations, the full-sync upload.
 - [Development](docs/development.md): dev mode, tests and lint.
+- [Model evaluator](docs/evaluator.md): compare OpenRouter models on golden datasets, from the
+  command line or a web page.
 
 ## License
 

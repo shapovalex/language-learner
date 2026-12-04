@@ -17,6 +17,7 @@ dependencies = [
 [project.scripts]
 language-lab = "language_lab.app:main"
 language-lab-record-fixtures = "language_lab.tools.record_tailscale_fixtures:main"
+language-lab-eval = "language_lab.evals.cli:entry"
 
 [dependency-groups]
 dev = [

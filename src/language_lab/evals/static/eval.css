@@ -1,0 +1,127 @@
+/* The evaluator page: a developer tool, plain and dense, with the Studio's colors. */
+
+:root {
+  --ground: #fff8f1;
+  --surface: #ffffff;
+  --border: #e2dacf;
+  --ink: #221e2e;
+  --muted: #5c5669;
+  --accent: #5a45c8;
+  --poor: #8f2f05;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+}
+
+header,
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+input:not([type="checkbox"]),
+select {
+  font: inherit;
+  padding: 4px 6px;
+  min-width: 18rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  justify-self: start;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 18px;
+}
+
+button.link,
+button.cell {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.error {
+  color: var(--poor);
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+pre {
+  margin: 0;
+  max-width: 28rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+}

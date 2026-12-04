@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LanguageLab evaluator</title>
+    <link rel="stylesheet" href="/static/eval.css" />
+    <script type="module" src="/static/eval.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>LanguageLab evaluator</h1>
+    </header>
+    <main>
+      <section aria-labelledby="start-heading" class="panel">
+        <h2 id="start-heading">Start a run</h2>
+        <form id="start-form">
+          <label>
+            Tier
+            <select name="tier" id="tier">
+              <option value="quick">quick (10 cases)</option>
+              <option value="medium">medium (30 cases)</option>
+              <option value="comprehensive">comprehensive (100 cases)</option>
+            </select>
+          </label>
+
+          <div class="models">
+            <label>
+              Add model
+              <input id="model-input" list="model-options" autocomplete="off"
+                placeholder="provider/model, structured outputs" />
+            </label>
+            <button type="button" id="add-model">Add</button>
+            <datalist id="model-options"></datalist>
+            <ul id="chosen-models" aria-label="Candidate models"></ul>
+          </div>
+
+          <fieldset>
+            <legend>Languages</legend>
+            <label><input type="checkbox" name="language" value="en" checked /> en</label>
+            <label><input type="checkbox" name="language" value="fr" checked /> fr</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Operations</legend>
+            <label><input type="checkbox" name="operation" value="generate_vocabulary" checked /> generate_vocabulary</label>
+            <label><input type="checkbox" name="operation" value="generate_sentence" checked /> generate_sentence</label>
+            <label><input type="checkbox" name="operation" value="check_grammar" checked /> check_grammar</label>
+            <label><input type="checkbox" name="operation" value="examples" checked /> examples</label>
+            <label><input type="checkbox" name="operation" value="example_choices" checked /> example_choices</label>
+            <label><input type="checkbox" name="operation" value="translate" checked /> translate</label>
+          </fieldset>
+
+          <label>
+            Judge model
+            <input id="judge" name="judge" value="openai/gpt-6-luna" />
+          </label>
+
+          <button type="submit" id="start">Start</button>
+          <p id="start-error" role="alert" class="error"></p>
+        </form>
+        <details>
+          <summary>Datasets</summary>
+          <ul id="datasets"></ul>
+        </details>
+      </section>
+
+      <section aria-labelledby="runs-heading" class="panel">
+        <h2 id="runs-heading">Runs</h2>
+        <table id="runs">
+          <thead>
+            <tr><th>Run</th><th>Status</th><th>Tier</th><th>Progress</th><th>Models</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="report-heading" class="panel" id="report" hidden>
+        <h2 id="report-heading">Report</h2>
+        <p id="report-meta" role="status"></p>
+        <p class="hint">Mean score 1–5 over scored cases (failures count as 0); fail = candidate
+          failures, judge = cases the judge couldn't grade. Pick a cell for its cases.</p>
+        <div class="scroll"><table id="summary"></table></div>
+        <section id="cases" hidden aria-labelledby="cases-heading">
+          <h3 id="cases-heading">Cases</h3>
+          <div class="scroll"><table id="case-table"></table></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

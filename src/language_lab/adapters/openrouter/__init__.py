@@ -159,7 +159,7 @@ class OpenRouterLlm:
     async def generate(
         self, language: Language, category: Category, target: str, generation_context: str
     ) -> GeneratedFields:
-        return await self._complete(
+        return await self.complete(
             _SYSTEM_PROMPT,
             _user_prompt(language, category, target, generation_context),
             f"{category.value}_draft",
@@ -170,7 +170,7 @@ class OpenRouterLlm:
     async def check_grammar(
         self, language: Language, category: Category, target: str
     ) -> GrammarCheck:
-        return await self._complete(
+        return await self.complete(
             _GRAMMAR_PROMPT,
             _grammar_prompt(language, category, target),
             "grammar_check",
@@ -179,7 +179,7 @@ class OpenRouterLlm:
         )
 
     async def examples(self, language: Language, target: str, context: str) -> ExampleSet:
-        return await self._complete(
+        return await self.complete(
             _EXAMPLES_PROMPT,
             _examples_prompt(language, target, context),
             "example_sentences",
@@ -190,7 +190,7 @@ class OpenRouterLlm:
     async def example_choices(
         self, language: Language, target: str, context: str, meaning: str
     ) -> ExampleChoices:
-        return await self._complete(
+        return await self.complete(
             _EXAMPLE_CHOICES_PROMPT,
             _example_choices_prompt(language, target, context, meaning),
             "example_choices",
@@ -199,7 +199,7 @@ class OpenRouterLlm:
         )
 
     async def translate(self, language: Language, text: str) -> Translation:
-        return await self._complete(
+        return await self.complete(
             _TRANSLATE_PROMPT,
             _translate_prompt(language, text),
             "translation",
@@ -207,11 +207,12 @@ class OpenRouterLlm:
             Translation,
         )
 
-    async def _complete[M: BaseModel](
+    async def complete[M: BaseModel](
         self, system: str, user: str, name: str, schema: dict[str, Any], model: type[M]
     ) -> M:
         """`model` validated from the answer to one strict-schema request, retried once on
-        invalid output only (AD-11).
+        invalid output only (AD-11). Public so the model evaluator (`language_lab.evals`) can
+        send its own prompts and schemas down the same request path.
         """
         if not self._models:
             raise AppError(ErrorCode.LLM_FAILED)  # nothing to ask
