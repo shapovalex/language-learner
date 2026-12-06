@@ -53,6 +53,15 @@ EDITABLE_KEYS: tuple[str, ...] = (
     "TTS_FR_PROVIDER",
     "TTS_FR_VOICE",
 )
+# Keys a Setup save can't apply to the running app: a change needs a restart. Every other
+# editable key (the providers') applies at once.
+RESTART_KEYS: tuple[str, ...] = (
+    "LANGUAGE_LAB_HOST",
+    "LANGUAGE_LAB_PORT",
+    "LANGUAGE_LAB_PUBLIC_HOST",
+    "ANKI_CONNECT_URL",
+    "ANKI_PREFIX",
+)
 # Never sent to the browser: the screen learns only whether each is set
 SECRET_KEYS: frozenset[str] = frozenset({"AZURE_SPEECH_KEY", "OPENROUTER_API_KEY"})
 UNSAFE_VALUE_MESSAGE = (

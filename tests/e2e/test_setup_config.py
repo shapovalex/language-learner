@@ -16,12 +16,15 @@ from playwright.sync_api import Locator, Page, Route, expect
 from language_lab.domain.errors import ErrorCode
 from language_lab.settings import render_config
 from tests.fakes.speech import FakeVoiceCatalog
+from tests.support import viewports
 from tests.support.captures_screen import main
 from tests.support.fixtures.settings import SettingsFactory
 from tests.support.live_server import LiveServer, bind_free_port, run_live_server
+from tests.support.navigation import main_nav
 
 SECRET = "sk-or-v1-e2e-config-secret"
-RESTART = "Saved. Restart LanguageLab to apply."
+APPLIED = "Saved and applied."
+RESTART = "Saved. Restart LanguageLab to apply the server and Anki settings."
 
 
 @pytest.fixture
@@ -61,7 +64,7 @@ def test_pick_a_suggested_text_model_and_save(page: Page, server: LiveServer) ->
     model.select_option(label="claude-haiku-5.5 (speed)")
     card.get_by_role("button", name="Save configuration").click()
 
-    expect(card.get_by_role("status")).to_have_text(RESTART)
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
     assert "OPENROUTER_MODELS=anthropic/claude-haiku-5.5\n" in file_text(server)
     assert f"OPENROUTER_API_KEY={SECRET}\n" in file_text(server)  # blank secret kept
 
@@ -93,7 +96,7 @@ def test_custom_model_and_its_error(page: Page, server: LiveServer) -> None:
     custom.fill("x-ai/grok-5")
     card.get_by_role("button", name="Save configuration").click()
 
-    expect(card.get_by_role("status")).to_have_text(RESTART)
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
     expect(card.get_by_role("alert")).to_have_count(0)
     assert "OPENROUTER_MODELS=x-ai/grok-5\n" in file_text(server)
 
@@ -143,7 +146,7 @@ def test_speech_model_change_lists_its_voices_and_picks_its_default(
     )
     assert ("openrouter", "mistralai/voxtral-mini-tts-3-0", ("en-US",)) in voice_catalog.calls
     card.get_by_role("button", name="Save configuration").click()
-    expect(card.get_by_role("status")).to_have_text(RESTART)
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
     text = file_text(server)
     assert "OPENROUTER_TTS_MODEL=mistralai/voxtral-mini-tts-3-0\n" in text
     assert "TTS_EN_VOICE=en_paul_neutral\n" in text
@@ -187,7 +190,7 @@ def test_french_from_azure_lists_azure_voices_and_keeps_them_on_a_model_change(
     expect(card.get_by_label("English voice", exact=True)).to_have_value("en_paul_neutral")
     expect(french).to_have_value("fr-FR-DeniseNeural")
     card.get_by_role("button", name="Save configuration").click()
-    expect(card.get_by_role("status")).to_have_text(RESTART)
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
     text = file_text(server)
     assert "TTS_FR_PROVIDER=azure\n" in text
     assert "TTS_FR_VOICE=fr-FR-DeniseNeural\n" in text
@@ -280,3 +283,47 @@ def test_invalid_port_shows_its_message_and_writes_nothing(page: Page, server: L
     expect(card.get_by_role("alert")).to_contain_text("valid integer")
     expect(card.get_by_role("status")).to_have_count(0)
     assert file_text(server) == before
+
+
+@pytest.mark.p1
+def test_a_changed_anki_setting_asks_for_a_restart(page: Page, server: LiveServer) -> None:
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+
+    card.get_by_label("Prefix", exact=True).fill("Other")
+    card.get_by_role("button", name="Save configuration").click()
+
+    expect(card.get_by_role("status")).to_have_text(RESTART)
+    assert "ANKI_PREFIX=Other\n" in file_text(server)
+
+
+@pytest.mark.p1
+def test_saving_azure_turns_on_pronunciation_without_a_reload(
+    page: Page, settings_factory: SettingsFactory, tmp_path: Path
+) -> None:
+    """No assessor is injected: the Azure adapter is built from the saved key and region, and
+    the Language nav gains Pronunciation in the same document.
+    """
+    sock = bind_free_port()
+    host, port = sock.getsockname()
+    settings = settings_factory(host=host, port=port, openrouter_api_key="e2e-openrouter-key")
+    path = tmp_path / "cfg" / ".env"
+    path.parent.mkdir()
+    path.write_text(render_config(False, {"OPENROUTER_API_KEY": SECRET}), encoding="utf-8")
+    with run_live_server(
+        settings, sock, config_path=path, pronunciation=False, voice_catalog=FakeVoiceCatalog()
+    ) as live:
+        page.set_viewport_size(viewports.DESKTOP)
+        page.goto(f"{live.url}/setup")
+        mark = page.evaluate("() => (window.__liveProbe = crypto.randomUUID())")
+        card = config_card(page)
+        card.get_by_label("Speech key", exact=True).fill("azure-e2e-key")
+        card.get_by_label("Region", exact=True).fill("westeurope")
+        card.get_by_role("button", name="Save configuration").click()
+        expect(card.get_by_role("status")).to_have_text(APPLIED)
+
+        main_nav(page).get_by_role("link", name="English", exact=True).click()
+
+        language_nav = page.get_by_role("navigation", name="English", exact=True)
+        expect(language_nav.get_by_role("link", name="Pronunciation")).to_be_visible()
+        assert page.evaluate("() => window.__liveProbe") == mark

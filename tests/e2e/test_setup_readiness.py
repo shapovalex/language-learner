@@ -27,10 +27,7 @@ SUBTITLE = (
     "Safe to run again."
 )
 READINESS_HEADING = "Ready to go?"
-OPENROUTER_FIX = (
-    "Add your OpenRouter key to the LanguageLab configuration on this computer, "
-    "restart LanguageLab, then reload this page."
-)
+OPENROUTER_FIX = "Add your OpenRouter key under Configuration below, and save."
 
 
 @pytest.mark.p1

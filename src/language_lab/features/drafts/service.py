@@ -17,6 +17,10 @@ class DraftService:
     def __init__(self, llm: Llm) -> None:
         self._llm = llm
 
+    def reconfigure(self, llm: Llm) -> None:
+        """Use `llm` from now on (a Setup save); a request already running keeps the old one."""
+        self._llm = llm
+
     def blank(self) -> str:
         """A fresh ItemId, a UUIDv4 in lowercase canonical form. Touches no Anki."""
         return str(uuid.uuid4())

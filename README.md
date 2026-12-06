@@ -42,8 +42,10 @@ LANGUAGE_LAB_DEV=1 uv run language-lab
 
 ## Documentation
 
-Inside the app, the Help screen (`/help`) explains how LanguageLab teaches and how to get the
-keys and Anki running. Everything else is in [`docs/`](docs/README.md):
+Inside the app, the Help screen (`/help`) has a page per topic: how the method works, recall
+and repetition, memory and sleep, rating your answers, using LanguageLab, and how to get the
+keys and Anki running. Keys changed on the Setup screen apply at once; only the server and Anki
+settings need a restart (see [Configuration](docs/configuration.md#editing-from-setup)). Everything else is in [`docs/`](docs/README.md):
 
 - [Install](docs/install.md): requirements, the start command, the first-start prompt, stopping.
 - [Configuration](docs/configuration.md): where the `.env` lives, its permissions, every key.

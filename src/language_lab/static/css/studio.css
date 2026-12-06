@@ -2330,6 +2330,30 @@ button.segment {
   color: var(--color-accent);
 }
 
+.help-bullets {
+  list-style: disc;
+}
+
+/* Help index: each group's topics as links, with a one-line summary */
+.help-topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-topic-link {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.help-topic-summary {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+}
+
 /* Progress: a Setup card per Language, stage tiles, and two small count tables */
 .progress-tiles {
   display: grid;

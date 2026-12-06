@@ -1,6 +1,9 @@
 // Setup's Configuration section: every `.env` value, edited in a form (AD-13, AD-18). Reads
-// GET /api/config and saves the changed values with PUT /api/config; nothing applies until
-// LanguageLab restarts, so a save ends in a "Restart LanguageLab to apply" banner.
+// GET /api/config and saves the changed values with PUT /api/config. The provider keys (OpenRouter,
+// Azure, models, voices) apply at once: a save ends in "Saved and applied.", the capabilities are
+// read again (Pronunciation appears or goes without a reload) and `onSaved` runs (Setup re-reads
+// readiness). The server and Anki keys apply only after a restart: when the save changed one, the
+// server answers `restartRequired` and the banner says so.
 //
 // The text and speech models are dropdowns of the server's curated suggestions, labelled
 // `claude-opus-5.5 (quality)`, plus "Custom…", which reveals a text field for any other ID (or a
@@ -21,11 +24,13 @@
 
 import { errorMessage, getConfig, getConfigVoices, saveConfig } from "../api.js";
 import { element } from "../dom.js";
+import { refreshCapabilities } from "../router.js";
 
 const CUSTOM = "__custom__";
 const CUSTOM_LABEL = "Custom…";
 const HEADING = "Configuration";
-const RESTART = "Saved. Restart LanguageLab to apply.";
+const APPLIED = "Saved and applied.";
+const RESTART = "Saved. Restart LanguageLab to apply the server and Anki settings.";
 const NOTHING_CHANGED = "Nothing changed.";
 const SAVE_LABEL = "Save configuration";
 const ENV_HINT = "Set by environment";
@@ -310,13 +315,13 @@ function wireVoices(fields, speechModels, isMounted) {
   });
 }
 
-function restartBanner(text) {
+function savedBanner(text) {
   const banner = element("p", "success-banner config-banner", text);
   banner.setAttribute("role", "status");
   return banner;
 }
 
-function render(body, isMounted) {
+function render(body, isMounted, onSaved) {
   const card = element("section", "setup-card config-card");
   const header = element("div", "setup-card-header");
   const heading = element("h2", "setup-card-title", HEADING);
@@ -387,12 +392,14 @@ function render(body, isMounted) {
     clearErrors();
     const values = changedValues();
     if (Object.keys(values).length === 0) {
-      status.replaceChildren(restartBanner(NOTHING_CHANGED));
+      status.replaceChildren(savedBanner(NOTHING_CHANGED));
       return;
     }
     save.disabled = true;
     saveConfig(values).then(
-      () => {
+      (result) => {
+        // Applied whether or not this screen is still mounted
+        refreshCapabilities();
         if (!isMounted()) return;
         save.disabled = false;
         for (const [key, value] of Object.entries(values)) {
@@ -400,7 +407,8 @@ function render(body, isMounted) {
           if (field.kind === "secret") field.secretSet(true);
           else field.initial = value;
         }
-        status.replaceChildren(restartBanner(RESTART));
+        status.replaceChildren(savedBanner(result?.restartRequired ? RESTART : APPLIED));
+        onSaved?.();
       },
       (error) => {
         if (!isMounted()) return;
@@ -426,14 +434,14 @@ function render(body, isMounted) {
   return card;
 }
 
-// Fill `container` with the Configuration card once GET /api/config answers. Returns the
-// unmount: a late answer then writes nothing.
-export function mountConfig(container) {
+// Fill `container` with the Configuration card once GET /api/config answers. `onSaved` runs
+// after each save while mounted. Returns the unmount: a late answer then writes nothing.
+export function mountConfig(container, { onSaved } = {}) {
   let mounted = true;
   const isMounted = () => mounted;
   getConfig().then(
     (body) => {
-      if (mounted) container.replaceChildren(render(body, isMounted));
+      if (mounted) container.replaceChildren(render(body, isMounted, onSaved));
     },
     (error) => {
       if (!mounted) return;

@@ -8,9 +8,10 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
-from typing import NoReturn, TextIO
+from typing import NoReturn, Protocol, TextIO
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
@@ -321,6 +322,87 @@ def _tts_voices(settings: Settings) -> dict[Language, str]:
     return {Language.EN: settings.tts_en_voice, Language.FR: settings.tts_fr_voice}
 
 
+class _Closeable(Protocol):
+    async def aclose(self) -> None: ...
+
+
+@dataclass
+class ProviderSet:
+    """The provider adapters one Settings yields: text, speech and (maybe) assessment.
+
+    `owned` lists the adapters this set built (never an injected one), to close at shutdown.
+    """
+
+    llm: Llm
+    tts: Tts
+    assessor: Assessor | None
+    owned: list[_Closeable] = field(default_factory=list)
+
+
+def build_providers(
+    settings: Settings,
+    *,
+    llm: Llm | None = None,
+    tts: Tts | None = None,
+    assessor: Assessor | None = None,
+) -> ProviderSet:
+    """The adapters for `settings`; an injected `llm`, `tts` or `assessor` is used as given.
+
+    Unless `tts` is given, each language's speech goes to its configured provider (OpenRouter
+    or Azure). Unless `assessor` is given, Azure assesses pronunciation when its key and region
+    are set; with neither, there is no assessor.
+    """
+    owned: list[_Closeable] = []
+    if llm is None:
+        openrouter = OpenRouterLlm(
+            settings.openrouter_api_key.get_secret_value(), settings.openrouter_models
+        )
+        owned.append(openrouter)
+        llm = openrouter
+
+    providers = _tts_providers(settings)
+    azure: AzureSpeech | None = None
+    openrouter_speech: OpenRouterSpeech | None = None
+    if tts is None and "openrouter" in providers.values():
+        openrouter_speech = OpenRouterSpeech(
+            settings.openrouter_api_key.get_secret_value(), settings.openrouter_tts_model
+        )
+        owned.append(openrouter_speech)
+    if (tts is None and "azure" in providers.values()) or (
+        assessor is None and settings.azure_configured
+    ):
+        azure = AzureSpeech(
+            settings.azure_speech_key.get_secret_value(), settings.azure_speech_region
+        )
+        owned.append(azure)
+    if tts is None:
+        adapters: dict[str, Tts | None] = {"azure": azure, "openrouter": openrouter_speech}
+        tts = LanguageTts(
+            {
+                language: adapter
+                for language, name in providers.items()
+                if (adapter := adapters[name])
+            }
+        )
+    if assessor is None and settings.azure_configured:
+        assessor = azure
+    return ProviderSet(llm=llm, tts=tts, assessor=assessor, owned=owned)
+
+
+async def _close_all(adapters: list[_Closeable]) -> None:
+    """Close each adapter in order, every one even if an earlier one fails; then re-raise the
+    first failure.
+    """
+    first: BaseException | None = None
+    for adapter in adapters:
+        try:
+            await adapter.aclose()
+        except Exception as exc:  # noqa: BLE001 -- the rest still close; re-raised below
+            first = first or exc
+    if first is not None:
+        raise first
+
+
 def create_app(
     settings: Settings,
     *,
@@ -333,10 +415,12 @@ def create_app(
     voice_catalog: VoiceCatalog | None = None,
 ) -> FastAPI:
     """The app. Builds the AnkiConnect adapter from settings unless `anki_store` is given, and
-    the OpenRouter adapter unless `llm` is given. Unless `tts` is given, each language's speech
-    goes to its configured provider (OpenRouter or Azure). Unless `assessor` is given, Azure
-    assesses pronunciation when its key and region are set; with neither, Pronunciation is
-    unavailable.
+    the provider adapters (`build_providers`) for whichever of `llm`, `tts` and `assessor` are
+    not given.
+
+    A Setup save applies its provider keys at once: the adapters are rebuilt from the saved
+    Settings and swapped into the features. Injected adapters are never replaced. A replaced
+    adapter isn't closed mid-flight (a request may still hold it): it closes at shutdown.
 
     `clock` times the Sync schedule (real time unless given). Dev mode never Syncs.
     `config_path` is the `.env` the Setup screen edits: the current mode's unless given.
@@ -361,38 +445,10 @@ def create_app(
             migrations=build_migrations(settings.anki_prefix),
         )
 
-    openrouter: OpenRouterLlm | None = None
-    if llm is None:
-        openrouter = OpenRouterLlm(
-            settings.openrouter_api_key.get_secret_value(), settings.openrouter_models
-        )
-        llm = openrouter
-
-    providers = _tts_providers(settings)
-    voices = _tts_voices(settings)
-    azure: AzureSpeech | None = None
-    openrouter_speech: OpenRouterSpeech | None = None
-    if (tts is None and "azure" in providers.values()) or (
-        assessor is None and settings.azure_configured
-    ):
-        azure = AzureSpeech(
-            settings.azure_speech_key.get_secret_value(), settings.azure_speech_region
-        )
-    if tts is None:
-        if "openrouter" in providers.values():
-            openrouter_speech = OpenRouterSpeech(
-                settings.openrouter_api_key.get_secret_value(), settings.openrouter_tts_model
-            )
-        adapters: dict[str, Tts | None] = {"azure": azure, "openrouter": openrouter_speech}
-        tts = LanguageTts(
-            {
-                language: adapter
-                for language, name in providers.items()
-                if (adapter := adapters[name])
-            }
-        )
-    if assessor is None and settings.azure_configured:
-        assessor = azure
+    injected_llm, injected_tts, injected_assessor = llm, tts, assessor
+    current = build_providers(settings, llm=llm, tts=tts, assessor=assessor)
+    # Every adapter ever built, current or retired, closed in order at shutdown
+    built: list[_Closeable] = list(current.owned)
 
     # Features take `sync` as the SyncRequester port (Setup and Pronunciation below); none
     # imports it (AD-1, AD-13)
@@ -415,16 +471,7 @@ def create_app(
                     if anki_client is not None:
                         await anki_client.aclose()
                 finally:
-                    try:
-                        if openrouter is not None:
-                            await openrouter.aclose()
-                    finally:
-                        try:
-                            if openrouter_speech is not None:
-                                await openrouter_speech.aclose()
-                        finally:
-                            if azure is not None:
-                                await azure.aclose()
+                    await _close_all(built)
 
     app = FastAPI(
         title="LanguageLab",
@@ -442,7 +489,7 @@ def create_app(
     app.add_exception_handler(StarletteHTTPException, _on_http_error)
     app.add_exception_handler(AppError, _on_app_error)
 
-    pronunciation = PronunciationService(anki_store, sync=sync, assessor=assessor)
+    pronunciation = PronunciationService(anki_store, sync=sync, assessor=current.assessor)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:
@@ -453,6 +500,7 @@ def create_app(
         """What this install can do: Pronunciation needs Azure (or an injected assessor)."""
         return {"pronunciation": pronunciation.available}
 
+    providers = _tts_providers(settings)
     setup = SetupService(
         anki_store,
         sync=sync,
@@ -461,13 +509,38 @@ def create_app(
         openrouter_configured=bool(settings.openrouter_api_key.get_secret_value()),
         azure_languages=[str(lang) for lang, name in providers.items() if name == "azure"],
     )
+    audio = AudioService(current.tts, _tts_voices(settings))
+    drafts = DraftService(current.llm)
+    helpers = HelperService(current.llm)
+
+    def apply_settings(new: Settings) -> None:
+        """Rebuild the provider adapters from `new` and swap them in; the replaced ones close
+        at shutdown. Server and Anki settings are left as the app started with them.
+        """
+        nonlocal current
+        current = build_providers(
+            new, llm=injected_llm, tts=injected_tts, assessor=injected_assessor
+        )
+        built.extend(current.owned)
+        drafts.reconfigure(current.llm)
+        helpers.reconfigure(current.llm)
+        audio.reconfigure(current.tts, _tts_voices(new))
+        pronunciation.reconfigure(current.assessor)
+        new_providers = _tts_providers(new)
+        setup.reconfigure(
+            azure_configured=new.azure_configured,
+            openrouter_configured=bool(new.openrouter_api_key.get_secret_value()),
+            azure_languages=[str(lang) for lang, name in new_providers.items() if name == "azure"],
+        )
+
     app.include_router(setup_router(setup))
-    app.include_router(config_router(ConfigService(config_path, voice_catalog)))
+    app.include_router(
+        config_router(ConfigService(config_path, voice_catalog, on_saved=apply_settings))
+    )
     app.include_router(captures_router(CaptureService(anki_store)))
-    audio = AudioService(tts, voices)
     app.include_router(audio_router(audio))
-    app.include_router(drafts_router(DraftService(llm)))
-    app.include_router(helpers_router(HelperService(llm)))
+    app.include_router(drafts_router(drafts))
+    app.include_router(helpers_router(helpers))
     app.include_router(items_router(ItemService(anki_store, audio)))
     app.include_router(media_router(ItemService(anki_store)))
     app.include_router(pronunciation_router(pronunciation))
