@@ -2,11 +2,13 @@
 
 import os
 import re
+import tempfile
 from collections.abc import Mapping
 from importlib.resources import files
 from pathlib import Path
-from typing import Annotated, Literal, Self, TypedDict
+from typing import Annotated, Literal, NotRequired, Self, TypedDict
 
+from dotenv import dotenv_values
 from pydantic import (
     Field,
     SecretStr,
@@ -32,6 +34,30 @@ TEMPLATE = files("language_lab") / "env.example"
 # Azure Speech is optional (pronunciation assessment, or a language's speech set to `azure`),
 # so only the OpenRouter key is asked for.
 NECESSARY_KEYS: tuple[tuple[str, bool], ...] = (("OPENROUTER_API_KEY", True),)
+
+# What the Setup screen's Configuration section edits: every key of the template, in its order,
+# but LANGUAGE_LAB_DEV, which decides which file is read and so lives in the process env only.
+EDITABLE_KEYS: tuple[str, ...] = (
+    "LANGUAGE_LAB_HOST",
+    "LANGUAGE_LAB_PORT",
+    "LANGUAGE_LAB_PUBLIC_HOST",
+    "ANKI_CONNECT_URL",
+    "ANKI_PREFIX",
+    "AZURE_SPEECH_KEY",
+    "AZURE_SPEECH_REGION",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_MODELS",
+    "OPENROUTER_TTS_MODEL",
+    "TTS_EN_PROVIDER",
+    "TTS_EN_VOICE",
+    "TTS_FR_PROVIDER",
+    "TTS_FR_VOICE",
+)
+# Never sent to the browser: the screen learns only whether each is set
+SECRET_KEYS: frozenset[str] = frozenset({"AZURE_SPEECH_KEY", "OPENROUTER_API_KEY"})
+UNSAFE_VALUE_MESSAGE = (
+    "no whitespace, quotes, backticks, #, $, backslashes, or control or non-printable characters"
+)
 
 # An Azure Speech region as it appears in the service's host names, e.g. westeurope
 AZURE_REGION_PATTERN = r"[a-z0-9-]+"
@@ -238,3 +264,176 @@ def describe_errors(exc: ValidationError) -> list[str]:
         # A model-level error has no loc; its message names the key itself.
         lines.append(f"{_env_key(str(loc[0]))}: {msg}" if loc else msg)
     return lines
+
+
+class ConfigUpdateError(ValueError):
+    """A config update that was refused, nothing written: `errors` maps each key to its reason.
+
+    No reason carries the value (R-06).
+    """
+
+    def __init__(self, errors: Mapping[str, str]) -> None:
+        super().__init__("; ".join(f"{key}: {msg}" for key, msg in errors.items()))
+        self.errors = dict(errors)
+
+
+class ConfigField(TypedDict):
+    key: str
+    secret: bool
+    env: bool  # set in the process env, which overrides the file: read-only on the screen
+    value: NotRequired[str]  # a non-secret's value: the file's, the env's, else the default
+    set: NotRequired[bool]  # a secret's: whether it has a non-empty value
+
+
+def _field_names() -> dict[str, str]:
+    """Each Settings field's env key -> its field name."""
+    return {_env_key(name): name for name in Settings.model_fields}
+
+
+def _environ() -> dict[str, str]:
+    """The process env with upper-cased keys, matched as Settings matches them (later wins)."""
+    return {key.upper(): value for key, value in os.environ.items()}
+
+
+def env_overridden_keys() -> frozenset[str]:
+    """The editable keys the process env sets: they override the file, so they aren't editable."""
+    environ = _environ()
+    return frozenset(key for key in EDITABLE_KEYS if key in environ)
+
+
+def read_config(path: Path) -> dict[str, str]:
+    """The `KEY=value` pairs of the `.env` at `path`, as Settings reads them; none if missing.
+
+    Raises `ConfigError` if the file exists but can't be read.
+    """
+    if not path.is_file():
+        return {}
+    try:
+        return {key: value or "" for key, value in dotenv_values(path, encoding="utf-8").items()}
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ConfigError(f"cannot read config at {path}") from exc
+
+
+def _default_text(key: str) -> str:
+    """The value Settings uses for `key` when neither the file nor the env sets it."""
+    default = Settings.model_fields[_field_names()[key]].get_default(call_default_factory=True)
+    if isinstance(default, SecretStr):
+        return default.get_secret_value()
+    if isinstance(default, list):
+        return ",".join(default)
+    if isinstance(default, bool):
+        return "1" if default else ""
+    return "" if default is None else str(default)
+
+
+def config_fields(path: Path) -> list[ConfigField]:
+    """Every editable key as the screen shows it, in template order. A secret carries only
+    whether it is set; a key the process env sets is marked `env` and shows the env's value.
+    """
+    current = read_config(path)
+    environ = _environ()
+    fields: list[ConfigField] = []
+    for key in EDITABLE_KEYS:
+        env = key in environ
+        if env:
+            value = environ[key]
+        elif key in current:
+            value = current[key]
+        else:
+            value = _default_text(key)
+        field = ConfigField(key=key, secret=key in SECRET_KEYS, env=env)
+        if key in SECRET_KEYS:
+            field["set"] = bool(value)
+        else:
+            field["value"] = value
+        fields.append(field)
+    return fields
+
+
+def field_errors(exc: ValidationError) -> dict[str, str]:
+    """`describe_errors` keyed by env key: one message per key, never the input value (R-06)."""
+    errors: dict[str, str] = {}
+    for error in exc.errors(include_input=False, include_url=False):
+        loc = error["loc"]
+        msg = error["msg"].removeprefix("Value error, ")
+        if loc:
+            key = _env_key(str(loc[0]))
+        else:  # a model-level error: its message starts with the key it is about
+            key = next((k for k in EDITABLE_KEYS if msg.startswith(f"{k} ")), "config")
+            msg = msg.removeprefix(f"{key} ")
+        errors.setdefault(key, msg)
+    return errors
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    """Replace `path` with `text` through a temp file in its directory, mode 0600. A symlink is
+    followed, so the file it points at is the one replaced. Raises `ConfigError` naming `path`.
+    """
+    target = path.resolve() if path.is_symlink() else path
+    tmp: str | None = None
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, target)
+    except OSError as exc:
+        if tmp is not None:
+            Path(tmp).unlink(missing_ok=True)
+        raise ConfigError(f"cannot write config at {path}: {exc.strerror}") from exc
+
+
+def update_config(path: Path, values: Mapping[str, str]) -> Settings:
+    """Set `values` in the `.env` at `path` and return the Settings it will start with.
+
+    The file's values merged with `values` are validated first (the process env still
+    overrides the file, as at startup); a refused update writes nothing. A blank secret keeps
+    the current one. A key the file has is replaced in place (every copy of it); a missing one
+    is appended. Comments, order and unknown lines are kept. The file is replaced atomically,
+    mode 0600.
+
+    Raises `ConfigUpdateError` naming each refused key (not editable, set by the process env,
+    a value `is_safe_value()` rejects, or one Settings rejects), and `ConfigError` if the file
+    can't be read or written.
+    """
+    environ_keys = env_overridden_keys()
+    errors: dict[str, str] = {}
+    for key, value in values.items():
+        if key not in EDITABLE_KEYS:
+            errors[key] = "not a key the Setup screen can change"
+        elif key in environ_keys:
+            errors[key] = "set by environment; change it there"
+        elif not is_safe_value(value):
+            errors[key] = UNSAFE_VALUE_MESSAGE
+    if errors:
+        raise ConfigUpdateError(errors)
+
+    updates = {k: v for k, v in values.items() if not (k in SECRET_KEYS and v == "")}
+    merged = {**read_config(path), **updates}
+    environ = _environ()
+    names = _field_names()
+    kwargs = {names[k]: v for k, v in merged.items() if k in names and k not in environ}
+    try:
+        settings = Settings(_env_file=None, **kwargs)  # type: ignore[arg-type]
+    except ValidationError as exc:
+        raise ConfigUpdateError(field_errors(exc)) from exc
+
+    if updates:
+        try:
+            text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ConfigError(f"cannot read config at {path}") from exc
+        for key, value in updates.items():
+            line = f"{key}={value}"
+            # Every form python-dotenv reads: `export KEY=`, spaces around the key or `=`
+            pattern = rf"^[ \t]*(?:export[ \t]+)?{re.escape(key)}[ \t]*=.*$"
+            text, count = re.subn(pattern, lambda _, line=line: line, text, flags=re.M)
+            if count == 0:
+                if text and not text.endswith("\n"):
+                    text += "\n"
+                text += f"{line}\n"
+        _write_atomic(path, text)
+    return settings

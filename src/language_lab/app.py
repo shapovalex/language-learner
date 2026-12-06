@@ -44,6 +44,8 @@ from language_lab.features.audio.routes import audio_router
 from language_lab.features.audio.service import AudioService
 from language_lab.features.captures.routes import captures_router
 from language_lab.features.captures.service import CaptureService
+from language_lab.features.config.routes import config_router
+from language_lab.features.config.service import ConfigService
 from language_lab.features.drafts.routes import drafts_router
 from language_lab.features.drafts.service import DraftService
 from language_lab.features.helpers.routes import helpers_router
@@ -98,10 +100,16 @@ def _code_for_status(status: int) -> ErrorCode:
 
 
 def _envelope_response(
-    request: Request, status: int, code: ErrorCode, headers: dict[str, str] | None = None
+    request: Request,
+    status: int,
+    code: ErrorCode,
+    headers: dict[str, str] | None = None,
+    details: dict[str, object] | None = None,
 ) -> JSONResponse:
     request_id = getattr(request.state, _REQUEST_ID, None) or uuid.uuid4().hex
-    return JSONResponse(error_envelope(code, request_id), status_code=status, headers=headers)
+    return JSONResponse(
+        error_envelope(code, request_id, details), status_code=status, headers=headers
+    )
 
 
 def _error_response(scope: Scope, status: int, code: ErrorCode, text: str) -> Response:
@@ -154,7 +162,9 @@ _APP_ERROR_STATUS = {
 async def _on_app_error(request: Request, exc: Exception) -> Response:
     assert isinstance(exc, AppError)
     setattr(request.state, _ERROR_CODE, exc.code.value)
-    return _envelope_response(request, _APP_ERROR_STATUS.get(exc.code, 500), exc.code)
+    return _envelope_response(
+        request, _APP_ERROR_STATUS.get(exc.code, 500), exc.code, details=exc.details
+    )
 
 
 class RequestLogMiddleware:
@@ -316,6 +326,7 @@ def create_app(
     clock: Clock | None = None,
     tts: Tts | None = None,
     assessor: Assessor | None = None,
+    config_path: Path | None = None,
 ) -> FastAPI:
     """The app. Builds the AnkiConnect adapter from settings unless `anki_store` is given, and
     the OpenRouter adapter unless `llm` is given. Unless `tts` is given, each language's speech
@@ -324,6 +335,7 @@ def create_app(
     unavailable.
 
     `clock` times the Sync schedule (real time unless given). Dev mode never Syncs.
+    `config_path` is the `.env` the Setup screen edits: the current mode's unless given.
     """
     version = __version__
     shell = _render_shell(version)
@@ -444,6 +456,7 @@ def create_app(
         azure_languages=[str(lang) for lang, name in providers.items() if name == "azure"],
     )
     app.include_router(setup_router(setup))
+    app.include_router(config_router(ConfigService(config_path)))
     app.include_router(captures_router(CaptureService(anki_store)))
     audio = AudioService(tts, voices)
     app.include_router(audio_router(audio))

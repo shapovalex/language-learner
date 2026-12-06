@@ -108,6 +108,23 @@ export function fullSyncUploaded() {
   return request("/api/setup/full-sync/uploaded", { method: "POST" });
 }
 
+// The active `.env` as the Setup screen's Configuration section shows it: `{fields: [{key,
+// secret, env, value?, set?}], suggestions: {text, speech}, path}`. A secret carries only `set`.
+export function getConfig() {
+  return request("/api/config");
+}
+
+// Write `values` (env key -> value; a blank secret keeps the current one) to the active `.env`:
+// `{restartRequired: true}`. A refused save is 422 `validation_failed` with
+// `details.fields` naming each key, and writes nothing.
+export function saveConfig(values) {
+  return request("/api/config", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ values }),
+  });
+}
+
 // Save a Capture under the composition's CaptureId (FR-9, AD-8): 201 `{captureId, text,
 // createdAt}`. A retry with the same CaptureId returns the Capture already saved (AD-20).
 export function createCapture(captureId, text) {

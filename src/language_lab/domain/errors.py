@@ -46,13 +46,26 @@ MESSAGES: dict[ErrorCode, str] = {
 
 
 class AppError(Exception):
-    """A typed domain failure. Its text is the fixed message for `code`, never upstream text."""
+    """A typed domain failure. Its text is the fixed message for `code`, never upstream text.
 
-    def __init__(self, code: ErrorCode) -> None:
+    `details`, when given, goes into the envelope as is: the raiser keeps input values out of it.
+    """
+
+    def __init__(self, code: ErrorCode, details: dict[str, object] | None = None) -> None:
         super().__init__(MESSAGES[code])
         self.code = code
+        self.details = details
 
 
-def error_envelope(code: ErrorCode, request_id: str) -> dict[str, dict[str, str]]:
-    """The AD-15 body `{"error": {"code", "message", "requestId"}}` for `code`."""
-    return {"error": {"code": code.value, "message": MESSAGES[code], "requestId": request_id}}
+def error_envelope(
+    code: ErrorCode, request_id: str, details: dict[str, object] | None = None
+) -> dict[str, dict[str, object]]:
+    """The AD-15 body `{"error": {"code", "message", "requestId", "details"?}}` for `code`."""
+    error: dict[str, object] = {
+        "code": code.value,
+        "message": MESSAGES[code],
+        "requestId": request_id,
+    }
+    if details is not None:
+        error["details"] = details
+    return {"error": error}

@@ -14,6 +14,9 @@
 // speech provider is `azure`). Configured, it passes; unconfigured and unneeded, an
 // informational tile says pronunciation assessment is off (not a failure); needed but
 // unconfigured, it fails naming those languages.
+//
+// Below the plan, the Configuration section (config-form.js) edits the active `.env`; a save
+// applies after a restart.
 
 import {
   applySetup,
@@ -28,6 +31,7 @@ import {
 } from "../api.js";
 import { languageName } from "../catalog.js";
 import { element, skeleton } from "../dom.js";
+import { mountConfig } from "./config-form.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -36,7 +40,7 @@ const CHECKS = {
   ankiConnect: {
     pass: "AnkiConnect reachable",
     fail: "AnkiConnect not reachable",
-    fix: "Open Anki on the Mac mini and check that the AnkiConnect add-on is installed, then reload this page.",
+    fix: "Open Anki on this computer and check that the AnkiConnect add-on is installed, then reload this page.",
   },
   azure: {
     pass: "Azure configured",
@@ -48,7 +52,7 @@ const CHECKS = {
   openrouter: {
     pass: "OpenRouter configured",
     fail: "OpenRouter not configured",
-    fix: "Add your OpenRouter key to the LanguageLab configuration on the Mac mini, restart LanguageLab, then reload this page.",
+    fix: "Add your OpenRouter key to the LanguageLab configuration on this computer, restart LanguageLab, then reload this page.",
   },
 };
 
@@ -436,8 +440,10 @@ export function mount(root) {
   readiness.append(skeleton("Checking Anki and your keys…"));
   // Empty until the plan arrives: nothing before the version line may be a <p> until then
   const plan = element("div", "setup-plan");
+  // Empty until /api/config answers, for the same reason
+  const config = element("div", "setup-config");
   const status = element("p", "setup-version");
-  root.replaceChildren(heading, readiness, plan, status);
+  root.replaceChildren(heading, readiness, plan, config, status);
 
   // Apply setup and its reason, in the readiness card once readiness and the plan have arrived
   const actions = element("div", "setup-actions");
@@ -684,6 +690,8 @@ export function mount(root) {
     planFailed,
   );
 
+  const unmountConfig = mountConfig(config);
+
   // Last: a late /api/health must not write after unmount (tests/e2e/test_navigation.py)
   getHealth().then(
     ({ version }) => {
@@ -696,6 +704,7 @@ export function mount(root) {
 
   return () => {
     mounted = false;
+    unmountConfig();
     if (pollTimer !== null) clearTimeout(pollTimer);
     root.replaceChildren();
   };
