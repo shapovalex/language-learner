@@ -1,8 +1,9 @@
 # Configuration
 
 LanguageLab is configured by one `.env` file of `KEY=value` lines. The app creates it on the
-first start (see [Install](install.md#first-start)); after that you edit it by hand and restart
-the app.
+first start (see [Install](install.md#first-start)); after that you change it from the
+Configuration section of the Setup screen (see [Editing from Setup](#editing-from-setup)) or by
+hand, and restart the app.
 
 ## Where the file lives
 
@@ -12,12 +13,14 @@ the app.
 | Dev (`LANGUAGE_LAB_DEV=1` in the shell) | `./.env` in the directory you start the app from, normally the repo root, where it is gitignored |
 
 If the file for the current mode is missing, the app creates it from the template shipped in the
-package. An existing file, even an empty one, is never changed.
+package. First start never changes an existing file, even an empty one; only a save from the
+Setup screen does.
 
 ## File permissions
 
-The file holds two secrets, so the app creates it with mode `600`: only your user can read or
-write it. If you create the file by hand, set the same mode yourself:
+The file holds secrets (the OpenRouter key, and the Azure Speech key if you add one), so the
+app creates it with mode `600`: only your user can read or write it. If you create the file by
+hand, set the same mode yourself:
 
 ```sh
 mkdir -p ~/.config/language-lab
@@ -25,7 +28,8 @@ touch ~/.config/language-lab/.env
 chmod 600 ~/.config/language-lab/.env
 ```
 
-The app does not check or change the mode of a file that already exists.
+The app does not check the mode of a file that already exists. A save from the Setup screen
+replaces the file with one of mode `600`.
 
 ## Environment overrides
 
@@ -37,6 +41,55 @@ LANGUAGE_LAB_PORT=8788 uvx --from https://github.com/shapovalex/language-learner
 ```
 
 Keys the app does not know are ignored.
+
+## Editing from Setup
+
+The Configuration section at the bottom of the Setup screen (`/setup`) shows every key below
+but `LANGUAGE_LAB_DEV`, grouped as OpenRouter, Speech, Azure, Anki and Server, and names the
+file it saves to.
+
+- **Text model** (`OPENROUTER_MODELS`) and **Speech model** (`OPENROUTER_TTS_MODEL`) are
+  dropdowns of the [default models](#default-models), labelled with their tag, such as
+  `claude-haiku-5.5 (speed)`. "Custom…" takes any other model ID; a file that holds an ID that
+  isn't a suggestion, or a comma-separated list, opens on Custom with that value.
+- Picking a suggested speech model fills the English and French voices with that model's
+  defaults. Change them before saving if you want other voices.
+- The OpenRouter and Azure keys are never shown, not even to the browser: their fields say only
+  whether a key is set. Leave a key field blank to keep the current key.
+- A key set in the process environment is read-only, marked "Set by environment"; change it
+  where it is set.
+
+Save configuration checks every value first, as startup would. If one is invalid (a port that
+isn't a number, a value with a space or `#`, the `LanguageLab` Prefix in dev mode), the field
+shows why and nothing is written. Otherwise it writes only the keys you changed, in place:
+comments, order and lines it doesn't know are kept, and a key missing from the file is added at
+the end. Nothing applies until you restart LanguageLab: the screen says "Saved. Restart
+LanguageLab to apply."
+
+## Default models
+
+The Setup screen suggests these models; the template sets `OPENROUTER_MODELS` to the first. The
+list ships with the release and is never fetched. Text models were scored by the
+[model evaluator](evaluator.md) on its quick tier (120 cases each, no errors); speech models are
+on OpenRouter's speech list and return MP3, ranked by the Artificial Analysis Speech Arena (read
+2026-12-05).
+
+| Kind | Model | Tag | Evidence |
+| --- | --- | --- | --- |
+| Text | `anthropic/claude-opus-5.5` | quality | Score 4.34, 3.2 s. The template's default. |
+| Text | `openai/gpt-6.2-sol` | quality | Score 4.34, 2.5 s |
+| Text | `openai/gpt-6-luna` | quality | Score 4.09, 3.3 s |
+| Text | `anthropic/claude-haiku-5.5` | speed | Score 3.65, 3.0 s |
+| Text | `openai/gpt-5.6-luna` | speed | Score 4.00, 2.3 s |
+| Text | `google/gemma-4-31b-it` | speed | Score 3.79, 0.9 s |
+| Speech | `microsoft/mai-voice-2.1` | quality | The default. Unranked; voices tagged by locale |
+| Speech | `elevenlabs/eleven-v4-turbo` | quality | Arena #2, Elo 1346, $40 per 1M characters |
+| Speech | `elevenlabs/eleven-v4` | quality | Arena #4, Elo 1339, $80 per 1M characters |
+| Speech | `microsoft/mai-voice-2.1-flash` | speed | Unranked; voices tagged by locale |
+| Speech | `mistralai/voxtral-mini-tts-3-0` | speed | Arena #21, Elo 1211, $13 per 1M characters; voices `en_paul_neutral`, `fr_marie_neutral` |
+
+Left out: `openai/gpt-6.2-astra` (every case errored) and the Qwen models (3.33 or lower), and
+Gemini's speech models, which return PCM or WAV only.
 
 ## Configuration keys
 
@@ -50,19 +103,26 @@ environment.
 | --- | --- | --- |
 | `LANGUAGE_LAB_HOST` | `127.0.0.1` | Address the server binds to. Keep the default and use Tailscale Serve for other devices. |
 | `LANGUAGE_LAB_PORT` | `8787` | Port the server listens on. If you change it, change the Tailscale Serve port too. See [Remote access](remote-access.md#changing-the-port). |
-| `LANGUAGE_LAB_PUBLIC_HOST` | discovered | Tailnet hostname the app is reached by, e.g. `mac-mini.tailnet-name.ts.net`. When empty, the app asks Tailscale at startup. See [Remote access](remote-access.md#allowed-hosts). |
+| `LANGUAGE_LAB_PUBLIC_HOST` | discovered | Tailnet hostname the app is reached by, e.g. `my-computer.tailnet-name.ts.net`. When empty, the app asks Tailscale at startup. See [Remote access](remote-access.md#allowed-hosts). |
 | `LANGUAGE_LAB_DEV` | off | Dev mode. Set it in the shell, not in the file: it decides which file is read. See [Development](development.md). |
 | `ANKI_CONNECT_URL` | `http://127.0.0.1:8765` | AnkiConnect endpoint; the default is the add-on's own. |
 | `ANKI_PREFIX` | `LanguageLab` | Prefix for every deck and note type the app will create: a letter, then letters or digits only. Keep `LanguageLab` for release. Dev mode refuses it. See [Anki](anki.md#the-prefix). |
-| `AZURE_SPEECH_KEY` | empty | Azure Speech key (secret). |
-| `AZURE_SPEECH_REGION` | empty | Azure Speech region, e.g. `westeurope`. |
-| `OPENROUTER_API_KEY` | empty | OpenRouter API key (secret). |
-| `OPENROUTER_MODELS` | empty | OpenRouter model IDs, comma-separated, in order of preference. The template fills in three example IDs. Every model must support strict JSON Schema output. |
+| `AZURE_SPEECH_KEY` | empty | Azure Speech key (secret). Optional. With the key and region set, Pronunciation (recording an attempt and having it scored) is on, and a language's speech can come from Azure. Without them, the Pronunciation tab and the Item's "Practise pronunciation" toggle are hidden. |
+| `AZURE_SPEECH_REGION` | empty | Azure Speech region, e.g. `westeurope`. Optional, with `AZURE_SPEECH_KEY`. |
+| `OPENROUTER_API_KEY` | empty | OpenRouter API key (secret). The only key the app needs: Drafts, helpers and, by default, all speech use it. |
+| `OPENROUTER_MODELS` | empty | OpenRouter text model ID, or several, comma-separated, in order of preference. The template sets one, `anthropic/claude-opus-5.5`; see [Default models](#default-models). Every model must support strict JSON Schema output. |
+| `OPENROUTER_TTS_MODEL` | `microsoft/mai-voice-2.1` | OpenRouter text-to-speech model, used by every language whose provider is `openrouter`. Its voices fill the voice picker. A model whose voices are tagged with a locale (`fr-FR-Marc:MAI-Voice-2.1`) offers each voice for its own locale; one with untagged voices offers all of them for every locale. It must return MP3. |
+| `TTS_EN_PROVIDER` | `openrouter` | Where English speech (reference and example audio) comes from: `openrouter` or `azure`. `azure` needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`; any other value stops the app at startup. |
+| `TTS_EN_VOICE` | `en-US-Harper:MAI-Voice-2.1` | The English voice the picker shows until you choose one on a device. It must be a voice of the English provider; if it isn't offered, the picker shows the first voice. |
+| `TTS_FR_PROVIDER` | `openrouter` | Where French speech comes from: `openrouter` or `azure`. OpenRouter's MAI voices have no Canadian French; set `azure` for the fr-CA voices. |
+| `TTS_FR_VOICE` | `fr-FR-Soleil:MAI-Voice-2.1` | The French voice the picker shows until you choose one on a device, e.g. `fr-CA-SylvieNeural` with `azure`. |
 
 This release reads and validates every key at startup. [Setup](setup.md) and Sync use the
-AnkiConnect endpoint. Setup's readiness checks only that the Azure key and region and the
-OpenRouter key are set. Generate Draft calls OpenRouter with `OPENROUTER_MODELS`; the features
-that call Azure arrive in later releases.
+AnkiConnect endpoint. Setup's readiness checks only that the keys are set, with no call to the
+services. Without Azure its tile says pronunciation assessment is off, which is not a failure;
+it fails only when a language's provider is `azure` and the Azure key or region is missing.
+Generate Draft calls OpenRouter with `OPENROUTER_MODELS`; speech calls OpenRouter with
+`OPENROUTER_TTS_MODEL`, or Azure for a language set to `azure`.
 
 ## Evaluating a model
 

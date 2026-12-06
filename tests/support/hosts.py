@@ -17,7 +17,7 @@ TAILSCALE_STATUS = FIXTURES / "tailscale-status.json"
 TAILSCALE_SERVE_HEADERS = FIXTURES / "tailscale-serve-headers.json"
 
 # The tailnet name in both recorded fixtures: Self.DNSName without its trailing dot
-TAILNET_HOST = "mac-mini.tail1234.ts.net"
+TAILNET_HOST = "my-computer.tail1234.ts.net"
 # A DNS-rebinding name: it resolves to 127.0.0.1, so a page on it reaches the app's own port
 FOREIGN_HOST = "evil.example"
 

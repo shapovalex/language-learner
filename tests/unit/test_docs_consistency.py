@@ -35,7 +35,7 @@ RELEASE_ASSET_URL = (
     "v{version}/language_lab-{version}-py3-none-any.whl"
 )
 # The only tailnet name the docs may show: a placeholder, never a real machine.
-PLACEHOLDER_TAILNET_HOST = "mac-mini.tailnet-name.ts.net"
+PLACEHOLDER_TAILNET_HOST = "my-computer.tailnet-name.ts.net"
 
 CONFIG_KEYS_HEADING = "Configuration keys"
 
@@ -77,7 +77,7 @@ FR4_MAP = [
 _FENCE = re.compile(r"^```(\w*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-_ENV_KEY = re.compile(r"(?<![A-Z0-9_])(?:LANGUAGE_LAB|ANKI|AZURE|OPENROUTER)_[A-Z0-9_]+")
+_ENV_KEY = re.compile(r"(?<![A-Z0-9_])(?:LANGUAGE_LAB|ANKI|AZURE|OPENROUTER|TTS)_[A-Z0-9_]+")
 _ASSET_URL = re.compile(r"https://github\.com/[^\s)`>]+/releases/download/[^\s)`>]+")
 _TAILNET_HOST = re.compile(r"[A-Za-z0-9<>.-]+\.ts\.net")
 _UVX = re.compile(r"\buvx --from \S+ (\S+)")

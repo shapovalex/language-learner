@@ -56,7 +56,8 @@ SAVE_TO_ANKI = "Save to Anki"
 DRAFT_LOSS = "This Draft isn't saved."
 NOT_SAVED_TITLE = "Not saved — Anki isn't reachable"
 NOT_SAVED_BODY = (
-    "Make sure Anki Desktop is open on the Mac mini, then try again. Your text is still here."
+    "Make sure Anki Desktop is open on the computer running LanguageLab, then try again. "
+    "Your text is still here."
 )
 
 # Each Category's Draft fields, by label (decided 2026-10-22: the alternatives one per line)

@@ -1,6 +1,6 @@
 """Story 2.1: `language-lab-record-fixtures anki` records AnkiConnect's version exchange.
 
-The recorder ships in the wheel because the Mac Mini runs wheels only. There, with Anki open,
+The recorder ships in the wheel because the host machine runs wheels only. There, with Anki open,
 `language-lab-record-fixtures anki > tests/fixtures/anki/version.json` replaces the synthetic
 fixture the adapter tests replay. Spike 2.2 extends the same subcommand to every action the
 epic uses.

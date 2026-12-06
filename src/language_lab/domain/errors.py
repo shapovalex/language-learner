@@ -18,6 +18,7 @@ class ErrorCode(StrEnum):
     INTERNAL_ERROR = "internal_error"
     PLAN_CHANGED = "plan_changed"
     SYNC_REQUIRED = "sync_required"
+    PRONUNCIATION_UNAVAILABLE = "pronunciation_unavailable"
 
 
 # Fixed per code: a message is never built from input, exception text or headers (AD-15)
@@ -38,17 +39,33 @@ MESSAGES: dict[ErrorCode, str] = {
     ErrorCode.SYNC_REQUIRED: (
         "Anki couldn't sync with AnkiWeb. Sync in Anki Desktop, then apply again."
     ),
+    ErrorCode.PRONUNCIATION_UNAVAILABLE: (
+        "Pronunciation isn't available: add an Azure Speech key and region to enable it."
+    ),
 }
 
 
 class AppError(Exception):
-    """A typed domain failure. Its text is the fixed message for `code`, never upstream text."""
+    """A typed domain failure. Its text is the fixed message for `code`, never upstream text.
 
-    def __init__(self, code: ErrorCode) -> None:
+    `details`, when given, goes into the envelope as is: the raiser keeps input values out of it.
+    """
+
+    def __init__(self, code: ErrorCode, details: dict[str, object] | None = None) -> None:
         super().__init__(MESSAGES[code])
         self.code = code
+        self.details = details
 
 
-def error_envelope(code: ErrorCode, request_id: str) -> dict[str, dict[str, str]]:
-    """The AD-15 body `{"error": {"code", "message", "requestId"}}` for `code`."""
-    return {"error": {"code": code.value, "message": MESSAGES[code], "requestId": request_id}}
+def error_envelope(
+    code: ErrorCode, request_id: str, details: dict[str, object] | None = None
+) -> dict[str, dict[str, object]]:
+    """The AD-15 body `{"error": {"code", "message", "requestId", "details"?}}` for `code`."""
+    error: dict[str, object] = {
+        "code": code.value,
+        "message": MESSAGES[code],
+        "requestId": request_id,
+    }
+    if details is not None:
+        error["details"] = details
+    return {"error": error}

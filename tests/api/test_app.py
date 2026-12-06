@@ -129,7 +129,11 @@ def test_port_in_use_exits_non_zero(tmp_path: Path) -> None:
 
 def test_health_and_shell_expose_no_settings_values(settings_factory: SettingsFactory) -> None:
     """R-06: no configured value reaches /api/health or the shell."""
-    values = config_values()
+    values = config_values(
+        OPENROUTER_TTS_MODEL="acme/tts-sentinel-model",
+        TTS_EN_VOICE="en-US-Sentinel:Voice-1",
+        TTS_FR_VOICE="fr-FR-Sentinel:Voice-1",
+    )
     settings = settings_factory(env=values)
     client = app_client(create_app(settings), settings)
     sentinels = [
@@ -139,10 +143,14 @@ def test_health_and_shell_expose_no_settings_values(settings_factory: SettingsFa
             "ANKI_PREFIX",
             "AZURE_SPEECH_KEY",
             "OPENROUTER_API_KEY",
+            "OPENROUTER_TTS_MODEL",
+            "TTS_EN_VOICE",
+            "TTS_FR_VOICE",
         )
     ]
     assert settings.azure_speech_key.get_secret_value() in sentinels  # the config took effect
+    assert settings.tts_en_voice in sentinels
 
-    for path in ("/api/health", "/", "/captures"):
+    for path in ("/api/health", "/api/capabilities", "/", "/captures"):
         body = client.get(path).text
         assert [value for value in sentinels if value in body] == []

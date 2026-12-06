@@ -18,11 +18,13 @@ def audio_router(service: AudioService) -> APIRouter:
 
     @router.get("/voices")
     async def voices(language: Language) -> dict:
+        """The Language's Voices, and `default`: its configured voice (may be unlisted)."""
         return {
             "voices": [
                 {"name": v.name, "locale": v.locale, "displayName": v.display_name}
                 for v in await service.voices(language)
-            ]
+            ],
+            "default": service.default_voice(language),
         }
 
     @router.post("/preview")

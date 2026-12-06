@@ -37,7 +37,8 @@ UUID4 = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9
 UNSAVED_BODY = "This Capture isn't saved."
 NOT_SAVED = "Not saved — Anki isn't reachable"
 NOT_SAVED_BODY = (
-    "Make sure Anki Desktop is open on the Mac mini, then try again. Your text is still here."
+    "Make sure Anki Desktop is open on the computer running LanguageLab, then try again. "
+    "Your text is still here."
 )
 UNAVAILABLE_MESSAGE = "Anki isn't reachable. Check that Anki is running."
 

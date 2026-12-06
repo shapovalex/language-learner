@@ -407,12 +407,94 @@ def test_safe_values_are_accepted(value: str) -> None:
 
 
 @pytest.mark.p1
-def test_necessary_keys_are_the_three_service_keys_in_prompt_order() -> None:
-    assert NECESSARY_KEYS == (
-        ("AZURE_SPEECH_KEY", True),
-        ("AZURE_SPEECH_REGION", False),
-        ("OPENROUTER_API_KEY", True),
+def test_necessary_keys_are_the_openrouter_key_only() -> None:
+    """Azure is optional (2026-12-05): first start asks for the OpenRouter key alone."""
+    assert NECESSARY_KEYS == (("OPENROUTER_API_KEY", True),)
+
+
+@pytest.mark.p0
+def test_speech_settings_default_to_openrouter_with_mai_voices(
+    settings_factory: SettingsFactory,
+) -> None:
+    """Decided 2026-12-05: both languages speak through OpenRouter's MAI-Voice-2.1 by default."""
+    settings = settings_factory()
+
+    assert (
+        settings.openrouter_tts_model,
+        settings.tts_en_provider,
+        settings.tts_en_voice,
+        settings.tts_fr_provider,
+        settings.tts_fr_voice,
+    ) == (
+        "microsoft/mai-voice-2.1",
+        "openrouter",
+        "en-US-Harper:MAI-Voice-2.1",
+        "openrouter",
+        "fr-FR-Soleil:MAI-Voice-2.1",
     )
+    assert settings.azure_configured is False
+
+
+@pytest.mark.p0
+def test_speech_settings_load_from_the_env(settings_factory: SettingsFactory) -> None:
+    settings = settings_factory(
+        env={
+            "OPENROUTER_TTS_MODEL": "elevenlabs/eleven-v3",
+            "TTS_EN_VOICE": "george",
+            "TTS_FR_PROVIDER": "azure",
+            "TTS_FR_VOICE": "fr-CA-SylvieNeural",
+        }
+    )
+
+    assert (
+        settings.openrouter_tts_model,
+        settings.tts_en_provider,
+        settings.tts_en_voice,
+        settings.tts_fr_provider,
+        settings.tts_fr_voice,
+    ) == ("elevenlabs/eleven-v3", "openrouter", "george", "azure", "fr-CA-SylvieNeural")
+
+
+@pytest.mark.p1
+def test_a_blank_speech_setting_means_its_default(settings_factory: SettingsFactory) -> None:
+    """The template's lines left empty keep the defaults instead of failing startup."""
+    settings = settings_factory(
+        env={"OPENROUTER_TTS_MODEL": "", "TTS_EN_PROVIDER": " ", "TTS_FR_VOICE": ""}
+    )
+
+    assert settings.openrouter_tts_model == "microsoft/mai-voice-2.1"
+    assert settings.tts_en_provider == "openrouter"
+    assert settings.tts_fr_voice == "fr-FR-Soleil:MAI-Voice-2.1"
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize(
+    ("region", "configured"),
+    [("westeurope", True), ("WestEurope", False), ("west europe", False), ("", False)],
+)
+def test_azure_counts_as_configured_only_with_a_host_name_region(
+    settings_factory: SettingsFactory, region: str, configured: bool
+) -> None:
+    """The Azure adapter's own rule: a region it can put in a host name, else not configured."""
+    settings = settings_factory(azure_speech_key="az-key", azure_speech_region=region)
+
+    assert settings.azure_configured is configured
+
+
+@pytest.mark.p0
+def test_an_unknown_speech_provider_fails_naming_its_key(
+    settings_factory: SettingsFactory,
+) -> None:
+    from pydantic import ValidationError
+
+    from language_lab.settings import describe_errors
+
+    with pytest.raises(ValidationError) as exc_info:
+        settings_factory(env={"TTS_EN_PROVIDER": "foo"})
+
+    [line] = describe_errors(exc_info.value)
+    assert line.startswith("TTS_EN_PROVIDER:")
+    assert "foo" not in line
 
 
 @pytest.mark.p0

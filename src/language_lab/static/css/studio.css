@@ -783,6 +783,14 @@ main h1 {
   font-weight: 700;
 }
 
+/* Optional and off (Azure without a key): informational, neither pass nor fail */
+.readiness-tile-info {
+  border-color: var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
 /* Full sync required (EXPERIENCE.md): a warning, not a failing check, in feedback-fair */
 .readiness-tile-warning {
   border-color: var(--color-on-feedback-fair);
@@ -2216,4 +2224,97 @@ button.segment {
 /* Pronunciation's "Don't practise this card": a quiet text button under the Ratings */
 .review-exclude {
   align-self: flex-start;
+}
+
+/* Setup's Configuration section: the active .env as a form, grouped by service */
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.config-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-7);
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.config-legend {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-section-title);
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.config-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.config-key {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-label);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.config-select {
+  resize: none;
+}
+
+.compose-field:disabled {
+  background: var(--color-surface-readonly);
+  color: var(--color-ink-muted);
+}
+
+.config-hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-label);
+}
+
+.config-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+}
+
+.config-form-error {
+  margin: 0;
+}
+
+.config-banner {
+  margin: var(--space-3) 0 0;
+}
+
+/* Help: Setup cards holding short paragraphs and numbered steps */
+.help-text {
+  margin: 0;
+}
+
+.help-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: var(--space-9);
+}
+
+.help-link {
+  color: var(--color-accent);
 }

@@ -28,7 +28,7 @@ SUBTITLE = (
 )
 READINESS_HEADING = "Ready to go?"
 OPENROUTER_FIX = (
-    "Add your OpenRouter key to the LanguageLab configuration on the Mac mini, "
+    "Add your OpenRouter key to the LanguageLab configuration on this computer, "
     "restart LanguageLab, then reload this page."
 )
 

@@ -1,6 +1,8 @@
 # LanguageLab documentation
 
-First-time installation and configuration, in the order you need them.
+First-time installation and configuration, in the order you need them. Once the app runs, its
+Help screen (`/help`, in the Main nav or the Menu) explains how LanguageLab teaches and how to
+get the OpenRouter and Azure keys and Anki with AnkiConnect running.
 
 | Page | What it covers |
 | --- | --- |

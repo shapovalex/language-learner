@@ -67,7 +67,7 @@ ANKI_TIMEOUT_S = 10.0
 
 # The placeholders the test suite and its fixtures agree on
 TAILNET_SUFFIX = "tail1234.ts.net"
-TAILNET_HOST = f"mac-mini.{TAILNET_SUFFIX}"
+TAILNET_HOST = f"my-computer.{TAILNET_SUFFIX}"
 PEER_IP = "100.64.0.2"
 SELF_IPS = ["100.101.102.103", "fd7a:115c:a1e0::1234:5678"]
 LOGIN = "user@example.com"
@@ -175,7 +175,7 @@ def _scrub_status(key: str, value: Any) -> Any:
     if not value or key in _KEPT_STATUS_STRINGS:
         return value
     return {
-        "HostName": "mac-mini",
+        "HostName": "my-computer",
         "MagicDNSSuffix": TAILNET_SUFFIX,
         "Name": LOGIN,
         "ID": "nAbCdEf1CNTRL",

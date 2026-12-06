@@ -63,6 +63,15 @@ export function getHealth() {
   return request("/api/health");
 }
 
+// What this install can do, read once per page load: `{pronunciation: bool}` (Pronunciation
+// needs Azure). A failed read counts as everything available, as before capabilities existed,
+// and that answer is kept for the page's life too, so every screen sees the same one.
+let capabilities = null;
+export function getCapabilities() {
+  capabilities ??= request("/api/capabilities").catch(() => ({ pronunciation: true }));
+  return capabilities;
+}
+
 // `{prefix, checks: [{id, ok}]}`, the checks in tile order (FR-5); `fullSync` last (AD-17)
 export function getReadiness() {
   return request("/api/setup/readiness");
@@ -97,6 +106,23 @@ export function getApplyStatus() {
 // The user uploaded in Anki Desktop after a field change: clears Full sync required (204)
 export function fullSyncUploaded() {
   return request("/api/setup/full-sync/uploaded", { method: "POST" });
+}
+
+// The active `.env` as the Setup screen's Configuration section shows it: `{fields: [{key,
+// secret, env, value?, set?}], suggestions: {text, speech}, path}`. A secret carries only `set`.
+export function getConfig() {
+  return request("/api/config");
+}
+
+// Write `values` (env key -> value; a blank secret keeps the current one) to the active `.env`:
+// `{restartRequired: true}`. A refused save is 422 `validation_failed` with
+// `details.fields` naming each key, and writes nothing.
+export function saveConfig(values) {
+  return request("/api/config", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ values }),
+  });
 }
 
 // Save a Capture under the composition's CaptureId (FR-9, AD-8): 201 `{captureId, text,
@@ -277,6 +303,8 @@ export function backfillExampleAudio(lang, { voice, skip = 0 }) {
   });
 }
 
+// `{voices: [{name, locale, displayName}], default}`: `default` is the Language's configured
+// voice, which may be missing from `voices`
 export function getVoices(language) {
   return request(`/api/audio/voices?${new URLSearchParams({ language })}`);
 }

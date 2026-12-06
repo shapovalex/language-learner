@@ -16,7 +16,9 @@ HTTPS. Browsers only allow microphone access over HTTPS.
   Anki need it when they arrive.
 - Optional, for remote access: [Tailscale](https://tailscale.com/download), logged in on the
   server machine and on every device you want to use.
-- Optional, for features that use them: an Azure Speech key and region, and an OpenRouter API key.
+- An OpenRouter API key: Drafts, helpers and speech use it.
+- Optional: an Azure Speech key and region, for Pronunciation (scoring a recorded attempt) and for
+  Azure voices such as Canadian French.
 
 ## Quick start
 
@@ -26,7 +28,7 @@ On the machine that hosts the app, with uv installed, start the current release:
 uvx --from https://github.com/shapovalex/language-learner/releases/download/v1.14.0/language_lab-1.14.0-py3-none-any.whl language-lab
 ```
 
-The first start asks for the service keys, creates `~/.config/language-lab/.env`, and prints the
+The first start asks for the OpenRouter key, creates `~/.config/language-lab/.env`, and prints the
 address to open: <http://127.0.0.1:8787/>.
 
 To work on the app, run it from a clone in dev mode, which reads `./.env` instead:
@@ -40,7 +42,8 @@ LANGUAGE_LAB_DEV=1 uv run language-lab
 
 ## Documentation
 
-Everything else is in [`docs/`](docs/README.md):
+Inside the app, the Help screen (`/help`) explains how LanguageLab teaches and how to get the
+keys and Anki running. Everything else is in [`docs/`](docs/README.md):
 
 - [Install](docs/install.md): requirements, the start command, the first-start prompt, stopping.
 - [Configuration](docs/configuration.md): where the `.env` lives, its permissions, every key.

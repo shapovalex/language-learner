@@ -1,7 +1,10 @@
 """Setup readiness (FR-5), preview, and confirmed apply with verify (FR-6).
 
 Readiness: AnkiConnect reachable, Azure and OpenRouter configured, the Prefix. The keys are
-checked as configured only, with no live call. The plan: what Setup would change in Anki, with
+checked as configured only, with no live call. Azure is optional: its check carries
+`configured` and fails only when a language's speech provider is `azure` (`neededBy` names
+those languages) while Azure isn't configured; unconfigured and unneeded, it passes and the
+screen shows that pronunciation assessment is off. The plan: what Setup would change in Anki, with
 its hash (AD-3), read without touching Anki. Apply: the plan the user confirmed by its hash,
 run to its end and verified (AD-3). The run is a task the service keeps; a request only awaits
 it, shielded, so a client that disconnects doesn't cancel it, and a second request while it
@@ -50,6 +53,10 @@ _REFUSED_BEFORE_WRITES = frozenset({ErrorCode.PLAN_CHANGED, ErrorCode.SETUP_REQU
 class Check(TypedDict):
     id: CheckId
     ok: bool
+    # The `azure` check only: whether the key and region are set, and the languages whose
+    # speech needs Azure
+    configured: NotRequired[bool]
+    neededBy: NotRequired[list[str]]
 
 
 class Readiness(TypedDict):
@@ -169,11 +176,14 @@ class SetupService:
         prefix: str,
         azure_configured: bool,
         openrouter_configured: bool,
+        azure_languages: Collection[str] = (),
     ) -> None:
+        """`azure_languages`: the languages whose speech provider is `azure`, in order."""
         self._anki = anki
         self._sync = sync
         self._prefix = prefix
         self._azure = azure_configured
+        self._azure_languages = list(azure_languages)
         self._openrouter = openrouter_configured
         self._run: asyncio.Task[ApplyResult] | None = None
         self._last: ApplyResult | None = None  # the last run that finished
@@ -188,7 +198,12 @@ class SetupService:
             "prefix": self._prefix,
             "checks": [
                 {"id": "ankiConnect", "ok": await self._anki.reachable()},
-                {"id": "azure", "ok": self._azure},
+                {
+                    "id": "azure",
+                    "ok": self._azure or not self._azure_languages,
+                    "configured": self._azure,
+                    "neededBy": self._azure_languages,
+                },
                 {"id": "openrouter", "ok": self._openrouter},
                 {"id": "fullSync", "ok": not (status and status.full_sync_required)},
             ],

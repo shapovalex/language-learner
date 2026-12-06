@@ -9,6 +9,14 @@
 // disables Apply. Leftovers (story 2.11) show as "Optional repairs", one checkbox each,
 // unchecked: a toggle re-reads the plan with the checked keys (the server hashes them), and
 // Apply setup posts that plan's hash with the keys.
+//
+// Azure is optional: its check also carries `configured` and `neededBy` (the languages whose
+// speech provider is `azure`). Configured, it passes; unconfigured and unneeded, an
+// informational tile says pronunciation assessment is off (not a failure); needed but
+// unconfigured, it fails naming those languages.
+//
+// Below the plan, the Configuration section (config-form.js) edits the active `.env`; a save
+// applies after a restart.
 
 import {
   applySetup,
@@ -21,7 +29,9 @@ import {
   isApiError,
   NETWORK_FALLBACK,
 } from "../api.js";
+import { languageName } from "../catalog.js";
 import { element, skeleton } from "../dom.js";
+import { mountConfig } from "./config-form.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -30,17 +40,19 @@ const CHECKS = {
   ankiConnect: {
     pass: "AnkiConnect reachable",
     fail: "AnkiConnect not reachable",
-    fix: "Open Anki on the Mac mini and check that the AnkiConnect add-on is installed, then reload this page.",
+    fix: "Open Anki on this computer and check that the AnkiConnect add-on is installed, then reload this page.",
   },
   azure: {
     pass: "Azure configured",
-    fail: "Azure not configured",
-    fix: "Add your Azure Speech key and region to the LanguageLab configuration on the Mac mini, restart LanguageLab, then reload this page.",
+    off: "Pronunciation assessment off — add Azure Speech key to enable",
+    fail: (languages) => `Azure not configured — needed for ${languages} speech`,
+    fix: (keys) =>
+      `Add your Azure Speech key and region to the LanguageLab configuration, or set ${keys} to openrouter, restart LanguageLab, then reload this page.`,
   },
   openrouter: {
     pass: "OpenRouter configured",
     fail: "OpenRouter not configured",
-    fix: "Add your OpenRouter key to the LanguageLab configuration on the Mac mini, restart LanguageLab, then reload this page.",
+    fix: "Add your OpenRouter key to the LanguageLab configuration on this computer, restart LanguageLab, then reload this page.",
   },
 };
 
@@ -112,13 +124,14 @@ function repairKeys(discrepancies) {
 const REPAIRS_HEADING = "Optional repairs";
 const REPAIRS_HINT = "Nothing here changes unless you check it.";
 
-// Check or cross, drawn so it adds nothing to the tile's accessible text
+// Check, cross or (for "info") a dash, drawn so it adds nothing to the tile's accessible text
 function icon(ok) {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "readiness-icon");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
-  const paths = ok ? ["M5 12l5 5L20 7"] : ["M6 6l12 12", "M18 6L6 18"];
+  const paths =
+    ok === "info" ? ["M6 12h12"] : ok ? ["M5 12l5 5L20 7"] : ["M6 6l12 12", "M18 6L6 18"];
   for (const d of paths) {
     const path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", d);
@@ -152,15 +165,45 @@ function fullSyncTile(onUploaded) {
   return item;
 }
 
+// The Azure tile: configured (pass), off and unneeded (info), or needed by a language's speech
+// and missing (fail, naming the languages). An older server sends no `configured`: `ok` decides.
+function azureTile({ ok, configured = ok, neededBy = [] }) {
+  const copy = CHECKS.azure;
+  const item = element("li", "readiness-item");
+  if (configured) {
+    const tile = element("div", "readiness-tile readiness-tile-pass");
+    tile.append(icon(true), copy.pass);
+    item.append(tile);
+  } else if (ok) {
+    const tile = element("div", "readiness-tile readiness-tile-info");
+    tile.append(icon("info"), copy.off);
+    item.append(tile);
+  } else {
+    const names = neededBy.map(languageName).filter(Boolean);
+    const tile = element("div", "readiness-tile readiness-tile-fail");
+    tile.append(icon(false), copy.fail(names.join(" and ") || "a language's"));
+    const keys = neededBy.map((lang) => `TTS_${lang.toUpperCase()}_PROVIDER`).join(" and ");
+    const hint = element("p", "readiness-fix-hint", copy.fix(keys || "the TTS providers"));
+    hint.setAttribute("role", "alert");
+    item.append(tile, hint);
+  }
+  return item;
+}
+
 function readinessCard(checks, actions, onUploaded) {
   const card = element("section", "setup-card");
   const heading = element("h2", "setup-card-title", "Ready to go?");
   heading.id = "readiness-heading";
   const list = element("ul", "readiness-tiles");
   list.setAttribute("aria-labelledby", heading.id);
-  for (const { id, ok } of checks) {
+  for (const check of checks) {
+    const { id, ok } = check;
     if (id === FULL_SYNC) {
       if (!ok) list.append(fullSyncTile(onUploaded));
+      continue;
+    }
+    if (id === "azure") {
+      list.append(azureTile(check));
       continue;
     }
     const copy = CHECKS[id];
@@ -397,8 +440,10 @@ export function mount(root) {
   readiness.append(skeleton("Checking Anki and your keys…"));
   // Empty until the plan arrives: nothing before the version line may be a <p> until then
   const plan = element("div", "setup-plan");
+  // Empty until /api/config answers, for the same reason
+  const config = element("div", "setup-config");
   const status = element("p", "setup-version");
-  root.replaceChildren(heading, readiness, plan, status);
+  root.replaceChildren(heading, readiness, plan, config, status);
 
   // Apply setup and its reason, in the readiness card once readiness and the plan have arrived
   const actions = element("div", "setup-actions");
@@ -645,6 +690,8 @@ export function mount(root) {
     planFailed,
   );
 
+  const unmountConfig = mountConfig(config);
+
   // Last: a late /api/health must not write after unmount (tests/e2e/test_navigation.py)
   getHealth().then(
     ({ version }) => {
@@ -657,6 +704,7 @@ export function mount(root) {
 
   return () => {
     mounted = false;
+    unmountConfig();
     if (pollTimer !== null) clearTimeout(pollTimer);
     root.replaceChildren();
   };

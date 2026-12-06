@@ -36,11 +36,16 @@ from language_lab.adapters.anki.setup_gate import SetupGate
 from language_lab.adapters.anki.store import AnkiConnectStore
 from language_lab.adapters.azure import AzureSpeech
 from language_lab.adapters.openrouter import OpenRouterLlm
+from language_lab.adapters.openrouter.speech import OpenRouterSpeech
+from language_lab.domain.catalog import Language
 from language_lab.domain.errors import AppError, ErrorCode, error_envelope
+from language_lab.features.audio.dispatch import LanguageTts
 from language_lab.features.audio.routes import audio_router
 from language_lab.features.audio.service import AudioService
 from language_lab.features.captures.routes import captures_router
 from language_lab.features.captures.service import CaptureService
+from language_lab.features.config.routes import config_router
+from language_lab.features.config.service import ConfigService
 from language_lab.features.drafts.routes import drafts_router
 from language_lab.features.drafts.service import DraftService
 from language_lab.features.helpers.routes import helpers_router
@@ -55,7 +60,7 @@ from language_lab.features.sync.scheduler import Clock, SyncScheduler
 from language_lab.features.sync.service import SyncService
 from language_lab.ports.anki_store import AnkiStore
 from language_lab.ports.llm import Llm
-from language_lab.ports.speech import Speech
+from language_lab.ports.speech import Assessor, Tts
 from language_lab.settings import (
     NECESSARY_KEYS,
     ConfigError,
@@ -95,10 +100,16 @@ def _code_for_status(status: int) -> ErrorCode:
 
 
 def _envelope_response(
-    request: Request, status: int, code: ErrorCode, headers: dict[str, str] | None = None
+    request: Request,
+    status: int,
+    code: ErrorCode,
+    headers: dict[str, str] | None = None,
+    details: dict[str, object] | None = None,
 ) -> JSONResponse:
     request_id = getattr(request.state, _REQUEST_ID, None) or uuid.uuid4().hex
-    return JSONResponse(error_envelope(code, request_id), status_code=status, headers=headers)
+    return JSONResponse(
+        error_envelope(code, request_id, details), status_code=status, headers=headers
+    )
 
 
 def _error_response(scope: Scope, status: int, code: ErrorCode, text: str) -> Response:
@@ -138,6 +149,7 @@ _APP_ERROR_STATUS = {
     ErrorCode.PLAN_CHANGED: 409,
     ErrorCode.SETUP_REQUIRED: 409,
     ErrorCode.SYNC_REQUIRED: 409,
+    ErrorCode.PRONUNCIATION_UNAVAILABLE: 409,
     ErrorCode.NOT_FOUND: 404,
     ErrorCode.LLM_FAILED: 502,
     ErrorCode.TTS_FAILED: 502,
@@ -150,7 +162,9 @@ _APP_ERROR_STATUS = {
 async def _on_app_error(request: Request, exc: Exception) -> Response:
     assert isinstance(exc, AppError)
     setattr(request.state, _ERROR_CODE, exc.code.value)
-    return _envelope_response(request, _APP_ERROR_STATUS.get(exc.code, 500), exc.code)
+    return _envelope_response(
+        request, _APP_ERROR_STATUS.get(exc.code, 500), exc.code, details=exc.details
+    )
 
 
 class RequestLogMiddleware:
@@ -294,18 +308,34 @@ def _render_shell(version: str) -> str:
     return (_STATIC / "index.html").read_text(encoding="utf-8").replace("{{VERSION}}", version)
 
 
+def _tts_providers(settings: Settings) -> dict[Language, str]:
+    """Each Language's speech provider, `openrouter` or `azure`, in Language order."""
+    return {Language.EN: settings.tts_en_provider, Language.FR: settings.tts_fr_provider}
+
+
+def _tts_voices(settings: Settings) -> dict[Language, str]:
+    """Each Language's configured default voice."""
+    return {Language.EN: settings.tts_en_voice, Language.FR: settings.tts_fr_voice}
+
+
 def create_app(
     settings: Settings,
     *,
     anki_store: AnkiStore | None = None,
     llm: Llm | None = None,
     clock: Clock | None = None,
-    speech: Speech | None = None,
+    tts: Tts | None = None,
+    assessor: Assessor | None = None,
+    config_path: Path | None = None,
 ) -> FastAPI:
     """The app. Builds the AnkiConnect adapter from settings unless `anki_store` is given, and
-    the OpenRouter adapter unless `llm` is given, and Azure unless `speech` is given.
+    the OpenRouter adapter unless `llm` is given. Unless `tts` is given, each language's speech
+    goes to its configured provider (OpenRouter or Azure). Unless `assessor` is given, Azure
+    assesses pronunciation when its key and region are set; with neither, Pronunciation is
+    unavailable.
 
     `clock` times the Sync schedule (real time unless given). Dev mode never Syncs.
+    `config_path` is the `.env` the Setup screen edits: the current mode's unless given.
     """
     version = __version__
     shell = _render_shell(version)
@@ -332,12 +362,31 @@ def create_app(
         )
         llm = openrouter
 
+    providers = _tts_providers(settings)
+    voices = _tts_voices(settings)
     azure: AzureSpeech | None = None
-    if speech is None:
+    openrouter_speech: OpenRouterSpeech | None = None
+    if (tts is None and "azure" in providers.values()) or (
+        assessor is None and settings.azure_configured
+    ):
         azure = AzureSpeech(
             settings.azure_speech_key.get_secret_value(), settings.azure_speech_region
         )
-        speech = azure
+    if tts is None:
+        if "openrouter" in providers.values():
+            openrouter_speech = OpenRouterSpeech(
+                settings.openrouter_api_key.get_secret_value(), settings.openrouter_tts_model
+            )
+        adapters: dict[str, Tts | None] = {"azure": azure, "openrouter": openrouter_speech}
+        tts = LanguageTts(
+            {
+                language: adapter
+                for language, name in providers.items()
+                if (adapter := adapters[name])
+            }
+        )
+    if assessor is None and settings.azure_configured:
+        assessor = azure
 
     # Features take `sync` as the SyncRequester port (Setup and Pronunciation below); none
     # imports it (AD-1, AD-13)
@@ -364,8 +413,12 @@ def create_app(
                         if openrouter is not None:
                             await openrouter.aclose()
                     finally:
-                        if azure is not None:
-                            await azure.aclose()
+                        try:
+                            if openrouter_speech is not None:
+                                await openrouter_speech.aclose()
+                        finally:
+                            if azure is not None:
+                                await azure.aclose()
 
     app = FastAPI(
         title="LanguageLab",
@@ -383,30 +436,35 @@ def create_app(
     app.add_exception_handler(StarletteHTTPException, _on_http_error)
     app.add_exception_handler(AppError, _on_app_error)
 
+    pronunciation = PronunciationService(anki_store, sync=sync, assessor=assessor)
+
     @app.get("/api/health")
     async def health() -> dict[str, str]:
         return {"version": version}
+
+    @app.get("/api/capabilities")
+    async def capabilities() -> dict[str, bool]:
+        """What this install can do: Pronunciation needs Azure (or an injected assessor)."""
+        return {"pronunciation": pronunciation.available}
 
     setup = SetupService(
         anki_store,
         sync=sync,
         prefix=settings.anki_prefix,
-        azure_configured=bool(
-            settings.azure_speech_key.get_secret_value() and settings.azure_speech_region
-        ),
+        azure_configured=settings.azure_configured,
         openrouter_configured=bool(settings.openrouter_api_key.get_secret_value()),
+        azure_languages=[str(lang) for lang, name in providers.items() if name == "azure"],
     )
     app.include_router(setup_router(setup))
+    app.include_router(config_router(ConfigService(config_path)))
     app.include_router(captures_router(CaptureService(anki_store)))
-    audio = AudioService(speech)
+    audio = AudioService(tts, voices)
     app.include_router(audio_router(audio))
     app.include_router(drafts_router(DraftService(llm)))
     app.include_router(helpers_router(HelperService(llm)))
     app.include_router(items_router(ItemService(anki_store, audio)))
     app.include_router(media_router(ItemService(anki_store)))
-    app.include_router(
-        pronunciation_router(PronunciationService(anki_store, sync=sync, speech=speech))
-    )
+    app.include_router(pronunciation_router(pronunciation))
 
     app.mount(f"/static/{version}", StaticFiles(directory=str(_STATIC)), name="static")
 
@@ -446,6 +504,12 @@ def _ask(
         )
 
 
+_AZURE_OPTIONAL = (
+    "Azure Speech is optional: set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in the config "
+    "later to turn on Pronunciation."
+)
+
+
 def _setup_config(
     path: Path,
     dev: bool,
@@ -455,15 +519,20 @@ def _setup_config(
 ) -> None:
     """Create the missing config at `path` from the packaged template.
 
-    In a terminal, asks for the necessary keys first, then writes the file and returns so
-    startup continues. Without one, writes the template and exits 1 naming what to set.
+    In a terminal, asks for the necessary keys (the OpenRouter key only) first, then writes the
+    file and returns so startup continues. Without one, writes the template and exits 1 naming
+    what to set. Both ways say that Azure Speech is optional.
     Raises `ConfigError` if the file cannot be created.
     """
     names = ", ".join(key for key, _ in NECESSARY_KEYS)
     if not is_tty():
         create_config(path, render_config(dev, {}))
-        _fail(f"created config at {path}; set {names} in it, then start language-lab again")
+        _fail(
+            f"created config at {path}; set {names} in it, then start language-lab again. "
+            f"{_AZURE_OPTIONAL}"
+        )
     print(f"No config at {path}. Enter {names} to create it.", file=sys.stderr)
+    print(_AZURE_OPTIONAL, file=sys.stderr)
     try:
         values = {key: _ask(key, secret, read_line, read_secret) for key, secret in NECESSARY_KEYS}
     except KeyboardInterrupt, EOFError:

@@ -22,7 +22,9 @@ PERMANENT = (
 NO_UNDO = "There is no undo."
 CARDS = ("Understand", "Produce", "Write", "Pronounce")
 NOT_DELETED = "Not deleted — Anki isn't reachable"
-NOT_DELETED_BODY = "Make sure Anki Desktop is open on the Mac mini, then try again."
+NOT_DELETED_BODY = (
+    "Make sure Anki Desktop is open on the computer running LanguageLab, then try again."
+)
 
 
 def delete_button(page: Page) -> Locator:

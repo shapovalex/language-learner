@@ -20,7 +20,7 @@ It proxies HTTPS on the machine's tailnet name to the local server, and keeps do
 background, including after a restart. You do not run it again.
 
 Then open the tailnet address on any device logged in to the same tailnet, e.g.
-`https://mac-mini.tailnet-name.ts.net/`. The app prints its own address at startup (see
+`https://my-computer.tailnet-name.ts.net/`. The app prints its own address at startup (see
 [Install](install.md#what-it-prints)).
 
 ## Check or turn off
@@ -48,10 +48,10 @@ your `PATH` and then at the macOS path above. If that fails (Tailscale not runni
 or a CLI somewhere else), the "On your tailnet" line is missing from the startup output and the
 tailnet address answers `403 Forbidden`. Set the name yourself and restart: add this line to the
 [configuration file](configuration.md). It is a line for that file, not a command.
-`mac-mini.tailnet-name.ts.net` is a placeholder; replace it with your machine's own tailnet name.
+`my-computer.tailnet-name.ts.net` is a placeholder; replace it with your machine's own tailnet name.
 
 ```dotenv
-LANGUAGE_LAB_PUBLIC_HOST=mac-mini.tailnet-name.ts.net
+LANGUAGE_LAB_PUBLIC_HOST=my-computer.tailnet-name.ts.net
 ```
 
 ## Changing the port

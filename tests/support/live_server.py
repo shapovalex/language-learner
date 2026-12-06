@@ -1,16 +1,18 @@
 """Run the real app on a loopback port in a background thread."""
 
 import socket
+import tempfile
 import threading
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 import uvicorn
 
 from language_lab.app import create_app
-from language_lab.settings import Settings
+from language_lab.settings import Settings, render_config
 from tests.fakes.anki_store import FakeAnkiStore
 from tests.fakes.llm import FakeLlm
 from tests.fakes.speech import FakeSpeech
@@ -21,6 +23,7 @@ STARTUP_TIMEOUT_S = 10.0
 @dataclass(frozen=True)
 class LiveServer:
     settings: Settings
+    config_path: Path  # the `.env` the Setup screen's Configuration section edits
 
     @property
     def url(self) -> str:
@@ -51,25 +54,53 @@ def run_live_server(
     *,
     anki_store: FakeAnkiStore | None = None,
     speech: FakeSpeech | None = None,
+    pronunciation: bool = True,
+    config_path: Path | None = None,
 ) -> Iterator[LiveServer]:
     """Serve `create_app(settings)` on `sock` until the block exits.
 
     The AnkiStore is the in-memory fake (all checks reachable), and the Llm a `FakeLlm`, so no
     E2E test reaches the developer's real AnkiConnect or OpenRouter. A test that needs another
     state stubs the API in the browser, or passes its own seeded `anki_store` and `speech`
-    (a fresh `FakeAnkiStore()` and `FakeSpeech()` by default).
+    (a fresh `FakeAnkiStore()` and `FakeSpeech()` by default). `speech` is the app's Tts and,
+    unless `pronunciation` is False, its Assessor; without one, Pronunciation is available only
+    when `settings` configures Azure.
+
+    The Setup screen edits `config_path`, by default a fresh copy of the template in a temp
+    directory, so no test reads or writes the developer's real `.env`.
 
     `settings.port` must equal the socket's port: the host allow-list (AD-16) is built
     from settings, so a mismatch rejects every request (R-14).
     """
     if sock.getsockname()[1] != settings.port:
         raise ValueError("settings.port must match the bound socket")
+    speech = speech if speech is not None else FakeSpeech()
+    with tempfile.TemporaryDirectory() as tmp:
+        if config_path is None:
+            config_path = Path(tmp) / ".env"
+            config_path.write_text(render_config(False, {}), encoding="utf-8")
+            config_path.chmod(0o600)
+        with _serve(settings, sock, anki_store, speech, pronunciation, config_path) as server:
+            yield server
+
+
+@contextmanager
+def _serve(
+    settings: Settings,
+    sock: socket.socket,
+    anki_store: FakeAnkiStore | None,
+    speech: FakeSpeech,
+    pronunciation: bool,
+    config_path: Path,
+) -> Iterator[LiveServer]:
     config = uvicorn.Config(
         create_app(
             settings,
             anki_store=anki_store if anki_store is not None else FakeAnkiStore(),
             llm=FakeLlm(),
-            speech=speech if speech is not None else FakeSpeech(),
+            tts=speech,
+            assessor=speech if pronunciation else None,
+            config_path=config_path,
         ),
         log_config=None,
         access_log=False,
@@ -83,7 +114,7 @@ def run_live_server(
             raise RuntimeError("live server did not start")
         time.sleep(0.01)
     try:
-        yield LiveServer(settings)
+        yield LiveServer(settings, config_path)
     finally:
         server.should_exit = True
         thread.join(timeout=STARTUP_TIMEOUT_S)

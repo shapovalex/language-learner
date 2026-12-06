@@ -53,6 +53,7 @@ SCREEN_MODULES = [
     ("pronunciation", {"lang": "en"}, "English Pronunciation"),
     ("pronunciation", {"lang": "fr"}, "French Pronunciation"),
     ("setup", {}, "Setup"),
+    ("help", {}, "Help"),
 ]
 
 WIDTHS = pytest.mark.parametrize("viewport", viewports.ALL.values(), ids=viewports.ALL.keys())
@@ -176,8 +177,9 @@ def test_every_destination_loads_directly(page: Page, viewport: ViewportSize) ->
 def test_browser_back_returns_through_destinations(page: Page, viewport: ViewportSize) -> None:
     """AC-9: at each width browser back returns to each previously visited destination."""
     page.set_viewport_size(viewport)
-    page.goto(SETUP.path)
-    visited = [SETUP]
+    last = DESTINATIONS[-1]
+    page.goto(last.path)
+    visited = [last]
     for destination in DESTINATIONS[:-1]:
         go_by_nav(page, destination)
         visited.append(destination)

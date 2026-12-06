@@ -10,9 +10,9 @@
   delete the user lands on the list without it: on desktop with nothing selected.
 - **Failure (decided with the user, 2026-10-22).** The dialog closes, the Capture stays, and
   Capture detail shows an inline alert: for `anki_unavailable` "Not deleted — Anki isn't
-  reachable" / "Make sure Anki Desktop is open on the Mac mini, then try again."; for any other
-  code "Not deleted" with the envelope's message. There is no Try again: Delete Capture asks
-  again.
+  reachable" / "Make sure Anki Desktop is open on the computer running LanguageLab, then try
+  again."; for any other code "Not deleted" with the envelope's message. There is no Try
+  again: Delete Capture asks again.
 
 The list and detail are stubbed at the network (GET only) so their contents are fixed: the live
 server's fake is shared by the session. A delete that succeeds runs against the live server,
@@ -51,7 +51,9 @@ DIALOG_BODY = "This removes the Capture from Anki. Items you made from it stay."
 CONFIRM = "Delete permanently"
 CANCEL = "Cancel"
 NOT_DELETED = "Not deleted — Anki isn't reachable"
-NOT_DELETED_BODY = "Make sure Anki Desktop is open on the Mac mini, then try again."
+NOT_DELETED_BODY = (
+    "Make sure Anki Desktop is open on the computer running LanguageLab, then try again."
+)
 
 
 TARGET = capture("I'd rather not jump to conclusions.", "2026-10-22T21:14:00Z")
@@ -230,7 +232,8 @@ def test_while_the_delete_is_in_flight_the_dialog_stays_open_and_busy(page: Page
 def test_a_failed_delete_keeps_the_capture_and_shows_the_error(page: Page) -> None:
     """AC-12: when the DELETE fails with `anki_unavailable`, the dialog closes, the Capture
     stays (detail, row and URL), and Capture detail shows the inline alert "Not deleted — Anki
-    isn't reachable" / "Make sure Anki Desktop is open on the Mac mini, then try again."
+    isn't reachable" / "Make sure Anki Desktop is open on the computer running LanguageLab, then
+    try again."
     """
     stub_api_error(
         page,

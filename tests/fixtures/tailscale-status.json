@@ -12,8 +12,8 @@
     "ID": "nAbCdEf1CNTRL",
     "NodeID": 0,
     "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000001",
-    "HostName": "mac-mini",
-    "DNSName": "mac-mini.tail1234.ts.net.",
+    "HostName": "my-computer",
+    "DNSName": "my-computer.tail1234.ts.net.",
     "OS": "macOS",
     "UserID": 1234567890,
     "TailscaleIPs": [
@@ -99,7 +99,7 @@
     "MagicDNSEnabled": true
   },
   "CertDomains": [
-    "mac-mini.tail1234.ts.net"
+    "my-computer.tail1234.ts.net"
   ],
   "ExtraRecords": null,
   "Peer": {

@@ -1,0 +1,266 @@
+"""Default model lists (2026-12-05): the Setup screen's Configuration API.
+
+- `GET /api/config` → `{fields: [{key, secret, env, value? | set?}], suggestions: {text,
+  speech}, path}`: no secret value, ever.
+- `PUT /api/config` `{values}` → `{restartRequired: true}`, or 422 `validation_failed` with
+  `details.fields` naming each refused key, the file unchanged.
+- The PUT goes through the AD-16 Origin allow-list.
+"""
+
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from language_lab import app as app_module
+from language_lab.app import create_app
+from language_lab.domain.errors import MESSAGES, ErrorCode
+from language_lab.model_catalog import SPEECH_MODELS, TEXT_MODELS
+from language_lab.settings import Settings, load_settings, render_config
+from tests.fakes.anki_store import FakeAnkiStore
+from tests.fakes.llm import FakeLlm
+from tests.fakes.speech import FakeSpeech
+from tests.support.fixtures.settings import SettingsFactory
+from tests.support.hosts import FOREIGN_HOST, app_client
+
+pytestmark = [pytest.mark.p1]
+
+OPENROUTER_SECRET = "sk-or-v1-do-not-leak"
+AZURE_SECRET = "azure-do-not-leak"
+
+
+@pytest.fixture
+def env_file(tmp_path: Path) -> Path:
+    path = tmp_path / "cfg" / ".env"
+    path.parent.mkdir()
+    text = render_config(
+        False, {"OPENROUTER_API_KEY": OPENROUTER_SECRET, "AZURE_SPEECH_KEY": AZURE_SECRET}
+    )
+    path.write_text(text, encoding="utf-8")
+    path.chmod(0o600)
+    return path
+
+
+@pytest.fixture
+def settings(settings_factory: SettingsFactory) -> Settings:
+    return settings_factory()
+
+
+def _client(settings: Settings, env_file: Path, *, same_origin: bool = True) -> TestClient:
+    app = create_app(
+        settings,
+        anki_store=FakeAnkiStore(),
+        llm=FakeLlm(),
+        tts=FakeSpeech(),
+        assessor=FakeSpeech(),
+        config_path=env_file,
+    )
+    return app_client(app, settings, same_origin=same_origin)
+
+
+@pytest.fixture
+def client(settings: Settings, env_file: Path) -> TestClient:
+    return _client(settings, env_file)
+
+
+def _fields(client: TestClient) -> dict[str, dict]:
+    response = client.get("/api/config")
+    assert response.status_code == 200
+    return {field["key"]: field for field in response.json()["fields"]}
+
+
+def _refused(client: TestClient, values: dict[str, str]) -> dict[str, str]:
+    response = client.put("/api/config", json={"values": values})
+    assert response.status_code == 422
+    error = response.json()["error"]
+    assert (error["code"], error["message"]) == (
+        ErrorCode.VALIDATION_FAILED.value,
+        MESSAGES[ErrorCode.VALIDATION_FAILED],
+    )
+    return error["details"]["fields"]
+
+
+def test_get_lists_fields_suggestions_and_path(client: TestClient, env_file: Path) -> None:
+    body = client.get("/api/config").json()
+
+    assert body["path"] == str(env_file)
+    assert [s["id"] for s in body["suggestions"]["text"]] == [m.id for m in TEXT_MODELS]
+    assert [s["id"] for s in body["suggestions"]["speech"]] == [m.id for m in SPEECH_MODELS]
+    haiku = next(s for s in body["suggestions"]["text"] if s["id"].endswith("haiku-5.5"))
+    assert haiku["label"] == "claude-haiku-5.5 (speed)"
+    voxtral = next(s for s in body["suggestions"]["speech"] if "voxtral" in s["id"])
+    assert (voxtral["enVoice"], voxtral["frVoice"]) == ("en_paul_neutral", "fr_marie_neutral")
+
+
+@pytest.mark.p0
+def test_get_never_carries_a_secret(client: TestClient) -> None:
+    response = client.get("/api/config")
+
+    assert OPENROUTER_SECRET not in response.text
+    assert AZURE_SECRET not in response.text
+    fields = {field["key"]: field for field in response.json()["fields"]}
+    assert fields["OPENROUTER_API_KEY"] == {
+        "key": "OPENROUTER_API_KEY",
+        "secret": True,
+        "env": False,
+        "set": True,
+    }
+    assert "value" not in fields["AZURE_SPEECH_KEY"]
+
+
+@pytest.mark.p0
+def test_pick_suggestion_writes_one_model_and_asks_for_a_restart(
+    client: TestClient, env_file: Path
+) -> None:
+    response = client.put(
+        "/api/config", json={"values": {"OPENROUTER_MODELS": "anthropic/claude-haiku-5.5"}}
+    )
+
+    assert (response.status_code, response.json()) == (200, {"restartRequired": True})
+    assert "OPENROUTER_MODELS=anthropic/claude-haiku-5.5\n" in env_file.read_text("utf-8")
+    assert load_settings(env_file).openrouter_models == ["anthropic/claude-haiku-5.5"]
+
+
+def test_after_a_restart_drafts_use_the_saved_model(
+    client: TestClient, env_file: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The app built from the saved file (a restart) hands OpenRouter the picked model only."""
+    client.put("/api/config", json={"values": {"OPENROUTER_MODELS": "anthropic/claude-haiku-5.5"}})
+    built: list[list[str]] = []
+
+    class RecordingLlm:
+        def __init__(self, key: str, models: list[str]) -> None:
+            built.append(models)
+
+        async def aclose(self) -> None:
+            pass
+
+    monkeypatch.setattr(app_module, "OpenRouterLlm", RecordingLlm)
+    create_app(load_settings(env_file), anki_store=FakeAnkiStore(), tts=FakeSpeech())
+
+    assert built == [["anthropic/claude-haiku-5.5"]]
+
+
+def test_custom_model_is_written_as_given(client: TestClient, env_file: Path) -> None:
+    response = client.put("/api/config", json={"values": {"OPENROUTER_MODELS": "x-ai/grok-5"}})
+
+    assert response.status_code == 200
+    assert "OPENROUTER_MODELS=x-ai/grok-5\n" in env_file.read_text("utf-8")
+
+
+def test_existing_multi_model_list_shows_as_is_and_survives_an_untouched_save(
+    client: TestClient, env_file: Path
+) -> None:
+    text = env_file.read_text("utf-8").replace(
+        "OPENROUTER_MODELS=anthropic/claude-opus-5.5", "OPENROUTER_MODELS=a/x,b/y"
+    )
+    env_file.write_text(text, "utf-8")
+
+    assert _fields(client)["OPENROUTER_MODELS"]["value"] == "a/x,b/y"
+    response = client.put("/api/config", json={"values": {"AZURE_SPEECH_REGION": "westeurope"}})
+
+    assert response.status_code == 200
+    assert "OPENROUTER_MODELS=a/x,b/y\n" in env_file.read_text("utf-8")
+
+
+def test_blank_secret_keeps_the_current_one(client: TestClient, env_file: Path) -> None:
+    response = client.put("/api/config", json={"values": {"OPENROUTER_API_KEY": ""}})
+
+    assert response.status_code == 200
+    assert f"OPENROUTER_API_KEY={OPENROUTER_SECRET}\n" in env_file.read_text("utf-8")
+
+
+@pytest.mark.parametrize(
+    ("values", "key"),
+    [
+        ({"LANGUAGE_LAB_PORT": "abc"}, "LANGUAGE_LAB_PORT"),
+        ({"TTS_FR_PROVIDER": "google"}, "TTS_FR_PROVIDER"),
+    ],
+)
+def test_invalid_value_is_422_naming_the_key(
+    client: TestClient, env_file: Path, values: dict[str, str], key: str
+) -> None:
+    before = env_file.read_bytes()
+
+    assert list(_refused(client, values)) == [key]
+    assert env_file.read_bytes() == before
+
+
+def test_release_prefix_in_dev_mode_is_422(
+    settings_factory: SettingsFactory, env_file: Path
+) -> None:
+    settings = settings_factory(env={"LANGUAGE_LAB_DEV": "1"}, anki_prefix="LanguageLabDev")
+    client = _client(settings, env_file)
+    before = env_file.read_bytes()
+
+    assert list(_refused(client, {"ANKI_PREFIX": "LanguageLab"})) == ["ANKI_PREFIX"]
+    assert env_file.read_bytes() == before
+
+
+@pytest.mark.parametrize("value", ["a/x #note", "a/x b/y"])
+def test_unsafe_value_is_422_naming_the_key(client: TestClient, env_file: Path, value: str) -> None:
+    before = env_file.read_bytes()
+
+    fields = _refused(client, {"OPENROUTER_MODELS": value})
+
+    assert list(fields) == ["OPENROUTER_MODELS"]
+    assert value not in fields["OPENROUTER_MODELS"]
+    assert env_file.read_bytes() == before
+
+
+def test_dev_flag_is_not_editable(client: TestClient, env_file: Path) -> None:
+    before = env_file.read_bytes()
+
+    assert list(_refused(client, {"LANGUAGE_LAB_DEV": "1"})) == ["LANGUAGE_LAB_DEV"]
+    assert env_file.read_bytes() == before
+
+
+def test_key_set_by_environment_is_read_only(
+    settings_factory: SettingsFactory, env_file: Path
+) -> None:
+    settings = settings_factory(env={"ANKI_PREFIX": "FromEnv"})
+    client = _client(settings, env_file)
+    before = env_file.read_bytes()
+
+    field = _fields(client)["ANKI_PREFIX"]
+    fields = _refused(client, {"ANKI_PREFIX": "FromScreen"})
+
+    assert (field["env"], field["value"]) == (True, "FromEnv")
+    assert fields == {"ANKI_PREFIX": "set by environment; change it there"}
+    assert env_file.read_bytes() == before
+
+
+def test_speech_model_change_is_written_with_its_voices(client: TestClient, env_file: Path) -> None:
+    """The screen prefills the catalog's voices; the server writes what it is sent."""
+    model = next(m for m in SPEECH_MODELS if m.id == "elevenlabs/eleven-v4-turbo")
+    values = {
+        "OPENROUTER_TTS_MODEL": model.id,
+        "TTS_EN_VOICE": model.en_voice,
+        "TTS_FR_VOICE": model.fr_voice,
+    }
+
+    response = client.put("/api/config", json={"values": values})
+
+    assert response.status_code == 200
+    settings = load_settings(env_file)
+    assert (settings.openrouter_tts_model, settings.tts_en_voice, settings.tts_fr_voice) == (
+        model.id,
+        model.en_voice,
+        model.fr_voice,
+    )
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize("origin", [None, f"http://{FOREIGN_HOST}"])
+def test_put_from_a_foreign_or_missing_origin_is_refused(
+    settings: Settings, env_file: Path, origin: str | None
+) -> None:
+    client = _client(settings, env_file, same_origin=False)
+    before = env_file.read_bytes()
+    headers = {"origin": origin} if origin else {}
+
+    response = client.put("/api/config", json={"values": {"ANKI_PREFIX": "Evil"}}, headers=headers)
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == ErrorCode.FORBIDDEN_ORIGIN.value
+    assert env_file.read_bytes() == before

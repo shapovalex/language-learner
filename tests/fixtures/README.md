@@ -4,16 +4,16 @@ Inputs captured from real externals, replayed by tests so nothing reaches them (
 
 | File | What it is | Used by |
 | --- | --- | --- |
-| `tailscale-status.json` | `tailscale status --json` on the Mac Mini | `tests/unit/test_tailscale_discovery.py` |
+| `tailscale-status.json` | `tailscale status --json` on the host machine | `tests/unit/test_tailscale_discovery.py` |
 | `tailscale-serve-headers.json` | The request headers Tailscale Serve forwards to `127.0.0.1:8787` for a browser `POST` | `tests/api/test_host_origin_allow_list.py` |
 | `design-tokens.md` | The front matter of the initiative's DESIGN.md (the Studio tokens), kept when the planning artifacts were removed (da6b547). Not recorded: copied as it was | `tests/unit/test_studio_assets.py` via `tests/support/design_tokens.py` |
-| `anki/version.json` | AnkiConnect's `version` exchange: `{"request", "response"}`. **Synthetic** (AnkiConnect's documented v6 reply) until recorded on the Mac Mini in story 2.1 | `tests/integration/test_anki_adapter.py`, `tests/integration/test_record_anki_fixtures.py` |
+| `anki/version.json` | AnkiConnect's `version` exchange: `{"request", "response"}`. **Synthetic** (AnkiConnect's documented v6 reply) until recorded on the host machine in story 2.1 | `tests/integration/test_anki_adapter.py`, `tests/integration/test_record_anki_fixtures.py` |
 
-## Recorded on the Mac Mini (R-05)
+## Recorded on the host machine (R-05)
 
-Both Tailscale files were recorded on the Mac Mini on 2026-10-14 during story 1.10 (device acceptance), with Tailscale 1.104.1 and LanguageLab 0.2.1. They replaced synthetic files written from Tailscale's documented formats.
+Both Tailscale files were recorded on the host machine on 2026-10-14 during story 1.10 (device acceptance), with Tailscale 1.104.1 and LanguageLab 0.2.1. They replaced synthetic files written from Tailscale's documented formats.
 
-They come from the `language-lab-record-fixtures` command in the wheel, which replaces the tailnet name, logins, display names, addresses, keys and ids with the placeholders the tests use (`mac-mini.tail1234.ts.net`, `user@example.com`, ...). Every other header value and status string is `redacted`. Header names and status keys are as Tailscale sent them.
+They come from the `language-lab-record-fixtures` command in the wheel, which replaces the tailnet name, logins, display names, addresses, keys and ids with the placeholders the tests use (`my-computer.tail1234.ts.net`, `user@example.com`, ...). Every other header value and status string is `redacted`. Header names and status keys are as Tailscale sent them.
 
 What the recording showed: Tailscale Serve keeps the tailnet name in `Host` and sends the same name in `X-Forwarded-Host`, with `X-Forwarded-Proto: https` and the browser's `https://` Origin. It also adds `Tailscale-User-Login`, `Tailscale-User-Name`, `Tailscale-User-Profile-Pic` and `Tailscale-Headers-Info`.
 
@@ -30,7 +30,7 @@ Read both files before committing them.
 
 ## AnkiConnect (story 2.1)
 
-`anki/version.json` is written by hand from AnkiConnect's documented API v6 reply. Replace it with the recording from the Mac Mini, with Anki open:
+`anki/version.json` is written by hand from AnkiConnect's documented API v6 reply. Replace it with the recording from the host machine, with Anki open:
 
 ```bash
 uvx --from "$WHEEL" language-lab-record-fixtures anki > version.json
@@ -40,7 +40,7 @@ The exchange holds nothing private. Read it before committing it anyway. Spike 2
 
 ## AnkiConnect probe (spike 2.2)
 
-**Pending the Mac Mini run.** None of these files exist yet. The spike's runbook,
+**Pending the host machine run.** None of these files exist yet. The spike's runbook,
 `_bmad-output/test-artifacts/spikes/spike-2-2-ankiconnect-findings.md`, records them in a
 throwaway Anki profile logged in to a throwaway AnkiWeb account:
 
