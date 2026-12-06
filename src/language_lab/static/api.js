@@ -333,6 +333,13 @@ export function mediaUrl(name) {
   return `/api/media/${encodeURIComponent(name)}`;
 }
 
+// `{languages: [{language, items, stages, exercises, categories: [{category, items, stages,
+// exercises}]}]}`: `stages` counts Items per notStarted/learning/young/mature/paused, each
+// `exercises` row `{exercise, new, learning, young, mature, suspended}` counts cards
+export function getProgress() {
+  return request("/api/progress");
+}
+
 function pronunciationPath(lang, rest) {
   return `/api/pronunciation/${encodeURIComponent(lang)}/${rest}`;
 }

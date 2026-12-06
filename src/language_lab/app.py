@@ -53,6 +53,8 @@ from language_lab.features.helpers.routes import helpers_router
 from language_lab.features.helpers.service import HelperService
 from language_lab.features.items.routes import items_router, media_router
 from language_lab.features.items.service import ItemService
+from language_lab.features.progress.routes import progress_router
+from language_lab.features.progress.service import ProgressService
 from language_lab.features.pronunciation.routes import pronunciation_router
 from language_lab.features.pronunciation.service import PronunciationService
 from language_lab.features.setup.routes import setup_router
@@ -469,6 +471,7 @@ def create_app(
     app.include_router(items_router(ItemService(anki_store, audio)))
     app.include_router(media_router(ItemService(anki_store)))
     app.include_router(pronunciation_router(pronunciation))
+    app.include_router(progress_router(ProgressService(anki_store)))
 
     app.mount(f"/static/{version}", StaticFiles(directory=str(_STATIC)), name="static")
 

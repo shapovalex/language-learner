@@ -53,6 +53,7 @@ function teaches() {
       ],
       "Practise Pronounce cards on the Pronunciation screen of each language. Pronunciation needs an Azure Speech key.",
       "French also gets a Reading Rules deck, for how French spelling sounds.",
+      "See how far along you are on the Progress screen: your Items per language by stage, and your cards per exercise, read from Anki.",
     ),
   );
 }

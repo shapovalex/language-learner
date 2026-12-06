@@ -74,6 +74,12 @@ notes whose Understand card is no longer new (`unlockable_notes_query`), unsuspe
 suspended Produce and Write cards (and Example card when `ExampleAudio` holds something), then
 removes the tag, all under one lock hold, every write guarded and gated. A note without the tag
 is never touched; an existing Item updated by Save never gets it.
+
+The Progress read is reads only, under one lock hold, not gated (AD-19): one `findCards` per
+Item note type (`note_query`, its exact scope, AD-4), then one `cardsInfo` for every card found.
+Each entry must carry int `cardId` (one asked for), `note`, `ord`, `type`, `queue` and `interval`,
+else `ANKI_UNAVAILABLE`; a card deleted since the find is skipped, and an ord the manifest
+doesn't declare is ignored. `domain/progress.py` classifies them; nothing is stored (AD-13).
 """
 
 import asyncio
@@ -97,6 +103,7 @@ from language_lab.adapters.anki.lock import AnkiLock
 from language_lab.adapters.anki.manifest import (
     EXAMPLE_AUDIO_FIELD,
     EXAMPLE_ORD,
+    EXERCISE_BY_ORD,
     LOCKED_ORDS,
     PRONOUNCE_ORD,
     STUDY_ORDS,
@@ -128,6 +135,7 @@ from language_lab.domain.items import (
     SentenceContent,
     VocabularyContent,
 )
+from language_lab.domain.progress import CardRecord, LanguageProgress, summarize
 from language_lab.domain.pronunciation import PronounceCard, PronunciationQueue, Rating
 from language_lab.domain.setup import PlanAction, SetupPreview, SetupState, checked_repairs
 from language_lab.domain.setup import plan_hash as _plan_hash
@@ -288,6 +296,26 @@ def _present_entries(reply: Any, expected: int) -> list[dict[str, Any]]:
             raise AppError(ErrorCode.ANKI_UNAVAILABLE)
         entries.append(entry)
     return entries
+
+
+_PROGRESS_KEYS = ("cardId", "note", "ord", "type", "queue", "interval")
+
+
+def _progress_records(reply: Any, asked: Collection[int]) -> list[tuple[int, CardRecord]]:
+    """`(card id, CardRecord)` per `cardsInfo` entry of an Item card: each well formed (int
+    `_PROGRESS_KEYS`, a card id asked for), a card deleted since `findCards` (`{}`) skipped, an
+    ord the manifest doesn't declare ignored; `ANKI_UNAVAILABLE` on a malformed reply.
+    """
+    records: list[tuple[int, CardRecord]] = []
+    for info in _present_entries(reply, len(asked)):
+        if not all(is_int(info.get(key)) for key in _PROGRESS_KEYS) or info["cardId"] not in asked:
+            raise AppError(ErrorCode.ANKI_UNAVAILABLE)
+        exercise = EXERCISE_BY_ORD.get(info["ord"])
+        if exercise is None:
+            continue
+        record = CardRecord(info["note"], exercise, info["type"], info["queue"], info["interval"])
+        records.append((info["cardId"], record))
+    return records
 
 
 def _queued_cards(infos: Any, expected: int) -> list[dict[str, Any]]:
@@ -877,6 +905,34 @@ class AnkiConnectStore:
         new.sort(key=lambda entry: entry[0])
         return PronunciationQueue(
             len(due), len(new), tuple(card for _, card in due) + tuple(card for _, card in new)
+        )
+
+    async def progress(self) -> tuple[LanguageProgress, ...]:
+        """Every Language's learning progress, from reads only under one lock hold: one exact
+        `findCards` per Item note type, then one `cardsInfo` for all the cards found. Raises
+        `AppError(ANKI_UNAVAILABLE | ANKI_BUSY)`.
+        """
+        manifest = self._require_manifest()
+        async with self._lock.hold():
+            found: dict[int, tuple[Language, Category]] = {}
+            for language in Language:
+                for category in Category:
+                    query = note_query(manifest, manifest.item_note_type(language, category))
+                    for card_id in _id_list(await self._client.invoke("findCards", query=query)):
+                        found.setdefault(card_id, (language, category))
+            reply = await self._client.invoke("cardsInfo", cards=list(found)) if found else []
+        by_scope: dict[tuple[Language, Category], list[CardRecord]] = {}
+        for card_id, record in _progress_records(reply, found.keys()):
+            by_scope.setdefault(found[card_id], []).append(record)
+        return tuple(
+            LanguageProgress(
+                language,
+                tuple(
+                    summarize(category, by_scope.get((language, category), []))
+                    for category in Category
+                ),
+            )
+            for language in Language
         )
 
     async def answer_card(

@@ -26,11 +26,21 @@ FR_ITEMS = Destination("/fr/items", "French", "French Items", "Items")
 FR_PRONUNCIATION = Destination(
     "/fr/pronunciation", "French", "French Pronunciation", "Pronunciation"
 )
+PROGRESS = Destination("/progress", "Progress", "Progress")
 SETUP = Destination("/setup", "Setup", "Setup")
 HELP = Destination("/help", "Help", "Help")
 
-DESTINATIONS = (CAPTURES, EN_ITEMS, EN_PRONUNCIATION, FR_ITEMS, FR_PRONUNCIATION, SETUP, HELP)
-AREAS = ("Captures", "English", "French", "Setup", "Help")
+DESTINATIONS = (
+    CAPTURES,
+    EN_ITEMS,
+    EN_PRONUNCIATION,
+    FR_ITEMS,
+    FR_PRONUNCIATION,
+    PROGRESS,
+    SETUP,
+    HELP,
+)
+AREAS = ("Captures", "English", "French", "Progress", "Setup", "Help")
 SECTIONS = ("Items", "Pronunciation")
 LANDING_SECTION = "Items"  # where the English and French links lead
 
