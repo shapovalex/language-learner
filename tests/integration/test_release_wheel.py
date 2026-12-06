@@ -76,7 +76,7 @@ def test_uvx_start_listens_on_loopback_only(released_app: ReleaseRun) -> None:
 @pytest.mark.p0
 def test_uvx_start_on_a_bare_home_creates_the_config(release_wheel: Path, tmp_path: Path) -> None:
     """A fresh machine, no terminal: the wheel writes ~/.config/language-lab/.env from its own
-    template, mode 0600, names the three variables to set, and exits 1."""
+    template, mode 0600, names the OpenRouter key to set (Azure as optional), and exits 1."""
     home = tmp_path / "home"
     home.mkdir()
     env = isolated_environ(home, {"UV_CACHE_DIR": uv_cache_dir()})
@@ -88,6 +88,7 @@ def test_uvx_start_on_a_bare_home_creates_the_config(release_wheel: Path, tmp_pa
     assert stat.S_IMODE(config.stat().st_mode) == 0o600
     assert "ANKI_PREFIX=LanguageLab" in config.read_text(encoding="utf-8").splitlines()
     assert f"created config at {config}" in run.output
-    for variable in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "OPENROUTER_API_KEY"):
+    assert "set OPENROUTER_API_KEY in it" in run.output  # the only key it needs
+    for variable in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"):  # named as optional
         assert variable in run.output
     assert "Traceback" not in run.output

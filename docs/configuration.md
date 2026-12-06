@@ -16,8 +16,9 @@ package. An existing file, even an empty one, is never changed.
 
 ## File permissions
 
-The file holds two secrets, so the app creates it with mode `600`: only your user can read or
-write it. If you create the file by hand, set the same mode yourself:
+The file holds secrets (the OpenRouter key, and the Azure Speech key if you add one), so the
+app creates it with mode `600`: only your user can read or write it. If you create the file by
+hand, set the same mode yourself:
 
 ```sh
 mkdir -p ~/.config/language-lab
@@ -54,15 +55,22 @@ environment.
 | `LANGUAGE_LAB_DEV` | off | Dev mode. Set it in the shell, not in the file: it decides which file is read. See [Development](development.md). |
 | `ANKI_CONNECT_URL` | `http://127.0.0.1:8765` | AnkiConnect endpoint; the default is the add-on's own. |
 | `ANKI_PREFIX` | `LanguageLab` | Prefix for every deck and note type the app will create: a letter, then letters or digits only. Keep `LanguageLab` for release. Dev mode refuses it. See [Anki](anki.md#the-prefix). |
-| `AZURE_SPEECH_KEY` | empty | Azure Speech key (secret). |
-| `AZURE_SPEECH_REGION` | empty | Azure Speech region, e.g. `westeurope`. |
-| `OPENROUTER_API_KEY` | empty | OpenRouter API key (secret). |
+| `AZURE_SPEECH_KEY` | empty | Azure Speech key (secret). Optional. With the key and region set, Pronunciation (recording an attempt and having it scored) is on, and a language's speech can come from Azure. Without them, the Pronunciation tab and the Item's "Practise pronunciation" toggle are hidden. |
+| `AZURE_SPEECH_REGION` | empty | Azure Speech region, e.g. `westeurope`. Optional, with `AZURE_SPEECH_KEY`. |
+| `OPENROUTER_API_KEY` | empty | OpenRouter API key (secret). The only key the app needs: Drafts, helpers and, by default, all speech use it. |
 | `OPENROUTER_MODELS` | empty | OpenRouter model IDs, comma-separated, in order of preference. The template fills in three example IDs. Every model must support strict JSON Schema output. |
+| `OPENROUTER_TTS_MODEL` | `microsoft/mai-voice-2.1` | OpenRouter text-to-speech model, used by every language whose provider is `openrouter`. Its voices fill the voice picker. A model whose voices are tagged with a locale (`fr-FR-Marc:MAI-Voice-2.1`) offers each voice for its own locale; one with untagged voices offers all of them for every locale. It must return MP3. |
+| `TTS_EN_PROVIDER` | `openrouter` | Where English speech (reference and example audio) comes from: `openrouter` or `azure`. `azure` needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`; any other value stops the app at startup. |
+| `TTS_EN_VOICE` | `en-US-Harper:MAI-Voice-2.1` | The English voice the picker shows until you choose one on a device. It must be a voice of the English provider; if it isn't offered, the picker shows the first voice. |
+| `TTS_FR_PROVIDER` | `openrouter` | Where French speech comes from: `openrouter` or `azure`. OpenRouter's MAI voices have no Canadian French; set `azure` for the fr-CA voices. |
+| `TTS_FR_VOICE` | `fr-FR-Soleil:MAI-Voice-2.1` | The French voice the picker shows until you choose one on a device, e.g. `fr-CA-SylvieNeural` with `azure`. |
 
 This release reads and validates every key at startup. [Setup](setup.md) and Sync use the
-AnkiConnect endpoint. Setup's readiness checks only that the Azure key and region and the
-OpenRouter key are set. Generate Draft calls OpenRouter with `OPENROUTER_MODELS`; the features
-that call Azure arrive in later releases.
+AnkiConnect endpoint. Setup's readiness checks only that the keys are set, with no call to the
+services. Without Azure its tile says pronunciation assessment is off, which is not a failure;
+it fails only when a language's provider is `azure` and the Azure key or region is missing.
+Generate Draft calls OpenRouter with `OPENROUTER_MODELS`; speech calls OpenRouter with
+`OPENROUTER_TTS_MODEL`, or Azure for a language set to `azure`.
 
 ## Evaluating a model
 

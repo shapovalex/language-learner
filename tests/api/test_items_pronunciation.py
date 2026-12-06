@@ -35,7 +35,10 @@ def test_exclude_then_include_through_the_adapter_flips_only_the_pronounce_card(
 ) -> None:
     rig = ReviewRig(managed_collection(MANIFEST, reading_rules=False))
     card = rig.pronounce(Language.EN, Category.VOCABULARY, due(1))
-    client = client_over(settings_factory, rig.store)
+    # Azure configured, so Pronunciation (and its queue) is available
+    client = client_over(
+        settings_factory, rig.store, azure_speech_key="az-key", azure_speech_region="eastus"
+    )
 
     excluded = client.put(flag_path("en", card.item_id), json={"excluded": True})
     read_excluded = client.get(f"/api/items/en/{card.item_id}").json()

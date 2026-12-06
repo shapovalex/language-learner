@@ -16,10 +16,10 @@ from language_lab.settings import ConfigError, Settings, render_config
 from tests.support.app_env import HOME_ENV_RELATIVE
 from tests.support.fixtures.settings import SettingsFactory
 
-AZURE_KEY = "azure-0f1e2d3c4b5a"
-REGION = "westeurope"
 OPENROUTER_KEY = "sk-or-v1-9a8b7c6d5e4f"
-VARIABLES = ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "OPENROUTER_API_KEY")
+# Only the OpenRouter key is necessary; Azure is optional and named as such (2026-12-05)
+VARIABLES = ("OPENROUTER_API_KEY",)
+OPTIONAL = ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION")
 
 
 class Prompts:
@@ -60,32 +60,31 @@ def release_path(tmp_path: Path) -> Path:
 def test_tty_answers_create_the_release_config_and_return(
     release_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    prompts = Prompts([AZURE_KEY, REGION, OPENROUTER_KEY])
+    prompts = Prompts([OPENROUTER_KEY])
 
     _setup_config(release_path, False, prompts.line, prompts.secret, _tty(True))
 
     assert stat.S_IMODE(release_path.stat().st_mode) == 0o600
     assert {
-        f"AZURE_SPEECH_KEY={AZURE_KEY}",
-        f"AZURE_SPEECH_REGION={REGION}",
+        "AZURE_SPEECH_KEY=",
+        "AZURE_SPEECH_REGION=",
         f"OPENROUTER_API_KEY={OPENROUTER_KEY}",
         "ANKI_PREFIX=LanguageLab",
     } <= _env_lines(release_path)
     assert [(reader, prompt.split()[0]) for reader, prompt in prompts.asked] == [
-        ("secret", "AZURE_SPEECH_KEY"),
-        ("line", "AZURE_SPEECH_REGION"),
         ("secret", "OPENROUTER_API_KEY"),
     ]
     out = capsys.readouterr()
     assert str(release_path) in out.err
-    for answer in (AZURE_KEY, REGION, OPENROUTER_KEY):
-        assert answer not in out.out + out.err
+    for variable in OPTIONAL:
+        assert variable in out.err
+    assert OPENROUTER_KEY not in out.out + out.err
 
 
 @pytest.mark.p0
 def test_tty_in_dev_mode_writes_the_dev_prefix(tmp_path: Path) -> None:
     path = tmp_path / ".env"
-    prompts = Prompts([AZURE_KEY, REGION, OPENROUTER_KEY])
+    prompts = Prompts([OPENROUTER_KEY])
 
     _setup_config(path, True, prompts.line, prompts.secret, _tty(True))
 
@@ -95,7 +94,7 @@ def test_tty_in_dev_mode_writes_the_dev_prefix(tmp_path: Path) -> None:
 
 @pytest.mark.p1
 def test_empty_answers_leave_the_keys_empty(release_path: Path) -> None:
-    prompts = Prompts(["", "", ""])
+    prompts = Prompts([""])
 
     _setup_config(release_path, False, prompts.line, prompts.secret, _tty(True))
 
@@ -123,21 +122,17 @@ def test_no_tty_creates_the_template_names_path_and_variables_and_exits_1(
 
 @pytest.mark.p0
 @pytest.mark.parametrize("interrupt", [KeyboardInterrupt(), EOFError()])
-@pytest.mark.parametrize("at", [0, 1, 2])
-def test_interrupt_at_any_prompt_writes_nothing_and_exits_1(
-    release_path: Path, capsys: pytest.CaptureFixture[str], interrupt: BaseException, at: int
+def test_interrupt_at_the_prompt_writes_nothing_and_exits_1(
+    release_path: Path, capsys: pytest.CaptureFixture[str], interrupt: BaseException
 ) -> None:
-    prompts = Prompts([AZURE_KEY, REGION, OPENROUTER_KEY][:at] + [interrupt])
+    prompts = Prompts([interrupt])
 
     with pytest.raises(SystemExit) as exit_info:
         _setup_config(release_path, False, prompts.line, prompts.secret, _tty(True))
 
     assert exit_info.value.code == 1
     assert not release_path.exists()
-    out = capsys.readouterr()
-    assert "cancelled" in out.err
-    for answer in (AZURE_KEY, REGION):
-        assert answer not in out.out + out.err
+    assert "cancelled" in capsys.readouterr().err
 
 
 @pytest.mark.p0
@@ -145,14 +140,14 @@ def test_interrupt_at_any_prompt_writes_nothing_and_exits_1(
 def test_unsafe_answer_is_asked_again_without_echoing_it(
     release_path: Path, capsys: pytest.CaptureFixture[str], unsafe: str
 ) -> None:
-    prompts = Prompts([unsafe, AZURE_KEY, REGION, OPENROUTER_KEY])
+    prompts = Prompts([unsafe, OPENROUTER_KEY])
 
     _setup_config(release_path, False, prompts.line, prompts.secret, _tty(True))
 
-    assert [prompt.split()[0] for _, prompt in prompts.asked][:2] == ["AZURE_SPEECH_KEY"] * 2
-    assert f"AZURE_SPEECH_KEY={AZURE_KEY}" in _env_lines(release_path)
+    assert [prompt.split()[0] for _, prompt in prompts.asked] == ["OPENROUTER_API_KEY"] * 2
+    assert f"OPENROUTER_API_KEY={OPENROUTER_KEY}" in _env_lines(release_path)
     err = capsys.readouterr().err
-    reasons = [line for line in err.splitlines() if line.startswith("AZURE_SPEECH_KEY:")]
+    reasons = [line for line in err.splitlines() if line.startswith("OPENROUTER_API_KEY:")]
     assert len(reasons) == 1
     assert unsafe.strip() not in err
 
@@ -194,7 +189,7 @@ def test_main_in_a_terminal_creates_the_config_and_starts_with_the_answers(
 ) -> None:
     """AC2: no config + a terminal -> prompts, file created, server started on those values."""
     # settings_factory: app env cleared, HOME=tmp_path/home, cwd=tmp_path, no config anywhere
-    prompts = Prompts([AZURE_KEY, REGION, OPENROUTER_KEY])
+    prompts = Prompts([OPENROUTER_KEY])
     monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
     monkeypatch.setattr(builtins, "input", prompts.line)
     monkeypatch.setattr(getpass, "getpass", prompts.secret)
@@ -214,7 +209,6 @@ def test_main_in_a_terminal_creates_the_config_and_starts_with_the_answers(
         settings.azure_speech_region,
         settings.openrouter_api_key.get_secret_value(),
         settings.anki_prefix,
-    ) == (AZURE_KEY, REGION, OPENROUTER_KEY, "LanguageLab")
+    ) == ("", "", OPENROUTER_KEY, "LanguageLab")
     out = capsys.readouterr()
-    for answer in (AZURE_KEY, REGION, OPENROUTER_KEY):
-        assert answer not in out.out + out.err
+    assert OPENROUTER_KEY not in out.out + out.err

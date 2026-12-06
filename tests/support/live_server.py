@@ -51,25 +51,30 @@ def run_live_server(
     *,
     anki_store: FakeAnkiStore | None = None,
     speech: FakeSpeech | None = None,
+    pronunciation: bool = True,
 ) -> Iterator[LiveServer]:
     """Serve `create_app(settings)` on `sock` until the block exits.
 
     The AnkiStore is the in-memory fake (all checks reachable), and the Llm a `FakeLlm`, so no
     E2E test reaches the developer's real AnkiConnect or OpenRouter. A test that needs another
     state stubs the API in the browser, or passes its own seeded `anki_store` and `speech`
-    (a fresh `FakeAnkiStore()` and `FakeSpeech()` by default).
+    (a fresh `FakeAnkiStore()` and `FakeSpeech()` by default). `speech` is the app's Tts and,
+    unless `pronunciation` is False, its Assessor; without one, Pronunciation is available only
+    when `settings` configures Azure.
 
     `settings.port` must equal the socket's port: the host allow-list (AD-16) is built
     from settings, so a mismatch rejects every request (R-14).
     """
     if sock.getsockname()[1] != settings.port:
         raise ValueError("settings.port must match the bound socket")
+    speech = speech if speech is not None else FakeSpeech()
     config = uvicorn.Config(
         create_app(
             settings,
             anki_store=anki_store if anki_store is not None else FakeAnkiStore(),
             llm=FakeLlm(),
-            speech=speech if speech is not None else FakeSpeech(),
+            tts=speech,
+            assessor=speech if pronunciation else None,
         ),
         log_config=None,
         access_log=False,

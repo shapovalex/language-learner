@@ -53,7 +53,9 @@ def test_dev_refusal_aborts_startup_without_echoing_secrets(tmp_path: Path) -> N
     assert "Traceback" not in result.output
 
 
-NECESSARY = ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "OPENROUTER_API_KEY")
+# Only the OpenRouter key is necessary; the message names Azure as optional (2026-12-05)
+NECESSARY = ("OPENROUTER_API_KEY",)
+OPTIONAL = ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION")
 
 
 @pytest.mark.p0
@@ -79,8 +81,10 @@ def test_missing_config_without_tty_is_created_and_startup_aborts(
 
     assert result.returncode == 1
     assert f"created config at {expected.resolve()}" in result.output
-    for variable in NECESSARY:
+    assert f"set {', '.join(NECESSARY)} in it" in result.output
+    for variable in OPTIONAL:
         assert variable in result.output
+    assert "optional" in result.output
     assert "Traceback" not in result.output
     assert stat.S_IMODE(expected.stat().st_mode) == 0o600
     prefix = "LanguageLabDev" if dev else "LanguageLab"

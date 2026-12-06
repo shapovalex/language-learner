@@ -10,7 +10,7 @@ from language_lab.settings import Settings
 
 # Every variable family Settings reads (A2). Cleared from the environment so a developer's
 # shell never leaks into a test.
-APP_ENV_PREFIXES = ("LANGUAGE_LAB_", "ANKI_", "AZURE_SPEECH_", "OPENROUTER_")
+APP_ENV_PREFIXES = ("LANGUAGE_LAB_", "ANKI_", "AZURE_SPEECH_", "OPENROUTER_", "TTS_")
 
 # Where release mode looks, relative to HOME (AD-18).
 HOME_ENV_RELATIVE = Path(".config/language-lab/.env")

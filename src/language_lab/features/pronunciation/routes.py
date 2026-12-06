@@ -1,10 +1,11 @@
 """Pronunciation's HTTP routes, under /api/pronunciation/<lang>: the queue, a Rating and the
-session signals (AD-17: each signal answers 204 at once, whatever the Sync does).
+session signals (AD-17: each signal answers 204 at once, whatever the Sync does). Without an
+assessor (Azure isn't configured) every route answers 409 `pronunciation_unavailable`.
 """
 
 from typing import Annotated, Any, TypedDict
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from language_lab.domain.catalog import Language
@@ -32,7 +33,10 @@ class RatedBody(TypedDict):
 
 
 def pronunciation_router(service: PronunciationService) -> APIRouter:
-    router = APIRouter(prefix="/api/pronunciation/{lang}")
+    router = APIRouter(
+        prefix="/api/pronunciation/{lang}",
+        dependencies=[Depends(service.require_available)],
+    )
 
     @router.post("/attempt")
     async def attempt(lang: Language, request: Request) -> dict[str, Any]:

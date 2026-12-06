@@ -31,8 +31,8 @@ class ConfigFiles:
 def settings_factory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> SettingsFactory:
     """Return `make(env=None, **overrides) -> Settings`.
 
-    Every app variable (`LANGUAGE_LAB_*`, `ANKI_*`, `AZURE_SPEECH_*`, `OPENROUTER_*`) is
-    cleared, and HOME and the working directory point into `tmp_path`, so no real `.env` or
+    Every app variable (`LANGUAGE_LAB_*`, `ANKI_*`, `AZURE_SPEECH_*`, `OPENROUTER_*`, `TTS_*`)
+    is cleared, and HOME and the working directory point into `tmp_path`, so no real `.env` or
     `~/.config` leaks in. `env` sets variables the way a user would; keyword overrides go
     straight to `Settings`. monkeypatch undoes everything after the test.
     """

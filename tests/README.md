@@ -38,10 +38,10 @@ tests/
   api/                 HTTP through FastAPI TestClient
   integration/         adapters against recorded HTTP fixtures (from Epic 2)
   e2e/                 Playwright against the live server; conftest sets timeouts
-  fakes/               one in-memory fake per port (AD-1)
+  fakes/               one in-memory fake per port (AD-1); speech.py has FakeTts, FakeAssessor and FakeSpeech (both)
   fixtures/            recorded inputs from real externals (Tailscale status and Serve headers, AnkiConnect exchanges under anki/; see its README)
   support/
-    live_server.py     run_live_server(): uvicorn in a thread on a pre-bound socket, FakeAnkiStore() and FakeSpeech() injected (or the seeded anki_store= / speech= given); bind_free_port(); closed_port() (refused at once)
+    live_server.py     run_live_server(): uvicorn in a thread on a pre-bound socket, FakeAnkiStore() and FakeSpeech() injected as the Tts and Assessor (or the seeded anki_store= / speech= given; pronunciation=False leaves out the Assessor); bind_free_port(); closed_port() (refused at once)
     app_env.py         config_values() factory, write_dotenv(), dotenv_keys(), isolated_environ() (ANKI_CONNECT_URL on a refused port, so no subprocess Syncs a real Anki)
     network.py         stub_api_error() (AD-15 envelope, returned), stub_api_json() (a canned 200 body), HeldRoute (hold a request, see the loading state, then fulfill_json()); each takes method= to act on one HTTP method only, record_requests(), record_resources() (with resource type), record_json_bodies() (JSON body of each non-GET to a path)
     design_tokens.py   fixtures/design-tokens.md (DESIGN.md front matter) -> expected --color/--space/--radius/--font-* properties; css_custom_properties()
@@ -77,7 +77,7 @@ Write the function first, then the fixture.
 
 | Fixture | Scope | Purpose |
 | --- | --- | --- |
-| `settings_factory` | function | `make(env={...}, **overrides) -> Settings` with every app variable (`LANGUAGE_LAB_*`, `ANKI_*`, `AZURE_SPEECH_*`, `OPENROUTER_*`) cleared and HOME/cwd in `tmp_path`. Cleaned up by monkeypatch |
+| `settings_factory` | function | `make(env={...}, **overrides) -> Settings` with every app variable (`LANGUAGE_LAB_*`, `ANKI_*`, `AZURE_SPEECH_*`, `OPENROUTER_*`, `TTS_*`) cleared and HOME/cwd in `tmp_path`. Cleaned up by monkeypatch |
 | `config_files` | function | `.home` (`~/.config/language-lab/.env`) and `.repo` (`./.env`) inside the isolated HOME/cwd, with `write_home(values)` / `write_repo(values)` |
 | `settings_loader` | function | `load(env={...}) -> Settings` through `load_settings()`, the startup path, in the same isolation |
 | `log_capture` | function | `.records` / `.messages` from `language_lab.*` loggers at INFO+, `.request_lines` (the AD-15 per-request JSON lines, parsed), `.all_text` (every logger, for leak checks). Use `capsys` for stdout |

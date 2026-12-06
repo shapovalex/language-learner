@@ -1,6 +1,9 @@
 // Client-side routing for the shell (AD-13): History API, the Main nav and Menu sheet,
 // the per-Language Items / Pronunciation nav, mounting one screen module at a time, the
 // unsaved-changes guard on every way off a dirty screen, and the one-shot flash (story 1.7).
+// Capabilities (/api/capabilities) are read once before the first render: without
+// Pronunciation (no Azure), the Language nav has no Pronunciation segment and
+// `/<lang>/pronunciation` shows a "not available" note instead of the screen.
 // A screen's `mount` returns its unmount function (or `{unmount}`). One that also carries
 // `update(params)`, on that function or that object, stays mounted while the route moves
 // within it (`/captures` ↔ `/captures/<id>`), so its unsaved state survives and no unsaved
@@ -10,6 +13,7 @@
 // `confirmDestructive` is the delete confirmation (S-Delete, story 3.3): a sibling of the
 // unsaved alert that shares only its focus cycling, so Capture and Item delete both use it.
 
+import { getCapabilities } from "./api.js";
 import { languageName } from "./catalog.js";
 
 // A path segment, percent-decoded; kept as it is when it isn't valid percent-encoding
@@ -83,6 +87,12 @@ let confirmButton;
 let confirmCancel;
 let confirmButtons = [];
 
+// What this install can do, from /api/capabilities, read once in start()
+let capabilities = { pronunciation: true };
+const PRONUNCIATION_OFF_TITLE = "Pronunciation isn't available";
+const PRONUNCIATION_OFF =
+  "Pronunciation assessment needs Azure Speech. Add an Azure Speech key and region to the LanguageLab configuration, restart LanguageLab, then reload this page.";
+
 // Flash: handed over by navigate(path, { flash }), shown once on the next screen
 let pendingFlash = null;
 let flashBanner = null;
@@ -143,10 +153,9 @@ function renderLanguageNav(route) {
     languageNav.className = "segmented-control";
     languageNav.dataset.lang = lang;
     languageNav.setAttribute("aria-label", languageName(lang));
-    for (const [section, label] of [
-      ["items", "Items"],
-      ["pronunciation", "Pronunciation"],
-    ]) {
+    const sections = [["items", "Items"]];
+    if (capabilities.pronunciation) sections.push(["pronunciation", "Pronunciation"]);
+    for (const [section, label] of sections) {
       const link = document.createElement("a");
       link.className = "segment";
       link.href = `/${lang}/${section}`;
@@ -188,6 +197,23 @@ async function render() {
   updateScreen = null;
   markCurrentArea(areaOf(route));
   renderLanguageNav(route);
+
+  if (route.name === "pronunciation" && !capabilities.pronunciation) {
+    const note = document.createElement("section");
+    note.className = "pronunciation-unavailable";
+    const title = document.createElement("h1");
+    title.className = "review-title";
+    title.textContent = PRONUNCIATION_OFF_TITLE;
+    const body = document.createElement("p");
+    body.className = "make-item-hint";
+    body.textContent = PRONUNCIATION_OFF;
+    note.append(title, body);
+    screenRoot.replaceChildren(note);
+    unmountScreen = () => screenRoot.replaceChildren();
+    mountedName = route.name;
+    if (flash) showFlash(flash);
+    return;
+  }
 
   let screen;
   try {
@@ -520,7 +546,8 @@ function setUpMenu() {
   });
 }
 
-export function start() {
+export async function start() {
+  capabilities = await getCapabilities();
   main = document.getElementById("app");
   screenRoot = document.createElement("div");
   screenRoot.className = "screen";

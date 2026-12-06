@@ -18,6 +18,7 @@ AD15_CODES = {
     "internal_error",
     "plan_changed",  # story 2.7, decided with the user on 2026-10-21
     "sync_required",  # story 2.9, decided with the user on 2026-10-21
+    "pronunciation_unavailable",  # optional Azure, decided with the user on 2026-12-05
 }
 
 

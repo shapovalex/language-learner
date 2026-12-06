@@ -783,6 +783,14 @@ main h1 {
   font-weight: 700;
 }
 
+/* Optional and off (Azure without a key): informational, neither pass nor fail */
+.readiness-tile-info {
+  border-color: var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
 /* Full sync required (EXPERIENCE.md): a warning, not a failing check, in feedback-fair */
 .readiness-tile-warning {
   border-color: var(--color-on-feedback-fair);

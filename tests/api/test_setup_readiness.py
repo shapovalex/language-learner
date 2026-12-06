@@ -5,6 +5,10 @@ order (ankiConnect, azure, openrouter, then fullSync from story 2.9), and the Se
 the copy. Azure counts as configured only when both its key and its region are set. Keys are
 checked as configured, with no live call (epic decision 2026-10-08).
 
+Azure is optional (decided 2026-12-05): its check also carries `configured` and `neededBy` (the
+languages whose speech provider is `azure`), and fails only when a language needs Azure and it
+isn't configured.
+
 `create_app(settings, anki_store=...)` takes the AnkiStore, so these tests pass the in-memory
 fake from tests/fakes/ and never reach Anki.
 """
@@ -44,11 +48,21 @@ def checks(*, anki: bool = True, azure: bool = True, openrouter: bool = True) ->
     [
         (True, {}, checks()),
         (False, {}, checks(anki=False)),
-        (True, {"azure_speech_key": ""}, checks(azure=False)),
-        (True, {"azure_speech_region": ""}, checks(azure=False)),
+        (True, {"azure_speech_key": ""}, checks()),
+        (True, {"azure_speech_region": ""}, checks()),
+        (True, {"azure_speech_key": "", "tts_fr_provider": "azure"}, checks(azure=False)),
+        (True, {"tts_fr_provider": "azure"}, checks()),
         (True, {"openrouter_api_key": ""}, checks(openrouter=False)),
     ],
-    ids=["all-pass", "anki-closed", "azure-key-unset", "azure-region-unset", "openrouter-unset"],
+    ids=[
+        "all-pass",
+        "anki-closed",
+        "azure-key-unset",
+        "azure-region-unset",
+        "azure-needed-unset",
+        "azure-needed-set",
+        "openrouter-unset",
+    ],
 )
 def test_readiness_reports_each_check_on_its_own(
     settings_factory: SettingsFactory,
@@ -67,6 +81,36 @@ def test_readiness_reports_each_check_on_its_own(
     body = response.json()
     assert [(check["id"], check["ok"]) for check in body["checks"]] == expected
     assert body["prefix"] == prefix
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize(
+    ("overrides", "configured", "needed_by"),
+    [
+        ({}, True, []),
+        ({"azure_speech_key": ""}, False, []),
+        ({"azure_speech_key": "", "tts_fr_provider": "azure"}, False, ["fr"]),
+        ({"tts_en_provider": "azure", "tts_fr_provider": "azure"}, True, ["en", "fr"]),
+    ],
+    ids=["configured", "optional-off", "needed-by-french", "needed-by-both"],
+)
+def test_the_azure_check_says_whether_it_is_configured_and_which_languages_need_it(
+    settings_factory: SettingsFactory, overrides: dict, configured: bool, needed_by: list
+) -> None:
+    """Azure is optional: the tile tells "off" from "missing for a language's speech"."""
+    settings = settings_factory(**(configured_keys() | overrides))
+    app = create_app(settings, anki_store=FakeAnkiStore())
+
+    [azure] = [
+        c for c in app_client(app, settings).get(READINESS).json()["checks"] if c["id"] == "azure"
+    ]
+
+    assert azure == {
+        "id": "azure",
+        "ok": configured or not needed_by,
+        "configured": configured,
+        "neededBy": needed_by,
+    }
 
 
 @pytest.mark.p1

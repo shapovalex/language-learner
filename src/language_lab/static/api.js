@@ -63,6 +63,15 @@ export function getHealth() {
   return request("/api/health");
 }
 
+// What this install can do, read once per page load: `{pronunciation: bool}` (Pronunciation
+// needs Azure). A failed read counts as everything available, as before capabilities existed,
+// and that answer is kept for the page's life too, so every screen sees the same one.
+let capabilities = null;
+export function getCapabilities() {
+  capabilities ??= request("/api/capabilities").catch(() => ({ pronunciation: true }));
+  return capabilities;
+}
+
 // `{prefix, checks: [{id, ok}]}`, the checks in tile order (FR-5); `fullSync` last (AD-17)
 export function getReadiness() {
   return request("/api/setup/readiness");
@@ -277,6 +286,8 @@ export function backfillExampleAudio(lang, { voice, skip = 0 }) {
   });
 }
 
+// `{voices: [{name, locale, displayName}], default}`: `default` is the Language's configured
+// voice, which may be missing from `voices`
 export function getVoices(language) {
   return request(`/api/audio/voices?${new URLSearchParams({ language })}`);
 }

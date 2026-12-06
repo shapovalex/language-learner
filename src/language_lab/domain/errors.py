@@ -18,6 +18,7 @@ class ErrorCode(StrEnum):
     INTERNAL_ERROR = "internal_error"
     PLAN_CHANGED = "plan_changed"
     SYNC_REQUIRED = "sync_required"
+    PRONUNCIATION_UNAVAILABLE = "pronunciation_unavailable"
 
 
 # Fixed per code: a message is never built from input, exception text or headers (AD-15)
@@ -37,6 +38,9 @@ MESSAGES: dict[ErrorCode, str] = {
     ErrorCode.PLAN_CHANGED: "Anki changed since the preview. Review the changes and apply again.",
     ErrorCode.SYNC_REQUIRED: (
         "Anki couldn't sync with AnkiWeb. Sync in Anki Desktop, then apply again."
+    ),
+    ErrorCode.PRONUNCIATION_UNAVAILABLE: (
+        "Pronunciation isn't available: add an Azure Speech key and region to enable it."
     ),
 }
 

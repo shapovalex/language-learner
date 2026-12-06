@@ -3,7 +3,6 @@
 import asyncio
 import base64
 import json
-import re
 from xml.sax.saxutils import escape, quoteattr
 
 import httpx
@@ -11,11 +10,12 @@ import httpx
 from language_lab.domain.audio import MAX_AUDIO_BYTES, Voice, validate_mp3
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.domain.pronunciation import Assessment
+from language_lab.settings import azure_speech_configured
 
 
 class AzureSpeech:
     def __init__(self, key: str, region: str, *, transport: httpx.AsyncBaseTransport | None = None):
-        self._configured = bool(key and re.fullmatch(r"[a-z0-9-]+", region))
+        self._configured = azure_speech_configured(key, region)
         host_region = region if self._configured else "unconfigured"
         self._assessment_url = (
             f"https://{host_region}.stt.speech.microsoft.com"

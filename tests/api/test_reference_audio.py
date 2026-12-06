@@ -79,7 +79,8 @@ class TestReferenceAudio:
             p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()
         } == files_before
         assert voices.json() == {
-            "voices": [{"name": EN_VOICE, "locale": "en-US", "displayName": "Andrew"}]
+            "voices": [{"name": EN_VOICE, "locale": "en-US", "displayName": "Andrew"}],
+            "default": "en-US-Harper:MAI-Voice-2.1",
         }
 
     @pytest.mark.p0
@@ -233,6 +234,9 @@ def test_voice_catalog_rejects_unknown_languages(settings_factory, params):
     assert speech.voice_requests == []
 
 
+DEFAULT_VOICES = {"en": "en-US-Harper:MAI-Voice-2.1", "fr": "fr-FR-Soleil:MAI-Voice-2.1"}
+
+
 @pytest.mark.p1
 @pytest.mark.parametrize(
     "language,expected",
@@ -254,7 +258,8 @@ def test_voice_catalog_lists_every_locale_of_the_language_in_order(
         "voices": [
             {"name": name, "locale": locale, "displayName": label}
             for name, locale, label in expected
-        ]
+        ],
+        "default": DEFAULT_VOICES[language],
     }
     assert len(speech.voice_requests) == 1
 

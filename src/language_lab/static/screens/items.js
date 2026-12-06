@@ -132,10 +132,10 @@ export function mount(root, params) {
     backfill.replaceChildren(...nodes);
   }
 
-  // The saved Voice of the Language, else the first one listed
+  // The saved Voice of the Language, else its configured default, else the first one listed
   async function backfillVoice() {
-    const { voices } = await getVoices(lang);
-    return chooseVoice(voices, null, lang);
+    const { voices, default: fallback = null } = await getVoices(lang);
+    return chooseVoice(voices, null, lang, fallback);
   }
 
   // Post batches until none is left; `resume` goes on from the last run's counts

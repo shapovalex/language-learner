@@ -122,7 +122,9 @@ class TestSessionSync:
         # Given the app over a store whose Syncs stay in flight until finished.
         settings = settings_factory()
         store = FakeAnkiStore(gated=True)
-        app = create_app(settings, anki_store=store, llm=FakeLlm(), speech=FakeSpeech())
+        app = create_app(
+            settings, anki_store=store, llm=FakeLlm(), tts=FakeSpeech(), assessor=FakeSpeech()
+        )
 
         async def scenario() -> dict[str, object]:
             async with asgi_client(app, settings) as client:
@@ -164,7 +166,9 @@ class TestSessionSync:
         """[P1] AC-14 with LANGUAGE_LAB_DEV=1 start and end answer 204 and Sync nothing."""
         settings = settings_factory(dev=True, anki_prefix=DEV_PREFIX)
         store = FakeAnkiStore()
-        app = create_app(settings, anki_store=store, llm=FakeLlm(), speech=FakeSpeech())
+        app = create_app(
+            settings, anki_store=store, llm=FakeLlm(), tts=FakeSpeech(), assessor=FakeSpeech()
+        )
 
         async def scenario() -> list[int]:
             async with asgi_client(app, settings) as client:
@@ -280,7 +284,9 @@ class TestQueueGreenPhase:
     def test_a_queue_read_anki_cannot_answer_is_503(
         self, settings_factory: SettingsFactory, store: FakeAnkiStore, code: str
     ) -> None:
-        response = audio_client(settings_factory(), store).get(QUEUE.format(lang="fr"))
+        response = audio_client(settings_factory(), store, FakeSpeech()).get(
+            QUEUE.format(lang="fr")
+        )
 
         assert response.status_code == 503
         assert _code(response) == code
@@ -288,7 +294,7 @@ class TestQueueGreenPhase:
     @pytest.mark.p1
     def test_an_unknown_language_is_422(self, settings_factory: SettingsFactory) -> None:
         store = FakeAnkiStore()
-        client = audio_client(settings_factory(), store)
+        client = audio_client(settings_factory(), store, FakeSpeech())
 
         assert client.get(QUEUE.format(lang="de")).status_code == 422
         assert client.post(SESSION.format(lang="de", signal="start")).status_code == 422
@@ -317,7 +323,9 @@ class TestSessionGreenPhase:
     ) -> None:
         settings = settings_factory()
         store = FakeAnkiStore(available=False)
-        app = create_app(settings, anki_store=store, llm=FakeLlm(), speech=FakeSpeech())
+        app = create_app(
+            settings, anki_store=store, llm=FakeLlm(), tts=FakeSpeech(), assessor=FakeSpeech()
+        )
 
         async def scenario() -> list[int]:
             async with asgi_client(app, settings) as client:

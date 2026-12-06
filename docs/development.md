@@ -19,9 +19,9 @@ LANGUAGE_LAB_DEV=1 uv run language-lab
 ```
 
 Dev mode reads `./.env` at the repo root (gitignored) instead of `~/.config/language-lab/.env`.
-On the first start, if it is missing, the app asks in the terminal for `AZURE_SPEECH_KEY`,
-`AZURE_SPEECH_REGION` and `OPENROUTER_API_KEY` (keys are not shown as you type; leave any empty
-to set it later), creates `./.env` from the template with mode `600`, and starts.
+On the first start, if it is missing, the app asks in the terminal for `OPENROUTER_API_KEY`
+(not shown as you type; leave it empty to set it later; the Azure Speech keys are optional and
+go in the file by hand), creates `./.env` from the template with mode `600`, and starts.
 
 `LANGUAGE_LAB_DEV=1` must be set in the shell, not in `.env`: it decides which `.env` is read.
 

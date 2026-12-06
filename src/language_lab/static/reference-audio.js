@@ -12,10 +12,15 @@ import { readVoice, writeVoice } from "./voice-pref.js";
 const LOCALES = { en: ["en-US"], fr: ["fr-CA", "fr-FR"] };
 const GROUPS = { "fr-CA": "Canada", "fr-FR": "France" };
 
-// The Voice to show: the current choice, else the stored one, if listed; else the first
-export function chooseVoice(voices, current, language) {
-  const preferred = current ?? readVoice(language);
-  return voices.some((voice) => voice.name === preferred) ? preferred : voices[0]?.name ?? null;
+// The Voice to show: the current choice, else the stored one, if listed; else the configured
+// default (`fallback`, from /api/audio/voices), if listed; else the first. A stored name the
+// provider no longer offers (e.g. an Azure name after a switch to OpenRouter) falls through.
+export function chooseVoice(voices, current, language, fallback = null) {
+  const listed = (name) => name != null && voices.some((voice) => voice.name === name);
+  for (const name of [current ?? readVoice(language), fallback]) {
+    if (listed(name)) return name;
+  }
+  return voices[0]?.name ?? null;
 }
 
 // The Voice <select> and its loading, error (with `retry` as Try again) and empty hints, as the
@@ -64,10 +69,10 @@ export async function loadVoices(state, language, render) {
   state.voiceError = false;
   render();
   try {
-    const { voices } = await getVoices(language);
+    const { voices, default: fallback = null } = await getVoices(language);
     if (state.disposed) return;
     state.voices = voices;
-    state.voice = chooseVoice(voices, state.voice, language);
+    state.voice = chooseVoice(voices, state.voice, language, fallback);
   } catch {
     if (state.disposed) return;
     state.voiceError = true;

@@ -6,6 +6,7 @@ SyncRequester for a Sync and never wait for it (FR-36, AD-17). Nothing about a s
 import asyncio
 
 from language_lab.domain.catalog import Language
+from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.domain.pronunciation import (
     ASSESSMENT_LOCALE,
     Assessment,
@@ -14,23 +15,37 @@ from language_lab.domain.pronunciation import (
 )
 from language_lab.features.pronunciation.audio import to_wav
 from language_lab.ports.anki_store import AnkiStore
-from language_lab.ports.speech import Speech
+from language_lab.ports.speech import Assessor
 from language_lab.ports.sync_requester import SyncRequester
 
 
 class PronunciationService:
-    def __init__(self, anki: AnkiStore, *, sync: SyncRequester, speech: Speech) -> None:
+    def __init__(self, anki: AnkiStore, *, sync: SyncRequester, assessor: Assessor | None) -> None:
+        """No `assessor` (Azure isn't configured): Pronunciation is unavailable, and every
+        request is refused with `pronunciation_unavailable`.
+        """
         self._anki = anki
         self._sync = sync
-        self._speech = speech
+        self._assessor = assessor
+
+    @property
+    def available(self) -> bool:
+        return self._assessor is not None
+
+    def require_available(self) -> None:
+        """Raises `AppError(PRONUNCIATION_UNAVAILABLE)` when there is no assessor."""
+        if self._assessor is None:
+            raise AppError(ErrorCode.PRONUNCIATION_UNAVAILABLE)
 
     async def attempt(
         self, language: Language, item_id: str, recording: bytes
     ) -> Assessment | None:
         # get_item's scoped lock is released before decode or the provider request.
+        if self._assessor is None:
+            raise AppError(ErrorCode.PRONUNCIATION_UNAVAILABLE)
         item = await self._anki.get_item(language, item_id)
         wav = await asyncio.to_thread(to_wav, recording)
-        return await self._speech.assess(ASSESSMENT_LOCALE[language], item.content.target, wav)
+        return await self._assessor.assess(ASSESSMENT_LOCALE[language], item.content.target, wav)
 
     async def queue(self, language: Language) -> PronunciationQueue:
         """The Language's queue in FR-30 order. Raises `AppError(ANKI_UNAVAILABLE | ANKI_BUSY)`."""

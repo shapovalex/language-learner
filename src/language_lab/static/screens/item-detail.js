@@ -62,7 +62,7 @@
 // /api/items/<lang>/<itemId>/pronunciation (its Pronounce Card suspended or not in Anki, AD-13),
 // never through the Save buffer, so it is no unsaved change. The checkbox shows the new state,
 // disabled, while the write runs; a failure puts it back with an inline alert whose Try again
-// sends the same change.
+// sends the same change. Without Pronunciation (capabilities: no Azure) the card isn't shown.
 //
 // Flagged Items: when the read says `flagged` (a card of the Item carries a flag in Anki), a
 // "Flagged in Anki" notice with a "Clear flag" button sits before the Pronunciation card. Clear
@@ -77,6 +77,7 @@ import {
   errorMessage,
   exampleChoices,
   findDuplicates,
+  getCapabilities,
   getItem,
   isApiError,
   regenerateContent,
@@ -556,6 +557,7 @@ export function mount(root, params) {
   let currentInputs = null; // the rendered inputs, to keep focus across a re-render
   let audioCard = null; // the Reference audio card, built once per read
   let exampleCard = null; // a Vocabulary Item's Example audio card, built once per read
+  let pronunciationAvailable = true; // from /api/capabilities: Pronunciation needs Azure
   let excluded = false; // the Item's Pronounce Card is suspended, as last read or written
   let practising = null; // the Practise pronunciation value being written, else null
   let pronunciationError = null; // {practise, error} of the last failed write
@@ -685,11 +687,12 @@ export function mount(root, params) {
       if (!save.disabled) saveChanges();
     });
     const flag = flagCard();
-    const pronunciation = pronunciationCard();
+    const pronunciation = pronunciationAvailable ? pronunciationCard() : null;
     form.append(header, fields, audioCard.card);
     if (exampleCard) form.append(exampleCard.card);
     if (flag) form.append(flag.card);
-    form.append(pronunciation.card, alertSlot, actions);
+    if (pronunciation) form.append(pronunciation.card);
+    form.append(alertSlot, actions);
     body.replaceChildren(form);
     audioCard.render();
     exampleCard?.render();
@@ -716,8 +719,8 @@ export function mount(root, params) {
     if (focus === "title") title.focus();
     if (focus === "save") save.focus();
     if (focus === "delete") remove.focus();
-    if (focus === "pronunciation") (pronunciation.retry ?? pronunciation.box).focus();
-    if (focus === "flag") (flag ? flag.retry ?? flag.button : pronunciation.box).focus();
+    if (focus === "pronunciation") (pronunciation?.retry ?? pronunciation?.box)?.focus();
+    if (focus === "flag") (flag ? flag.retry ?? flag.button : pronunciation?.box ?? save).focus();
     if (focus !== null && !focus.group) keepField = keepContext = null;
     if (focus?.group && !keepField && !keepContext) {
       const target = focusTargets[focus.group]?.[focus.part];
@@ -1127,7 +1130,10 @@ export function mount(root, params) {
     body.replaceChildren(skeleton(LOADING));
     let read;
     try {
-      read = await getItem(lang, itemId);
+      [read, { pronunciation: pronunciationAvailable }] = await Promise.all([
+        getItem(lang, itemId),
+        getCapabilities(),
+      ]);
     } catch (failure) {
       if (!mounted) return;
       if (isApiError(failure, "not_found")) {

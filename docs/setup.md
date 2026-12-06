@@ -12,7 +12,10 @@ Until Setup has run, the features that write to Anki refuse ("Setup isn't comple
 1. Start LanguageLab (see [Install](install.md)) and open Anki on the same machine.
 2. [Back up Anki](anki.md#back-up-before-setup-or-a-migration).
 3. Open Setup in LanguageLab (`/setup`). The "Ready to go?" card checks that AnkiConnect is
-   reachable and that the Azure and OpenRouter keys are configured. A failing check shows its fix.
+   reachable and that the OpenRouter key is configured. A failing check shows its fix. The Azure
+   tile only says whether pronunciation assessment is on; it fails only when a language's speech
+   provider is `azure` (see [Configuration](configuration.md#configuration-keys)) and the Azure
+   key or region is missing.
 4. Read "What will change in Anki". Each row names a kind of resource (Decks, Note types, Notes,
    Card templates and CSS, Deck options, French reading rules) and the resources it touches, with
    a chip for the action and count, such as "Create 6". Nothing changes until you apply.

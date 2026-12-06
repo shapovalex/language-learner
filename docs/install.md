@@ -12,8 +12,11 @@ release and runs it.
   feature that stores data in Anki need it. Read [Anki](anki.md) before you install the add-on.
 - Optional, for use from other devices: [Tailscale](https://tailscale.com/download), logged in on
   the host machine and on every device you want to use. See [Remote access](remote-access.md).
-- Optional, for the features that will use them: an Azure Speech key and region, and an
-  OpenRouter API key. You can leave them empty and set them later.
+- An OpenRouter API key. Drafts, helpers and, by default, all speech (reference and example
+  audio) use it. You can leave it empty at the first start and set it later.
+- Optional: an Azure Speech key and region. They turn on Pronunciation (scoring a recorded
+  attempt) and let a language's speech come from Azure, e.g. for Canadian French voices. See
+  [Configuration](configuration.md#configuration-keys).
 
 ## Start the app
 
@@ -32,16 +35,16 @@ cache.
 The app reads its configuration from `~/.config/language-lab/.env`. On the first start that file
 does not exist, so the app creates it:
 
-1. It asks in the terminal for `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` and
-   `OPENROUTER_API_KEY`. The two keys are not shown as you type. Leave any answer empty to set it
-   later.
+1. It asks in the terminal for `OPENROUTER_API_KEY`. The key is not shown as you type. Leave
+   the answer empty to set it later. Azure Speech is optional: add `AZURE_SPEECH_KEY` and
+   `AZURE_SPEECH_REGION` to the file later to turn on Pronunciation.
 2. It writes `~/.config/language-lab/.env` from the template inside the wheel, with mode `600`.
 3. It starts.
 
 Press Ctrl+C at a question to cancel; no file is written.
 
 Without a terminal (input piped or redirected), the app cannot ask. It writes the file with
-those three keys empty, prints the path and the keys to set, and exits. Edit the file and start
+the keys empty, prints the path and the key to set, and exits. Edit the file and start
 again.
 
 An existing file, even an empty one, is never changed. See [Configuration](configuration.md) for

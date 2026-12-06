@@ -5,7 +5,7 @@ import re
 from collections.abc import Mapping
 from importlib.resources import files
 from pathlib import Path
-from typing import Annotated, Self, TypedDict
+from typing import Annotated, Literal, Self, TypedDict
 
 from pydantic import (
     Field,
@@ -15,6 +15,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+from pydantic_core import PydanticUseDefault
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 ENV_PREFIX = "LANGUAGE_LAB_"
@@ -28,11 +29,26 @@ DEV_PREFIX = "LanguageLabDev"  # what a created dev config uses, so it passes th
 TEMPLATE = files("language_lab") / "env.example"
 
 # What first-start setup asks for, in order: (key, secret). Secrets are read without echo.
-NECESSARY_KEYS: tuple[tuple[str, bool], ...] = (
-    ("AZURE_SPEECH_KEY", True),
-    ("AZURE_SPEECH_REGION", False),
-    ("OPENROUTER_API_KEY", True),
-)
+# Azure Speech is optional (pronunciation assessment, or a language's speech set to `azure`),
+# so only the OpenRouter key is asked for.
+NECESSARY_KEYS: tuple[tuple[str, bool], ...] = (("OPENROUTER_API_KEY", True),)
+
+# An Azure Speech region as it appears in the service's host names, e.g. westeurope
+AZURE_REGION_PATTERN = r"[a-z0-9-]+"
+
+
+def azure_speech_configured(key: str, region: str) -> bool:
+    """Whether Azure Speech can be called: a key, and a region in host-name form. The one rule
+    both the settings (readiness, capabilities) and the Azure adapter apply.
+    """
+    return bool(key and re.fullmatch(AZURE_REGION_PATTERN, region))
+
+
+# Where a language's speech comes from
+type TtsProvider = Literal["openrouter", "azure"]
+DEFAULT_TTS_MODEL = "microsoft/mai-voice-2.1"
+DEFAULT_EN_VOICE = "en-US-Harper:MAI-Voice-2.1"
+DEFAULT_FR_VOICE = "fr-FR-Soleil:MAI-Voice-2.1"
 
 # Characters an unquoted dotenv value cannot carry unchanged: quotes, comments, escapes, and
 # `$` (python-dotenv interpolates `${VAR}`). Whitespace and control characters are checked apart.
@@ -65,6 +81,20 @@ class Settings(BaseSettings):
     openrouter_models: Annotated[list[str], NoDecode] = Field(
         default_factory=list, validation_alias="OPENROUTER_MODELS"
     )
+    openrouter_tts_model: str = Field(DEFAULT_TTS_MODEL, validation_alias="OPENROUTER_TTS_MODEL")
+    tts_en_provider: TtsProvider = Field("openrouter", validation_alias="TTS_EN_PROVIDER")
+    tts_en_voice: str = Field(DEFAULT_EN_VOICE, validation_alias="TTS_EN_VOICE")
+    tts_fr_provider: TtsProvider = Field("openrouter", validation_alias="TTS_FR_PROVIDER")
+    tts_fr_voice: str = Field(DEFAULT_FR_VOICE, validation_alias="TTS_FR_VOICE")
+
+    @property
+    def azure_configured(self) -> bool:
+        """The Azure Speech key and a well-formed region are set: pronunciation assessment
+        is on (`azure_speech_configured`).
+        """
+        return azure_speech_configured(
+            self.azure_speech_key.get_secret_value(), self.azure_speech_region
+        )
 
     @field_validator("public_host", mode="before")
     @classmethod
@@ -72,6 +102,20 @@ class Settings(BaseSettings):
         if isinstance(value, str) and not value.strip():
             return None
         return value
+
+    @field_validator(
+        "openrouter_tts_model",
+        "tts_en_provider",
+        "tts_en_voice",
+        "tts_fr_provider",
+        "tts_fr_voice",
+        mode="before",
+    )
+    @classmethod
+    def _blank_speech_value_is_default(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            raise PydanticUseDefault
+        return value.strip() if isinstance(value, str) else value
 
     @field_validator("openrouter_models", mode="before")
     @classmethod

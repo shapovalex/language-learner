@@ -58,9 +58,11 @@ def replace_parts(item_id: str, data: bytes = MP3, **overrides: Any) -> dict[str
 
 
 def audio_client(settings: Settings, store: Any, speech: Any = None) -> TestClient:
-    """Wire the app with real Anki persistence and a controlled Speech port."""
+    """Wire the app with real Anki persistence and `speech` as both its Tts and its Assessor
+    (the adapters built from settings when it is None).
+    """
     return app_client(
-        create_app(settings, anki_store=store, llm=FakeLlm(), speech=speech),
+        create_app(settings, anki_store=store, llm=FakeLlm(), tts=speech, assessor=speech),
         settings,
         raise_server_exceptions=False,
     )
