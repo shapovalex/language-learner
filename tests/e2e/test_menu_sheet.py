@@ -65,7 +65,8 @@ def test_menu_sheet_traps_and_returns_focus(page: Page, browser_name: str, close
 
     expect(sheet.get_by_role("link", name=FR_PRONUNCIATION.area, exact=True)).to_be_focused()
 
-    # French -> Setup -> Help -> wraps to Captures, the first row
+    # French -> Progress -> Setup -> Help -> wraps to Captures, the first row
+    page.keyboard.press(keys.tab(browser_name))
     page.keyboard.press(keys.tab(browser_name))
     page.keyboard.press(keys.tab(browser_name))
     page.keyboard.press(keys.tab(browser_name))

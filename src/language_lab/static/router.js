@@ -46,6 +46,7 @@ const ROUTES = [
   [/^\/(en|fr)\/items$/, "items", (m) => ({ lang: m[1] })],
   [/^\/(en|fr)\/items\/([^/]+)$/, "item-detail", (m) => ({ lang: m[1], itemId: decoded(m[2]) })],
   [/^\/(en|fr)\/pronunciation$/, "pronunciation", (m) => ({ lang: m[1] })],
+  [/^\/progress$/, "progress", () => ({})],
   [/^\/setup$/, "setup", () => ({})],
   [/^\/help$/, "help", () => ({})],
 ];
@@ -106,7 +107,7 @@ function matchRoute(path) {
   return null;
 }
 
-// "captures", "en", "fr", "setup" or "help": the Main nav area a route belongs to
+// "captures", "en", "fr", "progress", "setup" or "help": the Main nav area a route belongs to
 function areaOf(route) {
   return route.params.lang ?? route.name;
 }

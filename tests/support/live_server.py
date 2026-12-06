@@ -15,7 +15,7 @@ from language_lab.app import create_app
 from language_lab.settings import Settings, render_config
 from tests.fakes.anki_store import FakeAnkiStore
 from tests.fakes.llm import FakeLlm
-from tests.fakes.speech import FakeSpeech
+from tests.fakes.speech import FakeSpeech, FakeVoiceCatalog
 
 STARTUP_TIMEOUT_S = 10.0
 
@@ -56,6 +56,7 @@ def run_live_server(
     speech: FakeSpeech | None = None,
     pronunciation: bool = True,
     config_path: Path | None = None,
+    voice_catalog: FakeVoiceCatalog | None = None,
 ) -> Iterator[LiveServer]:
     """Serve `create_app(settings)` on `sock` until the block exits.
 
@@ -67,7 +68,8 @@ def run_live_server(
     when `settings` configures Azure.
 
     The Setup screen edits `config_path`, by default a fresh copy of the template in a temp
-    directory, so no test reads or writes the developer's real `.env`.
+    directory, so no test reads or writes the developer's real `.env`. Its voice dropdowns list
+    from `voice_catalog` (a fresh `FakeVoiceCatalog()` by default), never a real provider.
 
     `settings.port` must equal the socket's port: the host allow-list (AD-16) is built
     from settings, so a mismatch rejects every request (R-14).
@@ -75,12 +77,15 @@ def run_live_server(
     if sock.getsockname()[1] != settings.port:
         raise ValueError("settings.port must match the bound socket")
     speech = speech if speech is not None else FakeSpeech()
+    voice_catalog = voice_catalog if voice_catalog is not None else FakeVoiceCatalog()
     with tempfile.TemporaryDirectory() as tmp:
         if config_path is None:
             config_path = Path(tmp) / ".env"
             config_path.write_text(render_config(False, {}), encoding="utf-8")
             config_path.chmod(0o600)
-        with _serve(settings, sock, anki_store, speech, pronunciation, config_path) as server:
+        with _serve(
+            settings, sock, anki_store, speech, pronunciation, config_path, voice_catalog
+        ) as server:
             yield server
 
 
@@ -92,6 +97,7 @@ def _serve(
     speech: FakeSpeech,
     pronunciation: bool,
     config_path: Path,
+    voice_catalog: FakeVoiceCatalog,
 ) -> Iterator[LiveServer]:
     config = uvicorn.Config(
         create_app(
@@ -101,6 +107,7 @@ def _serve(
             tts=speech,
             assessor=speech if pronunciation else None,
             config_path=config_path,
+            voice_catalog=voice_catalog,
         ),
         log_config=None,
         access_log=False,

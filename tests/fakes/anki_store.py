@@ -8,9 +8,10 @@ from datetime import datetime
 
 from language_lab.domain.audio import audio_upload, media_name, validate_mp3
 from language_lab.domain.captures import Capture
-from language_lab.domain.catalog import UUID4, Category, Language
+from language_lab.domain.catalog import UUID4, Category, Exercise, Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.domain.items import AudioIntent, Item, ItemContent, VocabularyContent
+from language_lab.domain.progress import CardRecord, LanguageProgress, summarize
 from language_lab.domain.pronunciation import PronounceCard, PronunciationQueue, Rating
 from language_lab.domain.setup import SetupPreview, SetupState
 from language_lab.domain.setup import plan_hash as _plan_hash
@@ -87,6 +88,11 @@ class FakeAnkiStore:
 
     `unlock_answered_items()` counts its calls (`unlock_calls`) and returns `unlocked` (0 by
     default); with `unlock_error` set it raises that exception instead.
+
+    `progress()` returns `progress_report` when set; else every `items` Item counts as
+    `notStarted`, its Study cards new (an Example card only with example audio) and its
+    Pronounce card new, or suspended when excluded. It raises `anki_busy` or `anki_unavailable`
+    as the other methods do, and is not gated.
     """
 
     def __init__(
@@ -131,6 +137,7 @@ class FakeAnkiStore:
         self.unlock_calls = 0
         self.unlocked = 0
         self.unlock_error: BaseException | None = None
+        self.progress_report: tuple[LanguageProgress, ...] | None = None
 
     async def reachable(self) -> bool:
         if self.busy:
@@ -423,6 +430,30 @@ class FakeAnkiStore:
         if self.unlock_error is not None:
             raise self.unlock_error
         return self.unlocked
+
+    async def progress(self) -> tuple[LanguageProgress, ...]:
+        if self.busy:
+            raise AppError(ErrorCode.ANKI_BUSY)
+        if not self.available:
+            raise AppError(ErrorCode.ANKI_UNAVAILABLE)
+        if self.progress_report is not None:
+            return self.progress_report
+        cards: dict[tuple[Language, Category], list[CardRecord]] = {}
+        for note, (item_id, (language, content)) in enumerate(self.items.items()):
+            exercises = [Exercise.UNDERSTAND, Exercise.PRODUCE, Exercise.WRITE]
+            if item_id in self.example_audio:
+                exercises.append(Exercise.EXAMPLE)
+            records = [CardRecord(note, e, 0, 0, 0) for e in exercises]
+            pronounce_queue = -1 if item_id in self.excluded else 0
+            records.append(CardRecord(note, Exercise.PRONOUNCE, 0, pronounce_queue, 0))
+            cards.setdefault((language, content.category), []).extend(records)
+        return tuple(
+            LanguageProgress(
+                language,
+                tuple(summarize(c, cards.get((language, c), [])) for c in Category),
+            )
+            for language in Language
+        )
 
     async def sync(self) -> SyncOutcome:
         self.sync_calls += 1

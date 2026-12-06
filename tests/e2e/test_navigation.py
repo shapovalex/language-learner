@@ -52,6 +52,7 @@ SCREEN_MODULES = [
     ("items", {"lang": "fr"}, "French Items"),
     ("pronunciation", {"lang": "en"}, "English Pronunciation"),
     ("pronunciation", {"lang": "fr"}, "French Pronunciation"),
+    ("progress", {}, "Progress"),
     ("setup", {}, "Setup"),
     ("help", {}, "Help"),
 ]

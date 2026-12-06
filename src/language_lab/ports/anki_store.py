@@ -3,8 +3,8 @@
 Each method is one complete use case that the adapter runs under the Anki lock: readiness, sync,
 the SetupState, the Setup preview and apply, Create, List, Get and Delete Capture, Save and Delete
 Item, the Item reads, the Pronunciation queue and Rating, excluding an Item from
-Pronunciation, clearing an Item's Anki flags, the example audio backfill, and unlocking the
-Study cards of Items whose Understand card has been answered.
+Pronunciation, clearing an Item's Anki flags, the example audio backfill, unlocking the
+Study cards of Items whose Understand card has been answered, and the learning progress read.
 Later entries add methods here, to the AnkiConnect adapter and to the fake in tests/fakes/ together.
 """
 
@@ -15,6 +15,7 @@ from typing import Protocol
 from language_lab.domain.captures import Capture
 from language_lab.domain.catalog import Category, Language
 from language_lab.domain.items import AudioIntent, Item, ItemContent
+from language_lab.domain.progress import LanguageProgress
 from language_lab.domain.pronunciation import PronunciationQueue, Rating
 from language_lab.domain.setup import SetupPreview, SetupState
 from language_lab.domain.sync import SyncOutcome
@@ -222,5 +223,14 @@ class AnkiStore(Protocol):
         flag isn't 0 are written, Prefix guarded and Setup gated: an Item with no flagged card
         writes nothing. Raises `AppError(NOT_FOUND | SETUP_REQUIRED | ANKI_UNAVAILABLE |
         ANKI_BUSY)`.
+        """
+        ...
+
+    async def progress(self) -> tuple[LanguageProgress, ...]:
+        """The learning progress of every Language, in Language order, each with its
+        Categories in Category order, from Anki's card states only (AD-13): one `findCards` per
+        Item note type (its exact scope, AD-4) and one `cardsInfo` for every card found, under one
+        lock hold; reads only, not gated (AD-19). Captures and French Reading Rules are not
+        counted. Raises `AppError(ANKI_UNAVAILABLE | ANKI_BUSY)`.
         """
         ...

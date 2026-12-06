@@ -83,6 +83,7 @@ def test_anki_store_port_adds_the_setup_preview_read_and_the_fake_matches() -> N
         "answer_card",
         "clear_flag",
         "unlock_answered_items",
+        "progress",
     }
     assert inspect.iscoroutinefunction(AnkiStore.setup_preview)
     assert inspect.get_annotations(AnkiStore.setup_preview, eval_str=True)["return"] is SetupPreview
@@ -222,4 +223,21 @@ def test_anki_store_port_adds_the_pronunciation_queue_and_rating_and_the_fake_ma
         "reps": int,
         "rating": Rating,
         "return": bool,
+    }
+
+
+@pytest.mark.p1
+def test_anki_store_port_adds_the_progress_read_and_the_fake_matches() -> None:
+    """The Progress tab: `progress() -> tuple[LanguageProgress, ...]`; the fake and the adapter
+    match.
+    """
+    from language_lab.domain.progress import LanguageProgress
+
+    port = {"progress": public_methods(AnkiStore)["progress"]}
+
+    assert {"progress": public_methods(FakeAnkiStore).get("progress")} == port
+    assert {"progress": public_methods(AnkiConnectStore).get("progress")} == port
+    assert inspect.iscoroutinefunction(AnkiStore.progress)
+    assert inspect.get_annotations(AnkiStore.progress, eval_str=True) == {
+        "return": tuple[LanguageProgress, ...]
     }

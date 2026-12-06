@@ -2,7 +2,8 @@
 
 Each test runs its own live server over a fresh `.env` (the template with an OpenRouter key),
 the shell's app variables cleared, so no field is locked by the environment and the developer's
-real config is never touched. The browser saves; the test reads the file.
+real config is never touched. The browser saves; the test reads the file. Voice lists come from
+a `FakeVoiceCatalog`, never a provider.
 """
 
 import socket
@@ -10,9 +11,11 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import Locator, Page, expect
+from playwright.sync_api import Locator, Page, Route, expect
 
+from language_lab.domain.errors import ErrorCode
 from language_lab.settings import render_config
+from tests.fakes.speech import FakeVoiceCatalog
 from tests.support.captures_screen import main
 from tests.support.fixtures.settings import SettingsFactory
 from tests.support.live_server import LiveServer, bind_free_port, run_live_server
@@ -22,14 +25,21 @@ RESTART = "Saved. Restart LanguageLab to apply."
 
 
 @pytest.fixture
-def server(settings_factory: SettingsFactory, tmp_path: Path) -> Iterator[LiveServer]:
+def voice_catalog() -> FakeVoiceCatalog:
+    return FakeVoiceCatalog()
+
+
+@pytest.fixture
+def server(
+    settings_factory: SettingsFactory, tmp_path: Path, voice_catalog: FakeVoiceCatalog
+) -> Iterator[LiveServer]:
     sock: socket.socket = bind_free_port()
     host, port = sock.getsockname()
     settings = settings_factory(host=host, port=port, openrouter_api_key="e2e-openrouter-key")
     path = tmp_path / "cfg" / ".env"
     path.parent.mkdir()
     path.write_text(render_config(False, {"OPENROUTER_API_KEY": SECRET}), encoding="utf-8")
-    with run_live_server(settings, sock, config_path=path) as live:
+    with run_live_server(settings, sock, config_path=path, voice_catalog=voice_catalog) as live:
         yield live
 
 
@@ -89,14 +99,49 @@ def test_custom_model_and_its_error(page: Page, server: LiveServer) -> None:
 
 
 @pytest.mark.p1
-def test_speech_model_change_prefills_the_voices(page: Page, server: LiveServer) -> None:
+def test_voice_dropdowns_list_the_saved_models_voices(page: Page, server: LiveServer) -> None:
     page.goto(f"{server.url}/setup")
     card = config_card(page)
+    english = card.get_by_label("English voice", exact=True)
+    french = card.get_by_label("French voice", exact=True)
+
+    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")  # the saved voice, listed
+    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(english.locator("option")).to_have_text(["Harper (en-US)", "Jasper (en-US)", "Custom…"])
+    expect(french.locator("optgroup")).to_have_attribute("label", "fr-FR")
+    expect(card.get_by_label("English voice, custom ID")).to_be_hidden()
+
+
+@pytest.mark.p1
+def test_speech_model_change_lists_its_voices_and_picks_its_default(
+    page: Page, server: LiveServer, voice_catalog: FakeVoiceCatalog
+) -> None:
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+    english = card.get_by_label("English voice", exact=True)
+    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")
 
     card.get_by_label("Speech model", exact=True).select_option("mistralai/voxtral-mini-tts-3-0")
 
-    expect(card.get_by_label("English voice", exact=True)).to_have_value("en_paul_neutral")
-    expect(card.get_by_label("French voice", exact=True)).to_have_value("fr_marie_neutral")
+    expect(english).to_have_value("en_paul_neutral")
+    # Voxtral's voices are untagged: every one is offered for every locale
+    expect(english.locator("option")).to_have_text(
+        ["en_jane_calm (en-US)", "en_paul_neutral (en-US)", "fr_marie_neutral (en-US)", "Custom…"]
+    )
+    french = card.get_by_label("French voice", exact=True)
+    expect(french).to_have_value("fr_marie_neutral")
+    # Offered for both French locales: listed once, in one group naming both
+    expect(french.locator("optgroup")).to_have_count(1)
+    expect(french.locator("optgroup")).to_have_attribute("label", "fr-CA, fr-FR")
+    expect(french.locator("option")).to_have_text(
+        [
+            "en_jane_calm (fr-CA, fr-FR)",
+            "en_paul_neutral (fr-CA, fr-FR)",
+            "fr_marie_neutral (fr-CA, fr-FR)",
+            "Custom…",
+        ]
+    )
+    assert ("openrouter", "mistralai/voxtral-mini-tts-3-0", ("en-US",)) in voice_catalog.calls
     card.get_by_role("button", name="Save configuration").click()
     expect(card.get_by_role("status")).to_have_text(RESTART)
     text = file_text(server)
@@ -106,17 +151,121 @@ def test_speech_model_change_prefills_the_voices(page: Page, server: LiveServer)
 
 
 @pytest.mark.p1
-def test_speech_model_change_keeps_an_azure_languages_voice(page: Page, server: LiveServer) -> None:
+def test_custom_speech_model_lists_voices_once_typed(page: Page, server: LiveServer) -> None:
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+    english = card.get_by_label("English voice", exact=True)
+    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")
+
+    card.get_by_label("Speech model", exact=True).select_option(label="Custom…")
+    card.get_by_label("Speech model, custom ID").fill("elevenlabs/eleven-v4")
+
+    expect(english).to_have_value("sarah")  # its first voice: no suggested default for a custom ID
+    card.get_by_label("Speech model, custom ID").fill("nobody/no-such-model")
+    expect(english).to_have_value("__custom__")
+    expect(card.get_by_label("English voice, custom ID")).to_have_value("sarah")
+    expect(card).to_contain_text("Couldn't list voices for this choice.")
+
+
+@pytest.mark.p1
+def test_french_from_azure_lists_azure_voices_and_keeps_them_on_a_model_change(
+    page: Page, server: LiveServer
+) -> None:
     page.goto(f"{server.url}/setup")
     card = config_card(page)
     french = card.get_by_label("French voice", exact=True)
+    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
 
     card.get_by_label("French speech from", exact=True).select_option("azure")
-    french.fill("fr-CA-SylvieNeural")
+
+    expect(french.locator("optgroup")).to_have_count(2)
+    expect(french.locator("optgroup").first).to_have_attribute("label", "fr-CA")
+    expect(french).to_have_value("fr-CA-SylvieNeural")  # the first listed
+    french.select_option("fr-FR-DeniseNeural")
     card.get_by_label("Speech model", exact=True).select_option("mistralai/voxtral-mini-tts-3-0")
 
     expect(card.get_by_label("English voice", exact=True)).to_have_value("en_paul_neutral")
-    expect(french).to_have_value("fr-CA-SylvieNeural")
+    expect(french).to_have_value("fr-FR-DeniseNeural")
+    card.get_by_role("button", name="Save configuration").click()
+    expect(card.get_by_role("status")).to_have_text(RESTART)
+    text = file_text(server)
+    assert "TTS_FR_PROVIDER=azure\n" in text
+    assert "TTS_FR_VOICE=fr-FR-DeniseNeural\n" in text
+
+
+@pytest.mark.p1
+def test_voices_that_cannot_be_listed_keep_the_value_as_custom(
+    page: Page, server: LiveServer, voice_catalog: FakeVoiceCatalog
+) -> None:
+    voice_catalog.error = ErrorCode.TTS_FAILED
+    voice_catalog.details = {"reason": "not_configured", "keys": ["OPENROUTER_API_KEY"]}
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+    english = card.get_by_label("English voice", exact=True)
+    custom = card.get_by_label("English voice, custom ID")
+
+    expect(card).to_contain_text("Set and save OPENROUTER_API_KEY to list voices.")
+    expect(english).to_have_value("__custom__")
+    expect(custom).to_have_value("en-US-Harper:MAI-Voice-2.1")
+    before = file_text(server)
+    card.get_by_role("button", name="Save configuration").click()
+
+    expect(card.get_by_role("status")).to_have_text("Nothing changed.")
+    assert file_text(server) == before
+
+
+@pytest.mark.p1
+def test_a_voice_typed_while_the_list_loads_is_kept(page: Page, server: LiveServer) -> None:
+    held: list[Route] = []
+
+    def hold_english(route: Route) -> None:
+        if "language=en" in route.request.url and not held:
+            held.append(route)
+        else:
+            route.continue_()
+
+    page.route("**/api/config/voices?*", hold_english)
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+    english = card.get_by_label("English voice", exact=True)
+    custom = card.get_by_label("English voice, custom ID")
+    expect(card).to_contain_text("Loading voices…")
+
+    custom.fill("en-US-Typed:MAI-Voice-2.1")
+    with page.expect_response(lambda response: "language=en" in response.url):
+        held[0].continue_()
+
+    expect(english.locator("option", has_text="Harper (en-US)")).to_have_count(1)
+    expect(english).to_have_value("__custom__")
+    expect(custom).to_have_value("en-US-Typed:MAI-Voice-2.1")
+
+
+@pytest.mark.p1
+def test_only_the_latest_voice_list_is_applied(page: Page, server: LiveServer) -> None:
+    """The first answer is held back until the second is in: the stale one must not win."""
+    held: list[Route] = []
+
+    def hold_azure(route: Route) -> None:
+        if "provider=azure" in route.request.url and not held:
+            held.append(route)
+        else:
+            route.continue_()
+
+    page.route("**/api/config/voices?*", hold_azure)
+    page.goto(f"{server.url}/setup")
+    card = config_card(page)
+    french = card.get_by_label("French voice", exact=True)
+    provider = card.get_by_label("French speech from", exact=True)
+    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+
+    provider.select_option("azure")
+    provider.select_option("openrouter")
+    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    with page.expect_response(lambda response: "provider=azure" in response.url):
+        held[0].continue_()
+
+    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(french.locator("option", has_text="Sylvie")).to_have_count(0)
 
 
 @pytest.mark.p1

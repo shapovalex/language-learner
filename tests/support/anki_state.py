@@ -60,10 +60,12 @@ naming a field the model lacks, as Anki refuses to save it.
 
 Study lock: a note holds Anki's `tags` (`notesInfo` answers them) and a card whether it was ever
 answered (`reviewed`: `cardsInfo` answers `type` 2 and `queue` 2, or -1 when suspended, rather
-than new). `addNote` keeps its `tags`, `item_note(..., tags=, reviewed_ords=)` and
-`review_card()` set them, `findNotes` also answers `note:"<type>" tag:<tag> card:1 -is:new` (the
-notes of that type carrying the tag whose ord 0 card is not new), and with `writes=True` the
-collection answers `removeTags` (`TAG_WRITE_ACTIONS`) with `null`, ignoring a tag a note lacks.
+than new). A card's `interval` (days) is answered too, and `learning` makes it a (re)learning
+card (`type` and `queue` 1, never new) for the Progress read. `addNote` keeps its `tags`,
+`item_note(..., tags=, reviewed_ords=)` and `review_card()` set them, `findNotes` also answers
+`note:"<type>" tag:<tag> card:1 -is:new` (the notes of that type carrying the tag whose ord 0
+card is not new), and with `writes=True` the collection answers `removeTags`
+(`TAG_WRITE_ACTIONS`) with `null`, ignoring a tag a note lacks.
 
 French reading rules: `apply_manifest()` also puts every seeded rule in the collection as Setup
 leaves it (`reading_rule_note()`): its note, its card in the Reading Rules deck and its three
@@ -182,6 +184,8 @@ class Card:
     suspended: bool = False
     flags: int = 0  # Anki's flag colour, 0 none
     reviewed: bool = False  # answered at least once: no longer new
+    interval: int = 0  # days, as `cardsInfo` answers it (a review card's)
+    learning: bool = False  # in (re)learning: `type` and `queue` 1
 
 
 _STOCK_MODELS = tuple(anki_fixture("modelNames")["response"]["result"])
@@ -466,7 +470,9 @@ def _find_notes(collection: Collection, query: str) -> list[int]:
         found = [i for i in found if i in flagged]
     elif match.group(3):
         tag = match.group(3).lower()
-        answered = {c.note for c in collection.cards.values() if c.ord == 0 and c.reviewed}
+        answered = {
+            c.note for c in collection.cards.values() if c.ord == 0 and (c.reviewed or c.learning)
+        }
         found = [
             i
             for i in found
@@ -488,6 +494,13 @@ def _find_cards(collection: Collection, query: str) -> list[int]:
     )
 
 
+def _card_kind(card: Card) -> int:
+    """A card's `type` (and unsuspended `queue`): 1 learning, 2 reviewed, else 0 new."""
+    if card.learning:
+        return 1
+    return 2 if card.reviewed else 0
+
+
 def _card_info(collection: Collection, card_id: int) -> dict[str, Any]:
     """A card as `cardsInfo` returns it (AnkiConnect's documented shape: the spike recorded no
     `cardsInfo`); `queue` -1 is suspended. `{}` for an id it doesn't have.
@@ -502,8 +515,9 @@ def _card_info(collection: Collection, card_id: int) -> dict[str, Any]:
         "modelName": note.model,
         "deckName": card.deck,
         "ord": card.ord,
-        "queue": -1 if card.suspended else (2 if card.reviewed else 0),
-        "type": 2 if card.reviewed else 0,
+        "queue": -1 if card.suspended else _card_kind(card),
+        "type": _card_kind(card),
+        "interval": card.interval,
         "flags": card.flags,
         "fields": {
             name: {"value": value, "order": order}

@@ -1,9 +1,18 @@
 """Configuration's HTTP routes, under /api/config."""
 
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, Query
 from pydantic import BaseModel
 
-from language_lab.features.config.service import ConfigService, ConfigView, UpdateResult
+from language_lab.domain.catalog import Language
+from language_lab.features.config.service import (
+    ConfigService,
+    ConfigView,
+    UpdateResult,
+    VoicesView,
+)
+from language_lab.settings import TtsProvider
 
 
 class UpdateRequest(BaseModel):
@@ -20,5 +29,17 @@ def config_router(service: ConfigService) -> APIRouter:
     @router.put("")
     async def update(body: UpdateRequest) -> UpdateResult:
         return service.update(body.values)
+
+    @router.get("/voices")
+    async def voices(
+        provider: TtsProvider,
+        language: Language,
+        model: Annotated[str, Query(max_length=200)] = "",
+    ) -> VoicesView:
+        """The voices `provider` offers `language`, for the voice dropdowns. `model` is the
+        OpenRouter speech model the form shows (saved or not); credentials come from the saved
+        config, never from the request.
+        """
+        return await service.voices(provider, language, model)
 
     return router

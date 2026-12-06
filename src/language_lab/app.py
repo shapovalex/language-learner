@@ -46,12 +46,15 @@ from language_lab.features.captures.routes import captures_router
 from language_lab.features.captures.service import CaptureService
 from language_lab.features.config.routes import config_router
 from language_lab.features.config.service import ConfigService
+from language_lab.features.config.voices import VoiceCatalog
 from language_lab.features.drafts.routes import drafts_router
 from language_lab.features.drafts.service import DraftService
 from language_lab.features.helpers.routes import helpers_router
 from language_lab.features.helpers.service import HelperService
 from language_lab.features.items.routes import items_router, media_router
 from language_lab.features.items.service import ItemService
+from language_lab.features.progress.routes import progress_router
+from language_lab.features.progress.service import ProgressService
 from language_lab.features.pronunciation.routes import pronunciation_router
 from language_lab.features.pronunciation.service import PronunciationService
 from language_lab.features.setup.routes import setup_router
@@ -327,6 +330,7 @@ def create_app(
     tts: Tts | None = None,
     assessor: Assessor | None = None,
     config_path: Path | None = None,
+    voice_catalog: VoiceCatalog | None = None,
 ) -> FastAPI:
     """The app. Builds the AnkiConnect adapter from settings unless `anki_store` is given, and
     the OpenRouter adapter unless `llm` is given. Unless `tts` is given, each language's speech
@@ -336,6 +340,8 @@ def create_app(
 
     `clock` times the Sync schedule (real time unless given). Dev mode never Syncs.
     `config_path` is the `.env` the Setup screen edits: the current mode's unless given.
+    `voice_catalog` lists the Setup screen's voices: unless given, the providers themselves,
+    with the credentials saved in `config_path`.
     """
     version = __version__
     shell = _render_shell(version)
@@ -456,7 +462,7 @@ def create_app(
         azure_languages=[str(lang) for lang, name in providers.items() if name == "azure"],
     )
     app.include_router(setup_router(setup))
-    app.include_router(config_router(ConfigService(config_path)))
+    app.include_router(config_router(ConfigService(config_path, voice_catalog)))
     app.include_router(captures_router(CaptureService(anki_store)))
     audio = AudioService(tts, voices)
     app.include_router(audio_router(audio))
@@ -465,6 +471,7 @@ def create_app(
     app.include_router(items_router(ItemService(anki_store, audio)))
     app.include_router(media_router(ItemService(anki_store)))
     app.include_router(pronunciation_router(pronunciation))
+    app.include_router(progress_router(ProgressService(anki_store)))
 
     app.mount(f"/static/{version}", StaticFiles(directory=str(_STATIC)), name="static")
 

@@ -112,6 +112,17 @@ select {
   color: var(--color-on-accent);
 }
 
+/* Six pills from 600px: tighter until there is room for the full padding */
+@media (min-width: 600px) and (max-width: 719px) {
+  .main-nav {
+    gap: var(--space-1);
+  }
+
+  .nav-pill {
+    padding: 0 var(--space-4);
+  }
+}
+
 main {
   max-width: var(--space-content-max);
   margin: 0 auto;
@@ -2317,4 +2328,81 @@ button.segment {
 
 .help-link {
   color: var(--color-accent);
+}
+
+/* Progress: a Setup card per Language, stage tiles, and two small count tables */
+.progress-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+}
+
+.progress-tile-mature {
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+}
+
+.progress-tile-count {
+  color: inherit;
+  font-size: var(--font-size-score-value);
+  font-weight: var(--font-weight-score-value);
+}
+
+.progress-tile-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+.progress-empty {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.progress-table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-table-caption {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  text-align: left;
+}
+
+.progress-table th,
+.progress-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.progress-table th:first-child {
+  text-align: left;
+}
+
+.progress-table thead th {
+  color: var(--color-ink-muted);
+  font-weight: var(--font-weight-label);
 }
