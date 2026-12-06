@@ -1,7 +1,7 @@
 # Install
 
-How to start a released version of LanguageLab on the machine that hosts it, e.g. a Mac mini
-that runs Anki. There is nothing to clone and nothing to build: one command downloads the
+How to start a released version of LanguageLab on the computer that hosts it,
+the one that runs Anki. There is nothing to clone and nothing to build: one command downloads the
 release and runs it.
 
 ## Requirements
@@ -56,7 +56,7 @@ The app prints the address it listens on and, if it finds Tailscale, the tailnet
 
 ```
 LanguageLab running at http://127.0.0.1:8787/
-On your tailnet: https://mac-mini.tailnet-name.ts.net/
+On your tailnet: https://my-computer.tailnet-name.ts.net/
 ```
 
 Open the first address in a browser on the host machine. Check the server with:

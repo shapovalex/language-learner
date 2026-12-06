@@ -179,7 +179,7 @@ def test_get_api_with_a_foreign_origin_passes(client: TestClient, settings: Sett
     "host",
     [
         pytest.param("LOCALHOST:{port}", id="upper-case-loopback"),
-        pytest.param("Mac-Mini.tail1234.ts.net", id="mixed-case-tailnet"),
+        pytest.param("My-Computer.tail1234.ts.net", id="mixed-case-tailnet"),
         pytest.param(f"{TAILNET_HOST}:443", id="explicit-default-https-port"),
     ],
 )

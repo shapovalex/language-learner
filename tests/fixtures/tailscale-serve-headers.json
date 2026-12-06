@@ -1,20 +1,20 @@
 {
   "request": {
     "method": "POST",
-    "url": "https://mac-mini.tail1234.ts.net/api/_echo"
+    "url": "https://my-computer.tail1234.ts.net/api/_echo"
   },
   "upstream": "http://127.0.0.1:8787",
   "headers": {
-    "host": "mac-mini.tail1234.ts.net",
+    "host": "my-computer.tail1234.ts.net",
     "user-agent": "redacted",
     "content-length": "2",
     "accept": "redacted",
     "accept-encoding": "redacted",
     "accept-language": "redacted",
     "content-type": "application/json",
-    "origin": "https://mac-mini.tail1234.ts.net",
+    "origin": "https://my-computer.tail1234.ts.net",
     "priority": "redacted",
-    "referer": "https://mac-mini.tail1234.ts.net/",
+    "referer": "https://my-computer.tail1234.ts.net/",
     "sec-fetch-dest": "empty",
     "sec-fetch-mode": "cors",
     "sec-fetch-site": "same-origin",
@@ -24,7 +24,7 @@
     "tailscale-user-profile-pic": "redacted",
     "te": "redacted",
     "x-forwarded-for": "100.64.0.2",
-    "x-forwarded-host": "mac-mini.tail1234.ts.net",
+    "x-forwarded-host": "my-computer.tail1234.ts.net",
     "x-forwarded-proto": "https"
   }
 }

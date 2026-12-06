@@ -35,7 +35,7 @@ RELEASE_ASSET_URL = (
     "v{version}/language_lab-{version}-py3-none-any.whl"
 )
 # The only tailnet name the docs may show: a placeholder, never a real machine.
-PLACEHOLDER_TAILNET_HOST = "mac-mini.tailnet-name.ts.net"
+PLACEHOLDER_TAILNET_HOST = "my-computer.tailnet-name.ts.net"
 
 CONFIG_KEYS_HEADING = "Configuration keys"
 

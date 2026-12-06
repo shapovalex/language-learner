@@ -665,7 +665,7 @@ export function mount(root, params) {
           element(
             "p", "draft-alert-body",
             unreachable
-              ? "Make sure Anki Desktop is open on the Mac mini, then try again."
+              ? "Make sure Anki Desktop is open on the computer running LanguageLab, then try again."
               : errorMessage(deleteError),
           ),
         ),
@@ -778,7 +778,7 @@ export function mount(root, params) {
           element(
             "p", "draft-alert-body",
             unreachable
-              ? "Make sure Anki Desktop is open on the Mac mini, then try again."
+              ? "Make sure Anki Desktop is open on the computer running LanguageLab, then try again."
               : errorMessage(flagError),
           ),
           retry,
@@ -849,7 +849,7 @@ export function mount(root, params) {
           element(
             "p", "draft-alert-body",
             unreachable
-              ? "Make sure Anki Desktop is open on the Mac mini, then try again."
+              ? "Make sure Anki Desktop is open on the computer running LanguageLab, then try again."
               : errorMessage(failure),
           ),
           retry,

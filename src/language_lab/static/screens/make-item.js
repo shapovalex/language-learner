@@ -67,7 +67,7 @@ const REGENERATE_EXAMPLE = "Regenerate example";
 const NOT_REGENERATED = "Couldn't regenerate";
 const DRAFT_UNCHANGED = "Your Draft is unchanged.";
 const UNREACHABLE_BODY =
-  "Make sure Anki Desktop is open on the Mac mini, then try again. Your text is still here.";
+  "Make sure Anki Desktop is open on the computer running LanguageLab, then try again. Your text is still here.";
 
 // Each Category's fields in order: [key, label, multiline, placeholder]. `alternatives` is the
 // textarea of `russianAlternatives`, one per line (decided 2026-10-22)

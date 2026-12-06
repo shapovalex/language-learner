@@ -1,6 +1,6 @@
 """Spike 2.2: `language-lab-record-fixtures anki probe` and `anki sync` against a stub AnkiConnect.
 
-One test per row of the spike's I/O matrix. The real recordings come from the Mac Mini, in a
+One test per row of the spike's I/O matrix. The real recordings come from the host machine, in a
 throwaway profile (runbook: _bmad-output/test-artifacts/spikes/spike-2-2-ankiconnect-findings.md).
 Nothing here reaches a real Anki.
 """
@@ -16,7 +16,7 @@ from tests.support.live_server import closed_port
 from tests.support.recorder import run_recorder_anki_args
 
 PROFILE = "Throwaway Probe"  # the --profile the user names
-PRIVATE_PROFILE = "Oleksii Personal"  # another profile on the machine: never reaches a file
+PRIVATE_PROFILE = "Other Profile"  # another profile on the machine: never reaches a file
 PRIVATE_EMAIL = "someone.real@mail.example.org"
 PRIVATE_HOME = str(Path.home())
 READ_ACTIONS = {"getProfiles", "getActiveProfile", "modelNames"}

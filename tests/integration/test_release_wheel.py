@@ -2,7 +2,7 @@
 
 The wheel is built with `uv build`, or given with `--wheel dist/<wheel>` (release.yml smokes
 the exact file it attaches). It starts under `uvx --from <wheel> language-lab` with a temp HOME
-whose ~/.config/language-lab/.env is its only config. The Mac Mini run stays manual.
+whose ~/.config/language-lab/.env is its only config. The host machine run stays manual.
 
 The behaviour predates this story (entries 1 and 2). release.yml runs these tests against the
 wheel it uploads, before the upload.

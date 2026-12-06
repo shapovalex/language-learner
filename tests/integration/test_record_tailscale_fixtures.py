@@ -25,14 +25,14 @@ from tests.support.probes import VALIDATE_ROUTE, add_probe_routes
 from tests.support.recorder import run_recorder, run_recorder_status
 from tests.support.release import non_loopback_address
 
-REAL_HOST = "oleksiis-mac-mini.tail9f3e2.ts.net"
+REAL_HOST = "someones-laptop.tail9f3e2.ts.net"
 REAL_LOGIN = "someone@gmail.com"
 REAL_NAME = "Some One"
 REAL_PEER_IP = "100.97.12.34"
 REAL_SELF_IPV6 = "fd7a:115c:a1e0::9a01:c22"
 SESSION = "sessionid=4f1c9e"
 PRIVATE = [
-    "oleksiis-mac-mini",
+    "someones-laptop",
     "tail9f3e2",
     REAL_LOGIN,
     REAL_NAME,
@@ -67,7 +67,7 @@ def _real_status() -> str:
     """The status fixture as a real machine would print it, private values included."""
     status = json.loads(tailscale_status_text())
     status["Self"] |= {
-        "HostName": "oleksiis-mac-mini",
+        "HostName": "someones-laptop",
         "DNSName": f"{REAL_HOST}.",
         "TailscaleIPs": [REAL_PEER_IP, REAL_SELF_IPV6],
         "CurAddr": "192.168.1.20:41641",

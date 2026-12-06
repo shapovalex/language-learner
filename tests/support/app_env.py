@@ -24,7 +24,7 @@ def config_values(**overrides: str) -> dict[str, str]:
     values = {
         "LANGUAGE_LAB_HOST": "127.0.0.1",
         "LANGUAGE_LAB_PORT": "8787",
-        "LANGUAGE_LAB_PUBLIC_HOST": f"mac-mini-{token[:8]}.tail1234.ts.net",
+        "LANGUAGE_LAB_PUBLIC_HOST": f"my-computer-{token[:8]}.tail1234.ts.net",
         "ANKI_CONNECT_URL": "http://127.0.0.1:8765",
         "ANKI_PREFIX": f"Lab{token[:12]}",
         "AZURE_SPEECH_KEY": f"azure-{token}",

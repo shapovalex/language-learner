@@ -47,7 +47,7 @@ tests/
     design_tokens.py   fixtures/design-tokens.md (DESIGN.md front matter) -> expected --color/--space/--radius/--font-* properties; css_custom_properties()
     shell.py           parse_shell() (viewport meta, stylesheet links), fetch_stylesheets() through a TestClient, following @import
     dom.py             append_to_body() / prepend_to_body() for test-only markup, computed_style(), px(), settle_fonts()
-    navigation.py      the six DESTINATIONS, nav locators (main_nav, language_nav, menu_button, menu_sheet), go_by_nav() per width
+    navigation.py      the seven DESTINATIONS, nav locators (main_nav, language_nav, menu_button, menu_sheet), go_by_nav() per width
     keys.py            tab() / shift_tab() per browser (WebKit's Tab skips links)
     unsaved.py         the router's setDirty / confirmLeave / navigate from the page, the alert's locators, LEAVE_PATHS per width (R-03)
     probes.py          add_probe_routes(): test-only /api routes for validation, crash and setup_required paths; sentinel(), error_envelope()

@@ -47,6 +47,7 @@ const ROUTES = [
   [/^\/(en|fr)\/items\/([^/]+)$/, "item-detail", (m) => ({ lang: m[1], itemId: decoded(m[2]) })],
   [/^\/(en|fr)\/pronunciation$/, "pronunciation", (m) => ({ lang: m[1] })],
   [/^\/setup$/, "setup", () => ({})],
+  [/^\/help$/, "help", () => ({})],
 ];
 
 const FALLBACK_PATH = "/captures";
@@ -105,7 +106,7 @@ function matchRoute(path) {
   return null;
 }
 
-// "captures", "en", "fr" or "setup": the Main nav area a route belongs to
+// "captures", "en", "fr", "setup" or "help": the Main nav area a route belongs to
 function areaOf(route) {
   return route.params.lang ?? route.name;
 }
