@@ -16,6 +16,11 @@ class AudioService:
         self._tts = tts
         self._defaults = dict(default_voices or {})
 
+    def reconfigure(self, tts: Tts, default_voices: Mapping[Language, str] | None = None) -> None:
+        """Use `tts` and `default_voices` from now on (a Setup save)."""
+        self._tts = tts
+        self._defaults = dict(default_voices or {})
+
     def default_voice(self, language: Language) -> str | None:
         return self._defaults.get(language) or None
 
@@ -27,7 +32,9 @@ class AudioService:
         """Synthesize in the chosen Voice's own locale, once it is in the Language's catalog."""
         if not target.strip():
             raise AppError(ErrorCode.VALIDATION_FAILED)
-        chosen = next((entry for entry in await self.voices(language) if entry.name == voice), None)
+        tts = self._tts  # one adapter for the catalog read and the synthesis
+        voices = await tts.voices(LOCALES[language])
+        chosen = next((entry for entry in voices if entry.name == voice), None)
         if chosen is None:
             raise AppError(ErrorCode.VALIDATION_FAILED)
-        return await self._tts.synthesize(chosen.locale, voice, target)
+        return await tts.synthesize(chosen.locale, voice, target)

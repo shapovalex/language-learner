@@ -189,6 +189,18 @@ class SetupService:
         self._last: ApplyResult | None = None  # the last run that finished
         self._refresh: asyncio.Task[None] | None = None
 
+    def reconfigure(
+        self,
+        *,
+        azure_configured: bool,
+        openrouter_configured: bool,
+        azure_languages: Collection[str] = (),
+    ) -> None:
+        """The provider checks from now on (a Setup save); the Prefix stays until a restart."""
+        self._azure = azure_configured
+        self._azure_languages = list(azure_languages)
+        self._openrouter = openrouter_configured
+
     async def readiness(self) -> Readiness:
         """Each check on its own, in tile order. `anki_busy` propagates as an `AppError`.
         `fullSync` fails while the last Sync status says a full sync is required.

@@ -28,6 +28,10 @@ class PronunciationService:
         self._sync = sync
         self._assessor = assessor
 
+    def reconfigure(self, assessor: Assessor | None) -> None:
+        """Use `assessor` from now on (a Setup save); None makes Pronunciation unavailable."""
+        self._assessor = assessor
+
     @property
     def available(self) -> bool:
         return self._assessor is not None
@@ -41,11 +45,12 @@ class PronunciationService:
         self, language: Language, item_id: str, recording: bytes
     ) -> Assessment | None:
         # get_item's scoped lock is released before decode or the provider request.
-        if self._assessor is None:
+        assessor = self._assessor  # this attempt keeps it, even if a Setup save replaces it
+        if assessor is None:
             raise AppError(ErrorCode.PRONUNCIATION_UNAVAILABLE)
         item = await self._anki.get_item(language, item_id)
         wav = await asyncio.to_thread(to_wav, recording)
-        return await self._assessor.assess(ASSESSMENT_LOCALE[language], item.content.target, wav)
+        return await assessor.assess(ASSESSMENT_LOCALE[language], item.content.target, wav)
 
     async def queue(self, language: Language) -> PronunciationQueue:
         """The Language's queue in FR-30 order. Raises `AppError(ANKI_UNAVAILABLE | ANKI_BUSY)`."""

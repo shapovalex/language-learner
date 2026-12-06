@@ -23,8 +23,9 @@ Until Setup has run, the features that write to Anki refuse ("Setup isn't comple
    expects and shows "Setup applied and verified".
 
 6. To change a key or a model, use the Configuration section at the bottom of the screen: pick
-   a model from the dropdowns (or "Custom…"), click "Save configuration", then restart
-   LanguageLab. See [Configuration: Editing from Setup](configuration.md#editing-from-setup).
+   a model from the dropdowns (or "Custom…") and click "Save configuration". Provider keys,
+   models and voices apply on save; only the server and Anki settings need a restart. See
+   [Configuration: Editing from Setup](configuration.md#editing-from-setup).
 
 Setup is safe to run again: a second run shows "Nothing to change." "Optional repairs" (orphan
 media, misplaced or unsuspended cards) are never applied unless you check them.

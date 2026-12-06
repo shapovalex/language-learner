@@ -16,7 +16,8 @@
 // unconfigured, it fails naming those languages.
 //
 // Below the plan, the Configuration section (config-form.js) edits the active `.env`; a save
-// applies after a restart.
+// applies the provider keys at once and readiness is read again. Server and Anki keys still
+// need a restart.
 
 import {
   applySetup,
@@ -47,12 +48,12 @@ const CHECKS = {
     off: "Pronunciation assessment off — add Azure Speech key to enable",
     fail: (languages) => `Azure not configured — needed for ${languages} speech`,
     fix: (keys) =>
-      `Add your Azure Speech key and region to the LanguageLab configuration, or set ${keys} to openrouter, restart LanguageLab, then reload this page.`,
+      `Add your Azure Speech key and region under Configuration below, or set ${keys} to openrouter, and save.`,
   },
   openrouter: {
     pass: "OpenRouter configured",
     fail: "OpenRouter not configured",
-    fix: "Add your OpenRouter key to the LanguageLab configuration on this computer, restart LanguageLab, then reload this page.",
+    fix: "Add your OpenRouter key under Configuration below, and save.",
   },
 };
 
@@ -690,7 +691,7 @@ export function mount(root) {
     planFailed,
   );
 
-  const unmountConfig = mountConfig(config);
+  const unmountConfig = mountConfig(config, { onSaved: loadReadiness });
 
   // Last: a late /api/health must not write after unmount (tests/e2e/test_navigation.py)
   getHealth().then(

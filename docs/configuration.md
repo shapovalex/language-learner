@@ -2,8 +2,8 @@
 
 LanguageLab is configured by one `.env` file of `KEY=value` lines. The app creates it on the
 first start (see [Install](install.md#first-start)); after that you change it from the
-Configuration section of the Setup screen (see [Editing from Setup](#editing-from-setup)) or by
-hand, and restart the app.
+Configuration section of the Setup screen (see [Editing from Setup](#editing-from-setup)), where
+the provider keys apply at once, or by hand, and restart the app.
 
 ## Where the file lives
 
@@ -67,8 +67,22 @@ Save configuration checks every value first, as startup would. If one is invalid
 isn't a number, a value with a space or `#`, the `LanguageLab` Prefix in dev mode), the field
 shows why and nothing is written. Otherwise it writes only the keys you changed, in place:
 comments, order and lines it doesn't know are kept, and a key missing from the file is added at
-the end. Nothing applies until you restart LanguageLab: the screen says "Saved. Restart
-LanguageLab to apply."
+the end.
+
+What happens next depends on the keys you changed:
+
+- **Applied at once**: `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`, `OPENROUTER_TTS_MODEL`,
+  `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `TTS_EN_PROVIDER`, `TTS_EN_VOICE`,
+  `TTS_FR_PROVIDER` and `TTS_FR_VOICE`. The next Draft, voice or pronunciation score uses them,
+  and the screen says "Saved and applied." Adding or removing Azure turns Pronunciation on or
+  off without a reload. A request already running finishes with the old settings.
+- **Need a restart**: `LANGUAGE_LAB_HOST`, `LANGUAGE_LAB_PORT`, `LANGUAGE_LAB_PUBLIC_HOST`,
+  `ANKI_CONNECT_URL` and `ANKI_PREFIX`. The screen says "Saved. Restart LanguageLab to apply
+  the server and Anki settings." Provider keys saved at the same time still apply at once.
+
+Nothing watches the file. A change made to it by hand applies at the next restart, or, for
+the provider keys above, at the next Setup save, which rebuilds the providers from the whole
+file. A change in the process environment needs a restart.
 
 ## Default models
 
@@ -136,9 +150,9 @@ strict JSON Schema output (OpenRouter's structured outputs), or no provider will
 request.
 
 Before you add a model to `OPENROUTER_MODELS`, or reorder the list so a different model comes
-first, evaluate that model against the fixtures below. Put it alone in `OPENROUTER_MODELS`,
-restart the app, and generate a Draft for each row from a Capture of its Target, with its
-Generation context. Keep the model only if every Draft passes; you can discard the Drafts
+first, evaluate that model against the fixtures below. Put it alone in `OPENROUTER_MODELS`
+(from the Setup screen, which applies it at once; by hand, restart the app), and generate a
+Draft for each row from a Capture of its Target, with its Generation context. Keep the model only if every Draft passes; you can discard the Drafts
 without saving.
 
 | Language | Category | Target | Generation context | A good Draft has |

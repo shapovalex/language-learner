@@ -15,6 +15,10 @@ class HelperService:
     def __init__(self, llm: Llm) -> None:
         self._llm = llm
 
+    def reconfigure(self, llm: Llm) -> None:
+        """Use `llm` from now on (a Setup save); a request already running keeps the old one."""
+        self._llm = llm
+
     async def check_grammar(
         self, language: Language, category: Category, target: str
     ) -> GrammarCheck:

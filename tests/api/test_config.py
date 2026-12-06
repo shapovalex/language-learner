@@ -2,7 +2,8 @@
 
 - `GET /api/config` → `{fields: [{key, secret, env, value? | set?}], suggestions: {text,
   speech}, path}`: no secret value, ever.
-- `PUT /api/config` `{values}` → `{restartRequired: true}`, or 422 `validation_failed` with
+- `PUT /api/config` `{values}` → `{restartRequired}`: true only when a server or Anki key
+  (`RESTART_KEYS`) changed, the provider keys applying at once; or 422 `validation_failed` with
   `details.fields` naming each refused key, the file unchanged.
 - The PUT goes through the AD-16 Origin allow-list.
 - `GET /api/config/voices?provider=&language=&model=` → `{voices: [{name, locale,
@@ -123,14 +124,14 @@ def test_get_never_carries_a_secret(client: TestClient) -> None:
 
 
 @pytest.mark.p0
-def test_pick_suggestion_writes_one_model_and_asks_for_a_restart(
+def test_pick_suggestion_writes_one_model_and_applies_it_live(
     client: TestClient, env_file: Path
 ) -> None:
     response = client.put(
         "/api/config", json={"values": {"OPENROUTER_MODELS": "anthropic/claude-haiku-5.5"}}
     )
 
-    assert (response.status_code, response.json()) == (200, {"restartRequired": True})
+    assert (response.status_code, response.json()) == (200, {"restartRequired": False})
     assert "OPENROUTER_MODELS=anthropic/claude-haiku-5.5\n" in env_file.read_text("utf-8")
     assert load_settings(env_file).openrouter_models == ["anthropic/claude-haiku-5.5"]
 
@@ -492,3 +493,14 @@ def test_saved_catalog_lists_azure_with_the_saved_key(
     }
     assert seen == [(AZURE_SECRET, "westeurope", ("fr-CA", "fr-FR"))]
     assert AZURE_SECRET not in response.text
+
+
+def test_a_pending_restart_is_reported_by_every_later_save(client: TestClient) -> None:
+    """The running app keeps its startup Prefix: a later provider-only save still says so."""
+    first = client.put("/api/config", json={"values": {"ANKI_PREFIX": "Other"}})
+    later = client.put(
+        "/api/config", json={"values": {"OPENROUTER_MODELS": "anthropic/claude-haiku-5.5"}}
+    )
+
+    assert first.json() == {"restartRequired": True}
+    assert later.json() == {"restartRequired": True}

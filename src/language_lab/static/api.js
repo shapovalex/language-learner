@@ -63,11 +63,13 @@ export function getHealth() {
   return request("/api/health");
 }
 
-// What this install can do, read once per page load: `{pronunciation: bool}` (Pronunciation
-// needs Azure). A failed read counts as everything available, as before capabilities existed,
-// and that answer is kept for the page's life too, so every screen sees the same one.
+// What this install can do: `{pronunciation: bool}` (Pronunciation needs Azure). Read once
+// and kept, so every screen sees the same answer; `fresh` reads it again (after a Setup save
+// that applied new provider keys). A failed read counts as everything available, as before
+// capabilities existed.
 let capabilities = null;
-export function getCapabilities() {
+export function getCapabilities({ fresh = false } = {}) {
+  if (fresh) capabilities = null;
   capabilities ??= request("/api/capabilities").catch(() => ({ pronunciation: true }));
   return capabilities;
 }
@@ -114,8 +116,9 @@ export function getConfig() {
   return request("/api/config");
 }
 
-// Write `values` (env key -> value; a blank secret keeps the current one) to the active `.env`:
-// `{restartRequired: true}`. A refused save is 422 `validation_failed` with
+// Write `values` (env key -> value; a blank secret keeps the current one) to the active `.env`.
+// The provider keys apply at once; `{restartRequired}` is true when the save changed a server
+// or Anki key, which apply only after a restart. A refused save is 422 `validation_failed` with
 // `details.fields` naming each key, and writes nothing.
 export function saveConfig(values) {
   return request("/api/config", {

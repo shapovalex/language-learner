@@ -4,24 +4,29 @@
 process env sets as read-only), the curated model suggestions, and the file's path.
 `update()` writes the values through `settings.update_config`, which validates the merged
 file first and writes nothing when it refuses; the refusal is a `validation_failed` AppError
-whose details name each key, never a value. Nothing reloads: the app reads its config at
-startup, so every save answers `restartRequired`. `voices()` lists what a provider (and speech
-model) offers a language, through the `VoiceCatalog`, for the screen's voice dropdowns.
+whose details name each key, never a value. A save hands the Settings it will start with to
+`on_saved`, which applies the provider keys to the running app at once; the server and Anki
+keys (`RESTART_KEYS`) still need a restart, so a save answers `restartRequired` when it
+changes one of them, and so does every later save until the process restarts. Nothing
+watches the file: only a save applies. `voices()` lists what a provider (and speech model)
+offers a language, through the `VoiceCatalog`, for the screen's voice dropdowns.
 """
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Literal, TypedDict
+from typing import Any, TypedDict
 
 from language_lab.domain.catalog import LOCALES, Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.features.config.voices import SavedConfigVoiceCatalog, VoiceCatalog
 from language_lab.model_catalog import SPEECH_MODELS, TEXT_MODELS
 from language_lab.settings import (
+    RESTART_KEYS,
     UNSAFE_VALUE_MESSAGE,
     ConfigField,
     ConfigUpdateError,
+    Settings,
     TtsProvider,
     active_config_path,
     config_fields,
@@ -42,7 +47,7 @@ class ConfigView(TypedDict):
 
 
 class UpdateResult(TypedDict):
-    restartRequired: Literal[True]
+    restartRequired: bool  # the save changed a server or Anki key (RESTART_KEYS)
 
 
 class VoiceView(TypedDict):
@@ -74,9 +79,19 @@ def _suggestions() -> Suggestions:
 
 
 class ConfigService:
-    def __init__(self, path: Path | None = None, voices: VoiceCatalog | None = None) -> None:
+    def __init__(
+        self,
+        path: Path | None = None,
+        voices: VoiceCatalog | None = None,
+        on_saved: Callable[[Settings], None] | None = None,
+    ) -> None:
+        """`on_saved`: called with the Settings each successful save will start with."""
         self._path = path  # None: the current mode's `.env`, resolved on each request
         self._voices = voices if voices is not None else SavedConfigVoiceCatalog(path)
+        self._on_saved = on_saved
+        # Once a save changed a server or Anki key, the running app differs from the file until
+        # a restart: every later save says so too
+        self._restart_pending = False
 
     @property
     def path(self) -> Path:
@@ -87,12 +102,21 @@ class ConfigService:
         return ConfigView(fields=config_fields(path), suggestions=_suggestions(), path=str(path))
 
     def update(self, values: Mapping[str, str]) -> UpdateResult:
-        """Raises `AppError(VALIDATION_FAILED)` with `details.fields` naming each refused key."""
+        """Raises `AppError(VALIDATION_FAILED)` with `details.fields` naming each refused key;
+        a refused save writes and applies nothing.
+        """
+        path = self.path
+        # What each key reads as now (the file's value, else the default), to tell a change
+        before = {f["key"]: f.get("value") for f in config_fields(path)}
         try:
-            update_config(self.path, values)
+            settings = update_config(path, values)
         except ConfigUpdateError as exc:
             raise AppError(ErrorCode.VALIDATION_FAILED, {"fields": exc.errors}) from exc
-        return UpdateResult(restartRequired=True)
+        if self._on_saved is not None:
+            self._on_saved(settings)
+        if any(key in values and values[key] != before.get(key) for key in RESTART_KEYS):
+            self._restart_pending = True
+        return UpdateResult(restartRequired=self._restart_pending)
 
     async def voices(self, provider: TtsProvider, language: Language, model: str) -> VoicesView:
         """`provider`'s voices for `language`'s locales. OpenRouter needs `model`: without one,

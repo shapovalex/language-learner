@@ -1,9 +1,10 @@
 // Client-side routing for the shell (AD-13): History API, the Main nav and Menu sheet,
 // the per-Language Items / Pronunciation nav, mounting one screen module at a time, the
 // unsaved-changes guard on every way off a dirty screen, and the one-shot flash (story 1.7).
-// Capabilities (/api/capabilities) are read once before the first render: without
-// Pronunciation (no Azure), the Language nav has no Pronunciation segment and
-// `/<lang>/pronunciation` shows a "not available" note instead of the screen.
+// Capabilities (/api/capabilities) are read before the first render, and again by
+// `refreshCapabilities()` after a Setup save applies new provider keys: without Pronunciation
+// (no Azure), the Language nav has no Pronunciation segment and `/<lang>/pronunciation` shows a
+// "not available" note instead of the screen.
 // A screen's `mount` returns its unmount function (or `{unmount}`). One that also carries
 // `update(params)`, on that function or that object, stays mounted while the route moves
 // within it (`/captures` ↔ `/captures/<id>`), so its unsaved state survives and no unsaved
@@ -48,7 +49,7 @@ const ROUTES = [
   [/^\/(en|fr)\/pronunciation$/, "pronunciation", (m) => ({ lang: m[1] })],
   [/^\/progress$/, "progress", () => ({})],
   [/^\/setup$/, "setup", () => ({})],
-  [/^\/help$/, "help", () => ({})],
+  [/^\/help(?:\/([^/]+))?\/?$/, "help", (m) => ({ topic: m[1] ? decoded(m[1]) : null })],
 ];
 
 const FALLBACK_PATH = "/captures";
@@ -89,11 +90,11 @@ let confirmButton;
 let confirmCancel;
 let confirmButtons = [];
 
-// What this install can do, from /api/capabilities, read once in start()
+// What this install can do, from /api/capabilities: read in start() and refreshCapabilities()
 let capabilities = { pronunciation: true };
 const PRONUNCIATION_OFF_TITLE = "Pronunciation isn't available";
 const PRONUNCIATION_OFF =
-  "Pronunciation assessment needs Azure Speech. Add an Azure Speech key and region to the LanguageLab configuration, restart LanguageLab, then reload this page.";
+  "Pronunciation assessment needs Azure Speech. Add an Azure Speech key and region on the Setup screen, under Configuration, and save.";
 
 // Flash: handed over by navigate(path, { flash }), shown once on the next screen
 let pendingFlash = null;
@@ -546,6 +547,17 @@ function setUpMenu() {
   window.matchMedia(WIDE).addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
+}
+
+// Read the capabilities again (a Setup save applied new provider keys) and rebuild the
+// Language nav, so Pronunciation appears or goes without a reload
+export async function refreshCapabilities() {
+  capabilities = await getCapabilities({ fresh: true });
+  if (!main) return;
+  languageNav?.remove();
+  languageNav = null;
+  const route = matchRoute(location.pathname);
+  if (route) renderLanguageNav(route);
 }
 
 export async function start() {
