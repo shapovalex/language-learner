@@ -52,8 +52,12 @@ file it saves to.
   dropdowns of the [default models](#default-models), labelled with their tag, such as
   `claude-haiku-5.5 (speed)`. "Custom…" takes any other model ID; a file that holds an ID that
   isn't a suggestion, or a comma-separated list, opens on Custom with that value.
-- Picking a suggested speech model fills the English and French voices with that model's
-  defaults. Change them before saving if you want other voices.
+- **English voice** and **French voice** are dropdowns of the voices that language's provider
+  offers, listed live for the provider and speech model the form shows (saved or not), using the
+  keys already saved. Changing the speech model keeps the saved voice if the new model has
+  it, else selects the model's default (else its first voice). If the list can't be
+  read (a key or region not saved yet, an unknown model), the field shows "Custom…" with the
+  current value and says what to set; save the key, then reopen Setup to pick from the list.
 - The OpenRouter and Azure keys are never shown, not even to the browser: their fields say only
   whether a key is set. Leave a key field blank to keep the current key.
 - A key set in the process environment is read-only, marked "Set by environment"; change it

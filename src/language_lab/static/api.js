@@ -125,6 +125,17 @@ export function saveConfig(values) {
   });
 }
 
+// The voices `provider` (`openrouter` | `azure`) offers `language` (`en` | `fr`), for Setup's
+// voice dropdowns: `{voices: [{name, locale, displayName}]}`. `model` is the OpenRouter speech
+// model the form shows, saved or not (required for openrouter). Credentials are the saved
+// config's. A failure is 502 `tts_failed`; `details.reason` `not_configured` comes with
+// `details.keys` naming what to set and save.
+export function getConfigVoices({ provider, language, model }) {
+  const query = new URLSearchParams({ provider, language });
+  if (model) query.set("model", model);
+  return request(`/api/config/voices?${query}`);
+}
+
 // Save a Capture under the composition's CaptureId (FR-9, AD-8): 201 `{captureId, text,
 // createdAt}`. A retry with the same CaptureId returns the Capture already saved (AD-20).
 export function createCapture(captureId, text) {

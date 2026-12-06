@@ -5,8 +5,12 @@
 - `PUT /api/config` `{values}` → `{restartRequired: true}`, or 422 `validation_failed` with
   `details.fields` naming each refused key, the file unchanged.
 - The PUT goes through the AD-16 Origin allow-list.
+- `GET /api/config/voices?provider=&language=&model=` → `{voices: [{name, locale,
+  displayName}]}` from the VoiceCatalog; 422 for a bad provider or language, or openrouter
+  without a model; a catalog failure is the error envelope. No key in any response or log line.
 """
 
+import logging
 from pathlib import Path
 
 import pytest
@@ -14,12 +18,15 @@ from fastapi.testclient import TestClient
 
 from language_lab import app as app_module
 from language_lab.app import create_app
-from language_lab.domain.errors import MESSAGES, ErrorCode
+from language_lab.domain.audio import Voice
+from language_lab.domain.errors import MESSAGES, AppError, ErrorCode
+from language_lab.features.config import voices as voices_module
+from language_lab.features.config.voices import SavedConfigVoiceCatalog, VoiceCatalog
 from language_lab.model_catalog import SPEECH_MODELS, TEXT_MODELS
 from language_lab.settings import Settings, load_settings, render_config
 from tests.fakes.anki_store import FakeAnkiStore
 from tests.fakes.llm import FakeLlm
-from tests.fakes.speech import FakeSpeech
+from tests.fakes.speech import FakeSpeech, FakeVoiceCatalog
 from tests.support.fixtures.settings import SettingsFactory
 from tests.support.hosts import FOREIGN_HOST, app_client
 
@@ -46,7 +53,13 @@ def settings(settings_factory: SettingsFactory) -> Settings:
     return settings_factory()
 
 
-def _client(settings: Settings, env_file: Path, *, same_origin: bool = True) -> TestClient:
+def _client(
+    settings: Settings,
+    env_file: Path,
+    *,
+    same_origin: bool = True,
+    voice_catalog: VoiceCatalog | None = None,
+) -> TestClient:
     app = create_app(
         settings,
         anki_store=FakeAnkiStore(),
@@ -54,6 +67,7 @@ def _client(settings: Settings, env_file: Path, *, same_origin: bool = True) -> 
         tts=FakeSpeech(),
         assessor=FakeSpeech(),
         config_path=env_file,
+        voice_catalog=voice_catalog if voice_catalog is not None else FakeVoiceCatalog(),
     )
     return app_client(app, settings, same_origin=same_origin)
 
@@ -231,7 +245,7 @@ def test_key_set_by_environment_is_read_only(
 
 
 def test_speech_model_change_is_written_with_its_voices(client: TestClient, env_file: Path) -> None:
-    """The screen prefills the catalog's voices; the server writes what it is sent."""
+    """The screen selects the model's voices from its list; the server writes what it is sent."""
     model = next(m for m in SPEECH_MODELS if m.id == "elevenlabs/eleven-v4-turbo")
     values = {
         "OPENROUTER_TTS_MODEL": model.id,
@@ -264,3 +278,217 @@ def test_put_from_a_foreign_or_missing_origin_is_refused(
     assert response.status_code == 403
     assert response.json()["error"]["code"] == ErrorCode.FORBIDDEN_ORIGIN.value
     assert env_file.read_bytes() == before
+
+
+# GET /api/config/voices
+
+
+@pytest.fixture
+def catalog() -> FakeVoiceCatalog:
+    return FakeVoiceCatalog()
+
+
+@pytest.fixture
+def voices_client(settings: Settings, env_file: Path, catalog: FakeVoiceCatalog) -> TestClient:
+    return _client(settings, env_file, voice_catalog=catalog)
+
+
+def test_voices_for_an_openrouter_model(
+    voices_client: TestClient, catalog: FakeVoiceCatalog
+) -> None:
+    response = voices_client.get(
+        "/api/config/voices",
+        params={
+            "provider": "openrouter",
+            "language": "en",
+            "model": "mistralai/voxtral-mini-tts-3-0",
+        },
+    )
+
+    assert response.status_code == 200
+    names = [voice["name"] for voice in response.json()["voices"]]
+    assert "en_paul_neutral" in names
+    assert response.json()["voices"][0] == {
+        "name": "en_jane_calm",
+        "locale": "en-US",
+        "displayName": "en_jane_calm",
+    }
+    assert catalog.calls == [("openrouter", "mistralai/voxtral-mini-tts-3-0", ("en-US",))]
+
+
+def test_voices_for_azure_list_its_french_locales_in_order(
+    voices_client: TestClient, catalog: FakeVoiceCatalog
+) -> None:
+    response = voices_client.get(
+        "/api/config/voices", params={"provider": "azure", "language": "fr"}
+    )
+
+    assert response.status_code == 200
+    assert [(v["name"], v["locale"]) for v in response.json()["voices"]] == [
+        ("fr-CA-SylvieNeural", "fr-CA"),
+        ("fr-CA-JeanNeural", "fr-CA"),
+        ("fr-FR-DeniseNeural", "fr-FR"),
+    ]
+    assert catalog.calls == [("azure", "", ("fr-CA", "fr-FR"))]
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"provider": "openrouter", "language": "en"},
+        {"provider": "openrouter", "language": "en", "model": "  "},
+        {"provider": "google", "language": "en", "model": "m"},
+        {"provider": "azure", "language": "de"},
+        {"language": "en", "model": "m"},
+    ],
+)
+def test_voices_bad_request_is_422(
+    voices_client: TestClient, catalog: FakeVoiceCatalog, params: dict[str, str]
+) -> None:
+    response = voices_client.get("/api/config/voices", params=params)
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == ErrorCode.VALIDATION_FAILED.value
+    assert catalog.calls == []
+
+
+@pytest.mark.parametrize("model", ["a\nb", "a/b\r\nforged", "a b"])
+def test_voices_unsafe_model_is_422_and_never_reaches_the_catalog(
+    voices_client: TestClient, catalog: FakeVoiceCatalog, model: str
+) -> None:
+    response = voices_client.get(
+        "/api/config/voices", params={"provider": "openrouter", "language": "en", "model": model}
+    )
+
+    assert response.status_code == 422
+    assert list(response.json()["error"]["details"]["fields"]) == ["model"]
+    assert catalog.calls == []
+
+
+def test_voices_catalog_failure_is_the_error_envelope(
+    voices_client: TestClient, catalog: FakeVoiceCatalog
+) -> None:
+    catalog.error = ErrorCode.TTS_FAILED
+    catalog.details = {"reason": "not_configured", "keys": ["OPENROUTER_API_KEY"]}
+
+    response = voices_client.get(
+        "/api/config/voices", params={"provider": "openrouter", "language": "fr", "model": "a/b"}
+    )
+
+    assert response.status_code == 502
+    error = response.json()["error"]
+    assert (error["code"], error["message"]) == (
+        ErrorCode.TTS_FAILED.value,
+        MESSAGES[ErrorCode.TTS_FAILED],
+    )
+    assert error["details"] == {"reason": "not_configured", "keys": ["OPENROUTER_API_KEY"]}
+
+
+def test_voices_unknown_model_fails(voices_client: TestClient) -> None:
+    response = voices_client.get(
+        "/api/config/voices", params={"provider": "openrouter", "language": "en", "model": "x/y"}
+    )
+
+    assert response.status_code == 502
+    assert response.json()["error"]["code"] == ErrorCode.TTS_FAILED.value
+
+
+# The real catalog, against the saved file: no provider is reached in these
+
+
+@pytest.mark.p0
+def test_saved_catalog_reads_the_saved_key_and_never_leaks_it(
+    env_file: Path,
+    settings_factory: SettingsFactory,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    settings_factory()  # the shell's app variables cleared
+    seen: list[tuple[str, str]] = []
+
+    class RecordingOpenRouter:
+        def __init__(self, key: str, model: str) -> None:
+            seen.append((key, model))
+
+        async def voices(self, locales: tuple[str, ...]) -> list:
+            raise AppError(ErrorCode.TTS_FAILED)
+
+        async def aclose(self) -> None:
+            pass
+
+    monkeypatch.setattr(voices_module, "OpenRouterSpeech", RecordingOpenRouter)
+    caplog.set_level(logging.DEBUG)
+    client = _client(settings_factory(), env_file, voice_catalog=SavedConfigVoiceCatalog(env_file))
+
+    response = client.get(
+        "/api/config/voices", params={"provider": "openrouter", "language": "en", "model": "a/b"}
+    )
+
+    assert seen == [(OPENROUTER_SECRET, "a/b")]
+    assert response.status_code == 502
+    assert OPENROUTER_SECRET not in response.text
+    assert OPENROUTER_SECRET not in caplog.text
+    assert AZURE_SECRET not in response.text + caplog.text
+
+
+@pytest.mark.parametrize(
+    ("values", "provider", "keys"),
+    [
+        ({"OPENROUTER_API_KEY": ""}, "openrouter", ["OPENROUTER_API_KEY"]),
+        (
+            {"AZURE_SPEECH_KEY": AZURE_SECRET, "AZURE_SPEECH_REGION": ""},
+            "azure",
+            ["AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"],
+        ),
+    ],
+)
+def test_saved_catalog_names_what_to_set_when_not_configured(
+    tmp_path: Path,
+    settings_factory: SettingsFactory,
+    values: dict[str, str],
+    provider: str,
+    keys: list[str],
+) -> None:
+    path = tmp_path / "unset.env"
+    path.write_text(render_config(False, values), encoding="utf-8")
+    client = _client(settings_factory(), path, voice_catalog=SavedConfigVoiceCatalog(path))
+
+    response = client.get(
+        "/api/config/voices", params={"provider": provider, "language": "fr", "model": "a/b"}
+    )
+
+    assert response.status_code == 502
+    assert response.json()["error"]["details"] == {"reason": "not_configured", "keys": keys}
+    assert AZURE_SECRET not in response.text
+
+
+def test_saved_catalog_lists_azure_with_the_saved_key(
+    env_file: Path, settings_factory: SettingsFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    text = env_file.read_text("utf-8").replace(
+        "AZURE_SPEECH_REGION=", "AZURE_SPEECH_REGION=westeurope"
+    )
+    env_file.write_text(text, "utf-8")
+    seen: list[tuple[str, str, tuple[str, ...]]] = []
+
+    class RecordingAzure:
+        def __init__(self, key: str, region: str) -> None:
+            self.args = (key, region)
+
+        async def voices(self, locales: tuple[str, ...]) -> list:
+            seen.append((*self.args, locales))
+            return [Voice("fr-CA-SylvieNeural", "fr-CA", "Sylvie")]
+
+        async def aclose(self) -> None:
+            pass
+
+    monkeypatch.setattr(voices_module, "AzureSpeech", RecordingAzure)
+    client = _client(settings_factory(), env_file, voice_catalog=SavedConfigVoiceCatalog(env_file))
+
+    response = client.get("/api/config/voices", params={"provider": "azure", "language": "fr"})
+
+    assert response.json() == {
+        "voices": [{"name": "fr-CA-SylvieNeural", "locale": "fr-CA", "displayName": "Sylvie"}]
+    }
+    assert seen == [(AZURE_SECRET, "westeurope", ("fr-CA", "fr-FR"))]
+    assert AZURE_SECRET not in response.text

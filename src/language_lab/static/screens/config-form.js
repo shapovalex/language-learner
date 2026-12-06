@@ -4,13 +4,22 @@
 //
 // The text and speech models are dropdowns of the server's curated suggestions, labelled
 // `claude-opus-5.5 (quality)`, plus "Custom…", which reveals a text field for any other ID (or a
-// comma-separated list). A value that is no suggestion opens on Custom. Picking a suggested
-// speech model prefills both voices with that model's defaults. Secrets never come from the
-// server: their field is blank, and a blank secret keeps the current one. A key the process env
-// sets is read-only ("Set by environment"). A refused save shows each key's message under its
-// field and writes nothing.
+// comma-separated list). A value that is no suggestion opens on Custom.
+//
+// The English and French voices are dropdowns of what that language's provider offers, read
+// live from GET /api/config/voices: for `openrouter`, the voices of the speech model the form
+// shows (a suggestion or a typed custom ID, saved or not); for `azure`, its Neural voices. Each
+// lists again when its provider or (for OpenRouter) the speech model changes; only the latest
+// answer is applied. On load the saved voice is kept as is; after a change the saved voice is
+// selected if listed, else the model's suggested voice, else the first. A voice the list lacks,
+// or a list that can't be read, shows "Custom…" holding the value, with a hint, so nothing
+// changes unseen.
+//
+// Secrets never come from the server: their field is blank, and a blank secret keeps the current
+// one. A key the process env sets is read-only ("Set by environment"). A refused save shows each
+// key's message under its field and writes nothing.
 
-import { errorMessage, getConfig, saveConfig } from "../api.js";
+import { errorMessage, getConfig, getConfigVoices, saveConfig } from "../api.js";
 import { element } from "../dom.js";
 
 const CUSTOM = "__custom__";
@@ -22,9 +31,15 @@ const SAVE_LABEL = "Save configuration";
 const ENV_HINT = "Set by environment";
 const SECRET_SET = "Set. Leave blank to keep it.";
 const SECRET_UNSET = "Not set";
+const VOICES_LOADING = "Loading voices…";
+const VOICES_FAILED = "Couldn't list voices for this choice.";
+const VOICES_EMPTY = "No voices for this choice.";
+const VOICES_NO_MODEL = "Pick a speech model to list voices.";
+const VOICES_UNKNOWN_PROVIDER = "Pick a provider to list voices.";
+const MODEL_TYPING_DELAY_MS = 500; // a typed custom speech model lists voices once typing settles
 
 // Groups in screen order, each field `[key, label, kind]`. Kinds: text, secret, provider,
-// textModel, speechModel
+// textModel, speechModel, voice
 const GROUPS = [
   [
     "OpenRouter",
@@ -38,9 +53,9 @@ const GROUPS = [
     [
       ["OPENROUTER_TTS_MODEL", "Speech model", "speechModel"],
       ["TTS_EN_PROVIDER", "English speech from", "provider"],
-      ["TTS_EN_VOICE", "English voice", "text"],
+      ["TTS_EN_VOICE", "English voice", "voice"],
       ["TTS_FR_PROVIDER", "French speech from", "provider"],
-      ["TTS_FR_VOICE", "French voice", "text"],
+      ["TTS_FR_VOICE", "French voice", "voice"],
     ],
   ],
   [
@@ -71,7 +86,8 @@ const PROVIDERS = ["openrouter", "azure"];
 let fieldSeq = 0;
 
 // One field: its label, control, hint and error slot. `read()` is what it would save,
-// `set(value)` replaces it, `showError(message)` shows (or with null clears) its error.
+// `set(value)` replaces it, `showError(message)` shows (or with null clears) its error. A voice
+// field also has `setVoices(voices)`, `showVoicesNote(text)` and `voiceNames`.
 function buildField(key, label, kind, field, suggestions) {
   const id = `config-${key.toLowerCase()}-${++fieldSeq}`;
   const wrap = element("div", "config-field");
@@ -89,7 +105,7 @@ function buildField(key, label, kind, field, suggestions) {
     control = element("select", "compose-field config-select");
     for (const name of PROVIDERS) control.append(new Option(name, name));
     if (!PROVIDERS.includes(field.value)) control.append(new Option(field.value, field.value));
-  } else if (kind === "textModel" || kind === "speechModel") {
+  } else if (kind === "textModel" || kind === "speechModel" || kind === "voice") {
     control = element("select", "compose-field config-select");
     for (const model of suggestions) control.append(new Option(model.label, model.id));
     control.append(new Option(CUSTOM_LABEL, CUSTOM));
@@ -111,6 +127,10 @@ function buildField(key, label, kind, field, suggestions) {
 
   const note = element("p", "config-hint");
   wrap.append(note);
+  // A voice's list state (loading, why it fell back to Custom), apart from the env note
+  const voicesNote = element("p", "config-hint config-voices-hint");
+  voicesNote.hidden = true;
+  if (kind === "voice") wrap.append(voicesNote);
   const error = element("p", "config-error");
   error.hidden = true;
   wrap.append(error);
@@ -125,21 +145,56 @@ function buildField(key, label, kind, field, suggestions) {
     key,
     kind,
     control,
+    custom,
     env: field.env,
     initial: field.value ?? "",
+    voiceNames: new Set(), // a voice field's listed voices
     read() {
       if (isModel) return (control.value === CUSTOM ? custom.value : control.value).trim();
       return control.value.trim();
     },
     set(value) {
       if (isModel) {
-        const known = suggestions.some((model) => model.id === value);
+        const known =
+          kind === "voice"
+            ? api.voiceNames.has(value)
+            : suggestions.some((model) => model.id === value);
         control.value = known ? value : CUSTOM;
         custom.value = known ? "" : value;
         syncCustom();
       } else if (kind !== "secret") {
         control.value = value;
       }
+    },
+    // Replace a voice field's options with `voices`, one group per locale in list order, Custom
+    // last. The selection is left to `set()`.
+    // A voice listed under several locales (a model that tags none: every voice is every
+    // locale's) is offered once, in a group naming all its locales.
+    setVoices(voices) {
+      const localesOf = new Map();
+      for (const voice of voices) {
+        if (!localesOf.has(voice.name)) localesOf.set(voice.name, []);
+        localesOf.get(voice.name).push(voice.locale);
+      }
+      const groups = new Map();
+      const seen = new Set();
+      for (const voice of voices) {
+        if (seen.has(voice.name)) continue;
+        seen.add(voice.name);
+        const where = localesOf.get(voice.name).join(", ");
+        if (!groups.has(where)) {
+          const group = document.createElement("optgroup");
+          group.label = where;
+          groups.set(where, group);
+        }
+        groups.get(where).append(new Option(`${voice.displayName} (${where})`, voice.name));
+      }
+      control.replaceChildren(...groups.values(), new Option(CUSTOM_LABEL, CUSTOM));
+      api.voiceNames = new Set(voices.map((voice) => voice.name));
+    },
+    showVoicesNote(text) {
+      voicesNote.textContent = text ?? "";
+      voicesNote.hidden = !text;
     },
     secretSet(isSet) {
       control.value = "";
@@ -167,6 +222,92 @@ function buildField(key, label, kind, field, suggestions) {
   }
   note.hidden = !note.textContent;
   return { node: wrap, api };
+}
+
+// Why a voice list couldn't be read, for the hint under its field
+function voicesFailure(error) {
+  const details = error?.details;
+  if (details?.reason === "not_configured" && Array.isArray(details.keys)) {
+    return `Set and save ${details.keys.join(" and ")} to list voices.`;
+  }
+  return VOICES_FAILED;
+}
+
+// Fill each voice dropdown from its provider, and list again when its provider or (for
+// OpenRouter) the speech model changes. Each language keeps a request counter, so an answer
+// that a later request overtook is dropped.
+function wireVoices(fields, speechModels, isMounted) {
+  const speech = fields.get("OPENROUTER_TTS_MODEL");
+  const reloads = [];
+  for (const lang of ["EN", "FR"]) {
+    const voice = fields.get(`TTS_${lang}_VOICE`);
+    if (!voice || voice.kind !== "voice") continue;
+    const providerField = fields.get(`TTS_${lang}_PROVIDER`);
+    const providerName = () => (providerField ? providerField.read() : "openrouter");
+    let latest = 0;
+
+    const fallback = (value, hint) => {
+      voice.setVoices([]);
+      voice.set(value);
+      voice.showVoicesNote(hint);
+    };
+
+    // `onLoad`: the screen just opened, so the saved voice is kept even if the list lacks it
+    const reload = (onLoad) => {
+      const request = ++latest;
+      const provider = providerName();
+      const model = speech ? speech.read() : "";
+      if (!PROVIDERS.includes(provider)) return fallback(voice.read(), VOICES_UNKNOWN_PROVIDER);
+      if (provider === "openrouter" && !model) return fallback(voice.read(), VOICES_NO_MODEL);
+      voice.showVoicesNote(VOICES_LOADING);
+      getConfigVoices({
+        provider,
+        language: lang.toLowerCase(),
+        model: provider === "openrouter" ? model : "",
+      }).then(
+        (body) => {
+          if (!isMounted() || request !== latest) return;
+          // Read at answer time: the user may have typed or picked while the list loaded
+          const current = voice.read();
+          const voices = body.voices ?? [];
+          if (voices.length === 0) return fallback(current, VOICES_EMPTY);
+          voice.setVoices(voices);
+          const listed = (name) => Boolean(name) && voice.voiceNames.has(name);
+          let pick = current;
+          if (!onLoad && !voice.env) {
+            const suggested =
+              provider === "openrouter"
+                ? speechModels.find((m) => m.id === model)?.[lang === "EN" ? "enVoice" : "frVoice"]
+                : undefined;
+            pick = [voice.initial, suggested, voices[0].name].find(listed);
+          }
+          voice.set(pick);
+          voice.showVoicesNote(null);
+        },
+        (error) => {
+          if (!isMounted() || request !== latest) return;
+          fallback(voice.read(), voicesFailure(error));
+        },
+      );
+    };
+
+    providerField?.control.addEventListener("change", () => reload(false));
+    reloads.push({ reload, fromOpenRouter: () => providerName() === "openrouter" });
+    reload(true);
+  }
+
+  if (!speech) return;
+  const reloadOpenRouter = () => {
+    for (const { reload, fromOpenRouter } of reloads) if (fromOpenRouter()) reload(false);
+  };
+  speech.control.addEventListener("change", reloadOpenRouter);
+  let typing = null;
+  speech.custom?.addEventListener("input", () => {
+    clearTimeout(typing);
+    typing = setTimeout(() => {
+      if (isMounted()) reloadOpenRouter();
+    }, MODEL_TYPING_DELAY_MS);
+  });
 }
 
 function restartBanner(text) {
@@ -207,23 +348,7 @@ function render(body, isMounted) {
     form.append(group);
   }
 
-  // A suggested speech model brings its own voices: prefill each OpenRouter language's, unless
-  // the env sets it
-  const speech = fields.get("OPENROUTER_TTS_MODEL");
-  speech?.control.addEventListener("change", () => {
-    const model = body.suggestions.speech.find((m) => m.id === speech.control.value);
-    if (!model) return;
-    // Only a language whose speech comes from OpenRouter: an Azure voice stays as it is
-    for (const [lang, voice] of [
-      ["EN", model.enVoice],
-      ["FR", model.frVoice],
-    ]) {
-      const provider = fields.get(`TTS_${lang}_PROVIDER`);
-      if (provider && provider.read() !== "openrouter") continue;
-      const voiceField = fields.get(`TTS_${lang}_VOICE`);
-      if (voiceField && !voiceField.env) voiceField.set(voice);
-    }
-  });
+  wireVoices(fields, body.suggestions.speech, isMounted);
 
   const status = element("div", "config-status");
   const formError = element("p", "inline-alert-error config-form-error");
