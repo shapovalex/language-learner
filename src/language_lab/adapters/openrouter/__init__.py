@@ -5,6 +5,9 @@ the Category's strict JSON Schema as the response format, and `provider.require_
 only providers honouring the schema are reached. No other routing or privacy keys: OpenRouter's
 defaults apply (NFR-8).
 
+Every system prompt names the learner's native language (`native_language`, Russian unless
+given); the schema keys keep their `russian` names whatever it is.
+
 The Target helpers (grammar check, CEFR example sentences, an Item's example choices,
 translation) go down the same
 request path with their own system prompt and strict schema, so they use the same key, models
@@ -66,55 +69,75 @@ IN_FLIGHT_BUDGET_EXHAUSTED = "in_flight_budget_exhausted"
 _LANGUAGES = {Language.EN: "English", Language.FR: "French"}
 _CATEGORIES = {Category.VOCABULARY: "Vocabulary", Category.SENTENCE: "Sentence"}
 
+# The default native language, by its English name: what the model evaluator and any caller
+# that names none get
+DEFAULT_NATIVE_LANGUAGE_NAME = "Russian"
+
+# Each system prompt is a template: `{native}` is the learner's native language by its English
+# name. The schema keys keep their `russian` names (the wire and Anki fields do too); with a
+# language other than Russian, a note says those keys hold text in that language.
 _SYSTEM_PROMPT = """\
-You write flashcard Drafts for a Russian speaker learning English and French.
+You write flashcard Drafts for a {native} speaker learning English and French.
 Given a Target text, its Language and its Category, answer with the fields of the JSON Schema.
-- russian: the one Russian meaning that fits the Target in this context, not a dictionary list.
-- russianAlternatives: other Russian meanings a learner might give, one per entry, no commas;
+- russian: the one {native} meaning that fits the Target in this context, not a dictionary list.
+- russianAlternatives: other {native} meanings a learner might give, one per entry, no commas;
   an empty list when there are none.
 - hint: a short clue in the Target language that points to the Target without giving it away,
   or null.
 - Vocabulary only: partOfSpeech and grammar (usage pattern), or null; example: one natural
-  sentence in the Target language that uses the Target; exampleRussian: its Russian translation.
+  sentence in the Target language that uses the Target; exampleRussian: its {native} translation.
 - Sentence only: note: a short remark on grammar or usage worth knowing, or null.
 The Generation context, when given, says where the Target was met: use it to pick the meaning.
 """
 
 _GRAMMAR_PROMPT = """\
-You check the grammar of a Target text for a Russian speaker learning English and French.
+You check the grammar of a Target text for a {native} speaker learning English and French.
 Given a Target, its Language and its Category, answer with the fields of the JSON Schema.
 - correct: true when the Target is grammatical and natural in the Language, else false.
   A Vocabulary Target is a word or phrase, not a full sentence: judge it as one.
 - corrected: the corrected Target when it is wrong, changing as little as possible;
   null when it is correct.
-- explanation: one or two short sentences in Russian saying what is wrong and why,
+- explanation: one or two short sentences in {native} saying what is wrong and why,
   or confirming that it is correct.
 """
 
 _EXAMPLES_PROMPT = """\
-You write example sentences for a Russian speaker learning English and French.
+You write example sentences for a {native} speaker learning English and French.
 Given a Target word or phrase and its Language, answer with the fields of the JSON Schema:
 levels, exactly six entries in this order: A1, A2, B1, B2, C1, C2. Each has exactly five
 sentences in the Language that use the Target naturally, with vocabulary and grammar fitting
-that CEFR level, and each sentence's Russian translation in russian.
+that CEFR level, and each sentence's {native} translation in russian.
 The context, when given, says where the Target was met: use it to pick the meaning.
 """
 
 _EXAMPLE_CHOICES_PROMPT = """\
-You write example sentences for a Russian speaker learning English and French.
+You write example sentences for a {native} speaker learning English and French.
 Given a Target word or phrase and its Language, answer with the fields of the JSON Schema:
 sentences, exactly ten entries. Each sentence is natural, in the Language, uses the Target, and
-differs from the others in situation and structure; russian is its Russian translation.
-The Russian meaning, when given, is the sense of the Target to use in every sentence.
+differs from the others in situation and structure; russian is its {native} translation.
+The {native} meaning, when given, is the sense of the Target to use in every sentence.
 The context, when given, says what the sentences should be about: follow it.
 """
 
 _TRANSLATE_PROMPT = """\
-You translate for a Russian speaker learning English and French.
+You translate for a {native} speaker learning English and French.
 Given a Target text and its Language, answer with the fields of the JSON Schema:
-- russian: the Target translated from its Language into natural Russian, keeping its register.
+- russian: the Target translated from its Language into natural {native}, keeping its register.
   One translation, not a dictionary list.
 """
+
+# Added under a prompt whose native language isn't Russian: the keys keep their names
+_KEYS_NOTE = """\
+The keys named russian (russian, russianAlternatives, exampleRussian) hold {native} text, \
+not Russian: write their values in {native}.
+"""
+
+
+def _system_prompt(template: str, native: str) -> str:
+    prompt = template.format(native=native)
+    if native != DEFAULT_NATIVE_LANGUAGE_NAME:
+        prompt += _KEYS_NOTE.format(native=native)
+    return prompt
 
 
 def _user_prompt(language: Language, category: Category, target: str, context: str) -> str:
@@ -145,10 +168,16 @@ def _examples_prompt(language: Language, target: str, context: str) -> str:
     return "\n".join(lines)
 
 
-def _example_choices_prompt(language: Language, target: str, context: str, meaning: str) -> str:
+def _example_choices_prompt(
+    language: Language,
+    target: str,
+    context: str,
+    meaning: str,
+    native: str = DEFAULT_NATIVE_LANGUAGE_NAME,
+) -> str:
     lines = [f"Language: {_LANGUAGES[language]}", f"Target: {target}"]
     if meaning.strip():
-        lines.append(f"Russian meaning: {meaning}")
+        lines.append(f"{native} meaning: {meaning}")
     if context.strip():
         lines.append(f"Context: {context}")
     return "\n".join(lines)
@@ -248,14 +277,28 @@ class OpenRouterLlm:
         busy_retries: int = 0,
         sleep: Callable[[float], Awaitable[None]] | None = None,
         timeout: float = TIMEOUT_S,
+        native_language: str = DEFAULT_NATIVE_LANGUAGE_NAME,
     ) -> None:
-        """`diagnostics`, when given, gets why each call failed and, at DEBUG, its content;
-        the app passes none, so nothing is logged (AD-15). `busy_retries` > 0 (the evaluator
-        only) waits out and re-sends a "try later" refusal that many times, sleeping with
+        """`native_language` is the learner's language by its English name ("Ukrainian"): what
+        meanings, translations and explanations are asked in; the evaluator passes none, so its
+        prompts stay Russian. `diagnostics`, when given, gets why each call failed and, at DEBUG,
+        its content; the app passes none, so nothing is logged (AD-15). `busy_retries` > 0 (the
+        evaluator only) waits out and re-sends a "try later" refusal that many times, sleeping with
         `sleep` (asyncio's by default; tests pass their own). `timeout` is per phase of a
         request; only the evaluator's local models need a longer one.
         """
         self._models = list(models)
+        self._native = native_language
+        self._prompts = {
+            template: _system_prompt(template, native_language)
+            for template in (
+                _SYSTEM_PROMPT,
+                _GRAMMAR_PROMPT,
+                _EXAMPLES_PROMPT,
+                _EXAMPLE_CHOICES_PROMPT,
+                _TRANSLATE_PROMPT,
+            )
+        }
         self._log = diagnostics
         self._busy_retries = max(0, busy_retries)
         self._sleep = sleep
@@ -270,7 +313,7 @@ class OpenRouterLlm:
         self, language: Language, category: Category, target: str, generation_context: str
     ) -> GeneratedFields:
         return await self.complete(
-            _SYSTEM_PROMPT,
+            self._prompts[_SYSTEM_PROMPT],
             _user_prompt(language, category, target, generation_context),
             f"{category.value}_draft",
             strict_json_schema(category),
@@ -281,7 +324,7 @@ class OpenRouterLlm:
         self, language: Language, category: Category, target: str
     ) -> GrammarCheck:
         return await self.complete(
-            _GRAMMAR_PROMPT,
+            self._prompts[_GRAMMAR_PROMPT],
             _grammar_prompt(language, category, target),
             "grammar_check",
             grammar_json_schema(),
@@ -290,7 +333,7 @@ class OpenRouterLlm:
 
     async def examples(self, language: Language, target: str, context: str) -> ExampleSet:
         return await self.complete(
-            _EXAMPLES_PROMPT,
+            self._prompts[_EXAMPLES_PROMPT],
             _examples_prompt(language, target, context),
             "example_sentences",
             examples_json_schema(),
@@ -301,8 +344,8 @@ class OpenRouterLlm:
         self, language: Language, target: str, context: str, meaning: str
     ) -> ExampleChoices:
         return await self.complete(
-            _EXAMPLE_CHOICES_PROMPT,
-            _example_choices_prompt(language, target, context, meaning),
+            self._prompts[_EXAMPLE_CHOICES_PROMPT],
+            _example_choices_prompt(language, target, context, meaning, self._native),
             "example_choices",
             example_choices_json_schema(),
             ExampleChoices,
@@ -310,7 +353,7 @@ class OpenRouterLlm:
 
     async def translate(self, language: Language, text: str) -> Translation:
         return await self.complete(
-            _TRANSLATE_PROMPT,
+            self._prompts[_TRANSLATE_PROMPT],
             _translate_prompt(language, text),
             "translation",
             translation_json_schema(),

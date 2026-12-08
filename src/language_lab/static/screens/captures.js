@@ -101,6 +101,7 @@ import {
   saveFailure,
 } from "./make-item.js";
 import { LANGUAGES } from "../catalog.js";
+import { markNative } from "../native-language.js";
 import { readCaptureLanguage, writeCaptureLanguage } from "../voice-pref.js";
 
 const LABEL = "New Capture";
@@ -691,7 +692,7 @@ export function mount(root, params = {}) {
         const words = element("div", "examples-item-body");
         words.append(
           element("p", "examples-sentence", sentence),
-          element("p", "examples-russian", russian),
+          markNative(element("p", "examples-russian", russian)),
         );
         const makeIt = element("button", "button-link examples-make", MAKE_AN_ITEM);
         makeIt.type = "button";
@@ -1250,7 +1251,7 @@ export function mount(root, params = {}) {
     shown.setAttribute("role", "status");
     const arrow = element("span", "compose-translation-arrow", " → ");
     const russian = element("span", "compose-translation-russian", translation.result.russian);
-    russian.lang = "ru";
+    markNative(russian);
     shown.append(
       element("span", "compose-translation-original", translation.request.target),
       arrow,

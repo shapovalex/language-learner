@@ -86,6 +86,7 @@ import {
 } from "../api.js";
 import { categoryName, languageName } from "../catalog.js";
 import { exampleChoicesPanel } from "../example-choices.js";
+import { nativeLanguage } from "../native-language.js";
 import { alertBox, element, skeleton, tryAgain } from "../dom.js";
 import {
   loadVoices as loadVoiceList,
@@ -118,12 +119,13 @@ const INVALID_TWICE = "The model's answer failed the checks twice. Your Item is 
 const EMPTY = "—";
 
 // The regenerable groups: the buffer keys each takes from the reply, the field its slot follows,
-// and the Categories that have it
-const GROUPS = [
+// and the Categories that have it. Built when a detail renders: the meaning's name is the
+// native language's ("Ukrainian meaning")
+const groups = () => [
   {
     key: "russian",
-    name: "Russian meaning",
-    button: "Regenerate Russian meaning",
+    name: `${nativeLanguage().name} meaning`,
+    button: `Regenerate ${nativeLanguage().name} meaning`,
     fields: ["russian", "alternatives"],
     after: "alternatives",
     categories: ["vocabulary", "sentence"],
@@ -626,7 +628,7 @@ export function mount(root, params) {
     const regenerateButtons = [];
     const retryButtons = [];
     const focusTargets = {};
-    for (const group of GROUPS) {
+    for (const group of groups()) {
       if (!group.categories.includes(item.category)) continue;
       const built = regenerateSlot(group);
       regenerateButtons.push(built.button);

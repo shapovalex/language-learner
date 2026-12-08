@@ -19,6 +19,7 @@ import { CATEGORIES, LANGUAGES, categoryName, languageName } from "../catalog.js
 import { checkGrammar, errorMessage, exampleChoices, isApiError } from "../api.js";
 import { alertBox, element, skeleton, tryAgain } from "../dom.js";
 import { exampleChoicesPanel } from "../example-choices.js";
+import { markNative, nativeLanguage } from "../native-language.js";
 import {
   loadVoices as loadVoiceList,
   releasePlayer,
@@ -29,7 +30,10 @@ import {
 const MAKE_AN_ITEM = "Make an Item";
 const USE_AS_IS = "Use as is";
 const CUSTOM_VALUE = "Custom value";
-const CUSTOM_HINT = "Write it in the language you're learning, not in Russian.";
+// The labels naming the native language are read when they're built (`nativeLanguage()`), so a
+// Setup save that changed it shows on the next screen opened
+const customHint = () =>
+  `Write it in the language you're learning, not in ${nativeLanguage().name}.`;
 const WRITE_IT_MYSELF = "Write it myself";
 const GENERATE_DRAFT = "Generate Draft";
 const GENERATION_CONTEXT = "Generation context · optional · used once, never saved";
@@ -38,7 +42,7 @@ const CLEAR = "Clear";
 const CHOOSE_REASON = "Choose a Language and Category.";
 const CUSTOM_REASON = "Enter the custom value.";
 const TEXT_REASON = "Type the text in New Capture.";
-const REQUIRED_REASON = "Enter the Target text and Russian meaning.";
+const requiredReason = () => `Enter the Target text and ${nativeLanguage().name} meaning.`;
 const COMMA_REASON = "An alternative can't contain a comma. Put each one on its own line.";
 const DRAFT_CHIP = "Draft — not saved yet";
 const DUPLICATE_TITLE = "You already have an Item with this text";
@@ -69,28 +73,35 @@ const DRAFT_UNCHANGED = "Your Draft is unchanged.";
 const UNREACHABLE_BODY =
   "Make sure Anki Desktop is open on the computer running LanguageLab, then try again. Your text is still here.";
 
-// Each Category's fields in order: [key, label, multiline, placeholder]. `alternatives` is the
-// textarea of `russianAlternatives`, one per line (decided 2026-10-22)
-const FIELDS = {
-  vocabulary: [
-    ["target", "Target", false],
-    ["russian", "Russian meaning", false],
-    ["alternatives", "Alternatives · optional · one per line", true],
-    ["partOfSpeech", "Part of speech · optional", false],
-    ["grammar", "Grammar · optional", false],
-    ["hint", "Hint · optional", false, "Shown on Produce and Write"],
-    ["example", "Example · optional", true],
-    ["exampleRussian", "Example in Russian · optional", true],
-    ["mnemonic", "Mnemonic · optional · only you write this", true],
-  ],
-  sentence: [
-    ["target", "Target", false],
-    ["russian", "Russian meaning", false],
-    ["alternatives", "Alternatives · optional · one per line", true],
-    ["hint", "Hint · optional", false, "Shown on Produce and Write"],
-    ["note", "Note · optional", true],
-  ],
-};
+// The fields written in the native language: marked with its `lang` (and `dir="auto"`)
+const NATIVE_FIELDS = new Set(["russian", "alternatives", "exampleRussian"]);
+
+// A Category's fields in order: [key, label, multiline, placeholder]. `alternatives` is the
+// textarea of `russianAlternatives`, one per line (decided 2026-10-22). The keys keep their
+// `russian` names (the wire's); the labels name the native language.
+function fieldsOf(category) {
+  const native = nativeLanguage().name;
+  return {
+    vocabulary: [
+      ["target", "Target", false],
+      ["russian", `${native} meaning`, false],
+      ["alternatives", "Alternatives · optional · one per line", true],
+      ["partOfSpeech", "Part of speech · optional", false],
+      ["grammar", "Grammar · optional", false],
+      ["hint", "Hint · optional", false, "Shown on Produce and Write"],
+      ["example", "Example · optional", true],
+      ["exampleRussian", `Example in ${native} · optional`, true],
+      ["mnemonic", "Mnemonic · optional · only you write this", true],
+    ],
+    sentence: [
+      ["target", "Target", false],
+      ["russian", `${native} meaning`, false],
+      ["alternatives", "Alternatives · optional · one per line", true],
+      ["hint", "Hint · optional", false, "Shown on Produce and Write"],
+      ["note", "Note · optional", true],
+    ],
+  }[category];
+}
 
 let ids = 0;
 
@@ -101,7 +112,7 @@ function uniqueId(name) {
 
 // A blank Draft's field values: Target prefilled with the chosen text, every other one empty
 export function blankValues(category, target) {
-  const values = Object.fromEntries(FIELDS[category].map(([key]) => [key, ""]));
+  const values = Object.fromEntries(fieldsOf(category).map(([key]) => [key, ""]));
   values.target = target;
   return values;
 }
@@ -109,7 +120,7 @@ export function blankValues(category, target) {
 // A generated Draft's field values, from the ItemContent the model's Draft carries
 export function generatedValues(content) {
   const values = blankValues(content.category, content.target);
-  for (const [key] of FIELDS[content.category]) {
+  for (const [key] of fieldsOf(content.category)) {
     if (key === "alternatives") {
       values.alternatives = (content.russianAlternatives ?? []).join("\n");
     } else if (key !== "target") {
@@ -136,7 +147,7 @@ export function saveFailure(error) {
 // audio intent; Item detail overrides `audio` with its own card's intent
 export function itemPart(draft) {
   const item = { category: draft.category, itemId: draft.itemId, audio: draft.audio?.accepted ? "replace" : "keep" };
-  for (const [key] of FIELDS[draft.category]) {
+  for (const [key] of fieldsOf(draft.category)) {
     if (key === "alternatives") {
       item.russianAlternatives = alternativeLines(draft.values.alternatives);
     } else {
@@ -150,7 +161,7 @@ export function itemPart(draft) {
 
 // Why the Draft or Item can't be saved yet, or null
 export function saveBlocker(values) {
-  if (!values.target.trim() || !values.russian.trim()) return REQUIRED_REASON;
+  if (!values.target.trim() || !values.russian.trim()) return requiredReason();
   if (alternativeLines(values.alternatives).some((line) => line.includes(","))) {
     return COMMA_REASON;
   }
@@ -236,7 +247,7 @@ export function makeItemPane(choice, { onGenerate, onWrite, text: asIs = "" }) {
     option.append(radio, element("span", null, name));
     radios.append(option);
   }
-  const hint = element("p", "make-item-hint", CUSTOM_HINT);
+  const hint = element("p", "make-item-hint", customHint());
   hint.id = hintId;
   text.append(radios, custom, hint);
   custom.addEventListener("input", () => {
@@ -469,7 +480,7 @@ function grammarRow(language, category, values, { busy, onUse }) {
 }
 
 // The editable fields of a Category, shared by the Draft editor and Item detail: one labelled
-// input per field in `FIELDS` order, the alternatives one per line, and Clear on a Vocabulary
+// input per field in `fieldsOf` order, the alternatives one per line, and Clear on a Vocabulary
 // example. Edits go into `values`, then `onChange(key)` runs; while `busy` nothing is editable,
 // since an edit typed while the Save is in flight would never be sent. With a `language`, the
 // Target has Check grammar under it
@@ -477,7 +488,7 @@ export function editorFields(category, values, { busy, onChange, language = null
   const fields = element("div", "draft-fields");
   const inputs = {};
   let grammar = null;
-  for (const [key, label, multiline, placeholder] of FIELDS[category]) {
+  for (const [key, label, multiline, placeholder] of fieldsOf(category)) {
     const id = uniqueId(`draft-${key}`);
     const wrap = element("div", "draft-field");
     const caption = element("label", "compose-label", label);
@@ -492,6 +503,7 @@ export function editorFields(category, values, { busy, onChange, language = null
     input.value = values[key];
     input.readOnly = busy;
     if (placeholder) input.placeholder = placeholder;
+    if (NATIVE_FIELDS.has(key)) markNative(input);
     input.addEventListener("input", () => {
       values[key] = input.value;
       if (key === "target") grammar?.reset();
@@ -652,7 +664,9 @@ function exampleRegenerate(draft, inputs, onChange) {
         element("p", "compare-main", draft.values.example || "—"),
       );
       if (draft.values.exampleRussian.trim()) {
-        current.append(element("p", "compare-secondary", draft.values.exampleRussian));
+        current.append(
+          markNative(element("p", "compare-secondary", draft.values.exampleRussian)),
+        );
       }
       const parts = exampleChoicesPanel(state, {
         title: "Example · choose",
@@ -756,7 +770,7 @@ export function duplicateSheet(draft, matches, { onOpen, onCancel, onCreate }) {
     const card = element("li", "duplicate-match");
     card.append(
       element("p", "duplicate-match-target", match.target),
-      element("p", "duplicate-match-russian", match.russian),
+      markNative(element("p", "duplicate-match-russian", match.russian)),
     );
     list.append(card);
   }

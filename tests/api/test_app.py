@@ -49,6 +49,19 @@ def test_health_returns_only_version(client: TestClient) -> None:
     assert response.json() == {"version": __version__}
 
 
+@pytest.mark.parametrize(
+    ("code", "name"), [("ru", "Russian"), ("uk", "Ukrainian"), ("ja", "Japanese")]
+)
+def test_capabilities_name_the_native_language(code: str, name: str) -> None:
+    settings = Settings(NATIVE_LANGUAGE=code)
+    client = app_client(create_app(settings), settings)
+
+    body = client.get("/api/capabilities").json()
+
+    assert set(body) == {"pronunciation", "nativeLanguage"}
+    assert body["nativeLanguage"] == {"code": code, "name": name}
+
+
 @pytest.mark.parametrize("path", ["/", "/any/deep/path", "/captures"])
 def test_client_paths_return_shell(client: TestClient, path: str) -> None:
     response = client.get(path)

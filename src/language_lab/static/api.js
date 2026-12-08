@@ -63,14 +63,18 @@ export function getHealth() {
   return request("/api/health");
 }
 
-// What this install can do: `{pronunciation: bool}` (Pronunciation needs Azure). Read once
-// and kept, so every screen sees the same answer; `fresh` reads it again (after a Setup save
-// that applied new provider keys). A failed read counts as everything available, as before
-// capabilities existed.
+// What this install can do, and for whom: `{pronunciation: bool, nativeLanguage: {code, name}}`
+// (Pronunciation needs Azure; the native language is NATIVE_LANGUAGE). Read once and kept, so
+// every screen sees the same answer; `fresh` reads it again (after a Setup save that applied new
+// settings). A failed read counts as everything available, in Russian, as before capabilities
+// existed.
 let capabilities = null;
 export function getCapabilities({ fresh = false } = {}) {
   if (fresh) capabilities = null;
-  capabilities ??= request("/api/capabilities").catch(() => ({ pronunciation: true }));
+  capabilities ??= request("/api/capabilities").catch(() => ({
+    pronunciation: true,
+    nativeLanguage: { code: "ru", name: "Russian" },
+  }));
   return capabilities;
 }
 

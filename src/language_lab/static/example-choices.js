@@ -6,6 +6,7 @@
 // sentence/Russian pairs each with "Use this example", and Keep current to close it.
 
 import { alertBox, element, skeleton, tryAgain } from "./dom.js";
+import { markNative } from "./native-language.js";
 
 const EXAMPLE_CONTEXT = "Context · optional · used once, never saved";
 const GENERATE = "Generate";
@@ -76,7 +77,7 @@ export function exampleChoicesPanel(choices, {
       const words = element("div", "examples-item-body");
       words.append(
         element("p", "examples-sentence", sentence),
-        element("p", "examples-russian", russian),
+        markNative(element("p", "examples-russian", russian)),
       );
       const use = element("button", "button-link examples-make", USE_THIS_EXAMPLE);
       use.type = "button";

@@ -10,6 +10,7 @@
 """
 
 import asyncio
+import functools
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from language_lab import app as app_module
+from language_lab.adapters.openrouter import OpenRouterLlm
 from language_lab.app import create_app
 from language_lab.settings import Settings, render_config
 from tests.fakes.anki_store import FakeAnkiStore
@@ -25,10 +27,11 @@ from tests.fakes.llm import FakeLlm
 from tests.fakes.speech import FakeSpeech, FakeTts, FakeVoiceCatalog
 from tests.support.aio import run
 from tests.support.audio import FR_FR_VOICE
-from tests.support.drafts import GENERATE_API, generate_body
+from tests.support.drafts import GENERATE_API, GENERATED_VOCABULARY, generate_body
 from tests.support.fixtures.settings import SettingsFactory
 from tests.support.hosts import app_client
 from tests.support.lifespan import LIFESPAN_BOUND_S, start_lifespan
+from tests.support.openrouter import OpenRouterReplay, answer
 
 pytestmark = [pytest.mark.p1]
 
@@ -48,9 +51,10 @@ class Built:
 
 
 class RecordingLlm(FakeLlm):
-    def __init__(self, key: str, models: list[str]) -> None:
+    def __init__(self, key: str, models: list[str], native_language: str) -> None:
         super().__init__()
         self.key, self.models, self.closed = key, list(models), False
+        self.native_language = native_language
 
     async def aclose(self) -> None:
         self.closed = True
@@ -78,8 +82,8 @@ class RecordingAzure(FakeSpeech):
 def built(monkeypatch: pytest.MonkeyPatch) -> Built:
     record = Built()
 
-    def llm(key: str, models: list[str]) -> RecordingLlm:
-        record.llms.append(adapter := RecordingLlm(key, models))
+    def llm(key: str, models: list[str], *, native_language: str) -> RecordingLlm:
+        record.llms.append(adapter := RecordingLlm(key, models, native_language))
         return adapter
 
     def speech(key: str, model: str) -> RecordingTts:
@@ -137,6 +141,68 @@ def test_a_new_openrouter_key_is_used_by_the_next_draft_without_a_restart(
     assert draft.status_code == 201
     assert [llm.key for llm in built.llms] == [OLD_KEY, NEW_KEY]
     assert (len(built.llms[0].requests), len(built.llms[1].requests)) == (0, 1)
+
+
+@pytest.mark.p0
+def test_a_new_native_language_is_asked_for_by_the_next_draft_without_a_restart(
+    settings: Settings, tmp_path: Path, built: Built
+) -> None:
+    env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
+    client = app_client(_app(settings, env_file), settings)
+    before = client.get("/api/capabilities").json()["nativeLanguage"]
+
+    response = _save(client, {"NATIVE_LANGUAGE": "uk"})
+    draft = client.post(GENERATE_API, json=generate_body("vocabulary"))
+
+    assert before == {"code": "ru", "name": "Russian"}
+    assert (response.status_code, response.json()) == (200, {"restartRequired": False})
+    assert draft.status_code == 201
+    assert [llm.native_language for llm in built.llms] == ["Russian", "Ukrainian"]
+    assert (len(built.llms[0].requests), len(built.llms[1].requests)) == (0, 1)
+    assert client.get("/api/capabilities").json()["nativeLanguage"] == {
+        "code": "uk",
+        "name": "Ukrainian",
+    }
+    assert "NATIVE_LANGUAGE=uk" in env_file.read_text("utf-8")
+
+
+@pytest.mark.p0
+def test_after_a_native_language_save_the_openrouter_request_asks_for_it(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The real adapter, rebuilt by the save, sends a system prompt in the new language."""
+    replay = OpenRouterReplay([answer(GENERATED_VOCABULARY)])
+    monkeypatch.setattr(
+        app_module, "OpenRouterLlm", functools.partial(OpenRouterLlm, transport=replay.transport)
+    )
+    env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
+    client = app_client(_app(settings, env_file), settings)
+
+    _save(client, {"NATIVE_LANGUAGE": "uk"})
+    draft = client.post(GENERATE_API, json=generate_body("vocabulary"))
+
+    assert draft.status_code == 201
+    (sent,) = replay.sent
+    system = next(m["content"] for m in sent.body["messages"] if m["role"] == "system")
+    assert "a Ukrainian speaker" in system
+    assert "Russian speaker" not in system
+
+
+@pytest.mark.parametrize("code", ["en", "fr", "xx"])
+def test_an_unknown_native_language_is_refused_and_nothing_applied(
+    settings: Settings, tmp_path: Path, built: Built, code: str
+) -> None:
+    env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
+    client = app_client(_app(settings, env_file), settings)
+    before = env_file.read_text("utf-8")
+
+    response = _save(client, {"NATIVE_LANGUAGE": code})
+
+    assert response.status_code == 422
+    assert "NATIVE_LANGUAGE" in response.json()["error"]["details"]["fields"]
+    assert env_file.read_text("utf-8") == before
+    assert len(built.llms) == 1
+    assert client.get("/api/capabilities").json()["nativeLanguage"]["code"] == "ru"
 
 
 @pytest.mark.p0
@@ -222,7 +288,7 @@ def test_injected_doubles_survive_a_save(settings: Settings, tmp_path: Path, bui
 
     assert (built.llms, built.openrouter_speech, built.azure) == ([], [], [])
     assert len(llm.requests) == 1
-    assert client.get("/api/capabilities").json() == {"pronunciation": True}
+    assert client.get("/api/capabilities").json()["pronunciation"] is True
 
 
 def _readiness_azure(client: TestClient) -> dict[str, Any]:
@@ -235,22 +301,22 @@ def test_capabilities_and_readiness_follow_azure_added_then_removed(
 ) -> None:
     env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
     client = app_client(_app(settings, env_file), settings)
-    assert client.get("/api/capabilities").json() == {"pronunciation": False}
+    assert client.get("/api/capabilities").json()["pronunciation"] is False
     assert client.get("/api/pronunciation/en/queue").status_code == 409
 
     _save(client, {"AZURE_SPEECH_KEY": AZURE_KEY, "AZURE_SPEECH_REGION": AZURE_REGION})
-    added = client.get("/api/capabilities").json()
+    added = client.get("/api/capabilities").json()["pronunciation"]
     added_tile = _readiness_azure(client)
     queue = client.get("/api/pronunciation/en/queue")
 
     _save(client, {"AZURE_SPEECH_REGION": ""})
-    removed = client.get("/api/capabilities").json()
+    removed = client.get("/api/capabilities").json()["pronunciation"]
     removed_tile = _readiness_azure(client)
 
-    assert added == {"pronunciation": True}
+    assert added is True
     assert (added_tile["ok"], added_tile["configured"]) == (True, True)
     assert queue.status_code == 200
-    assert removed == {"pronunciation": False}
+    assert removed is False
     assert (removed_tile["ok"], removed_tile["configured"]) == (True, False)
     assert client.get("/api/pronunciation/en/queue").status_code == 409
 

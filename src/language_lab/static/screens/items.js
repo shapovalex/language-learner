@@ -25,10 +25,12 @@
 import { backfillExampleAudio, errorMessage, getVoices, listItems } from "../api.js";
 import { CATEGORIES, categoryName, languageName } from "../catalog.js";
 import { alertBox, element, skeleton, tryAgain } from "../dom.js";
+import { markNative, nativeLanguage } from "../native-language.js";
 import { chooseVoice } from "../reference-audio.js";
 
 const DEBOUNCE_MS = 300;
-const PLACEHOLDER = "Search English or Russian";
+// Built at mount: the native language is the one last read (`nativeLanguage()`)
+const placeholder = () => `Search English or ${nativeLanguage().name}`;
 const EMPTY_BODY = "Items are made from Captures.";
 const AUDIO = "Reference audio";
 const BACKFILL = "Add example audio";
@@ -84,7 +86,7 @@ export function mount(root, params) {
   const box = element("input", "compose-field items-search-field");
   box.type = "text";
   box.setAttribute("aria-label", `Search ${language} Items`);
-  box.placeholder = PLACEHOLDER;
+  box.placeholder = placeholder();
   box.autocomplete = "off";
   box.spellcheck = false;
   const toggle = element("button", "button button-secondary items-flag-toggle", FLAGGED);
@@ -178,7 +180,7 @@ export function mount(root, params) {
     const text = element("span", "item-row-body");
     const target = element("span", "item-row-target", item.target);
     const russian = element("span", "item-row-russian", item.russian);
-    russian.lang = "ru";
+    markNative(russian);
     text.append(target, russian);
     const meta = element("span", "item-row-meta");
     if (item.flagged) meta.append(flagIcon());

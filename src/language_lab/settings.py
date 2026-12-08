@@ -20,6 +20,8 @@ from pydantic import (
 from pydantic_core import PydanticUseDefault
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from language_lab.domain.catalog import DEFAULT_NATIVE_LANGUAGE, NATIVE_LANGUAGES
+
 ENV_PREFIX = "LANGUAGE_LAB_"
 DEV_ENV = f"{ENV_PREFIX}DEV"
 HOME_ENV_RELATIVE = Path(".config/language-lab/.env")
@@ -38,6 +40,7 @@ NECESSARY_KEYS: tuple[tuple[str, bool], ...] = (("OPENROUTER_API_KEY", True),)
 # What the Setup screen's Configuration section edits: every key of the template, in its order,
 # but LANGUAGE_LAB_DEV, which decides which file is read and so lives in the process env only.
 EDITABLE_KEYS: tuple[str, ...] = (
+    "NATIVE_LANGUAGE",
     "LANGUAGE_LAB_HOST",
     "LANGUAGE_LAB_PORT",
     "LANGUAGE_LAB_PUBLIC_HOST",
@@ -108,6 +111,8 @@ class Settings(BaseSettings):
     public_host: str | None = None
     dev: bool = False
 
+    # The learner's language, a code of NATIVE_LANGUAGES: what the model writes meanings in
+    native_language: str = Field(DEFAULT_NATIVE_LANGUAGE, validation_alias="NATIVE_LANGUAGE")
     anki_connect_url: str = Field("http://127.0.0.1:8765", validation_alias="ANKI_CONNECT_URL")
     anki_prefix: str = Field(RELEASE_PREFIX, validation_alias="ANKI_PREFIX", pattern=PREFIX_PATTERN)
     azure_speech_key: SecretStr = Field(SecretStr(""), validation_alias="AZURE_SPEECH_KEY")
@@ -139,6 +144,7 @@ class Settings(BaseSettings):
         return value
 
     @field_validator(
+        "native_language",
         "openrouter_tts_model",
         "tts_en_provider",
         "tts_en_voice",
@@ -151,6 +157,13 @@ class Settings(BaseSettings):
         if isinstance(value, str) and not value.strip():
             raise PydanticUseDefault
         return value.strip() if isinstance(value, str) else value
+
+    @field_validator("native_language")
+    @classmethod
+    def _known_native_language(cls, value: str) -> str:
+        if value not in NATIVE_LANGUAGES:
+            raise ValueError(f"must be one of {', '.join(NATIVE_LANGUAGES)}")
+        return value
 
     @field_validator("openrouter_models", mode="before")
     @classmethod

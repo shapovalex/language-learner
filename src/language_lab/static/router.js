@@ -4,7 +4,8 @@
 // Capabilities (/api/capabilities) are read before the first render, and again by
 // `refreshCapabilities()` after a Setup save applies new provider keys: without Pronunciation
 // (no Azure), the Language nav has no Pronunciation segment and `/<lang>/pronunciation` shows a
-// "not available" note instead of the screen.
+// "not available" note instead of the screen. They also carry the native language, published
+// through native-language.js before the first render and on each refresh.
 // A screen's `mount` returns its unmount function (or `{unmount}`). One that also carries
 // `update(params)`, on that function or that object, stays mounted while the route moves
 // within it (`/captures` ↔ `/captures/<id>`), so its unsaved state survives and no unsaved
@@ -16,6 +17,7 @@
 
 import { getCapabilities } from "./api.js";
 import { languageName } from "./catalog.js";
+import { setNativeLanguage } from "./native-language.js";
 
 // A path segment, percent-decoded; kept as it is when it isn't valid percent-encoding
 function decoded(segment) {
@@ -553,6 +555,7 @@ function setUpMenu() {
 // Language nav, so Pronunciation appears or goes without a reload
 export async function refreshCapabilities() {
   capabilities = await getCapabilities({ fresh: true });
+  setNativeLanguage(capabilities.nativeLanguage);
   if (!main) return;
   languageNav?.remove();
   languageNav = null;
@@ -562,6 +565,7 @@ export async function refreshCapabilities() {
 
 export async function start() {
   capabilities = await getCapabilities();
+  setNativeLanguage(capabilities.nativeLanguage);
   main = document.getElementById("app");
   screenRoot = document.createElement("div");
   screenRoot.className = "screen";

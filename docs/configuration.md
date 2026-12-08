@@ -45,8 +45,10 @@ Keys the app does not know are ignored.
 ## Editing from Setup
 
 The Configuration section at the bottom of the Setup screen (`/setup`) shows every key below
-but `LANGUAGE_LAB_DEV`, grouped as OpenRouter, Speech, Azure, Anki and Server, and names the
-file it saves to.
+but `LANGUAGE_LAB_DEV`, grouped as Language, OpenRouter, Speech, Azure, Anki and Server, and
+names the file it saves to.
+
+- **Your language** (`NATIVE_LANGUAGE`) is a dropdown of the [native languages](#native-language).
 
 - **Text model** (`OPENROUTER_MODELS`) and **Speech model** (`OPENROUTER_TTS_MODEL`) are
   dropdowns of the [default models](#default-models), labelled with their tag, such as
@@ -71,11 +73,12 @@ the end.
 
 What happens next depends on the keys you changed:
 
-- **Applied at once**: `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`, `OPENROUTER_TTS_MODEL`,
-  `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `TTS_EN_PROVIDER`, `TTS_EN_VOICE`,
-  `TTS_FR_PROVIDER` and `TTS_FR_VOICE`. The next Draft, voice or pronunciation score uses them,
-  and the screen says "Saved and applied." Adding or removing Azure turns Pronunciation on or
-  off without a reload. A request already running finishes with the old settings.
+- **Applied at once**: `NATIVE_LANGUAGE`, `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`,
+  `OPENROUTER_TTS_MODEL`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `TTS_EN_PROVIDER`,
+  `TTS_EN_VOICE`, `TTS_FR_PROVIDER` and `TTS_FR_VOICE`. The next Draft, helper, voice or
+  pronunciation score uses them, and the screen says "Saved and applied." Labels such as
+  "Ukrainian meaning" follow the native language from the next screen you open. Adding or
+  removing Azure turns Pronunciation on or off without a reload. A request already running finishes with the old settings.
 - **Need a restart**: `LANGUAGE_LAB_HOST`, `LANGUAGE_LAB_PORT`, `LANGUAGE_LAB_PUBLIC_HOST`,
   `ANKI_CONNECT_URL` and `ANKI_PREFIX`. The screen says "Saved. Restart LanguageLab to apply
   the server and Anki settings." Provider keys saved at the same time still apply at once.
@@ -83,6 +86,35 @@ What happens next depends on the keys you changed:
 Nothing watches the file. A change made to it by hand applies at the next restart, or, for
 the provider keys above, at the next Setup save, which rebuilds the providers from the whole
 file. A change in the process environment needs a restart.
+
+## Native language
+
+`NATIVE_LANGUAGE` is the language you already speak: Drafts give meanings and example
+translations in it, the grammar check explains in it, and the CEFR examples, example choices and
+translations are written in it. The Draft editor and Items screens name it in their labels
+("Ukrainian meaning"); the rest of the interface stays in English. Set it to one of these codes;
+English and French are not offered, since they are the languages you learn.
+
+| Code | Language | Code | Language |
+| --- | --- | --- | --- |
+| `ru` | Russian (the default) | `ar` | Arabic |
+| `uk` | Ukrainian | `hi` | Hindi |
+| `es` | Spanish | `bn` | Bengali |
+| `pt` | Portuguese | `id` | Indonesian |
+| `it` | Italian | `vi` | Vietnamese |
+| `de` | German | `th` | Thai |
+| `pl` | Polish | `zh` | Chinese (Simplified) |
+| `nl` | Dutch | `ja` | Japanese |
+| `cs` | Czech | `ko` | Korean |
+| `tr` | Turkish | `sw` | Swahili |
+
+A file without the key, or with it empty, means `ru`. Any other value is refused at startup and
+by Setup.
+
+Anki is not changed by this setting: the note types keep their fields named `Russian`,
+`RussianAlternatives` and `ExampleRussian`, which simply hold text in the language you chose.
+Switching languages never rewrites existing cards; new and edited Items are written in the new
+language. The [model evaluator](evaluator.md) always works in Russian.
 
 ## Default models
 
@@ -119,6 +151,7 @@ environment.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `NATIVE_LANGUAGE` | `ru` | Your native language, as a code: what meanings, example translations and grammar explanations are written in. One of the [native languages](#native-language); English and French are refused. Anki's `Russian*` fields keep their names. |
 | `LANGUAGE_LAB_HOST` | `127.0.0.1` | Address the server binds to. Keep the default and use Tailscale Serve for other devices. |
 | `LANGUAGE_LAB_PORT` | `8787` | Port the server listens on. If you change it, change the Tailscale Serve port too. See [Remote access](remote-access.md#changing-the-port). |
 | `LANGUAGE_LAB_PUBLIC_HOST` | discovered | Tailnet hostname the app is reached by, e.g. `my-computer.tailnet-name.ts.net`. When empty, the app asks Tailscale at startup. See [Remote access](remote-access.md#allowed-hosts). |

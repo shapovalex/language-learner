@@ -5,9 +5,9 @@ process env sets as read-only), the curated model suggestions, and the file's pa
 `update()` writes the values through `settings.update_config`, which validates the merged
 file first and writes nothing when it refuses; the refusal is a `validation_failed` AppError
 whose details name each key, never a value. A save hands the Settings it will start with to
-`on_saved`, which applies the provider keys to the running app at once; the server and Anki
-keys (`RESTART_KEYS`) still need a restart, so a save answers `restartRequired` when it
-changes one of them, and so does every later save until the process restarts. Nothing
+`on_saved`, which applies the native language and provider keys to the running app at once; the
+server and Anki keys (`RESTART_KEYS`) still need a restart, so a save answers `restartRequired`
+when it changes one of them, and so does every later save until the process restarts. Nothing
 watches the file: only a save applies. `voices()` lists what a provider (and speech model)
 offers a language, through the `VoiceCatalog`, for the screen's voice dropdowns.
 """
@@ -17,7 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, TypedDict
 
-from language_lab.domain.catalog import LOCALES, Language
+from language_lab.domain.catalog import LOCALES, NATIVE_LANGUAGES, Language
 from language_lab.domain.errors import AppError, ErrorCode
 from language_lab.features.config.voices import SavedConfigVoiceCatalog, VoiceCatalog
 from language_lab.model_catalog import SPEECH_MODELS, TEXT_MODELS
@@ -38,6 +38,7 @@ from language_lab.settings import (
 class Suggestions(TypedDict):
     text: list[dict[str, Any]]
     speech: list[dict[str, Any]]
+    nativeLanguages: list[dict[str, str]]  # `{id, label}` per NATIVE_LANGUAGES code, in order
 
 
 class ConfigView(TypedDict):
@@ -75,6 +76,7 @@ def _suggestions() -> Suggestions:
             }
             for model in SPEECH_MODELS
         ],
+        nativeLanguages=[{"id": code, "label": name} for code, name in NATIVE_LANGUAGES.items()],
     )
 
 

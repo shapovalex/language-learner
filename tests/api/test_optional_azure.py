@@ -1,8 +1,9 @@
 """Optional Azure (2026-12-05): speech per language through OpenRouter or Azure, and
 Pronunciation only with Azure.
 
-- `GET /api/capabilities` → `{"pronunciation": bool}`: true with Azure's key and region (or an
-  injected assessor), false otherwise. `/api/health` still carries the version only.
+- `GET /api/capabilities` → `{"pronunciation": bool, "nativeLanguage": {code, name}}`:
+  pronunciation true with Azure's key and region (or an injected assessor), false otherwise.
+  `/api/health` still carries the version only.
 - Without Azure every `/api/pronunciation/*` route is 409 `pronunciation_unavailable`.
 - `GET /api/audio/voices` carries `default`, the language's configured voice.
 - A language whose provider has no key fails its voices and preview with `tts_failed`, before
@@ -116,7 +117,10 @@ def test_capabilities_say_whether_pronunciation_is_available(
     response = client.get("/api/capabilities")
 
     assert response.status_code == 200
-    assert response.json() == {"pronunciation": expected}
+    assert response.json() == {
+        "pronunciation": expected,
+        "nativeLanguage": {"code": "ru", "name": "Russian"},
+    }
     assert set(client.get("/api/health").json()) == {"version"}
 
 
@@ -126,7 +130,7 @@ def test_an_injected_assessor_makes_pronunciation_available(
 ) -> None:
     client = _client(settings_factory, tts=FakeTts(), assessor=FakeAssessor())
 
-    assert client.get("/api/capabilities").json() == {"pronunciation": True}
+    assert client.get("/api/capabilities").json()["pronunciation"] is True
 
 
 @pytest.mark.p0

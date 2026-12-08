@@ -31,6 +31,12 @@ uvx --from https://github.com/shapovalex/language-learner/releases/download/v1.1
 The first start asks for the OpenRouter key, creates `~/.config/language-lab/.env`, and prints the
 address to open: <http://127.0.0.1:8787/>.
 
+Meanings, example translations and grammar explanations are in Russian by default. To learn from
+another language, pick it under **Your language** on the Setup screen (`NATIVE_LANGUAGE`): one
+of 20, including Ukrainian, Spanish, German, Polish, Turkish, Arabic, Hindi, Chinese, Japanese
+and Korean (see [Native language](docs/configuration.md#native-language)). Anki's note types keep
+their `Russian` field names whichever you pick.
+
 To work on the app, run it from a clone in dev mode, which reads `./.env` instead:
 
 ```sh

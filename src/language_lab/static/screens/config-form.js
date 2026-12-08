@@ -9,6 +9,10 @@
 // `claude-opus-5.5 (quality)`, plus "Custom…", which reveals a text field for any other ID (or a
 // comma-separated list). A value that is no suggestion opens on Custom.
 //
+// "Your language" (NATIVE_LANGUAGE) is a dropdown of the server's native languages, by name; a
+// saved code the list lacks is offered as itself, so nothing changes unseen. It applies at once:
+// the labels that name it ("Ukrainian meaning") follow from the next screen opened.
+//
 // The English and French voices are dropdowns of what that language's provider offers, read
 // live from GET /api/config/voices: for `openrouter`, the voices of the speech model the form
 // shows (a suggestion or a typed custom ID, saved or not); for `azure`, its Neural voices. Each
@@ -44,8 +48,9 @@ const VOICES_UNKNOWN_PROVIDER = "Pick a provider to list voices.";
 const MODEL_TYPING_DELAY_MS = 500; // a typed custom speech model lists voices once typing settles
 
 // Groups in screen order, each field `[key, label, kind]`. Kinds: text, secret, provider,
-// textModel, speechModel, voice
+// nativeLanguage, textModel, speechModel, voice
 const GROUPS = [
+  ["Language", [["NATIVE_LANGUAGE", "Your language", "nativeLanguage"]]],
   [
     "OpenRouter",
     [
@@ -110,6 +115,15 @@ function buildField(key, label, kind, field, suggestions) {
     control = element("select", "compose-field config-select");
     for (const name of PROVIDERS) control.append(new Option(name, name));
     if (!PROVIDERS.includes(field.value)) control.append(new Option(field.value, field.value));
+  } else if (kind === "nativeLanguage") {
+    control = element("select", "compose-field config-select");
+    for (const language of suggestions) control.append(new Option(language.label, language.id));
+    // An empty value means the default, the list's first
+    const unknown = field.value ?? "";
+    if (!suggestions.some((language) => language.id === unknown)) {
+      const name = unknown || `${suggestions[0]?.label ?? "Russian"} (default)`;
+      control.append(new Option(name, unknown));
+    }
   } else if (kind === "textModel" || kind === "speechModel" || kind === "voice") {
     control = element("select", "compose-field config-select");
     for (const model of suggestions) control.append(new Option(model.label, model.id));
@@ -345,7 +359,9 @@ function render(body, isMounted, onSaved) {
           ? body.suggestions.text
           : kind === "speechModel"
             ? body.suggestions.speech
-            : [];
+            : kind === "nativeLanguage"
+              ? (body.suggestions.nativeLanguages ?? [])
+              : [];
       const { node, api } = buildField(key, label, kind, field, suggestions);
       fields.set(key, api);
       group.append(node);
@@ -397,9 +413,10 @@ function render(body, isMounted, onSaved) {
     }
     save.disabled = true;
     saveConfig(values).then(
-      (result) => {
-        // Applied whether or not this screen is still mounted
-        refreshCapabilities();
+      async (result) => {
+        // Applied whether or not this screen is still mounted; read before the banner, so a
+        // screen opened after it shows the new native language. A failed read still saved.
+        await refreshCapabilities().catch(() => {});
         if (!isMounted()) return;
         save.disabled = false;
         for (const [key, value] of Object.entries(values)) {

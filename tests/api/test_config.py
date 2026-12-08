@@ -1,7 +1,7 @@
 """Default model lists (2026-12-05): the Setup screen's Configuration API.
 
 - `GET /api/config` → `{fields: [{key, secret, env, value? | set?}], suggestions: {text,
-  speech}, path}`: no secret value, ever.
+  speech, nativeLanguages}, path}`: no secret value, ever.
 - `PUT /api/config` `{values}` → `{restartRequired}`: true only when a server or Anki key
   (`RESTART_KEYS`) changed, the provider keys applying at once; or 422 `validation_failed` with
   `details.fields` naming each refused key, the file unchanged.
@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 from language_lab import app as app_module
 from language_lab.app import create_app
 from language_lab.domain.audio import Voice
+from language_lab.domain.catalog import NATIVE_LANGUAGES
 from language_lab.domain.errors import MESSAGES, AppError, ErrorCode
 from language_lab.features.config import voices as voices_module
 from language_lab.features.config.voices import SavedConfigVoiceCatalog, VoiceCatalog
@@ -107,6 +108,44 @@ def test_get_lists_fields_suggestions_and_path(client: TestClient, env_file: Pat
     assert (voxtral["enVoice"], voxtral["frVoice"]) == ("en_paul_neutral", "fr_marie_neutral")
 
 
+def test_get_suggests_the_native_languages_in_order(client: TestClient) -> None:
+    body = client.get("/api/config").json()
+
+    native = body["suggestions"]["nativeLanguages"]
+    assert [s["id"] for s in native] == list(NATIVE_LANGUAGES)
+    assert native[1] == {"id": "uk", "label": "Ukrainian"}
+    assert _fields(client)["NATIVE_LANGUAGE"] == {
+        "key": "NATIVE_LANGUAGE",
+        "secret": False,
+        "env": False,
+        "value": "ru",
+    }
+
+
+@pytest.mark.p0
+def test_a_native_language_round_trips_through_the_file(client: TestClient, env_file: Path) -> None:
+    response = client.put("/api/config", json={"values": {"NATIVE_LANGUAGE": "uk"}})
+
+    assert (response.status_code, response.json()) == (200, {"restartRequired": False})
+    assert "NATIVE_LANGUAGE=uk\n" in env_file.read_text("utf-8")
+    assert _fields(client)["NATIVE_LANGUAGE"]["value"] == "uk"
+    assert load_settings(env_file).native_language == "uk"
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize("code", ["en", "fr", "xx"])
+def test_an_unlisted_native_language_is_refused_and_nothing_written(
+    client: TestClient, env_file: Path, code: str
+) -> None:
+    before = env_file.read_text("utf-8")
+
+    fields = _refused(client, {"NATIVE_LANGUAGE": code})
+
+    # The reason lists the codes, never the value given (R-06)
+    assert fields == {"NATIVE_LANGUAGE": f"must be one of {', '.join(NATIVE_LANGUAGES)}"}
+    assert env_file.read_text("utf-8") == before
+
+
 @pytest.mark.p0
 def test_get_never_carries_a_secret(client: TestClient) -> None:
     response = client.get("/api/config")
@@ -144,7 +183,7 @@ def test_after_a_restart_drafts_use_the_saved_model(
     built: list[list[str]] = []
 
     class RecordingLlm:
-        def __init__(self, key: str, models: list[str]) -> None:
+        def __init__(self, key: str, models: list[str], *, native_language: str) -> None:
             built.append(models)
 
         async def aclose(self) -> None:

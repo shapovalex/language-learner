@@ -17,8 +17,9 @@ from language_lab.domain.errors import ErrorCode
 from language_lab.settings import render_config
 from tests.fakes.speech import FakeVoiceCatalog
 from tests.support import viewports
-from tests.support.captures_screen import main
+from tests.support.captures_screen import compose_box, main
 from tests.support.fixtures.settings import SettingsFactory
+from tests.support.items_screen import choose, editor, write_it_myself
 from tests.support.live_server import LiveServer, bind_free_port, run_live_server
 from tests.support.navigation import main_nav
 
@@ -327,3 +328,42 @@ def test_saving_azure_turns_on_pronunciation_without_a_reload(
         language_nav = page.get_by_role("navigation", name="English", exact=True)
         expect(language_nav.get_by_role("link", name="Pronunciation")).to_be_visible()
         assert page.evaluate("() => window.__liveProbe") == mark
+
+
+@pytest.mark.p0
+def test_your_language_saves_and_the_draft_editor_names_it_without_a_reload(
+    page: Page, server: LiveServer
+) -> None:
+    """NATIVE_LANGUAGE: the dropdown lists the native languages by name, Russian first; a save
+    applies at once, and the next Draft editor labels its meaning fields in the new language.
+    """
+    page.set_viewport_size(viewports.DESKTOP)
+    page.goto(f"{server.url}/setup")
+    mark = page.evaluate("() => (window.__liveProbe = crypto.randomUUID())")
+    card = config_card(page)
+    language = card.get_by_label("Your language", exact=True)
+
+    expect(language).to_have_value("ru")
+    expect(language.locator("option")).to_have_count(20)
+    expect(language.locator("option").first).to_have_text("Russian")
+    expect(language.locator("option", has_text="English")).to_have_count(0)
+    language.select_option(label="Ukrainian")
+    card.get_by_role("button", name="Save configuration").click()
+
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
+    assert "NATIVE_LANGUAGE=uk\n" in file_text(server)
+
+    main_nav(page).get_by_role("link", name="Captures", exact=True).click()
+    compose_box(page).fill("jump to conclusions")
+    main(page).get_by_role("button", name="Make an Item", exact=True).click()
+    choose(page, "English", "Vocabulary")
+    write_it_myself(page).click()
+
+    form = editor(page)
+    expect(form.get_by_role("textbox", name="Ukrainian meaning", exact=True)).to_be_visible()
+    expect(form.get_by_role("textbox", name="Example in Ukrainian · optional")).to_be_visible()
+    expect(form.get_by_role("textbox", name="Ukrainian meaning", exact=True)).to_have_attribute(
+        "lang", "uk"
+    )
+    expect(form.get_by_text("Russian")).to_have_count(0)
+    assert page.evaluate("() => window.__liveProbe") == mark  # the same document: no reload
