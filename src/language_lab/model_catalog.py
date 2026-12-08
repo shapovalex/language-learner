@@ -65,9 +65,9 @@ TEXT_MODELS: tuple[TextModel, ...] = (
 SPEECH_MODELS: tuple[SpeechModel, ...] = (
     SpeechModel(
         DEFAULT_TTS_MODEL,
-        "Microsoft",
+        "ElevenLabs",
         "quality",
-        "Default. Voices per locale",
+        "Default. Speech Arena #4, $80 per 1M characters",
         DEFAULT_EN_VOICE,
         DEFAULT_FR_VOICE,
     ),
@@ -80,12 +80,12 @@ SPEECH_MODELS: tuple[SpeechModel, ...] = (
         "alice",
     ),
     SpeechModel(
-        "elevenlabs/eleven-v4",
-        "ElevenLabs",
+        "microsoft/mai-voice-2.1",
+        "Microsoft",
         "quality",
-        "Speech Arena #4, $80 per 1M characters",
-        "sarah",
-        "alice",
+        "Voices per locale",
+        "en-US-Harper:MAI-Voice-2.1",
+        "fr-FR-Soleil:MAI-Voice-2.1",
     ),
     SpeechModel(
         "microsoft/mai-voice-2.1-flash",

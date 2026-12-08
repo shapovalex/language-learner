@@ -84,9 +84,9 @@ def azure_speech_configured(key: str, region: str) -> bool:
 
 # Where a language's speech comes from
 type TtsProvider = Literal["openrouter", "azure"]
-DEFAULT_TTS_MODEL = "microsoft/mai-voice-2.1"
-DEFAULT_EN_VOICE = "en-US-Harper:MAI-Voice-2.1"
-DEFAULT_FR_VOICE = "fr-FR-Soleil:MAI-Voice-2.1"
+DEFAULT_TTS_MODEL = "elevenlabs/eleven-v4"
+DEFAULT_EN_VOICE = "jessica"
+DEFAULT_FR_VOICE = "alice"
 
 # Characters an unquoted dotenv value cannot carry unchanged: quotes, comments, escapes, and
 # `$` (python-dotenv interpolates `${VAR}`). Whitespace and control characters are checked apart.

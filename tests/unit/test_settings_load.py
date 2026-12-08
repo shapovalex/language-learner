@@ -413,10 +413,12 @@ def test_necessary_keys_are_the_openrouter_key_only() -> None:
 
 
 @pytest.mark.p0
-def test_speech_settings_default_to_openrouter_with_mai_voices(
+def test_speech_settings_default_to_openrouter_with_eleven_v4_voices(
     settings_factory: SettingsFactory,
 ) -> None:
-    """Decided 2026-12-05: both languages speak through OpenRouter's MAI-Voice-2.1 by default."""
+    """Decided 2026-12-08: both languages speak through OpenRouter's eleven-v4 by default,
+    English as jessica and French as alice.
+    """
     settings = settings_factory()
 
     assert (
@@ -426,11 +428,11 @@ def test_speech_settings_default_to_openrouter_with_mai_voices(
         settings.tts_fr_provider,
         settings.tts_fr_voice,
     ) == (
-        "microsoft/mai-voice-2.1",
+        "elevenlabs/eleven-v4",
         "openrouter",
-        "en-US-Harper:MAI-Voice-2.1",
+        "jessica",
         "openrouter",
-        "fr-FR-Soleil:MAI-Voice-2.1",
+        "alice",
     )
     assert settings.azure_configured is False
 
@@ -462,9 +464,9 @@ def test_a_blank_speech_setting_means_its_default(settings_factory: SettingsFact
         env={"OPENROUTER_TTS_MODEL": "", "TTS_EN_PROVIDER": " ", "TTS_FR_VOICE": ""}
     )
 
-    assert settings.openrouter_tts_model == "microsoft/mai-voice-2.1"
+    assert settings.openrouter_tts_model == "elevenlabs/eleven-v4"
     assert settings.tts_en_provider == "openrouter"
-    assert settings.tts_fr_voice == "fr-FR-Soleil:MAI-Voice-2.1"
+    assert settings.tts_fr_voice == "alice"
 
 
 @pytest.mark.p0

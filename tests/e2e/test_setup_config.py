@@ -109,10 +109,14 @@ def test_voice_dropdowns_list_the_saved_models_voices(page: Page, server: LiveSe
     english = card.get_by_label("English voice", exact=True)
     french = card.get_by_label("French voice", exact=True)
 
-    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")  # the saved voice, listed
-    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
-    expect(english.locator("option")).to_have_text(["Harper (en-US)", "Jasper (en-US)", "Custom…"])
-    expect(french.locator("optgroup")).to_have_attribute("label", "fr-FR")
+    expect(card.get_by_label("Speech model", exact=True)).to_have_value("elevenlabs/eleven-v4")
+    expect(english).to_have_value("jessica")  # the saved voice, listed
+    expect(french).to_have_value("alice")
+    # eleven-v4's voices are untagged: every one is offered for every locale
+    expect(english.locator("option")).to_have_text(
+        ["sarah (en-US)", "alice (en-US)", "george (en-US)", "jessica (en-US)", "Custom…"]
+    )
+    expect(french.locator("optgroup")).to_have_attribute("label", "fr-CA, fr-FR")
     expect(card.get_by_label("English voice, custom ID")).to_be_hidden()
 
 
@@ -123,7 +127,7 @@ def test_speech_model_change_lists_its_voices_and_picks_its_default(
     page.goto(f"{server.url}/setup")
     card = config_card(page)
     english = card.get_by_label("English voice", exact=True)
-    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")
+    expect(english).to_have_value("jessica")
 
     card.get_by_label("Speech model", exact=True).select_option("mistralai/voxtral-mini-tts-3-0")
 
@@ -159,10 +163,10 @@ def test_custom_speech_model_lists_voices_once_typed(page: Page, server: LiveSer
     page.goto(f"{server.url}/setup")
     card = config_card(page)
     english = card.get_by_label("English voice", exact=True)
-    expect(english).to_have_value("en-US-Harper:MAI-Voice-2.1")
+    expect(english).to_have_value("jessica")
 
     card.get_by_label("Speech model", exact=True).select_option(label="Custom…")
-    card.get_by_label("Speech model, custom ID").fill("elevenlabs/eleven-v4")
+    card.get_by_label("Speech model, custom ID").fill("elevenlabs/eleven-v3")
 
     expect(english).to_have_value("sarah")  # its first voice: no suggested default for a custom ID
     card.get_by_label("Speech model, custom ID").fill("nobody/no-such-model")
@@ -178,7 +182,7 @@ def test_french_from_azure_lists_azure_voices_and_keeps_them_on_a_model_change(
     page.goto(f"{server.url}/setup")
     card = config_card(page)
     french = card.get_by_label("French voice", exact=True)
-    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(french).to_have_value("alice")
 
     card.get_by_label("French speech from", exact=True).select_option("azure")
 
@@ -210,7 +214,7 @@ def test_voices_that_cannot_be_listed_keep_the_value_as_custom(
 
     expect(card).to_contain_text("Set and save OPENROUTER_API_KEY to list voices.")
     expect(english).to_have_value("__custom__")
-    expect(custom).to_have_value("en-US-Harper:MAI-Voice-2.1")
+    expect(custom).to_have_value("jessica")
     before = file_text(server)
     card.get_by_role("button", name="Save configuration").click()
 
@@ -235,13 +239,13 @@ def test_a_voice_typed_while_the_list_loads_is_kept(page: Page, server: LiveServ
     custom = card.get_by_label("English voice, custom ID")
     expect(card).to_contain_text("Loading voices…")
 
-    custom.fill("en-US-Typed:MAI-Voice-2.1")
+    custom.fill("typed-voice")
     with page.expect_response(lambda response: "language=en" in response.url):
         held[0].continue_()
 
-    expect(english.locator("option", has_text="Harper (en-US)")).to_have_count(1)
+    expect(english.locator("option", has_text="jessica (en-US)")).to_have_count(1)
     expect(english).to_have_value("__custom__")
-    expect(custom).to_have_value("en-US-Typed:MAI-Voice-2.1")
+    expect(custom).to_have_value("typed-voice")
 
 
 @pytest.mark.p1
@@ -260,15 +264,15 @@ def test_only_the_latest_voice_list_is_applied(page: Page, server: LiveServer) -
     card = config_card(page)
     french = card.get_by_label("French voice", exact=True)
     provider = card.get_by_label("French speech from", exact=True)
-    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(french).to_have_value("alice")
 
     provider.select_option("azure")
     provider.select_option("openrouter")
-    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(french).to_have_value("alice")
     with page.expect_response(lambda response: "provider=azure" in response.url):
         held[0].continue_()
 
-    expect(french).to_have_value("fr-FR-Soleil:MAI-Voice-2.1")
+    expect(french).to_have_value("alice")
     expect(french.locator("option", has_text="Sylvie")).to_have_count(0)
 
 

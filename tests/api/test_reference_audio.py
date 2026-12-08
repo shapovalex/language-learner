@@ -80,7 +80,7 @@ class TestReferenceAudio:
         } == files_before
         assert voices.json() == {
             "voices": [{"name": EN_VOICE, "locale": "en-US", "displayName": "Andrew"}],
-            "default": "en-US-Harper:MAI-Voice-2.1",
+            "default": "jessica",
         }
 
     @pytest.mark.p0
@@ -234,7 +234,7 @@ def test_voice_catalog_rejects_unknown_languages(settings_factory, params):
     assert speech.voice_requests == []
 
 
-DEFAULT_VOICES = {"en": "en-US-Harper:MAI-Voice-2.1", "fr": "fr-FR-Soleil:MAI-Voice-2.1"}
+DEFAULT_VOICES = {"en": "jessica", "fr": "alice"}
 
 
 @pytest.mark.p1

@@ -34,6 +34,8 @@ from tests.support.fixtures.settings import SettingsFactory
 from tests.support.hosts import app_client
 
 AZURE = {"azure_speech_key": "az-test-key", "azure_speech_region": "eastus"}
+# The recorded speech models list has MAI-Voice-2.1 (locale-tagged voices), not eleven-v4
+MAI = "microsoft/mai-voice-2.1"
 PRONUNCIATION_ROUTES = [
     ("GET", "/api/pronunciation/en/queue"),
     ("POST", "/api/pronunciation/fr/session/start"),
@@ -176,7 +178,7 @@ def test_azure_speech_for_french_without_azure_keys_fails_french_only(
     even though the OpenRouter key is set, since French never goes to OpenRouter. The
     unconfigured Azure adapter refuses before sending anything; English still answers.
     """
-    client = _client(settings_factory, tts_fr_provider="azure")
+    client = _client(settings_factory, tts_fr_provider="azure", openrouter_tts_model=MAI)
 
     voices = client.get("/api/audio/voices", params={"language": "fr"})
     preview = client.post(
@@ -198,7 +200,7 @@ def test_azure_for_french_and_openrouter_for_english_through_the_default_wiring(
     """Plan I/O row "Azure provider for one language": French voices (fr-CA included) and audio
     come from Azure, English ones from OpenRouter's MAI voices.
     """
-    client = _client(settings_factory, tts_fr_provider="azure", **AZURE)
+    client = _client(settings_factory, tts_fr_provider="azure", openrouter_tts_model=MAI, **AZURE)
 
     french = client.get("/api/audio/voices", params={"language": "fr"}).json()["voices"]
     french_hosts, replay.hosts[:] = list(replay.hosts), []

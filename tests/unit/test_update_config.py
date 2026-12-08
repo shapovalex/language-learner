@@ -209,5 +209,5 @@ def test_missing_key_shows_its_default(env_file: Path) -> None:
     fields = {field["key"]: field for field in config_fields(env_file)}
 
     assert fields["LANGUAGE_LAB_PORT"]["value"] == "8787"
-    assert fields["OPENROUTER_TTS_MODEL"]["value"] == "microsoft/mai-voice-2.1"
+    assert fields["OPENROUTER_TTS_MODEL"]["value"] == "elevenlabs/eleven-v4"
     assert fields["OPENROUTER_MODELS"]["value"] == ""
