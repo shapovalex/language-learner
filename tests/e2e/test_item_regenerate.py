@@ -22,6 +22,7 @@ from tests.support.maintain_items_screen import (
     stub_items,
 )
 from tests.support.navigation import path_pattern
+from tests.support.network import stub_api_json
 from tests.support.regenerate_screen import (
     CHOICES,
     CHOICES_CONTEXT,
@@ -537,3 +538,24 @@ def test_leaving_with_listed_examples_leaves_the_item_unchanged(page: Page) -> N
 
     expect(page).to_have_url(path_pattern("/en/items"))
     assert api.saved_payloads == []
+
+
+@pytest.mark.p1
+def test_the_item_detail_names_the_native_language(page: Page) -> None:
+    """NATIVE_LANGUAGE (from /api/capabilities): the meaning's field and Regenerate button name
+    it, and the meaning field is marked as text in it; the wire keys stay `russian`.
+    """
+    stub_api_json(
+        page,
+        "/api/capabilities",
+        {"pronunciation": True, "nativeLanguage": {"code": "ar", "name": "Arabic"}},
+    )
+    api = EditableItemApi(page, stored_item())
+    api.open(page)
+
+    meaning = edit_field(page, "Arabic meaning")
+    expect(meaning).to_be_visible()
+    expect(meaning).to_have_attribute("lang", "ar")
+    expect(meaning).to_have_attribute("dir", "auto")
+    expect(regenerate_button(page, "Regenerate Arabic meaning")).to_be_visible()
+    expect(main(page).get_by_text("Russian meaning")).to_have_count(0)

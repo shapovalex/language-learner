@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from importlib.resources import files
 from pathlib import Path
-from typing import NoReturn, Protocol, TextIO
+from typing import NoReturn, Protocol, TextIO, TypedDict
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
@@ -38,7 +38,7 @@ from language_lab.adapters.anki.store import AnkiConnectStore
 from language_lab.adapters.azure import AzureSpeech
 from language_lab.adapters.openrouter import OpenRouterLlm
 from language_lab.adapters.openrouter.speech import OpenRouterSpeech
-from language_lab.domain.catalog import Language
+from language_lab.domain.catalog import NATIVE_LANGUAGES, Language
 from language_lab.domain.errors import AppError, ErrorCode, error_envelope
 from language_lab.features.audio.dispatch import LanguageTts
 from language_lab.features.audio.routes import audio_router
@@ -322,6 +322,16 @@ def _tts_voices(settings: Settings) -> dict[Language, str]:
     return {Language.EN: settings.tts_en_voice, Language.FR: settings.tts_fr_voice}
 
 
+class NativeLanguageView(TypedDict):
+    code: str  # a NATIVE_LANGUAGES code, e.g. "uk"
+    name: str  # its English name, e.g. "Ukrainian"
+
+
+class Capabilities(TypedDict):
+    pronunciation: bool
+    nativeLanguage: NativeLanguageView
+
+
 class _Closeable(Protocol):
     async def aclose(self) -> None: ...
 
@@ -355,7 +365,9 @@ def build_providers(
     owned: list[_Closeable] = []
     if llm is None:
         openrouter = OpenRouterLlm(
-            settings.openrouter_api_key.get_secret_value(), settings.openrouter_models
+            settings.openrouter_api_key.get_secret_value(),
+            settings.openrouter_models,
+            native_language=NATIVE_LANGUAGES[settings.native_language],
         )
         owned.append(openrouter)
         llm = openrouter
@@ -495,10 +507,20 @@ def create_app(
     async def health() -> dict[str, str]:
         return {"version": version}
 
+    # The Settings last applied (at start, then by each Setup save): the native language
+    applied = settings
+
     @app.get("/api/capabilities")
-    async def capabilities() -> dict[str, bool]:
-        """What this install can do: Pronunciation needs Azure (or an injected assessor)."""
-        return {"pronunciation": pronunciation.available}
+    async def capabilities() -> Capabilities:
+        """What this install can do, and for whom: Pronunciation needs Azure (or an injected
+        assessor); `nativeLanguage` is the learner's language, which the screens name in their
+        labels.
+        """
+        code = applied.native_language
+        return Capabilities(
+            pronunciation=pronunciation.available,
+            nativeLanguage=NativeLanguageView(code=code, name=NATIVE_LANGUAGES[code]),
+        )
 
     providers = _tts_providers(settings)
     setup = SetupService(
@@ -517,10 +539,11 @@ def create_app(
         """Rebuild the provider adapters from `new` and swap them in; the replaced ones close
         at shutdown. Server and Anki settings are left as the app started with them.
         """
-        nonlocal current
+        nonlocal current, applied
         current = build_providers(
             new, llm=injected_llm, tts=injected_tts, assessor=injected_assessor
         )
+        applied = new
         built.extend(current.owned)
         drafts.reconfigure(current.llm)
         helpers.reconfigure(current.llm)

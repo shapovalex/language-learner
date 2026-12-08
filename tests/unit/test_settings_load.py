@@ -533,3 +533,72 @@ def test_create_config_in_an_unwritable_directory_is_a_config_error(tmp_path: Pa
     finally:
         parent.chmod(0o700)
     assert not path.exists()
+
+
+# The native language (plan native-language-setting): a code of NATIVE_LANGUAGES, ru by default.
+
+
+@pytest.mark.p0
+def test_the_native_language_list_is_the_twenty_supported_languages() -> None:
+    from language_lab.domain.catalog import DEFAULT_NATIVE_LANGUAGE, NATIVE_LANGUAGES
+
+    assert list(NATIVE_LANGUAGES) == [
+        *("ru", "uk", "es", "pt", "it", "de", "pl", "nl", "cs", "tr"),
+        *("ar", "hi", "bn", "id", "vi", "th", "zh", "ja", "ko", "sw"),
+    ]
+    assert NATIVE_LANGUAGES["uk"] == "Ukrainian"
+    assert NATIVE_LANGUAGES["zh"] == "Chinese (Simplified)"
+    assert "en" not in NATIVE_LANGUAGES
+    assert "fr" not in NATIVE_LANGUAGES
+    assert DEFAULT_NATIVE_LANGUAGE == "ru"
+
+
+@pytest.mark.p0
+def test_a_config_without_native_language_is_russian(
+    config_files: ConfigFiles, settings_loader: SettingsLoader
+) -> None:
+    """An `.env` written before the key existed keeps working as Russian."""
+    config_files.write_home({"OPENROUTER_API_KEY": "sk-or-1"})
+
+    assert settings_loader().native_language == "ru"
+
+
+@pytest.mark.p1
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_a_blank_native_language_is_russian(settings_factory: SettingsFactory, blank: str) -> None:
+    assert settings_factory(env={"NATIVE_LANGUAGE": blank}).native_language == "ru"
+
+
+@pytest.mark.p1
+@pytest.mark.parametrize("code", ["uk", "ja", "sw"])
+def test_a_listed_native_language_is_kept(settings_factory: SettingsFactory, code: str) -> None:
+    assert settings_factory(env={"NATIVE_LANGUAGE": code}).native_language == code
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize("code", ["en", "fr", "xx", "Ukrainian", "UK"])
+def test_an_unlisted_native_language_is_refused_without_echoing_it(
+    config_files: ConfigFiles, settings_loader: SettingsLoader, code: str
+) -> None:
+    from pydantic import ValidationError
+
+    from language_lab.domain.catalog import NATIVE_LANGUAGES
+    from language_lab.settings import describe_errors
+
+    config_files.write_home(config_values(NATIVE_LANGUAGE=code))
+
+    with pytest.raises(ValidationError) as caught:
+        settings_loader()
+    # The message lists the codes, never the value given (R-06)
+    assert describe_errors(caught.value) == [
+        f"NATIVE_LANGUAGE: must be one of {', '.join(NATIVE_LANGUAGES)}"
+    ]
+
+
+@pytest.mark.p1
+def test_the_process_env_overrides_the_files_native_language(
+    config_files: ConfigFiles, settings_loader: SettingsLoader
+) -> None:
+    config_files.write_home(config_values(NATIVE_LANGUAGE="uk"))
+
+    assert settings_loader(env={"NATIVE_LANGUAGE": "pl"}).native_language == "pl"

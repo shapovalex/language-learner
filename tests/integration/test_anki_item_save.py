@@ -302,3 +302,52 @@ def test_a_rejected_update_leaves_the_stored_item_unchanged(wire: dict[str, Any]
     assert {i for i, card in collection.cards.items() if card.note == note_id} == cards_before
     assert collection.notes[note_id].fields["Audio"] == "[sound:a.mp3]"
     assert collection.notes[note_id].fields["Russian"] == "прежнее"
+
+
+# The same Items written by a learner whose native language isn't Russian (NATIVE_LANGUAGE):
+# the meaning fields hold Ukrainian or Arabic text, and the note types stay as they are
+NATIVE_SAVES = {
+    "uk-vocabulary": (
+        "en",
+        {
+            **VOCABULARY,
+            "russian": "робити поспішні висновки",
+            "russianAlternatives": ["поспішати з висновками"],
+            "exampleRussian": "Не робімо поспішних висновків.",
+        },
+    ),
+    "ar-sentence": (
+        "fr",
+        {
+            **SENTENCE,
+            "russian": "لا نتسرع في الاستنتاجات.",
+            "russianAlternatives": ["لا داعي للتسرع."],
+        },
+    ),
+}
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize(("language", "wire"), NATIVE_SAVES.values(), ids=NATIVE_SAVES.keys())
+def test_a_non_russian_native_language_is_stored_in_the_existing_fields(
+    language: str, wire: dict[str, Any]
+) -> None:
+    """Native language: another language's meaning, alternatives and example translation go
+    into the note type's `Russian`, `RussianAlternatives` and `ExampleRussian` fields; the note
+    type, its fields and the Card layout are the ones a Russian Item gets.
+    """
+    collection = managed_collection(MANIFEST)
+    note_type = note_type_of(language, wire)
+    store, _ = wired(collection)
+    item_id = str(uuid.uuid4())
+
+    save(store, item_id, language, wire)
+
+    (note_id,) = notes_of(collection, note_type)
+    fields = collection.notes[note_id].fields
+    assert fields == stored_fields(wire, item_id)
+    assert fields["Russian"] == encode_field(wire["russian"])
+    if "exampleRussian" in wire:
+        assert fields["ExampleRussian"] == encode_field(wire["exampleRussian"])
+    assert set(fields) == set(stored_fields(VOCABULARY if "example" in wire else SENTENCE, item_id))
+    assert card_decks(collection, note_id) == expected_decks(language, wire)

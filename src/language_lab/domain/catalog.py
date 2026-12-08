@@ -31,3 +31,30 @@ LOCALES: dict[Language, tuple[str, ...]] = {
     Language.EN: ("en-US",),
     Language.FR: ("fr-CA", "fr-FR"),
 }
+
+# The learner's native language (NATIVE_LANGUAGE): what meanings, examples' translations and
+# explanations are written in. Code -> English name, in the Setup list's order. Never English or
+# French, the Languages learned. Anki keeps its `Russian*` field names whatever is chosen.
+NATIVE_LANGUAGES: dict[str, str] = {
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "es": "Spanish",
+    "pt": "Portuguese",
+    "it": "Italian",
+    "de": "German",
+    "pl": "Polish",
+    "nl": "Dutch",
+    "cs": "Czech",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "bn": "Bengali",
+    "id": "Indonesian",
+    "vi": "Vietnamese",
+    "th": "Thai",
+    "zh": "Chinese (Simplified)",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "sw": "Swahili",
+}
+DEFAULT_NATIVE_LANGUAGE = "ru"

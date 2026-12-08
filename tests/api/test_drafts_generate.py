@@ -177,21 +177,25 @@ def test_the_app_builds_the_openrouter_adapter_from_settings(
     settings_factory: SettingsFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """AC-10: with no Llm injected, `create_app` builds `OpenRouterLlm` from the OpenRouter key
-    and OPENROUTER_MODELS, in order.
+    and OPENROUTER_MODELS, in order, and NATIVE_LANGUAGE by its English name.
     """
     import language_lab.app as app_module
 
-    built: list[tuple[str, list[str]]] = []
+    built: list[tuple[str, list[str], str]] = []
 
     class Recording:
-        def __init__(self, api_key: str, models: list[str]) -> None:
-            built.append((api_key, list(models)))
+        def __init__(self, api_key: str, models: list[str], *, native_language: str) -> None:
+            built.append((api_key, list(models), native_language))
 
     monkeypatch.setattr(app_module, "OpenRouterLlm", Recording)
     settings = settings_factory(
-        env={"OPENROUTER_API_KEY": "sk-or-test", "OPENROUTER_MODELS": "b/model, a/model"}
+        env={
+            "OPENROUTER_API_KEY": "sk-or-test",
+            "OPENROUTER_MODELS": "b/model, a/model",
+            "NATIVE_LANGUAGE": "uk",
+        }
     )
 
     app_module.create_app(settings, anki_store=FakeAnkiStore())
 
-    assert built == [("sk-or-test", ["b/model", "a/model"])]
+    assert built == [("sk-or-test", ["b/model", "a/model"], "Ukrainian")]
