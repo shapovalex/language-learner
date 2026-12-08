@@ -28,7 +28,7 @@ HTTPS. Browsers only allow microphone access over HTTPS.
 On the machine that hosts the app, with uv installed, start the current release:
 
 ```sh
-uvx --from https://github.com/shapovalex/language-learner/releases/download/v1.16.0/language_lab-1.16.0-py3-none-any.whl language-lab
+uvx --from https://github.com/shapovalex/language-learner/releases/download/v2.0.0/language_lab-2.0.0-py3-none-any.whl language-lab
 ```
 
 The first start asks for the OpenRouter key, creates `~/.config/language-lab/.env`, and prints the
