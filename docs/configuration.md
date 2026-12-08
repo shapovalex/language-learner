@@ -132,9 +132,9 @@ on OpenRouter's speech list and return MP3, ranked by the Artificial Analysis Sp
 | Text | `anthropic/claude-haiku-5.5` | speed | Score 3.65, 3.0 s |
 | Text | `openai/gpt-5.6-luna` | speed | Score 4.00, 2.3 s |
 | Text | `google/gemma-4-31b-it` | speed | Score 3.79, 0.9 s |
-| Speech | `microsoft/mai-voice-2.1` | quality | The default. Unranked; voices tagged by locale |
+| Speech | `elevenlabs/eleven-v4` | quality | The default, voices `jessica` (English) and `alice` (French). Arena #4, Elo 1339, $80 per 1M characters |
 | Speech | `elevenlabs/eleven-v4-turbo` | quality | Arena #2, Elo 1346, $40 per 1M characters |
-| Speech | `elevenlabs/eleven-v4` | quality | Arena #4, Elo 1339, $80 per 1M characters |
+| Speech | `microsoft/mai-voice-2.1` | quality | Unranked; voices tagged by locale |
 | Speech | `microsoft/mai-voice-2.1-flash` | speed | Unranked; voices tagged by locale |
 | Speech | `mistralai/voxtral-mini-tts-3-0` | speed | Arena #21, Elo 1211, $13 per 1M characters; voices `en_paul_neutral`, `fr_marie_neutral` |
 
@@ -162,11 +162,11 @@ environment.
 | `AZURE_SPEECH_REGION` | empty | Azure Speech region, e.g. `westeurope`. Optional, with `AZURE_SPEECH_KEY`. |
 | `OPENROUTER_API_KEY` | empty | OpenRouter API key (secret). The only key the app needs: Drafts, helpers and, by default, all speech use it. |
 | `OPENROUTER_MODELS` | empty | OpenRouter text model ID, or several, comma-separated, in order of preference. The template sets one, `anthropic/claude-opus-5.5`; see [Default models](#default-models). Every model must support strict JSON Schema output. |
-| `OPENROUTER_TTS_MODEL` | `microsoft/mai-voice-2.1` | OpenRouter text-to-speech model, used by every language whose provider is `openrouter`. Its voices fill the voice picker. A model whose voices are tagged with a locale (`fr-FR-Marc:MAI-Voice-2.1`) offers each voice for its own locale; one with untagged voices offers all of them for every locale. It must return MP3. |
+| `OPENROUTER_TTS_MODEL` | `elevenlabs/eleven-v4` | OpenRouter text-to-speech model, used by every language whose provider is `openrouter`. Its voices fill the voice picker. A model whose voices are tagged with a locale (`fr-FR-Marc:MAI-Voice-2.1`) offers each voice for its own locale; one with untagged voices offers all of them for every locale. It must return MP3. |
 | `TTS_EN_PROVIDER` | `openrouter` | Where English speech (reference and example audio) comes from: `openrouter` or `azure`. `azure` needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`; any other value stops the app at startup. |
-| `TTS_EN_VOICE` | `en-US-Harper:MAI-Voice-2.1` | The English voice the picker shows until you choose one on a device. It must be a voice of the English provider; if it isn't offered, the picker shows the first voice. |
-| `TTS_FR_PROVIDER` | `openrouter` | Where French speech comes from: `openrouter` or `azure`. OpenRouter's MAI voices have no Canadian French; set `azure` for the fr-CA voices. |
-| `TTS_FR_VOICE` | `fr-FR-Soleil:MAI-Voice-2.1` | The French voice the picker shows until you choose one on a device, e.g. `fr-CA-SylvieNeural` with `azure`. |
+| `TTS_EN_VOICE` | `jessica` | The English voice the picker shows until you choose one on a device. It must be a voice of the English provider; if it isn't offered, the picker shows the first voice. |
+| `TTS_FR_PROVIDER` | `openrouter` | Where French speech comes from: `openrouter` or `azure`. OpenRouter's voices are either France-French (MAI) or untagged and multilingual (ElevenLabs, offered for every locale); set `azure` for native fr-CA voices. |
+| `TTS_FR_VOICE` | `alice` | The French voice the picker shows until you choose one on a device, e.g. `fr-CA-SylvieNeural` with `azure`. |
 
 This release reads and validates every key at startup. [Setup](setup.md) and Sync use the
 AnkiConnect endpoint. Setup's readiness checks only that the keys are set, with no call to the

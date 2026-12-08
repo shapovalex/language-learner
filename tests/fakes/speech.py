@@ -77,7 +77,8 @@ OPENROUTER_VOICES: dict[str, list[str]] = {
         "fr-FR-Soleil:MAI-Voice-2.1-Flash",
     ],
     "elevenlabs/eleven-v4-turbo": ["sarah", "alice", "george"],
-    "elevenlabs/eleven-v4": ["sarah", "alice", "george"],
+    "elevenlabs/eleven-v4": ["sarah", "alice", "george", "jessica"],
+    "elevenlabs/eleven-v3": ["sarah", "alice", "george"],  # not in the catalog: a custom ID
     "mistralai/voxtral-mini-tts-3-0": ["en_jane_calm", "en_paul_neutral", "fr_marie_neutral"],
 }
 AZURE_VOICES: list[tuple[str, str, str]] = [
