@@ -1,7 +1,8 @@
-"""The Help screen (2026-12-05, topics 2026-12-06): static guidance reached from the Main nav
-and the Menu sheet. `/help` is an index of topics grouped Learning, Using LanguageLab and
-Setting up; each topic is its own page at `/help/<topic>` with a back link to Help; an unknown
-topic shows the index. Links to official sites open in a new tab.
+"""The Help screen (2026-12-05, topics 2026-12-06, Quick start 2026-12-08): static guidance
+reached from the Main nav and the Menu sheet. `/help` is an index of topics grouped Quick start,
+Learning, Using LanguageLab and Setting up; each topic is its own page at `/help/<topic>` with a
+back link to Help; an unknown topic shows the index. Links to official sites open in a new tab;
+links to other topics stay in the app.
 """
 
 import pytest
@@ -21,8 +22,9 @@ from tests.support.navigation import (
 from tests.support.network import stub_api_json
 
 # (id, title) per topic, in index order, under each group's heading
-GROUPS = ("Learning", "Using LanguageLab", "Setting up")
+GROUPS = ("Quick start", "Learning", "Using LanguageLab", "Setting up")
 TOPICS = (
+    ("quickstart", "Quick start"),
     ("method", "How the method works"),
     ("repetition", "Why recall and repetition"),
     ("memory", "How memory works, and why sleep matters"),
@@ -32,6 +34,8 @@ TOPICS = (
     ("azure", "Azure Speech key (optional)"),
     ("anki", "Anki and AnkiConnect"),
 )
+
+TOPIC_PATHS = {f"/help/{topic}" for topic, _ in TOPICS}
 
 WIDTHS = pytest.mark.parametrize("viewport", viewports.ALL.values(), ids=viewports.ALL.keys())
 
@@ -141,7 +145,9 @@ def test_external_links_open_in_new_tab(page: Page, topic: str) -> None:
     for link in page.get_by_role("main").get_by_role("link").all():
         href = link.get_attribute("href") or ""
         if href.startswith("/"):
-            assert href == HELP.path  # the back link, the only one inside the app
+            # the back link, or a link to another topic: the only ones inside the app
+            assert href == HELP.path or href in TOPIC_PATHS
+            expect(link).not_to_have_attribute("target", "_blank")
             continue
         assert href.startswith("https://")
         expect(link).to_have_attribute("target", "_blank")
@@ -190,3 +196,35 @@ def test_azure_topic_walks_a_novice_through_every_step(page: Page) -> None:
     expect(main).to_contain_text("Pricing tier: choose Free F0")
     expect(main).to_contain_text("open Keys and Endpoint")
     expect(main).to_contain_text("such as westeurope")
+
+
+@pytest.mark.p1
+def test_quick_start_walks_from_install_to_first_card(page: Page) -> None:
+    page.goto("/help/quickstart")
+
+    expect(screen_heading(page)).to_have_text("Quick start")
+    expect(_section_headings(page)).to_have_text(
+        [
+            "What you need",
+            "1. Install uv",
+            "2. Install Anki and AnkiConnect",
+            "3. Get an OpenRouter key",
+            "4. Start LanguageLab",
+            "5. Run Setup",
+            "6. Make your first card",
+            "Optional extras",
+        ]
+    )
+    expect(page.get_by_role("main")).to_contain_text("uv --version")
+
+
+@pytest.mark.p1
+def test_quick_start_links_to_a_setup_topic_in_place(page: Page) -> None:
+    page.goto("/help/quickstart")
+    mark = page.evaluate(MARK_DOCUMENT)
+
+    page.get_by_role("main").get_by_role("link", name="Anki and AnkiConnect", exact=True).click()
+
+    expect(page).to_have_url(path_pattern("/help/anki"))
+    expect(screen_heading(page)).to_have_text("Anki and AnkiConnect")
+    assert page.evaluate(READ_MARK) == mark
