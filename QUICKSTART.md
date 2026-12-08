@@ -73,7 +73,7 @@ In the app: Help → **OpenRouter key**.
 ## 4. Start LanguageLab
 
 ```sh
-uvx --from https://github.com/shapovalex/language-learner/releases/download/v1.16.0/language_lab-1.16.0-py3-none-any.whl language-lab
+uvx --from https://github.com/shapovalex/language-learner/releases/download/v2.0.0/language_lab-2.0.0-py3-none-any.whl language-lab
 ```
 
 The first start asks for the OpenRouter key (it isn't shown as you type; press Enter to skip and
