@@ -167,3 +167,26 @@ def test_help_shows_azure_topic_without_pronunciation(page: Page) -> None:
 
     expect(screen_heading(page)).to_have_text("Azure Speech key (optional)")
     expect(page.get_by_role("main").get_by_text("Azure is optional.", exact=False)).to_be_visible()
+
+
+@pytest.mark.p2
+def test_azure_topic_walks_a_novice_through_every_step(page: Page) -> None:
+    page.goto("/help/azure")
+
+    expect(_section_headings(page)).to_have_text(
+        [
+            "What you get, and what it costs",
+            "Words you will meet",
+            "Step 1: Create an Azure account",
+            "Step 2: Create a Speech resource",
+            "Step 3: Copy the Key and the Region",
+            "Step 4: Add them to LanguageLab",
+            "If something goes wrong",
+            "Keep the key safe, and clean up",
+        ]
+    )
+    main = page.get_by_role("main")
+    expect(main).to_contain_text("Resource group: choose Create new")
+    expect(main).to_contain_text("Pricing tier: choose Free F0")
+    expect(main).to_contain_text("open Keys and Endpoint")
+    expect(main).to_contain_text("such as westeurope")

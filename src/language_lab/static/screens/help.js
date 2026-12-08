@@ -201,22 +201,209 @@ function openRouter() {
   ];
 }
 
+// A label as the Azure portal shows it, in bold so it is easy to find on screen
+function ui(label) {
+  return element("b", "", label);
+}
+
 function azure() {
   return [
     section(
-      "Azure Speech key (optional)",
+      "What you get, and what it costs",
       paragraph(
         "Azure is optional. Its Key and Region turn on Pronunciation scoring, and they let you use Azure voices, such as Canadian French. Without it, everything else works.",
       ),
+      paragraph(
+        "Azure is Microsoft's cloud. Its Speech service listens to your recording and scores how it sounded. You set it up once, in about 15 minutes, and get two values to paste into LanguageLab: a Key and a Region.",
+      ),
+      paragraph(
+        "The Free (F0) tier is enough for daily practice. It gives you a monthly allowance at no cost; when you use it up, scoring pauses until the next month instead of charging you.",
+      ),
+    ),
+    section(
+      "Words you will meet",
+      bullets(
+        term("Subscription", "your Azure billing account. Everything you create belongs to one. A new account gets one, often called “Azure subscription 1”."),
+        term("Resource", "one service you switch on in Azure. Here it is a Speech resource."),
+        term("Resource group", "a folder for resources. You choose or create one when you create a resource. Deleting the group deletes everything in it, which makes cleaning up easy."),
+        term("Region", "the Microsoft data centre your resource runs in, such as West Europe or East US. Pick one near you."),
+        term("Key", "a secret password for your resource. LanguageLab sends it with each request. Treat it like a password."),
+      ),
+    ),
+    section(
+      "Step 1: Create an Azure account",
+      paragraph("Skip this if you already have an Azure account with a subscription."),
       steps(
         [
-          "Sign in at ",
-          externalLink("https://portal.azure.com/", "portal.azure.com"),
-          " and create a Speech resource. The free F0 tier is enough to start.",
+          "Go to ",
+          externalLink("https://azure.microsoft.com/free/", "azure.microsoft.com/free"),
+          " and choose ",
+          ui("Try Azure for free"),
+          " (or ",
+          ui("Start free"),
+          ").",
         ],
-        "Open the resource's Keys and Endpoint page. Copy Key 1 and the Region.",
-        "Set both in Setup → Configuration and save. Pronunciation is now on.",
+        "Sign in with a Microsoft account (Outlook, Hotmail, Xbox, Skype), or create one.",
+        "Fill in your details. Azure asks for a phone number and a bank card to confirm who you are. The Free (F0) Speech tier does not charge the card.",
+        [
+          "When it is done, open ",
+          externalLink("https://portal.azure.com/", "portal.azure.com"),
+          ". This is the Azure portal, where you manage everything.",
+        ],
+      ),
+    ),
+    section(
+      "Step 2: Create a Speech resource",
+      paragraph(
+        "You create the resource group on the same page, so there is nothing to prepare first.",
+      ),
+      steps(
+        [
+          "Open ",
+          externalLink(
+            "https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices",
+            "the Create Speech page",
+          ),
+          ". Or, in the portal, type ",
+          ui("Speech"),
+          " in the search bar at the top and choose ",
+          ui("Speech service"),
+          ", then ",
+          ui("Create"),
+          ".",
+        ],
+        [
+          ui("Subscription"),
+          ": leave the one that is selected (for a new account, “Azure subscription 1”).",
+        ],
+        [
+          ui("Resource group"),
+          ": choose ",
+          ui("Create new"),
+          " under the box, type a name such as ",
+          ui("languagelab"),
+          ", and choose ",
+          ui("OK"),
+          ". If you already made one, pick it from the list instead.",
+        ],
+        [
+          ui("Region"),
+          ": pick one near you, such as ",
+          ui("West Europe"),
+          " or ",
+          ui("East US"),
+          ".",
+        ],
+        [
+          ui("Name"),
+          ": a name for this resource, unique across Azure, such as ",
+          ui("languagelab-speech-yourname"),
+          ". Letters, numbers and hyphens only. A green tick shows it is free to use.",
+        ],
+        [
+          ui("Pricing tier"),
+          ": choose ",
+          ui("Free F0"),
+          ". If it is not in the list, this subscription already has a free Speech resource: use that one (go to Step 3), or choose ",
+          ui("Standard S0"),
+          ", which you pay for as you use it.",
+        ],
+        [
+          "Leave the other tabs (",
+          ui("Network"),
+          ", ",
+          ui("Identity"),
+          ", ",
+          ui("Tags"),
+          ") as they are. Choose ",
+          ui("Review + create"),
+          ", wait for “Validation passed”, then choose ",
+          ui("Create"),
+          ".",
+        ],
+        [
+          "Wait a minute or two until it says ",
+          ui("Your deployment is complete"),
+          ", then choose ",
+          ui("Go to resource"),
+          ".",
+        ],
+      ),
+    ),
+    section(
+      "Step 3: Copy the Key and the Region",
+      steps(
+        [
+          "On your Speech resource, open ",
+          ui("Keys and Endpoint"),
+          " in the menu on the left, under ",
+          ui("Resource Management"),
+          ". To find the resource later, type its name in the portal's search bar.",
+        ],
+        [
+          "Choose ",
+          ui("Show Keys"),
+          " if the keys are hidden, then copy ",
+          ui("KEY 1"),
+          " with the copy button next to it. KEY 2 works too; there are two so you can change one at a time.",
+        ],
+        [
+          "Note the ",
+          ui("Location/Region"),
+          " on the same page, written in lower case with no spaces, such as ",
+          ui("westeurope"),
+          " or ",
+          ui("eastus"),
+          ". This is the form LanguageLab needs, not “West Europe”.",
+        ],
+        "You don't need the Endpoint: LanguageLab works it out from the Region.",
+      ),
+    ),
+    section(
+      "Step 4: Add them to LanguageLab",
+      steps(
+        [
+          "Open ",
+          ui("Setup → Configuration"),
+          ". Under ",
+          ui("Azure"),
+          ", paste the key into ",
+          ui("Speech key"),
+          " and the region into ",
+          ui("Region"),
+          ".",
+        ],
+        "Save. When it says “Saved and applied.”, Pronunciation is on: open the Pronunciation screen of a language to check.",
         "Optional: to use Azure voices (e.g. Canadian French), set “English speech from” or “French speech from” to azure and pick a voice in “English voice” or “French voice” in Setup → Configuration, then save.",
+      ),
+    ),
+    section(
+      "If something goes wrong",
+      bullets(
+        term("Pronunciation still isn't available", "check that both Speech key and Region are filled in and saved."),
+        term("Scoring fails with an error", "the Region must match the resource's Location/Region exactly, such as westeurope. A key from one resource only works with that resource's region."),
+        term("Free F0 is missing", "a subscription can have only one free Speech resource. Use the one you have, or choose Standard S0."),
+        term("“Disallowed by policy” when creating", "a work or school account may block it. Use a personal Microsoft account instead."),
+      ),
+    ),
+    section(
+      "Keep the key safe, and clean up",
+      bullets(
+        "Don't share the key or post it anywhere. Anyone who has it can use your Speech resource.",
+        [
+          "If it leaks, open ",
+          ui("Keys and Endpoint"),
+          ", choose ",
+          ui("Regenerate Key1"),
+          ", and paste the new key into LanguageLab. The old one stops working.",
+        ],
+        [
+          "To remove everything, type ",
+          ui("Resource groups"),
+          " in the portal's search bar, open your group (e.g. languagelab), and choose ",
+          ui("Delete resource group"),
+          ". Then clear the Speech key in LanguageLab.",
+        ],
       ),
     ),
   ];
@@ -302,7 +489,7 @@ const TOPICS = [
     id: "azure",
     group: "Setting up",
     title: "Azure Speech key (optional)",
-    summary: "Turns on Pronunciation scoring and Azure voices.",
+    summary: "Step by step: an Azure account, a Speech resource, and its Key and Region, for Pronunciation scoring and Azure voices.",
     render: azure,
   },
   {
