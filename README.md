@@ -1,5 +1,8 @@
 # LanguageLab
 
+**New here? Start with the [Quick start](QUICKSTART.md):** installing uv, Anki and AnkiConnect,
+getting the keys, and your first card, step by step.
+
 A local web app for building and reviewing Anki language cards. It is a FastAPI server that
 serves a plain HTML/CSS/JS front end and keeps no database of its own: it stores everything
 in Anki via AnkiConnect.
@@ -20,7 +23,7 @@ HTTPS. Browsers only allow microphone access over HTTPS.
 - Optional: an Azure Speech key and region, for Pronunciation (scoring a recorded attempt) and for
   Azure voices such as Canadian French.
 
-## Quick start
+## Start the app
 
 On the machine that hosts the app, with uv installed, start the current release:
 

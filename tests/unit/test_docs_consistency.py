@@ -19,6 +19,7 @@ pytestmark = pytest.mark.p2
 
 DOCS = REPO_ROOT / "docs"
 README = REPO_ROOT / "README.md"
+QUICKSTART = REPO_ROOT / "QUICKSTART.md"
 INDEX = DOCS / "README.md"
 INSTALL = DOCS / "install.md"
 CONFIGURATION = DOCS / "configuration.md"
@@ -26,8 +27,8 @@ REMOTE_ACCESS = DOCS / "remote-access.md"
 ANKI = DOCS / "anki.md"
 DEVELOPMENT = DOCS / "development.md"
 
-# Every page a user is sent to: all of docs/ plus the README that links into it.
-PAGES = (README, *sorted(DOCS.glob("*.md")))
+# Every page a user is sent to: all of docs/ plus the README and the quick start that link into it.
+PAGES = (README, QUICKSTART, *sorted(DOCS.glob("*.md")))
 
 # The wheel release.yml attaches to the GitHub release of tag v<version>.
 RELEASE_ASSET_URL = (

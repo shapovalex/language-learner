@@ -1,8 +1,9 @@
 // Help screen: static guidance, split into topics. `/help` is the index: every topic as a link
-// with a one-line summary, grouped (Learning, Using LanguageLab, Setting up). `/help/<topic>`
-// is one topic on its own page, with a back link to the index; an unknown topic shows the
-// index. The screen stays mounted between them (`update(params)`). Plain content built with
-// DOM APIs; links to official sites open in a new tab.
+// with a one-line summary, grouped (Quick start, Learning, Using LanguageLab, Setting up).
+// `/help/<topic>` is one topic on its own page, with a back link to the index; an unknown topic
+// shows the index. The screen stays mounted between them (`update(params)`), so a link from one
+// topic to another swaps in place. Plain content built with DOM APIs; links to official sites
+// open in a new tab.
 
 import { element } from "../dom.js";
 
@@ -44,11 +45,135 @@ function externalLink(href, text) {
   return link;
 }
 
+// A link to another Help topic, followed inside the app like any other in-app link
+function topicLink(id, text) {
+  const link = element("a", "help-link", text);
+  link.href = `/help/${id}`;
+  return link;
+}
+
 function section(title, ...children) {
   const node = element("section", "setup-card help-section");
   const heading = element("h2", "setup-card-title", title);
   node.append(heading, ...children);
   return node;
+}
+
+// Quick start
+
+function quickstart() {
+  return [
+    section(
+      "What you need",
+      paragraph(
+        "Do every step on the computer that hosts LanguageLab: the one that runs Anki. Allow about 20 minutes, most of it spent on accounts.",
+      ),
+      bullets(
+        term("uv", "downloads and runs LanguageLab, and installs Python for you."),
+        term("Anki Desktop with AnkiConnect", "where your Items and cards are saved."),
+        term("An OpenRouter key", "for the AI that writes Drafts and makes the voices."),
+        term("Optional: an Azure Speech key", "for Pronunciation scoring and Azure voices."),
+      ),
+    ),
+    section(
+      "1. Install uv",
+      paragraph(
+        "uv is a small tool that installs and runs Python apps. LanguageLab starts with uvx, which comes with uv: it downloads a release and runs it, with nothing to clone or build.",
+      ),
+      steps(
+        [
+          "Follow the ",
+          externalLink("https://docs.astral.sh/uv/getting-started/installation/", "uv installation guide"),
+          " for your system. On macOS you can also run ",
+          element("b", "", "brew install uv"),
+          ".",
+        ],
+        "Open a new terminal, so it finds the new commands.",
+        [
+          "Run ",
+          element("b", "", "uv --version"),
+          ". It should print 0.12 or newer; if not, run ",
+          element("b", "", "uv self update"),
+          ".",
+        ],
+      ),
+    ),
+    section(
+      "2. Install Anki and AnkiConnect",
+      paragraph(
+        "Install Anki Desktop, add AnkiConnect, and keep Anki open while you use LanguageLab. ",
+        topicLink("anki", "Anki and AnkiConnect"),
+        " has the steps.",
+      ),
+    ),
+    section(
+      "3. Get an OpenRouter key",
+      paragraph(
+        "Create a key and add some credits. ",
+        topicLink("openrouter", "OpenRouter key"),
+        " has the steps.",
+      ),
+    ),
+    section(
+      "4. Start LanguageLab",
+      steps(
+        [
+          "In a terminal, run the uvx command from the ",
+          externalLink(
+            "https://github.com/shapovalex/language-learner/blob/main/QUICKSTART.md",
+            "Quick start on GitHub",
+          ),
+          ".",
+        ],
+        "The first start asks for the OpenRouter key. Paste it, or press Enter to set it later on the Setup screen.",
+        "Open the address it prints, http://127.0.0.1:8787/. LanguageLab runs while the terminal stays open; Ctrl+C stops it.",
+      ),
+    ),
+    section(
+      "5. Run Setup",
+      steps(
+        "With Anki open, open Setup. The “Ready to go?” card checks Anki and the OpenRouter key, and shows how to fix anything that fails.",
+        "Under Your language, pick the language you want meanings and explanations in.",
+        "Read “What will change in Anki”, then choose Apply setup. It creates LanguageLab's decks and note types in Anki.",
+      ),
+    ),
+    section(
+      "6. Make your first card",
+      steps(
+        "On Captures, jot down a word or phrase you want to learn.",
+        "Turn it into an Item: the AI writes a Draft, which you check, edit and save.",
+        [
+          "In any Anki app, study the ",
+          element("b", "", "<Prefix>::Study"),
+          " deck (LanguageLab::Study unless you changed the prefix).",
+        ],
+      ),
+      paragraph(
+        topicLink("using", "Using LanguageLab"),
+        " explains how Items become cards, and ",
+        topicLink("method", "How the method works"),
+        " explains why.",
+      ),
+    ),
+    section(
+      "Optional extras",
+      bullets(
+        [
+          "Pronunciation scoring and Azure voices: ",
+          topicLink("azure", "Azure Speech key (optional)"),
+          ".",
+        ],
+        [
+          "Your phone or tablet: put LanguageLab behind Tailscale Serve, which gives it HTTPS so the microphone works. See ",
+          externalLink(
+            "https://github.com/shapovalex/language-learner/blob/main/docs/remote-access.md",
+            "Remote access",
+          ),
+          ".",
+        ],
+      ),
+    ),
+  ];
 }
 
 // Learning
@@ -440,9 +565,16 @@ function anki() {
   ];
 }
 
-const GROUPS = ["Learning", "Using LanguageLab", "Setting up"];
+const GROUPS = ["Quick start", "Learning", "Using LanguageLab", "Setting up"];
 
 const TOPICS = [
+  {
+    id: "quickstart",
+    group: "Quick start",
+    title: "Quick start",
+    summary: "From nothing to your first card: uv, Anki, the keys and Setup, step by step.",
+    render: quickstart,
+  },
   {
     id: "method",
     group: "Learning",

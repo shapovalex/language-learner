@@ -63,13 +63,13 @@ old_path="v$old/language_lab-$old-"
 new_path="v$new/language_lab-$new-"
 while IFS= read -r doc; do
   sed -i.bak "s#$old_path#$new_path#g" "$doc" && rm "$doc.bak"
-done < <(git grep -l -F "$old_path" -- README.md docs/)
+done < <(git grep -l -F "$old_path" -- README.md QUICKSTART.md docs/)
 
 echo "==> Checking"
 make lint
 uv run pytest -q tests/unit/test_docs_consistency.py
 
-git add pyproject.toml uv.lock README.md docs/
+git add pyproject.toml uv.lock README.md QUICKSTART.md docs/
 git commit --quiet -m "chore(release): bump version to $new"
 
 echo "==> Opening the bump PR"
