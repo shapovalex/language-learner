@@ -25,7 +25,10 @@ Until Setup has run, the features that write to Anki refuse ("Setup isn't comple
 6. To change a key or a model, use the Configuration section at the bottom of the screen: pick
    a model from the dropdowns (or "Custom…") and click "Save configuration". Provider keys,
    models and voices apply on save; only the server and Anki settings need a restart. See
-   [Configuration: Editing from Setup](configuration.md#editing-from-setup).
+   [Configuration: Editing from Setup](configuration.md#editing-from-setup). A card front change
+   (`CARD_FRONT_EN`, `CARD_FRONT_FR`) shows up at once in "What will change in Anki" as a Repair
+   of that language's Vocabulary card templates: click "Apply setup" to write it to Anki (see
+   [Configuration: Card fronts](configuration.md#card-fronts)).
 
 Setup is safe to run again: a second run shows "Nothing to change." "Optional repairs" (orphan
 media, misplaced or unsuspended cards) are never applied unless you check them.

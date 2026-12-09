@@ -20,7 +20,13 @@ from pydantic import (
 from pydantic_core import PydanticUseDefault
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-from language_lab.domain.catalog import DEFAULT_NATIVE_LANGUAGE, NATIVE_LANGUAGES
+from language_lab.domain.catalog import (
+    DEFAULT_CARD_FRONT,
+    DEFAULT_NATIVE_LANGUAGE,
+    NATIVE_LANGUAGES,
+    CardFront,
+    Language,
+)
 
 ENV_PREFIX = "LANGUAGE_LAB_"
 DEV_ENV = f"{ENV_PREFIX}DEV"
@@ -41,6 +47,8 @@ NECESSARY_KEYS: tuple[tuple[str, bool], ...] = (("OPENROUTER_API_KEY", True),)
 # but LANGUAGE_LAB_DEV, which decides which file is read and so lives in the process env only.
 EDITABLE_KEYS: tuple[str, ...] = (
     "NATIVE_LANGUAGE",
+    "CARD_FRONT_EN",
+    "CARD_FRONT_FR",
     "LANGUAGE_LAB_HOST",
     "LANGUAGE_LAB_PORT",
     "LANGUAGE_LAB_PUBLIC_HOST",
@@ -113,6 +121,9 @@ class Settings(BaseSettings):
 
     # The learner's language, a code of NATIVE_LANGUAGES: what the model writes meanings in
     native_language: str = Field(DEFAULT_NATIVE_LANGUAGE, validation_alias="NATIVE_LANGUAGE")
+    # What each language's Vocabulary Produce and Write fronts prompt with (the Anki templates)
+    card_front_en: CardFront = Field(DEFAULT_CARD_FRONT, validation_alias="CARD_FRONT_EN")
+    card_front_fr: CardFront = Field(DEFAULT_CARD_FRONT, validation_alias="CARD_FRONT_FR")
     anki_connect_url: str = Field("http://127.0.0.1:8765", validation_alias="ANKI_CONNECT_URL")
     anki_prefix: str = Field(RELEASE_PREFIX, validation_alias="ANKI_PREFIX", pattern=PREFIX_PATTERN)
     azure_speech_key: SecretStr = Field(SecretStr(""), validation_alias="AZURE_SPEECH_KEY")
@@ -136,6 +147,11 @@ class Settings(BaseSettings):
             self.azure_speech_key.get_secret_value(), self.azure_speech_region
         )
 
+    @property
+    def card_fronts(self) -> Mapping[Language, CardFront]:
+        """Each Language's Vocabulary Produce and Write front (`build_manifest`)."""
+        return {Language.EN: self.card_front_en, Language.FR: self.card_front_fr}
+
     @field_validator("public_host", mode="before")
     @classmethod
     def _blank_public_host_is_none(cls, value: object) -> object:
@@ -145,6 +161,8 @@ class Settings(BaseSettings):
 
     @field_validator(
         "native_language",
+        "card_front_en",
+        "card_front_fr",
         "openrouter_tts_model",
         "tts_en_provider",
         "tts_en_voice",

@@ -5,6 +5,13 @@ card templates and CSS (read from `templates/` as package data), the 31-deck tre
 card ord goes, the `<Prefix>` preset with its three bury flags, and the current SchemaVersion.
 Setup diffs Anki against it; every feature reads Anki names from it.
 
+`card_fronts` (the CARD_FRONT_EN/FR settings) picks, per Language, the front of the Vocabulary
+Produce and Write templates (ords 1 and 2): `translation` (the default, and when omitted) prompts
+with the Russian meaning and the Hint under it; `explanation` prompts with the Hint alone (the
+Russian meaning when the Hint is empty), from the `-explanation` template files. Only template
+text changes: names, fields, backs and SchemaVersion are the same either way, so a change reaches
+Anki as a Setup template repair.
+
 The sixth note type, `<Prefix> French Reading Rule` (one card, Read), holds the seeded French
 reading rules (`domain/reading_rules.py`, `Manifest.reading_rules`) in
 `<Prefix>::Study::French::Reading Rules`. It has a Language and no Category, so it is neither an
@@ -27,7 +34,7 @@ from dataclasses import dataclass
 from importlib.resources import files
 from types import MappingProxyType
 
-from language_lab.domain.catalog import Category, Exercise, Language
+from language_lab.domain.catalog import DEFAULT_CARD_FRONT, CardFront, Category, Exercise, Language
 from language_lab.domain.reading_rules import ReadingRule, reading_rules
 from language_lab.settings import PREFIX_PATTERN
 
@@ -198,12 +205,25 @@ def _fields(category: Category | None) -> tuple[Field, ...]:
     return tuple(Field(name, name in _HIDDEN) for name in _FIELDS[category])
 
 
-def _item_templates(category: Category) -> tuple[CardTemplate, ...]:
+# The Vocabulary ords whose front follows the language's CardFront: Produce and Write
+_CARD_FRONT_ORDS = (1, 2)
+
+
+def _front_name(category: Category, exercise: Exercise, ord: int, card_front: CardFront) -> str:
+    explained = (
+        category is Category.VOCABULARY
+        and ord in _CARD_FRONT_ORDS
+        and card_front is CardFront.EXPLANATION
+    )
+    return f"{category}-{exercise}-front{'-explanation' if explained else ''}.html"
+
+
+def _item_templates(category: Category, card_front: CardFront) -> tuple[CardTemplate, ...]:
     return tuple(
         CardTemplate(
             name=exercise.title(),
             ord=ord,
-            front=_template_text(f"{category}-{exercise}-front.html"),
+            front=_template_text(_front_name(category, exercise, ord, card_front)),
             back=_template_text(f"{category}-{exercise}-back.html"),
         )
         for ord, exercise in EXERCISE_BY_ORD.items()
@@ -231,11 +251,17 @@ def _with_reading_rules(prefix: str, decks: tuple[str, ...]) -> tuple[str, ...]:
     return (*decks[:after], f"{prefix}::{READING_RULES_DECK}", *decks[after:])
 
 
-def build_manifest(prefix: str) -> Manifest:
-    """The manifest for one Prefix; every name derives from it (AD-3, NFR-1)."""
+def build_manifest(
+    prefix: str, *, card_fronts: Mapping[Language, CardFront] | None = None
+) -> Manifest:
+    """The manifest for one Prefix; every name derives from it (AD-3, NFR-1). `card_fronts`
+    picks each Language's Vocabulary Produce and Write front; a Language it lacks (or None) gets
+    `translation`.
+    """
     if not re.fullmatch(PREFIX_PATTERN, prefix):
         raise ValueError(f"Prefix {prefix!r} does not match {PREFIX_PATTERN}")
     css = _template_text("cards.css")
+    fronts = card_fronts or {}
     capture = NoteType(
         name=f"{prefix} Capture",
         fields=_fields(None),
@@ -253,7 +279,7 @@ def build_manifest(prefix: str) -> Manifest:
         NoteType(
             name=f"{prefix} {_LANGUAGE_NAMES[language]} {_CATEGORY_NAMES[category][0]}",
             fields=_fields(category),
-            templates=_item_templates(category),
+            templates=_item_templates(category, fronts.get(language, DEFAULT_CARD_FRONT)),
             css=css,
             language=language,
             category=category,

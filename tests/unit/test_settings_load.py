@@ -604,3 +604,68 @@ def test_the_process_env_overrides_the_files_native_language(
     config_files.write_home(config_values(NATIVE_LANGUAGE="uk"))
 
     assert settings_loader(env={"NATIVE_LANGUAGE": "pl"}).native_language == "pl"
+
+
+# Card fronts (plan produce-write-card-front): CARD_FRONT_EN/FR, `translation` by default.
+
+
+@pytest.mark.p0
+def test_a_config_without_card_fronts_is_translation_for_both_languages(
+    config_files: ConfigFiles, settings_loader: SettingsLoader
+) -> None:
+    from language_lab.domain.catalog import CardFront, Language
+
+    config_files.write_home({"OPENROUTER_API_KEY": "sk-or-1"})
+
+    assert settings_loader().card_fronts == {
+        Language.EN: CardFront.TRANSLATION,
+        Language.FR: CardFront.TRANSLATION,
+    }
+
+
+@pytest.mark.p1
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_a_blank_card_front_is_translation(settings_factory: SettingsFactory, blank: str) -> None:
+    settings = settings_factory(env={"CARD_FRONT_EN": blank, "CARD_FRONT_FR": blank})
+
+    assert (settings.card_front_en, settings.card_front_fr) == ("translation", "translation")
+
+
+@pytest.mark.p0
+def test_each_language_has_its_own_card_front(settings_factory: SettingsFactory) -> None:
+    from language_lab.domain.catalog import CardFront, Language
+
+    settings = settings_factory(env={"CARD_FRONT_FR": "explanation"})
+
+    assert settings.card_fronts == {
+        Language.EN: CardFront.TRANSLATION,
+        Language.FR: CardFront.EXPLANATION,
+    }
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize("value", ["foo", "Explanation", "hint"])
+def test_an_unknown_card_front_is_refused_naming_its_key(
+    config_files: ConfigFiles, settings_loader: SettingsLoader, value: str
+) -> None:
+    from pydantic import ValidationError
+
+    from language_lab.settings import describe_errors
+
+    config_files.write_home(config_values(CARD_FRONT_FR=value))
+
+    with pytest.raises(ValidationError) as caught:
+        settings_loader()
+    # Names the two values, never the one given (R-06)
+    assert describe_errors(caught.value) == [
+        "CARD_FRONT_FR: Input should be 'translation' or 'explanation'"
+    ]
+
+
+@pytest.mark.p1
+def test_the_process_env_overrides_the_files_card_front(
+    config_files: ConfigFiles, settings_loader: SettingsLoader
+) -> None:
+    config_files.write_home(config_values(CARD_FRONT_EN="explanation"))
+
+    assert settings_loader(env={"CARD_FRONT_EN": "translation"}).card_front_en == "translation"

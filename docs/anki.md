@@ -51,6 +51,20 @@ few minutes, so the cards reach your phone soon after. Items created before this
 never locked. In dev mode Sync is off, so nothing unlocks new Items; to unlock one by hand in
 Anki, remove the tag and unsuspend its cards.
 
+## Vocabulary card fronts
+
+A Vocabulary Produce or Write card asks you for the word. By default its front shows the meaning
+in your language, with the explanation in the card's language (the Hint) under it. With
+`CARD_FRONT_EN` or `CARD_FRONT_FR` set to `explanation`, that language's Produce and Write fronts
+show the explanation alone, so you recall the word without your language; an item with no
+explanation shows its meaning instead. The backs, the Understand, Pronounce and Example cards and
+every Sentence card are unchanged.
+
+The setting changes the note type's card templates, so it reaches Anki only when you apply the
+template repair Setup lists after the save (see
+[Configuration: Card fronts](configuration.md#card-fronts)). No field is added and no migration
+runs; your notes and their schedules are not touched.
+
 ## Leave an Item out of Pronunciation
 
 To stop practising an Item aloud, tap "Don't practise this card" on the Pronunciation screen, or

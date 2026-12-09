@@ -691,7 +691,16 @@ export function mount(root) {
     planFailed,
   );
 
-  const unmountConfig = mountConfig(config, { onSaved: loadReadiness });
+  // A save re-reads readiness, and the plan: a changed card front shows up as a template repair.
+  // A shown result stays while its plan hash still matches; before the plan is placed or
+  // mid-apply, nothing (the run's own re-read follows)
+  function configSaved() {
+    loadReadiness();
+    if (state.view === "list") reread(null);
+    else if (state.view === "result") reread(state.result);
+  }
+
+  const unmountConfig = mountConfig(config, { onSaved: configSaved });
 
   // Last: a late /api/health must not write after unmount (tests/e2e/test_navigation.py)
   getHealth().then(

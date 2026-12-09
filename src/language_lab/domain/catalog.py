@@ -58,3 +58,13 @@ NATIVE_LANGUAGES: dict[str, str] = {
     "sw": "Swahili",
 }
 DEFAULT_NATIVE_LANGUAGE = "ru"
+
+
+class CardFront(StrEnum):
+    """What a language's Vocabulary Produce and Write fronts prompt with (CARD_FRONT_EN/FR)."""
+
+    TRANSLATION = "translation"  # the meaning in the learner's language, the Hint under it
+    EXPLANATION = "explanation"  # the Hint alone, in the card's language (the meaning if blank)
+
+
+DEFAULT_CARD_FRONT = CardFront.TRANSLATION

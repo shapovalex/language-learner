@@ -410,6 +410,12 @@ class AnkiConnectStore:
         self._poll_interval_s = poll_interval_s
         self._sync_budget_s = sync_budget_s
 
+    def reconfigure(self, manifest: Manifest) -> None:
+        """Diff and write against `manifest` from now on (a Setup save changed a card front).
+        The Prefix must be the same: only template text differs.
+        """
+        self._manifest = manifest
+
     async def reachable(self) -> bool:
         async with self._lock.hold():
             try:
@@ -434,7 +440,7 @@ class AnkiConnectStore:
         manifest = self._require_manifest()
         async with self._lock.hold():
             _, preview = await read_preview(self._client.invoke, manifest)
-        self._set_gate(preview)
+        self._set_gate(preview, manifest)
         return preview
 
     async def setup_apply(self, plan_hash: str, repairs: Collection[str] = ()) -> SetupPreview:
@@ -449,7 +455,7 @@ class AnkiConnectStore:
         manifest = self._require_manifest()
         async with self._lock.hold():
             state, before = await read_preview(self._client.invoke, manifest)
-            self._set_gate(before)
+            self._set_gate(before, manifest)
             checked = checked_repairs(before, repairs)
             if _plan_hash((*before.items, *checked)) != plan_hash:
                 raise AppError(ErrorCode.PLAN_CHANGED)
@@ -465,7 +471,7 @@ class AnkiConnectStore:
                 await stamp_versions(invoke, manifest, state)
             await run_repairs(self._client.invoke_setup, checked)
             _, verified = await read_preview(self._client.invoke, manifest)
-            self._set_gate(verified)
+            self._set_gate(verified, manifest)
         return verified
 
     async def create_capture(self, capture_id: str, text: str, created_at: datetime) -> Capture:
@@ -1066,8 +1072,11 @@ class AnkiConnectStore:
         info = next(_matching(await self._capture_infos(manifest), _CAPTURE_ID, capture_id), None)
         return None if info is None else _stored_capture(capture_id, info)
 
-    def _set_gate(self, preview: SetupPreview) -> None:
-        if self._gate is not None:
+    def _set_gate(self, preview: SetupPreview, manifest: Manifest) -> None:
+        """Set the gate's state from a run against `manifest`, unless a `reconfigure` replaced
+        it meanwhile: that state is stale, and the gate must re-read against the new manifest.
+        """
+        if self._gate is not None and manifest is self._manifest:
             self._gate.set(preview.state)
 
     def _require_manifest(self) -> Manifest:

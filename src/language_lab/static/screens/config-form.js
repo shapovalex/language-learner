@@ -13,6 +13,11 @@
 // saved code the list lacks is offered as itself, so nothing changes unseen. It applies at once:
 // the labels that name it ("Ukrainian meaning") follow from the next screen opened.
 //
+// "English/French Produce & Write cards show" (CARD_FRONT_EN/FR) are dropdowns of the server's
+// card fronts (translation, explanation), the same way. A save applies at once, but the cards
+// change only through Setup: `onSaved` lets Setup re-read its plan, which then lists the template
+// repair.
+//
 // The English and French voices are dropdowns of what that language's provider offers, read
 // live from GET /api/config/voices: for `openrouter`, the voices of the speech model the form
 // shows (a suggestion or a typed custom ID, saved or not); for `azure`, its Neural voices. Each
@@ -48,9 +53,16 @@ const VOICES_UNKNOWN_PROVIDER = "Pick a provider to list voices.";
 const MODEL_TYPING_DELAY_MS = 500; // a typed custom speech model lists voices once typing settles
 
 // Groups in screen order, each field `[key, label, kind]`. Kinds: text, secret, provider,
-// nativeLanguage, textModel, speechModel, voice
+// nativeLanguage, cardFront, textModel, speechModel, voice
 const GROUPS = [
-  ["Language", [["NATIVE_LANGUAGE", "Your language", "nativeLanguage"]]],
+  [
+    "Language",
+    [
+      ["NATIVE_LANGUAGE", "Your language", "nativeLanguage"],
+      ["CARD_FRONT_EN", "English Produce & Write cards show", "cardFront"],
+      ["CARD_FRONT_FR", "French Produce & Write cards show", "cardFront"],
+    ],
+  ],
   [
     "OpenRouter",
     [
@@ -123,6 +135,15 @@ function buildField(key, label, kind, field, suggestions) {
     if (!suggestions.some((language) => language.id === unknown)) {
       const name = unknown || `${suggestions[0]?.label ?? "Russian"} (default)`;
       control.append(new Option(name, unknown));
+    }
+  } else if (kind === "cardFront") {
+    control = element("select", "compose-field config-select");
+    for (const front of suggestions) control.append(new Option(front.label, front.id));
+    // An empty value means the default, the list's first; an unknown one is offered as itself
+    const value = field.value ?? "";
+    if (!suggestions.some((front) => front.id === value)) {
+      const name = value || `${suggestions[0]?.label ?? "Translation"} (default)`;
+      control.append(new Option(name, value));
     }
   } else if (kind === "textModel" || kind === "speechModel" || kind === "voice") {
     control = element("select", "compose-field config-select");
@@ -361,7 +382,9 @@ function render(body, isMounted, onSaved) {
             ? body.suggestions.speech
             : kind === "nativeLanguage"
               ? (body.suggestions.nativeLanguages ?? [])
-              : [];
+              : kind === "cardFront"
+                ? (body.suggestions.cardFronts ?? [])
+                : [];
       const { node, api } = buildField(key, label, kind, field, suggestions);
       fields.set(key, api);
       group.append(node);
