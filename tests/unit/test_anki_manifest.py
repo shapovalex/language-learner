@@ -28,7 +28,7 @@ from language_lab.adapters.anki.manifest import (
     SCHEMA_VERSION,
     build_manifest,
 )
-from language_lab.domain.catalog import Category, Exercise, Language
+from language_lab.domain.catalog import CardFront, Category, Exercise, Language
 from tests.support.anki_connect import anki_fixture
 
 RELEASE = "LanguageLab"
@@ -444,3 +444,69 @@ def test_reading_rule_note_type_is_neither_an_item_nor_the_capture_type() -> Non
             assert manifest.item_note_type(language, category) != note_type.name
     assert len(manifest.reading_rules) == 46
     assert manifest.reading_rules[0].combination == "ou"
+
+
+# Card fronts (plan produce-write-card-front): CARD_FRONT_EN/FR pick each language's Vocabulary
+# Produce and Write front; `translation`, the default, is the baseline template byte for byte.
+
+EXPLANATION_PROMPT = (
+    '{{#Hint}}<div class="prompt">{{Hint}}</div>{{/Hint}}'
+    '{{^Hint}}<div class="prompt">{{Russian}}</div>{{/Hint}}'
+)
+
+
+def _templates(manifest) -> dict[tuple[str, str], tuple[str, str]]:
+    return {
+        (nt.name, t.name): (t.front, t.back) for nt in manifest.note_types for t in nt.templates
+    }
+
+
+@pytest.mark.p0
+def test_default_card_fronts_are_the_translation_template_files_unchanged() -> None:
+    """No setting, None, or `translation` for both: the same templates, the baseline files."""
+    default = build_manifest(RELEASE)
+    translation = {Language.EN: CardFront.TRANSLATION, Language.FR: CardFront.TRANSLATION}
+
+    assert build_manifest(RELEASE, card_fronts=None) == default
+    assert build_manifest(RELEASE, card_fronts=translation) == default
+    assert build_manifest(RELEASE, card_fronts={}) == default
+    for language in LANGUAGES:
+        nt = next(n for n in default.note_types if n.name == f"{RELEASE} {language} Vocabulary")
+        _, produce, write = nt.templates[:3]
+        assert produce.front == (TEMPLATES_DIR / "vocabulary-produce-front.html").read_text("utf-8")
+        assert write.front == (TEMPLATES_DIR / "vocabulary-write-front.html").read_text("utf-8")
+
+
+@pytest.mark.p0
+@pytest.mark.parametrize(("language", "name"), [(Language.EN, "English"), (Language.FR, "French")])
+def test_explanation_front_changes_only_that_languages_vocabulary_produce_and_write_fronts(
+    language: Language, name: str
+) -> None:
+    """`explanation` prompts with the Hint alone (Russian only when the Hint is empty), Write keeps
+    its typed answer; every back, every other template, the CSS, fields and names stay as they are.
+    """
+    default = build_manifest(RELEASE)
+    explained = build_manifest(RELEASE, card_fronts={language: CardFront.EXPLANATION})
+    before, after = _templates(default), _templates(explained)
+    note_type = f"{RELEASE} {name} Vocabulary"
+
+    changed = {key for key in before if before[key] != after[key]}
+    assert changed == {(note_type, "Produce"), (note_type, "Write")}
+    for key in changed:
+        front, back = after[key]
+        assert back == before[key][1]  # backs are untouched
+        assert EXPLANATION_PROMPT in front
+        assert '<div class="hint">' not in front  # no separate hint line
+        assert re.findall(r'class="prompt"', front) == ['class="prompt"'] * 2
+    assert "{{type:Target}}" in after[(note_type, "Write")][0]
+    assert after[(note_type, "Produce")][0] == (
+        TEMPLATES_DIR / "vocabulary-produce-front-explanation.html"
+    ).read_text("utf-8")
+    assert after[(note_type, "Write")][0] == (
+        TEMPLATES_DIR / "vocabulary-write-front-explanation.html"
+    ).read_text("utf-8")
+    assert [nt.name for nt in explained.note_types] == [nt.name for nt in default.note_types]
+    assert [nt.fields for nt in explained.note_types] == [nt.fields for nt in default.note_types]
+    assert [nt.css for nt in explained.note_types] == [nt.css for nt in default.note_types]
+    assert explained.schema_version == default.schema_version
+    assert explained.decks == default.decks

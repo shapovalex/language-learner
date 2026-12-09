@@ -260,7 +260,12 @@ class SetupService:
         self._sync.set_full_sync_required(False)
 
     def start_refresh(self) -> None:
-        """Compute the SetupState in the background (startup); never fails or waits."""
+        """Compute the SetupState in the background (startup, or a save that changed the
+        manifest's card fronts); never fails or waits. A refresh still going is cancelled: it
+        may be reading against the replaced manifest.
+        """
+        if self._refresh is not None and not self._refresh.done():
+            self._refresh.cancel()
         self._refresh = asyncio.create_task(self.refresh_state())
 
     async def refresh_state(self) -> None:

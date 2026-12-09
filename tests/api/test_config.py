@@ -1,7 +1,7 @@
 """Default model lists (2026-12-05): the Setup screen's Configuration API.
 
 - `GET /api/config` → `{fields: [{key, secret, env, value? | set?}], suggestions: {text,
-  speech, nativeLanguages}, path}`: no secret value, ever.
+  speech, nativeLanguages, cardFronts}, path}`: no secret value, ever.
 - `PUT /api/config` `{values}` → `{restartRequired}`: true only when a server or Anki key
   (`RESTART_KEYS`) changed, the provider keys applying at once; or 422 `validation_failed` with
   `details.fields` naming each refused key, the file unchanged.
@@ -143,6 +143,43 @@ def test_an_unlisted_native_language_is_refused_and_nothing_written(
 
     # The reason lists the codes, never the value given (R-06)
     assert fields == {"NATIVE_LANGUAGE": f"must be one of {', '.join(NATIVE_LANGUAGES)}"}
+    assert env_file.read_text("utf-8") == before
+
+
+def test_get_suggests_the_card_fronts_translation_first(client: TestClient) -> None:
+    body = client.get("/api/config").json()
+
+    assert body["suggestions"]["cardFronts"] == [
+        {"id": "translation", "label": "Translation in your language"},
+        {"id": "explanation", "label": "Explanation in the card's language"},
+    ]
+    fields = _fields(client)
+    for key in ("CARD_FRONT_EN", "CARD_FRONT_FR"):
+        assert fields[key] == {"key": key, "secret": False, "env": False, "value": "translation"}
+
+
+@pytest.mark.p0
+def test_a_card_front_round_trips_through_the_file_without_a_restart(
+    client: TestClient, env_file: Path
+) -> None:
+    response = client.put("/api/config", json={"values": {"CARD_FRONT_EN": "explanation"}})
+
+    assert (response.status_code, response.json()) == (200, {"restartRequired": False})
+    assert "CARD_FRONT_EN=explanation\n" in env_file.read_text("utf-8")
+    assert _fields(client)["CARD_FRONT_EN"]["value"] == "explanation"
+    assert _fields(client)["CARD_FRONT_FR"]["value"] == "translation"
+    assert load_settings(env_file).card_front_en == "explanation"
+
+
+@pytest.mark.p0
+def test_an_unknown_card_front_is_refused_and_nothing_written(
+    client: TestClient, env_file: Path
+) -> None:
+    before = env_file.read_text("utf-8")
+
+    fields = _refused(client, {"CARD_FRONT_FR": "foo"})
+
+    assert fields == {"CARD_FRONT_FR": "Input should be 'translation' or 'explanation'"}
     assert env_file.read_text("utf-8") == before
 
 

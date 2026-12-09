@@ -49,6 +49,10 @@ but `LANGUAGE_LAB_DEV`, grouped as Language, OpenRouter, Speech, Azure, Anki and
 names the file it saves to.
 
 - **Your language** (`NATIVE_LANGUAGE`) is a dropdown of the [native languages](#native-language).
+- **English Produce & Write cards show** (`CARD_FRONT_EN`) and **French Produce & Write cards
+  show** (`CARD_FRONT_FR`) choose what the front of that language's Vocabulary Produce and Write
+  cards prompts with: "Translation in your language" or "Explanation in the card's language".
+  See [Card fronts](#card-fronts).
 
 - **Text model** (`OPENROUTER_MODELS`) and **Speech model** (`OPENROUTER_TTS_MODEL`) are
   dropdowns of the [default models](#default-models), labelled with their tag, such as
@@ -73,9 +77,11 @@ the end.
 
 What happens next depends on the keys you changed:
 
-- **Applied at once**: `NATIVE_LANGUAGE`, `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`,
-  `OPENROUTER_TTS_MODEL`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `TTS_EN_PROVIDER`,
-  `TTS_EN_VOICE`, `TTS_FR_PROVIDER` and `TTS_FR_VOICE`. The next Draft, helper, voice or
+- **Applied at once**: `NATIVE_LANGUAGE`, `CARD_FRONT_EN`, `CARD_FRONT_FR`,
+  `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`, `OPENROUTER_TTS_MODEL`, `AZURE_SPEECH_KEY`,
+  `AZURE_SPEECH_REGION`, `TTS_EN_PROVIDER`, `TTS_EN_VOICE`, `TTS_FR_PROVIDER` and
+  `TTS_FR_VOICE`. A card front reaches your cards only through Setup (see
+  [Card fronts](#card-fronts)). The next Draft, helper, voice or
   pronunciation score uses them, and the screen says "Saved and applied." Labels such as
   "Ukrainian meaning" follow the native language from the next screen you open. Adding or
   removing Azure turns Pronunciation on or off without a reload. A request already running finishes with the old settings.
@@ -113,8 +119,28 @@ by Setup.
 
 Anki is not changed by this setting: the note types keep their fields named `Russian`,
 `RussianAlternatives` and `ExampleRussian`, which simply hold text in the language you chose.
+
 Switching languages never rewrites existing cards; new and edited Items are written in the new
 language. The [model evaluator](evaluator.md) always works in Russian.
+
+## Card fronts
+
+`CARD_FRONT_EN` and `CARD_FRONT_FR` choose, for English and French separately, what the front of
+a Vocabulary Produce or Write card prompts with:
+
+- `translation` (the default): the meaning in your language, with the explanation in the card's
+  language under it.
+- `explanation`: the explanation in the card's language alone (the item's Hint), so you recall
+  the word without your language. An item whose explanation is empty shows its meaning instead.
+
+A file without the key, or with it empty, means `translation`. Any other value is refused at
+startup and by Setup. Sentence cards and every card's back are the same either way.
+
+The card templates live in Anki, so a save does not change your cards by itself. After the save,
+Setup's "What will change in Anki" lists a Repair of the card templates of `<Prefix> English
+Vocabulary` or `<Prefix> French Vocabulary`; click "Apply setup" to write it. Until then, the
+features that write to Anki refuse with "Setup isn't complete yet." Switching back works the
+same way. See [Anki: Vocabulary card fronts](anki.md#vocabulary-card-fronts).
 
 ## Default models
 
@@ -152,6 +178,8 @@ environment.
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `NATIVE_LANGUAGE` | `ru` | Your native language, as a code: what meanings, example translations and grammar explanations are written in. One of the [native languages](#native-language); English and French are refused. Anki's `Russian*` fields keep their names. |
+| `CARD_FRONT_EN` | `translation` | What English Vocabulary Produce and Write cards prompt with: `translation` (your language's meaning, the explanation under it) or `explanation` (the explanation alone). See [Card fronts](#card-fronts). |
+| `CARD_FRONT_FR` | `translation` | The same for French Vocabulary Produce and Write cards. |
 | `LANGUAGE_LAB_HOST` | `127.0.0.1` | Address the server binds to. Keep the default and use Tailscale Serve for other devices. |
 | `LANGUAGE_LAB_PORT` | `8787` | Port the server listens on. If you change it, change the Tailscale Serve port too. See [Remote access](remote-access.md#changing-the-port). |
 | `LANGUAGE_LAB_PUBLIC_HOST` | discovered | Tailnet hostname the app is reached by, e.g. `my-computer.tailnet-name.ts.net`. When empty, the app asks Tailscale at startup. See [Remote access](remote-access.md#allowed-hosts). |

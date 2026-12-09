@@ -312,6 +312,13 @@ class SetupGate:
     def set(self, state: SetupState) -> None:
         self.state = state
 
+    def reconfigure(self, manifest: Manifest) -> None:
+        """Gate against `manifest` from now on (a Setup save changed a card front); the state is
+        unknown again until computed. The Prefix must be the same.
+        """
+        self._manifest = manifest
+        self.state = None
+
     async def check(self, action: Any, params: Mapping[str, Any], lookup: Lookup) -> None:
         """Return when `action` may be sent; raise `AppError(SETUP_REQUIRED)` otherwise.
 

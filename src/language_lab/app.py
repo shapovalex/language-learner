@@ -443,13 +443,15 @@ def create_app(
     shell = _render_shell(version)
 
     anki_client: AnkiConnectClient | None = None
+    gate: SetupGate | None = None
+    own_store: AnkiConnectStore | None = None  # the store built here: a card-front save swaps
     if anki_store is None:
-        manifest = build_manifest(settings.anki_prefix)
+        manifest = build_manifest(settings.anki_prefix, card_fronts=settings.card_fronts)
         gate = SetupGate(manifest)  # one gate, shared by the client and the store (AD-19)
         anki_client = AnkiConnectClient(
             settings.anki_connect_url, guard=PrefixGuard(manifest), gate=gate
         )
-        anki_store = AnkiConnectStore(
+        anki_store = own_store = AnkiConnectStore(
             anki_client,
             AnkiLock(),
             manifest=manifest,
@@ -538,12 +540,22 @@ def create_app(
     def apply_settings(new: Settings) -> None:
         """Rebuild the provider adapters from `new` and swap them in; the replaced ones close
         at shutdown. Server and Anki settings are left as the app started with them.
+
+        A changed card front rebuilds the manifest (the started Prefix) and swaps it into the
+        gate and the store, then recomputes the SetupState: Setup then offers the template
+        repair, and nothing is written to Anki until a confirmed Setup apply.
         """
         nonlocal current, applied
+        fronts_changed = new.card_fronts != applied.card_fronts
         current = build_providers(
             new, llm=injected_llm, tts=injected_tts, assessor=injected_assessor
         )
         applied = new
+        if fronts_changed and gate is not None and own_store is not None:
+            manifest = build_manifest(settings.anki_prefix, card_fronts=new.card_fronts)
+            gate.reconfigure(manifest)
+            own_store.reconfigure(manifest)
+            setup.start_refresh()
         built.extend(current.owned)
         drafts.reconfigure(current.llm)
         helpers.reconfigure(current.llm)

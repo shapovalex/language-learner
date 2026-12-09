@@ -14,7 +14,9 @@ import pytest
 from playwright.sync_api import Locator, Page, Route, expect
 
 from language_lab.domain.errors import ErrorCode
+from language_lab.domain.setup import PlanAction, PlanItem, ResourceKind, SetupPreview
 from language_lab.settings import render_config
+from tests.fakes.anki_store import FakeAnkiStore
 from tests.fakes.speech import FakeVoiceCatalog
 from tests.support import viewports
 from tests.support.captures_screen import compose_box, main
@@ -371,3 +373,84 @@ def test_your_language_saves_and_the_draft_editor_names_it_without_a_reload(
     )
     expect(form.get_by_text("Russian")).to_have_count(0)
     assert page.evaluate("() => window.__liveProbe") == mark  # the same document: no reload
+
+
+# Card fronts (plan produce-write-card-front)
+
+
+@pytest.fixture
+def card_front_store() -> FakeAnkiStore:
+    return FakeAnkiStore()
+
+
+@pytest.fixture
+def card_front_server(
+    settings_factory: SettingsFactory,
+    tmp_path: Path,
+    voice_catalog: FakeVoiceCatalog,
+    card_front_store: FakeAnkiStore,
+) -> Iterator[LiveServer]:
+    sock: socket.socket = bind_free_port()
+    host, port = sock.getsockname()
+    settings = settings_factory(host=host, port=port, openrouter_api_key="e2e-openrouter-key")
+    path = tmp_path / "cfg" / ".env"
+    path.parent.mkdir()
+    path.write_text(render_config(False, {"OPENROUTER_API_KEY": SECRET}), encoding="utf-8")
+    with run_live_server(
+        settings,
+        sock,
+        anki_store=card_front_store,
+        config_path=path,
+        voice_catalog=voice_catalog,
+    ) as live:
+        yield live
+
+
+@pytest.mark.p0
+def test_a_card_front_saves_and_setup_lists_the_template_repair_at_once(
+    page: Page, card_front_server: LiveServer, card_front_store: FakeAnkiStore
+) -> None:
+    """CARD_FRONT_EN/FR: dropdowns of the two fronts, translation by default; a save applies at
+    once and Setup re-reads its plan, so the template repair shows without a reload.
+    """
+    page.set_viewport_size(viewports.DESKTOP)
+    page.goto(f"{card_front_server.url}/setup")
+    mark = page.evaluate("() => (window.__liveProbe = crypto.randomUUID())")
+    card = config_card(page)
+    english = card.get_by_label("English Produce & Write cards show", exact=True)
+    french = card.get_by_label("French Produce & Write cards show", exact=True)
+    changes = main(page).get_by_role("list", name="What will change in Anki")
+
+    expect(english).to_have_value("translation")
+    expect(french).to_have_value("translation")
+    expect(english.locator("option")).to_have_text(
+        ["Translation in your language", "Explanation in the card's language"]
+    )
+    expect(main(page).get_by_text("Nothing to change.")).to_be_visible()
+    # What the server's plan holds once the save has rebuilt the manifest
+    card_front_store.preview = SetupPreview(
+        items=(
+            PlanItem(PlanAction.REPAIR, ResourceKind.TEMPLATES, "LanguageLab English Vocabulary"),
+        )
+    )
+    english.select_option(label="Explanation in the card's language")
+    card.get_by_role("button", name="Save configuration").click()
+
+    expect(card.get_by_role("status")).to_have_text(APPLIED)
+    assert "CARD_FRONT_EN=explanation\n" in file_text(card_front_server)
+    assert "CARD_FRONT_FR=translation\n" in file_text(card_front_server)
+    expect(changes.get_by_role("listitem")).to_contain_text(["Card templates and CSS"])
+    expect(changes.get_by_role("listitem")).to_contain_text(["Repair 1"])
+    assert page.evaluate("() => window.__liveProbe") == mark  # the same document: no reload
+
+
+@pytest.mark.p1
+def test_a_blank_card_front_shows_the_default(page: Page, card_front_server: LiveServer) -> None:
+    """A blank value shows the default's label, so nothing changes unseen."""
+    text = file_text(card_front_server).replace("CARD_FRONT_FR=translation", "CARD_FRONT_FR=")
+    card_front_server.config_path.write_text(text, encoding="utf-8")
+    page.goto(f"{card_front_server.url}/setup")
+    french = config_card(page).get_by_label("French Produce & Write cards show", exact=True)
+
+    expect(french).to_have_value("")
+    expect(french.locator("option:checked")).to_have_text("Translation in your language (default)")

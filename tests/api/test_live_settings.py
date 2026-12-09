@@ -1,5 +1,8 @@
 """Live settings (2026-12-06): a Setup save applies the provider keys without a restart.
 
+- A changed card front (CARD_FRONT_EN/FR) rebuilds the manifest the app's Anki adapter diffs
+  against: Setup's plan lists the template repair at once, applied only by a confirmed apply.
+
 - `PUT /api/config` with only provider keys → `{restartRequired: false}`, and the next Draft,
   audio and assessment use adapters rebuilt from the saved file.
 - A changed server or Anki key (`RESTART_KEYS`) → `{restartRequired: true}`; the provider keys
@@ -11,6 +14,7 @@
 
 import asyncio
 import functools
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +22,10 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
+import language_lab.adapters.anki
 from language_lab import app as app_module
+from language_lab.adapters.anki.client import AnkiConnectClient
+from language_lab.adapters.anki.manifest import build_manifest
 from language_lab.adapters.openrouter import OpenRouterLlm
 from language_lab.app import create_app
 from language_lab.settings import Settings, render_config
@@ -26,6 +33,8 @@ from tests.fakes.anki_store import FakeAnkiStore
 from tests.fakes.llm import FakeLlm
 from tests.fakes.speech import FakeSpeech, FakeTts, FakeVoiceCatalog
 from tests.support.aio import run
+from tests.support.anki_connect import AnkiConnectReplay
+from tests.support.anki_state import collection_replies, managed_collection
 from tests.support.audio import FR_FR_VOICE
 from tests.support.drafts import GENERATE_API, GENERATED_VOCABULARY, generate_body
 from tests.support.fixtures.settings import SettingsFactory
@@ -342,3 +351,96 @@ def test_replaced_adapters_close_at_shutdown_not_before(
     assert (old_after_save, new_after_save) == (False, False)
     assert len(closed) == 4  # two text and two speech adapters, old and new
     assert all(closed)
+
+
+# Card fronts (plan produce-write-card-front): a save rebuilds the manifest the app's own Anki
+# adapter diffs against, so Setup's plan lists the template repair at once; nothing reaches Anki
+# until a confirmed apply.
+
+CARD_PREFIX = "LanguageLab"
+TEMPLATES_DIR = Path(language_lab.adapters.anki.__file__).parent / "templates"
+
+
+def _template_file(name: str) -> str:
+    return (TEMPLATES_DIR / f"{name}.html").read_text(encoding="utf-8")
+
+
+def _real_anki_app(
+    settings: Settings, env_file: Path, monkeypatch: pytest.MonkeyPatch, collection: Any
+):
+    """The app with its own AnkiConnect client and store, over `collection` in memory."""
+    replay = AnkiConnectReplay(collection_replies(collection, writes=True))
+    monkeypatch.setattr(
+        app_module,
+        "AnkiConnectClient",
+        functools.partial(AnkiConnectClient, transport=replay.transport),
+    )
+    app = create_app(
+        settings.model_copy(
+            update={"openrouter_api_key": SecretStr(OLD_KEY), "anki_prefix": CARD_PREFIX}
+        ),
+        llm=FakeLlm(),
+        tts=FakeTts(),
+        config_path=env_file,
+        voice_catalog=FakeVoiceCatalog(),
+    )
+    return app, replay
+
+
+def _template_writes(replay: AnkiConnectReplay) -> list[Any]:
+    return [s.body for s in replay.sent if s.body.get("action") == "updateModelTemplates"]
+
+
+@pytest.mark.p0
+def test_a_card_front_save_lists_the_template_repair_and_apply_writes_it(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Switch EN: the plan repairs `<Prefix> English Vocabulary` only; writes wait for Setup;
+    the apply puts the explanation fronts in Anki; switching back repairs it back.
+    """
+    collection = managed_collection(build_manifest(CARD_PREFIX))
+    env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
+    app, replay = _real_anki_app(settings, env_file, monkeypatch, collection)
+    client = app_client(app, settings)
+    english = f"{CARD_PREFIX} English Vocabulary"
+    assert client.get("/api/setup/plan").json()["items"] == []
+
+    response = _save(client, {"CARD_FRONT_EN": "explanation"})
+    plan = client.get("/api/setup/plan").json()
+    capture = client.post("/api/captures", json={"captureId": str(uuid.uuid4()), "text": "x"})
+
+    assert (response.status_code, response.json()) == (200, {"restartRequired": False})
+    assert [(i["action"], i["name"]) for i in plan["items"]] == [("repair", english)]
+    assert plan["state"] == "needs_setup"
+    assert capture.json()["error"]["code"] == "setup_required"
+    assert _template_writes(replay) == []  # the save wrote nothing to Anki
+
+    applied = client.post("/api/setup/apply", json={"planHash": plan["planHash"]})
+
+    assert applied.status_code == 200, applied.text
+    templates = collection.models[english].templates
+    assert templates["Produce"]["Front"] == _template_file("vocabulary-produce-front-explanation")
+    assert templates["Write"]["Front"] == _template_file("vocabulary-write-front-explanation")
+    french = collection.models[f"{CARD_PREFIX} French Vocabulary"].templates
+    assert french["Produce"]["Front"] == _template_file("vocabulary-produce-front")
+    assert client.get("/api/setup/plan").json()["items"] == []
+
+    _save(client, {"CARD_FRONT_EN": "translation"})
+    back = client.get("/api/setup/plan").json()
+
+    assert [(i["action"], i["name"]) for i in back["items"]] == [("repair", english)]
+
+
+@pytest.mark.p1
+def test_a_save_that_keeps_the_card_fronts_leaves_the_plan_alone(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collection = managed_collection(build_manifest(CARD_PREFIX))
+    env_file = _env_file(tmp_path, {"OPENROUTER_API_KEY": OLD_KEY})
+    app, _ = _real_anki_app(settings, env_file, monkeypatch, collection)
+    client = app_client(app, settings)
+
+    _save(client, {"CARD_FRONT_FR": "translation", "NATIVE_LANGUAGE": "uk"})
+
+    plan = client.get("/api/setup/plan").json()
+    assert (plan["items"], plan["state"]) == ([], "ready")
