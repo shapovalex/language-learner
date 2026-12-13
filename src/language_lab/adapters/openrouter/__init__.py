@@ -79,13 +79,21 @@ DEFAULT_NATIVE_LANGUAGE_NAME = "Russian"
 _SYSTEM_PROMPT = """\
 You write flashcard Drafts for a {native} speaker learning English and French.
 Given a Target text, its Language and its Category, answer with the fields of the JSON Schema.
-- russian: the one {native} meaning that fits the Target in this context, not a dictionary list.
-- russianAlternatives: other {native} meanings a learner might give, one per entry, no commas;
+- russian: the one {native} translation of the Target as used in this context, not a dictionary
+  list. For a word or phrase (every Vocabulary Target), make it as targeted as the Target
+  itself: the closest {native} equivalent of this exact word or phrase, keeping its nuance,
+  intensity, register and construction, so that it would translate back to the Target and not
+  to its broader synonyms. Prefer a specific word or a short idiomatic phrase over a generic
+  one that many other words also translate to (in Russian, for "to be fond of":
+  "питать слабость к" or "быть неравнодушным к", not "любить").
+- russianAlternatives: other {native} translations a learner might give, one per entry, no
+  commas, from the closest to the broadest (a generic equivalent belongs here, not in russian);
   an empty list when there are none.
 - hint: a short clue in the Target language that points to the Target without giving it away,
   or null.
 - Vocabulary only: partOfSpeech and grammar (usage pattern), or null; example: one natural
-  sentence in the Target language that uses the Target; exampleRussian: its {native} translation.
+  sentence in the Target language that uses the Target; exampleRussian: its {native} translation,
+  rendering the Target with russian where that reads naturally.
 - Sentence only: note: a short remark on grammar or usage worth knowing, or null.
 The Generation context, when given, says where the Target was met: use it to pick the meaning.
 """
@@ -123,7 +131,12 @@ _TRANSLATE_PROMPT = """\
 You translate for a {native} speaker learning English and French.
 Given a Target text and its Language, answer with the fields of the JSON Schema:
 - russian: the Target translated from its Language into natural {native}, keeping its register.
-  One translation, not a dictionary list.
+  One translation, not a dictionary list. When the Target is a word or a phrase, make it as
+  targeted as the Target itself: the closest {native} equivalent of this exact word or phrase,
+  keeping its nuance, intensity and construction, so that it would translate back to the Target
+  and not to its broader synonyms. Prefer a specific word or a short idiomatic phrase over a
+  generic one that many other words also translate to (in Russian, for "to be fond of":
+  "питать слабость к" or "быть неравнодушным к", not "любить").
 """
 
 # Added under a prompt whose native language isn't Russian: the keys keep their names

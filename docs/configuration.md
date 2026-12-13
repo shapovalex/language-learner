@@ -218,10 +218,10 @@ without saving.
 
 | Language | Category | Target | Generation context | A good Draft has |
 | --- | --- | --- | --- | --- |
-| English | Vocabulary | jump to conclusions | Said about a hasty post-mortem of an outage. | One Russian meaning that fits the context, such as "делать поспешные выводы", not a list of dictionary senses; at most a few alternatives with no commas; one example sentence using the Target and its Russian translation; no mnemonic. |
-| English | Vocabulary | bank | The river overflowed its banks after the storm. | The Russian meaning of the riverside sense ("берег"), not the financial one. |
+| English | Vocabulary | jump to conclusions | Said about a hasty post-mortem of an outage. | One Russian translation that fits the context and is as specific as the Target, such as "делать поспешные выводы", not a list of dictionary senses or a generic word that many other words also translate to; at most a few alternatives with no commas, closest first; one example sentence using the Target and its Russian translation; no mnemonic. |
+| English | Vocabulary | bank | The river overflowed its banks after the storm. | The Russian translation of the riverside sense ("берег"), not the financial one. |
 | English | Sentence | I'd rather not jump to conclusions. | | A natural Russian translation of the whole sentence; no example; a note only if it says something useful about "I'd rather". |
-| French | Vocabulary | avoir du mal à | Heard in Montréal: "J'ai du mal à me réveiller." | One Russian meaning such as "с трудом удаётся", the grammar (avoir du mal à + infinitive), and a French example with its Russian translation. |
+| French | Vocabulary | avoir du mal à | Heard in Montréal: "J'ai du mal à me réveiller." | One specific Russian translation such as "с трудом удаётся", the grammar (avoir du mal à + infinitive), and a French example with its Russian translation. |
 | French | Sentence | Ne tirons pas de conclusions hâtives. | | A Russian translation of the whole sentence, and a hint in French that doesn't give the sentence away. |
 
 Every Russian meaning must be Russian, and every hint and example in the Target's Language. The
