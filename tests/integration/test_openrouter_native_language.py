@@ -108,3 +108,27 @@ def test_the_strict_schema_keys_keep_their_russian_names() -> None:
 
     schema = body["response_format"]["json_schema"]["schema"]
     assert set(schema["properties"]) == {"russian"}
+
+
+@pytest.mark.p1
+@pytest.mark.parametrize("operation", ["draft", "translate"])
+@pytest.mark.parametrize("native", [None, "Ukrainian"])
+def test_the_primary_translation_is_asked_to_be_targeted_not_generic(
+    operation: str, native: str | None
+) -> None:
+    # "to be fond of" is not "любить": the one translation pins the Target's exact meaning
+    kwargs = {"native_language": native} if native else {}
+    system = " ".join(_system(_sent(operation, **kwargs)).split())  # the prompt's wrapping aside
+
+    expected = native or "Russian"
+    assert f"the closest {expected} equivalent of this exact word or phrase" in system
+    assert "translate back to the Target and not to its broader synonyms" in system
+    assert "generic one that many other words also translate to" in system
+
+
+@pytest.mark.p1
+def test_the_draft_puts_generic_equivalents_among_the_alternatives() -> None:
+    system = " ".join(_system(_sent("draft")).split())
+
+    assert "from the closest to the broadest" in system
+    assert "a generic equivalent belongs here, not in russian" in system

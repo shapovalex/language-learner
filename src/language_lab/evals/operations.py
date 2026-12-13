@@ -135,10 +135,14 @@ SPECS: dict[Operation, OperationSpec] = {
             call=_generate_vocabulary,
             task=(
                 "Write a Vocabulary flashcard Draft for a Russian speaker: the one Russian "
-                "meaning that fits the Target in its context (not a dictionary list), a few "
-                "Russian alternatives with no commas, an optional hint in the Target language "
+                "translation that fits the Target in its context (not a dictionary list), as "
+                "targeted as the Target itself: the closest Russian equivalent keeping its "
+                "nuance, intensity, register and construction, not a generic word that many "
+                "other words also translate to; a few Russian alternatives with no commas, "
+                "closest first; an optional hint in the Target language "
                 "that does not give the Target away, the part of speech and usage pattern, one "
-                "natural example sentence using the Target and its Russian translation."
+                "natural example sentence using the Target and its Russian translation, which "
+                "renders the Target with the main translation where that reads naturally."
             ),
             brief=(
                 "Each input is a Vocabulary Target (a word, phrase, idiom or phrasal verb) and "
@@ -172,9 +176,9 @@ SPECS: dict[Operation, OperationSpec] = {
             task=(
                 "Write a Sentence flashcard Draft for a Russian speaker: a natural Russian "
                 "translation of the whole sentence keeping its register, a few Russian "
-                "alternatives with no commas, an optional hint in the Target language that does "
-                "not give the sentence away, and an optional short note on grammar or usage "
-                "worth knowing."
+                "alternatives with no commas, closest first, an optional hint in the Target "
+                "language that does not give the sentence away, and an optional short note on "
+                "grammar or usage worth knowing."
             ),
             brief=(
                 "Each input is a Sentence Target (one natural sentence a learner might meet) and "
@@ -261,7 +265,9 @@ SPECS: dict[Operation, OperationSpec] = {
             call=_translate,
             task=(
                 "Translate the Target from its Language into one natural Russian translation, "
-                "keeping its register; not a dictionary list."
+                "keeping its register; not a dictionary list. A word or phrase gets its closest "
+                "Russian equivalent keeping its nuance, intensity and construction, not a generic "
+                "word that many other words also translate to."
             ),
             brief=(
                 "Each input is a Target text a learner captured: a word, an idiom, a phrase or "
